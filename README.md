@@ -1,85 +1,101 @@
 # Genomic prediction with machine learning and deep learning
 
-Reusable R functions and worked examples for predicting continuous traits from
-genetic markers. This repository grew from sorghum environmental-trait experiments
-and now includes completed maize and wheat benchmarks with explicit sample splits,
-training-derived preprocessing, and reproducible model comparisons.
+R functions and reproducible comparisons for predicting plant phenotypes from
+genetic markers. Completed benchmarks cover maize flowering time, wheat grain
+yield and rice plant height, plus a maize GWAS-filtering experiment.
 
-**Current results:** all-marker rrBLUP has the best average test performance on
-maize flowering time; radial support-vector regression (SVR) leads on wheat
-standardized grain yield in environment 1. These are **fixed-setting exploratory
-benchmarks**, not a claim that one method is universally best.
+Each experiment below has its own figure, ordered **best to worst by mean test
+Pearson correlation**. Blue denotes **ML** (including statistical baselines such
+as rrBLUP); orange denotes **DL**. Points are five-split means and lines are
+**±1 descriptive SD**, not confidence intervals. All methods within a dataset
+share five outer 80/20 splits (seeds 123–127). RMSE and MAE are preserved in the
+linked CSV tables; their rankings can differ from correlation.
 
-![Five-split maize and wheat prediction comparison](docs/figures/benchmark_comparison.png)
+## Maize: flowering time
 
-Dots show mean held-out Pearson correlation; lines show **±1 descriptive SD**.
-The five 80/20 holdouts overlap, so these are not confidence intervals or five-fold
-cross-validation. All methods within a dataset use the same outer sample splits.
-[PDF figure](docs/figures/benchmark_comparison.pdf) ·
-[Summary data](docs/results/benchmark_summary.csv) ·
-[Per-split data](docs/results/benchmark_splits.csv)
+The TASSEL maize panel contains 281 genotyped lines; 276 have aligned, observed
+**days to pollination (`dpoll`)**. Each split uses 220 training and 56 test lines.
+From 3,093 starting SNPs, 48 markers with inconsistent calls are excluded;
+training-only QC retains 2,515–2,532 SNPs. rrBLUP leads on mean correlation and
+RMSE in this experiment. [Dataset source](https://tassel.maizegenetics.net/user_manual/appendix/tasseltutorialdatasets/).
 
-## Two completed examples
+![Maize flowering-time models ranked by mean test correlation](docs/figures/maize_benchmark.png)
 
-| Dataset | Outcome | Samples per split | Marker inputs |
-|---|---|---|---|
-| TASSEL maize panel | Days to pollination (`dpoll`) | 220 train / 56 test | 3,093 starting SNPs; 48 invalid-marker exclusions; 2,515–2,532 SNPs after training QC |
-| BGLR wheat | Standardized grain yield, environment 1 | 479 train / 120 test | 1,279 starting 0/1 DArT markers; retain training-variable usable markers |
+*Maize flowering time: all QC-passing SNPs, mean ± SD across five repeated holdouts.*
+[PDF](docs/figures/maize_benchmark.pdf) · [Summary CSV](docs/results/maize_summary.csv) · [Split scores CSV](docs/results/maize_splits.csv)
 
-The maize input has 281 genotyped lines; 276 have aligned, observed `dpoll` values.
-Missing outcomes are excluded, not imputed for evaluation. Wheat includes 599
-lines and is already imputed in the distributed dataset. DArT presence/absence
-markers are not ordinary diploid SNP dosages.
+## Wheat: grain yield
 
-Sources: [TASSEL tutorial data](https://tassel.maizegenetics.net/user_manual/appendix/tasseltutorialdatasets/)
-and [BGLR dataset documentation](https://cloud.r-project.org/web/packages/BGLR/refman/BGLR.html).
+The BGLR wheat dataset contains 599 lines with **standardized grain yield in
+environment 1** and 1,279 pre-imputed DArT markers. Each split uses 479 training
+and 120 test lines, retaining usable training-variable markers. DArT values are
+0/1 presence/absence, not diploid SNP dosages. Radial SVR leads on mean
+correlation, RMSE and MAE. [Dataset documentation](https://cloud.r-project.org/web/packages/BGLR/refman/BGLR.html).
 
-### Maize: all QC-passing SNPs
+![Wheat grain-yield models ranked by mean test correlation](docs/figures/wheat_benchmark.png)
 
-| Model | Test correlation (mean ± SD) ↑ | RMSE (mean) ↓ | MAE (mean) ↓ |
-|---|---:|---:|---:|
-| **rrBLUP** | 0.738 ± 0.053 | 4.045 | 3.261 |
-| LSTM (one timestep) | 0.679 ± 0.037 | 4.459 | 3.481 |
-| Elastic net | 0.663 ± 0.043 | 4.481 | 3.566 |
-| XGBoost | 0.669 ± 0.062 | 4.500 | 3.505 |
-| LASSO | 0.654 ± 0.041 | 4.561 | 3.586 |
-| DNN | 0.648 ± 0.072 | 4.631 | 3.598 |
-| Random forest | 0.702 ± 0.066 | 4.679 | 3.613 |
-| CNN | 0.531 ± 0.106 | 5.304 | 4.123 |
-| SVR (radial) | 0.666 ± 0.067 | 5.358 | 4.143 |
+*Wheat grain yield: all usable DArT markers, mean ± SD across five repeated holdouts.
+CNN uses supplied column order because no genomic map is available. LASSO was
+not run across five wheat splits and is omitted.*
+[PDF](docs/figures/wheat_benchmark.pdf) · [Summary CSV](docs/results/wheat_summary.csv) · [Split scores CSV](docs/results/wheat_splits.csv)
 
-### Wheat: all usable DArT markers
+## Rice: plant height
 
-| Model | Test correlation (mean ± SD) ↑ | RMSE (mean) ↓ | MAE (mean) ↓ |
-|---|---:|---:|---:|
-| **SVR (radial)** | 0.571 ± 0.077 | 0.810 | 0.636 |
-| Random forest | 0.542 ± 0.087 | 0.825 | 0.648 |
-| XGBoost | 0.524 ± 0.076 | 0.833 | 0.657 |
-| rrBLUP | 0.494 ± 0.059 | 0.853 | 0.677 |
-| LSTM (one timestep) | 0.484 ± 0.065 | 0.864 | 0.683 |
-| DNN | 0.473 ± 0.096 | 0.873 | 0.686 |
-| Elastic net | 0.431 ± 0.076 | 0.885 | 0.702 |
-| CNN | 0.362 ± 0.122 | 0.931 | 0.738 |
+The C7AIR S4 workbook contains 7,098 SNPs across 544 accessions, with **plant height
+in centimetres for 189 accessions**. Heights were measured in Beaumont, Texas,
+in 2017 and averaged across two replications. Each split uses 151 training and
+38 test accessions; training-only QC retains 5,471–5,546 SNPs. Missing `--` calls
+become `NA`, and complementary allele encodings are reconciled with an audit
+trail before training-only mean imputation. [Morales et al. (2020), S4 Table](https://doi.org/10.1371/journal.pone.0232479).
 
-All displayed model/dataset combinations completed all five splits. Wheat LASSO
-was run as an initial single-split check only, so it is excluded from this
-five-split table and figure. Wheat and maize have different outcome scales;
-**their RMSE/MAE values should not be compared directly**.
+Elastic net leads on mean correlation and RMSE; XGBoost has the lowest mean MAE.
+RNN leads the three neural models, but does not outperform the strongest ML
+models under these settings.
 
-### Did GWAS preselection help on maize?
+![Rice plant-height models ranked by mean test correlation](docs/figures/rice_benchmark.png)
 
-A separate experiment reran rrBLUP mixed-model GWAS **within each training split**,
-using three training-derived PCs and kinship, and selected raw `p < 0.05` SNPs.
-The 113–127 retained SNPs (mean 121) performed worse than all QC-passing SNPs
-on every split for both rrBLUP and LASSO by correlation and RMSE.
+*Rice plant height: all QC-passing SNPs, mean ± SD across five repeated holdouts.
+RMSE and MAE in the linked tables are in centimetres.*
+[PDF](docs/figures/rice_benchmark.pdf) · [Summary CSV](docs/results/rice_summary.csv) · [Split scores CSV](docs/results/rice_splits.csv)
 
-| Model | All-marker mean correlation | GWAS-selected mean correlation | All-marker mean RMSE | GWAS-selected mean RMSE |
-|---|---:|---:|---:|---:|
-| rrBLUP | 0.738 | 0.590 | 4.045 | 4.862 |
-| LASSO | 0.654 | 0.590 | 4.561 | 4.857 |
+## Maize: all SNPs versus training-only GWAS selection
 
-This is evidence about this particular prediction filter, not a rejection of
-GWAS. Raw p < 0.05 is a screening threshold, not genome-wide significance.
+For the same maize `dpoll` phenotype and sample splits, rrBLUP mixed-model GWAS
+runs within each training set, using three training-derived PCs and kinship.
+Raw `p < 0.05` retains 113–127 SNPs (mean 121). All QC-passing SNPs outperform this
+filter on every split for both rrBLUP and LASSO by correlation and RMSE. This
+result concerns this prediction filter; raw p < 0.05 is not genome-wide significance.
+
+![Maize all-SNP and GWAS-selected predictions ranked by mean test correlation](docs/figures/maize_gwas_comparison.png)
+
+*Maize GWAS-filtering experiment: mean ± SD across the same five repeated holdouts.
+Both algorithms are in the ML category.*
+[PDF](docs/figures/maize_gwas_comparison.pdf) · [Summary CSV](docs/results/maize_summary.csv) · [Split scores CSV](docs/results/maize_splits.csv)
+
+## Saved results and figure code
+
+- [Combined summary CSV](docs/results/benchmark_summary.csv): 27 dataset/selection/model combinations, including all three rice neural networks.
+- [Combined split scores CSV](docs/results/benchmark_splits.csv): 135 unique scores; repeated rrBLUP baselines count only once.
+- [Original run CSV archives](docs/results/runs/): all 13 completed five-split runs, including test predictions, original summaries and paired comparisons.
+- [Export script](scripts/export_benchmark_results.py): rebuilds tables and archives from the named local runs; checks duplicated baseline scores for agreement.
+- [Figure script](scripts/plot_benchmarks.R): uses ggplot2 and the supplied 24-point theme; creates one PNG/PDF per experiment with captions in this README and no embedded titles.
+
+To regenerate figures from committed CSVs (no model fitting):
+
+```r
+# If needed: install.packages("ggplot2")
+source("scripts/plot_benchmarks.R")
+```
+
+To re-export from the original local run folders:
+
+```sh
+python3 scripts/export_benchmark_results.py
+```
+
+The CSV archives preserve numerical outputs, not fitted models or raw genotype
+matrices; those remain in the local run folders. RMSE/MAE across different trait
+scales should not be compared directly.
 
 ## Algorithms benchmarked
 
@@ -98,10 +114,10 @@ GWAS. Raw p < 0.05 is a screening threshold, not genome-wide significance.
 Neural models use Adamax (learning rate 0.001), batch size 32, at most 100 epochs,
 and early stopping with patience 15 and best-weight restoration. They reserve
 20% of outer training for validation: **176 fitting + 44 validation** for maize,
-**384 fitting + 95 validation** for wheat. Classical models fit all outer-training
+**384 fitting + 95 validation** for wheat, and **121 fitting + 30 validation** for rice. Classical models fit all outer-training
 samples; no full-training neural refit follows epoch selection.
 
-**Architecture limits:** the maize CNN uses separate chromosome branches. Wheat
+**Architecture limits:** the maize and rice CNNs use separate chromosome branches. Wheat
 has no supplied genomic map, so its CNN explicitly convolves over the supplied
 column order; it does not establish physical genomic neighborhoods. The RNN is
 a single-step gated-vector model, not recurrence over SNP positions. Neither
@@ -119,7 +135,7 @@ and is not evidence of a completed BayesR benchmark.
    In maize, exclude and report 48 markers whose calls conflict with their
    declared alleles; do not guess a strand correction or alternate genotype.
 3. Split samples 80/20 with seeds **123–127**. Within training, remove constant,
-   insufficiently observed, or excessively missing markers. Maize additionally
+   insufficiently observed, or excessively missing markers. Maize and rice additionally
    uses MAF ≥0.05; wheat DArT does not use this diploid SNP filter.
 4. Learn marker means and scaling from training samples and apply those same
    values to test data. Full-marker comparisons do not use phenotype-based
@@ -139,77 +155,23 @@ between sets; group-based holdouts address a different, harder transfer task.
 The user executed the preprocessing checks, rrBLUP adapter check and benchmark
 scripts. The published numbers were collected from saved summaries and per-split
 outputs; duplicated rrBLUP baselines were checked for agreement. The assistant
-rendered the figure from saved CSVs without rerunning training or GWAS.
+rendered the figures from saved CSVs without rerunning training or GWAS.
 
-## Run the examples
+## Running the experiments
 
-Open this repository as the R working directory. The functions are sourceable R
-files, not an installed R package.
+See [example commands](docs/EXAMPLE_COMMANDS.md) for package installation, all
+maize/wheat/rice scripts and baseline-path settings. The [detailed run guide](docs/RUN_GUIDE.md)
+provides additional implementation details for the earlier maize/wheat examples.
+Scripts in `examples/` fit models only when you run them; source-only functions
+live in `R/`. Preprocessing checks are in `tests/`.
 
-```r
-packages <- c("BGLR", "rrBLUP", "glmnet", "ranger", "xgboost", "e1071")
-missing <- packages[!vapply(packages, requireNamespace, logical(1), quietly = TRUE)]
-if (length(missing)) install.packages(missing)
-source("tests/check_preprocessing.R")
-source("tests/check_rrblup.R")  # fits two tiny models for an adapter check
-```
+## What these experiments establish
 
-**Maize:** obtain `mdp_genotype.hmp.txt` and `mdp_traits.txt` from TASSEL, then:
-
-```r
-Sys.setenv(MAIZE_DATA_DIR = "/path/to/maize_tassel")
-source("examples/maize_five_splits.R")
-# Use the output directory printed by that run:
-Sys.setenv(MAIZE_BASELINE_DIR = "/path/to/maize-five-splits-YOUR-RUN")
-source("examples/maize_ml_five_splits.R")
-```
-
-**Wheat:** the data are included in BGLR:
-
-```r
-source("examples/wheat_ml_five_splits.R")
-Sys.setenv(WHEAT_BASELINE_DIR = "/path/to/wheat-ml-five-splits-YOUR-RUN")
-```
-
-Neural scripts require `keras3` plus a configured Python backend. See the
-[full run guide](docs/RUN_GUIDE.md) for installation, each CNN/DNN/RNN command,
-outputs and settings. Baseline-path defaults point to the original local runs;
-**set the environment variables above for a fresh checkout**. Full fitted models
-and raw run directories are kept locally rather than committed; compact benchmark
-summaries and all per-split scores are included in `docs/results/`.
-
-Regenerate only the figure (no model fitting):
-
-```sh
-Rscript scripts/plot_benchmarks.R
-```
-
-## Repository layout
-
-- `R/`: shared preprocessing and model interfaces.
-- `examples/`: user-run single-split and five-split experiments.
-- `tests/`: preprocessing invariants and direct rrBLUP agreement check.
-- `docs/results/`: curated benchmark metrics with original source-run identifiers.
-- `docs/figures/`: PNG and PDF comparison figure.
-- `scripts/plot_benchmarks.R`: reproducible figure generation.
-- `src/`: historical exploratory scripts; use `R/` and `examples/` for the new workflow.
-- `data/`: historical sorghum/GWAS and separate clinical files; the external
-  sorghum genotype matrix is not included.
-
-## Next dataset
-
-A practical next step is **rice plant height**: the public C7AIR resource lists
-7,098 SNPs for 544 Oryza accessions, with plant-height measurements for a subset.
-The [Rice Diversity data page](https://www.ricediversity.org/data/) provides
-S4 (genotypes plus phenotype subset), S3 (marker manifest), and S1 (ancestry and
-subpopulation assignments). Actual usable sample counts must be checked after
-matching observed phenotypes. This supports a manageable denser-marker example
-and a later random-versus-subpopulation holdout comparison. It has not yet been
-imported or benchmarked here.
-
-For a larger step, the same site provides the 44K rice diversity panel with
-413 accessions and 34 traits. Start with one measured trait and inspect IDs,
-encoding, missingness and population structure before choosing splits.
+These fixed-setting exploratory benchmarks favour different models in different
+datasets. None of the tested neural architectures leads its dataset overall.
+A larger marker panel or a mapping population would be a new experiment, not a
+guarantee that DL wins. Future comparisons should predefine tuning and reserve
+independent evaluation data, with population/family holdouts where relevant.
 
 ## References
 
