@@ -20,3 +20,7 @@
 /rice-dnn-five-splits-*/
 /rice-cnn-five-splits-*/
 /rice-rnn-five-splits-*/
+
+# Local R package build/check artifacts
+/predictotype*.tar.gz
+/predictotype.Rcheck/

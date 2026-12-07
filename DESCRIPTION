@@ -1,0 +1,16 @@
+Package: predictotype
+Type: Package
+Title: Reproducible Genomic Prediction and Model Comparison
+Version: 0.1.0
+Authors@R: person("Nirwan", "Tandukar", role = c("aut", "cre"), email = "tandukar.nirwan@gmail.com")
+Description: Import genotype and phenotype data, perform training-derived marker
+    quality control and imputation, and compare statistical, machine learning
+    and neural prediction models. Optional nested tuning re-estimates preprocessing
+    inside each validation fold. Includes maize, wheat and rice experiment wrappers.
+License: MIT + file LICENSE
+Encoding: UTF-8
+Depends: R (>= 4.1.0)
+Imports: stats, utils, tools
+Suggests: rrBLUP, glmnet, ranger, xgboost, e1071, gbm, BGLR, keras3, readxl
+URL: https://github.com/nirwan1265/Phentype-Prediction-using-ML-DL
+BugReports: https://github.com/nirwan1265/Phentype-Prediction-using-ML-DL/issues

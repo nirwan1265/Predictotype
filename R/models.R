@@ -26,7 +26,12 @@ gp_fit <- function(prepared, model = c("rrblup", "lasso", "elastic_net", "svm", 
   defaults <- list(nfolds = 5L, alpha = 0.5, trees = 500L, learning_rate = 0.01,
                    depth = 3L, epochs = 100L, batch_size = 32L, patience = 15L,
                    validation_fraction = 0.2, n_iter = 6000L, burn_in = 1000L,
-                   verbose = 0L, cnn_allow_unmapped = FALSE)
+                   verbose = 0L, cnn_allow_unmapped = FALSE,
+                   lambda = NULL, cost = 1, gamma = NULL, epsilon = 0.1,
+                   mtry = NULL, min_node_size = 5L,
+                   hidden_units = c(256L, 128L, 64L, 32L), dropout = 0.1,
+                   l2 = 0.001, lstm_units = if (model == "dnn_rnn") 32L else 64L, cnn_filters = c(32L, 16L, 8L))
+  .gp_validate_controls(model, control)
   unknown <- setdiff(names(control), names(defaults))
   if (length(unknown)) stop("Unknown model controls: ", paste(unknown, collapse = ", "))
   cfg <- utils::modifyList(defaults, control)
@@ -46,6 +51,12 @@ gp_fit <- function(prepared, model = c("rrblup", "lasso", "elastic_net", "svm", 
       test <- as.numeric(fit$beta) + as.numeric(b %*% fit$u)
     } else if (model %in% c("lasso", "elastic_net")) {
       .gp_require("glmnet")
+      if (!is.null(cfg$lambda)) {
+        fit <- glmnet::glmnet(X, y, alpha = if (model == "lasso") 1 else cfg$alpha,
+          lambda = cfg$lambda, standardize = TRUE)
+        train <- as.numeric(stats::predict(fit, newx = X, s = cfg$lambda))
+        test <- as.numeric(stats::predict(fit, newx = T, s = cfg$lambda))
+      } else {
       k <- as.integer(cfg$nfolds)
       if (k < 3L || k > nrow(X) || ncol(X) < 2L) stop("glmnet requires >=2 markers and 3..n folds.")
       foldid <- sample(rep(seq_len(k), length.out = nrow(X)))
@@ -54,14 +65,16 @@ gp_fit <- function(prepared, model = c("rrblup", "lasso", "elastic_net", "svm", 
       train <- as.numeric(stats::predict(fit, newx = X, s = "lambda.min"))
       test <- as.numeric(stats::predict(fit, newx = T, s = "lambda.min"))
       extra$inner_foldid <- foldid
+      }
     } else if (model == "svm") {
       .gp_require("e1071")
-      fit <- e1071::svm(x = Xs, y = y, type = "eps-regression", kernel = "radial", scale = FALSE)
+      fit <- e1071::svm(x = Xs, y = y, type = "eps-regression", kernel = "radial", scale = FALSE,
+        cost = cfg$cost, gamma = if (is.null(cfg$gamma)) 1/ncol(Xs) else cfg$gamma, epsilon = cfg$epsilon)
       train <- as.numeric(stats::predict(fit, Xs)); test <- as.numeric(stats::predict(fit, Ts))
     } else if (model == "random_forest") {
       .gp_require("ranger")
       fit <- ranger::ranger(x = as.data.frame(X), y = y, num.trees = cfg$trees,
-                             seed = seed, num.threads = 1L)
+                             seed = seed, num.threads = 1L, mtry = cfg$mtry, min.node.size = cfg$min_node_size)
       train <- stats::predict(fit, data = as.data.frame(X))$predictions
       test <- stats::predict(fit, data = as.data.frame(T))$predictions
     } else if (model == "gbm") {
@@ -125,23 +138,25 @@ gp_fit <- function(prepared, model = c("rrblup", "lasso", "elastic_net", "svm", 
   if (!is.finite(ys) || ys <= 0) stop("Neural fitting subset has a constant trait.")
   z <- (y - ym) / ys
   p <- ncol(X)
-  regularizer <- keras3::regularizer_l2(0.001)
+  regularizer <- keras3::regularizer_l2(cfg$l2)
   input <- keras3::keras_input(shape = c(p))
   if (model %in% c("dnn", "dnn_rnn")) {
-    h <- keras3::layer_dense(input, units = 256L, activation = "relu", kernel_regularizer = regularizer)
-    h <- keras3::layer_dropout(h, rate = 0.1)
-    h <- keras3::layer_dense(h, units = 128L, activation = "relu", kernel_regularizer = regularizer)
-    h <- keras3::layer_dense(h, units = 64L, activation = "relu")
+    units <- cfg$hidden_units
+    if (model == "dnn_rnn" && identical(units, c(256L, 128L, 64L, 32L))) units <- c(256L, 128L, 64L)
+    h <- input
+    for (j in seq_along(units)) {
+      h <- keras3::layer_dense(h, units = as.integer(units[j]), activation = "relu",
+        kernel_regularizer = if (j <= 2L) regularizer else NULL)
+      if (j == 1L) h <- keras3::layer_dropout(h, rate = cfg$dropout)
+    }
     if (model == "dnn_rnn") {
-      # Retain the original single-step gated latent-vector idea, explicitly.
-      # This is end-to-end: no separate extractor can skip input preprocessing.
-      h <- keras3::layer_reshape(h, target_shape = c(1L, 64L))
-      h <- keras3::layer_lstm(h, units = 32L)
-    } else h <- keras3::layer_dense(h, units = 32L, activation = "relu")
+      h <- keras3::layer_reshape(h, target_shape = c(1L, utils::tail(units, 1L)))
+      h <- keras3::layer_lstm(h, units = cfg$lstm_units)
+    }
   } else if (model == "rnn") {
     # Matches the old one-step architecture, NOT a sequence over SNPs.
     h <- keras3::layer_reshape(input, target_shape = c(1L, p))
-    h <- keras3::layer_lstm(h, units = 64L)
+    h <- keras3::layer_lstm(h, units = cfg$lstm_units)
     h <- keras3::layer_dense(h, units = 32L, activation = "relu")
   } else {
     # Original height-one 2D convolution expressed as a 1D marker convolution.
@@ -155,12 +170,12 @@ gp_fit <- function(prepared, model = c("rrblup", "lasso", "elastic_net", "svm", 
         stop("CNN markers must be ordered by chromosome and position.")
       b <- if (length(index) == p) sequence else keras3::layer_cropping_1d(
         sequence, cropping = c(min(index) - 1L, p - max(index)))
-      b <- keras3::layer_conv_1d(b, filters = 32L, kernel_size = 14L, strides = 4L,
+      b <- keras3::layer_conv_1d(b, filters = cfg$cnn_filters[1], kernel_size = 14L, strides = 4L,
                                 padding = "same", activation = "relu")
       b <- keras3::layer_dropout(b, rate = 0.2)
-      b <- keras3::layer_conv_1d(b, filters = 16L, kernel_size = 10L, strides = 3L,
+      b <- keras3::layer_conv_1d(b, filters = cfg$cnn_filters[2], kernel_size = 10L, strides = 3L,
                                 padding = "same", activation = "relu")
-      b <- keras3::layer_conv_1d(b, filters = 8L, kernel_size = 8L, strides = 2L,
+      b <- keras3::layer_conv_1d(b, filters = cfg$cnn_filters[3], kernel_size = 8L, strides = 2L,
                                 padding = "same", activation = "relu")
       keras3::layer_global_average_pooling_1d(b)
     })
@@ -209,4 +224,40 @@ gp_compare <- function(prepared, models = c("rrblup", "lasso"), seed = 123L, con
   }
   list(metrics = do.call(rbind, rows), fits = fits, split = prepared$split,
        markers = prepared$markers)
+}
+
+.gp_validate_controls <- function(model, control) {
+  allowed <- switch(model,
+    rrblup = character(), lasso = c("lambda", "nfolds"),
+    elastic_net = c("alpha", "lambda", "nfolds"),
+    svm = c("cost", "gamma", "epsilon"), random_forest = c("trees", "mtry", "min_node_size"),
+    xgboost = c("trees", "depth", "learning_rate"), gbm = c("trees", "depth", "learning_rate"),
+    bayesian_ridge = c("n_iter", "burn_in"), bayesian_lasso = c("n_iter", "burn_in"),
+    c("epochs", "batch_size", "learning_rate", "patience", "validation_fraction", "verbose",
+      if (model %in% c("dnn", "dnn_rnn")) c("hidden_units", "dropout", "l2"),
+      if (model %in% c("rnn", "dnn_rnn")) "lstm_units",
+      if (model == "cnn") c("cnn_filters", "cnn_allow_unmapped")))
+  if (!is.list(control) || (length(control) &&
+      (is.null(names(control)) || any(!nzchar(names(control))) || anyDuplicated(names(control)))))
+    stop("control must be a uniquely named list.")
+  bad <- setdiff(names(control), allowed)
+  if (length(bad)) stop("Unsupported controls for ", model, ": ", paste(bad, collapse = ", "))
+  for (name in names(control)) {
+    v <- control[[name]]
+    if (is.null(v)) next
+    if (name == "cnn_allow_unmapped") {
+      if (!is.logical(v) || length(v) != 1L || is.na(v)) stop("Invalid ", name)
+      next
+    }
+    if (!is.numeric(v) || any(!is.finite(v)) || !length(v)) stop("Invalid ", name)
+    if (!name %in% c("hidden_units", "cnn_filters") && length(v) != 1L) stop("Invalid ", name)
+    if (name == "cnn_filters" && length(v) != 3L) stop("cnn_filters needs three positive integers.")
+    if (name %in% c("alpha", "dropout") && (v < 0 || v > 1 || (name == "dropout" && v == 1))) stop("Invalid ", name)
+    if (name == "validation_fraction" && (v <= 0 || v >= 0.5)) stop("Invalid ", name)
+    if (name %in% c("l2", "epsilon", "burn_in", "patience", "verbose") && any(v < 0)) stop("Invalid ", name)
+    if (!name %in% c("alpha", "dropout", "l2", "epsilon", "burn_in", "patience", "verbose") && any(v <= 0)) stop("Invalid ", name)
+    if (name %in% c("nfolds", "trees", "depth", "mtry", "min_node_size", "epochs", "batch_size",
+      "patience", "n_iter", "burn_in", "hidden_units", "lstm_units", "cnn_filters") && any(v != as.integer(v))) stop("Invalid integer control: ", name)
+  }
+  invisible(TRUE)
 }

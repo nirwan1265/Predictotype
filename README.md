@@ -1,6 +1,6 @@
 # Genomic prediction with machine learning and deep learning
 
-R functions and reproducible comparisons for predicting plant phenotypes from
+**predictotype** is an installable R package with functions and reproducible comparisons for predicting plant phenotypes from
 genetic markers. Completed benchmarks cover maize flowering time, wheat grain
 yield and rice plant height, plus a maize GWAS-filtering experiment.
 
@@ -10,6 +10,60 @@ as rrBLUP); orange denotes **DL**. Points are five-split means and lines are
 **±1 descriptive SD**, not confidence intervals. All methods within a dataset
 share five outer 80/20 splits (seeds 123–127). RMSE and MAE are preserved in the
 linked CSV tables; their rankings can differ from correlation.
+
+## Algorithms benchmarked
+
+| Method | R backend | Settings/design used |
+|---|---|---|
+| rrBLUP | `rrBLUP` | Centered marker ridge regression |
+| LASSO | `glmnet` | alpha=1; lambda.min from five-fold CV inside training; maize five-split benchmark |
+| Elastic net | `glmnet` | alpha=0.5; training-only five-fold lambda CV |
+| Random forest | `ranger` | 500 trees; remaining regression defaults; one thread |
+| XGBoost | `xgboost` | Squared-error objective; 500 rounds; depth 3; learning rate 0.01; one thread |
+| SVR | `e1071` | Radial epsilon-regression; default kernel controls; training-derived input scaling |
+| DNN | `keras3` | Dense 256/128/64/32, ReLU, dropout 0.1; L2=0.001 on first two layers |
+| CNN | `keras3` | Conv1D filters 32/16/8; kernels 14/10/8; pooled features, dense 64/32 |
+| LSTM / RNN | `keras3` | One timestep containing all marker features; LSTM 64, dense 32, linear output |
+
+Neural models use Adamax (learning rate 0.001), batch size 32, at most 100 epochs,
+and early stopping with patience 15 and best-weight restoration. They reserve
+20% of outer training for validation: **176 fitting + 44 validation** for maize,
+**384 fitting + 95 validation** for wheat, and **121 fitting + 30 validation** for rice. Classical models fit all outer-training
+samples; no full-training neural refit follows epoch selection.
+
+**Architecture limits:** the maize and rice CNNs use separate chromosome branches. Wheat
+has no supplied genomic map, so its CNN explicitly convolves over the supplied
+column order; it does not establish physical genomic neighborhoods. The RNN is
+a single-step gated-vector model, not recurrence over SNP positions. Neither
+architecture uses attention heads.
+
+Also implemented, but **not included in these completed five-split benchmarks**:
+gradient boosting via `gbm`, Bayesian ridge/LASSO via `BGLR`, and a DNN+RNN hybrid.
+These Bayesian methods are not BayesR. Historical `src/BayesR.R` is unfinished
+and is not evidence of a completed BayesR benchmark.
+
+## Install predictotype from GitHub
+
+```r
+install.packages("remotes")
+remotes::install_github("nirwan1265/Phentype-Prediction-using-ML-DL")
+library(predictotype)
+
+# Install the backends needed for this example:
+install.packages(c("BGLR", "rrBLUP", "glmnet"))
+result <- gp_wheat(models = c("rrblup", "elastic_net"), tune = TRUE)
+result$summary
+```
+
+Use `gp_maize()`, `gp_wheat()` or `gp_rice()` for the three datasets, or
+`gp_benchmark(X, y)` for your own data. Each supports fixed `controls`, optional
+training-only `tune = TRUE`, custom `grids`, and output CSVs. `gp_fit()` retains
+individual fitted models; `gp_predict()` predicts new genotypes using their
+saved preprocessing. See the [package guide](docs/PACKAGE_GUIDE.md) for all three
+examples, neural settings, tuning grids, installation and limitations.
+
+These package tuning workflows are new; the figures below retain the original
+fixed-setting experiments. Version 0.1.0 is distributed through GitHub.
 
 ## Maize: flowering time
 
@@ -96,37 +150,6 @@ python3 scripts/export_benchmark_results.py
 The CSV archives preserve numerical outputs, not fitted models or raw genotype
 matrices; those remain in the local run folders. RMSE/MAE across different trait
 scales should not be compared directly.
-
-## Algorithms benchmarked
-
-| Method | R backend | Settings/design used |
-|---|---|---|
-| rrBLUP | `rrBLUP` | Centered marker ridge regression |
-| LASSO | `glmnet` | alpha=1; lambda.min from five-fold CV inside training; maize five-split benchmark |
-| Elastic net | `glmnet` | alpha=0.5; training-only five-fold lambda CV |
-| Random forest | `ranger` | 500 trees; remaining regression defaults; one thread |
-| XGBoost | `xgboost` | Squared-error objective; 500 rounds; depth 3; learning rate 0.01; one thread |
-| SVR | `e1071` | Radial epsilon-regression; default kernel controls; training-derived input scaling |
-| DNN | `keras3` | Dense 256/128/64/32, ReLU, dropout 0.1; L2=0.001 on first two layers |
-| CNN | `keras3` | Conv1D filters 32/16/8; kernels 14/10/8; pooled features, dense 64/32 |
-| LSTM / RNN | `keras3` | One timestep containing all marker features; LSTM 64, dense 32, linear output |
-
-Neural models use Adamax (learning rate 0.001), batch size 32, at most 100 epochs,
-and early stopping with patience 15 and best-weight restoration. They reserve
-20% of outer training for validation: **176 fitting + 44 validation** for maize,
-**384 fitting + 95 validation** for wheat, and **121 fitting + 30 validation** for rice. Classical models fit all outer-training
-samples; no full-training neural refit follows epoch selection.
-
-**Architecture limits:** the maize and rice CNNs use separate chromosome branches. Wheat
-has no supplied genomic map, so its CNN explicitly convolves over the supplied
-column order; it does not establish physical genomic neighborhoods. The RNN is
-a single-step gated-vector model, not recurrence over SNP positions. Neither
-architecture uses attention heads.
-
-Also implemented, but **not included in these completed five-split benchmarks**:
-gradient boosting via `gbm`, Bayesian ridge/LASSO via `BGLR`, and a DNN+RNN hybrid.
-These Bayesian methods are not BayesR. Historical `src/BayesR.R` is unfinished
-and is not evidence of a completed BayesR benchmark.
 
 ## Preprocessing and evaluation
 

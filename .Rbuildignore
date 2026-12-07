@@ -1,0 +1,16 @@
+^\.git$
+^\.gitignore$
+^\.DS_Store$
+^\.Rproj.user$
+^.*\.Rproj$
+^docs$
+^scripts$
+^examples$
+^data$
+^src$
+^result$
+^.*\.(png|RDS|rds)$
+^(maize|wheat|rice)-.*$
+^tests/check_.*\.R$
+^predictotype.*\.tar\.gz$
+^predictotype\.Rcheck$
