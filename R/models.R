@@ -1,0 +1,212 @@
+# Shared model interface. Source R/preprocessing.R first.
+# Classical adapters preserve the original model families; neural networks are
+# corrected, simplified Keras 3 implementations, not reproductions of old fits.
+
+gp_metrics <- function(observed, predicted) {
+  if (length(observed) != length(predicted) || any(!is.finite(observed)) ||
+      any(!is.finite(predicted))) stop("Metrics require aligned, finite observations and predictions.")
+  r <- if (length(observed) >= 2L && stats::sd(observed) > 0 && stats::sd(predicted) > 0)
+    stats::cor(observed, predicted) else NA_real_
+  data.frame(n = length(observed), correlation = r,
+             rmse = sqrt(mean((observed - predicted)^2)), mae = mean(abs(observed - predicted)))
+}
+
+# Returns the backend fit and predictions with the same field names for every model.
+gp_fit <- function(prepared, model = c("rrblup", "lasso", "elastic_net", "svm", "gbm",
+                   "xgboost", "random_forest", "bayesian_ridge", "bayesian_lasso",
+                   "dnn", "cnn", "rnn", "dnn_rnn"), seed = 123L, control = list()) {
+  model <- match.arg(model)
+  p <- prepared
+  X <- p$X_train; T <- p$X_test; y <- as.numeric(p$y_train)
+  if (!identical(colnames(X), colnames(T)) || !identical(rownames(X), names(p$y_train)) ||
+      !identical(rownames(T), names(p$y_test)) || length(intersect(rownames(X), rownames(T))))
+    stop("Prepared matrices, phenotypes, or split IDs are inconsistent.")
+  if (nrow(X) < 10L || any(!is.finite(X)) || any(!is.finite(T)) ||
+      any(!is.finite(y)) || stats::sd(y) == 0) stop("Need at least ten finite training samples and a variable trait.")
+  defaults <- list(nfolds = 5L, alpha = 0.5, trees = 500L, learning_rate = 0.01,
+                   depth = 3L, epochs = 100L, batch_size = 32L, patience = 15L,
+                   validation_fraction = 0.2, n_iter = 6000L, burn_in = 1000L,
+                   verbose = 0L, cnn_allow_unmapped = FALSE)
+  unknown <- setdiff(names(control), names(defaults))
+  if (length(unknown)) stop("Unknown model controls: ", paste(unknown, collapse = ", "))
+  cfg <- utils::modifyList(defaults, control)
+  # These transformations are fitted only on the outer training set.
+  center <- colMeans(X); scale <- apply(X, 2, stats::sd)
+  if (any(!is.finite(scale) | scale <= 0)) stop("Remove constant training markers first.")
+  Xs <- sweep(sweep(X, 2, center, "-"), 2, scale, "/")
+  Ts <- sweep(sweep(T, 2, center, "-"), 2, scale, "/")
+  result <- .gp_seed(seed, {
+    history <- NULL; extra <- list()
+    if (model == "rrblup") {
+      .gp_require("rrBLUP")
+      # Center only: retain the usual equal marker-effect variance model.
+      a <- sweep(X, 2, center, "-"); b <- sweep(T, 2, center, "-")
+      fit <- rrBLUP::mixed.solve(y, Z = a)
+      train <- as.numeric(fit$beta) + as.numeric(a %*% fit$u)
+      test <- as.numeric(fit$beta) + as.numeric(b %*% fit$u)
+    } else if (model %in% c("lasso", "elastic_net")) {
+      .gp_require("glmnet")
+      k <- as.integer(cfg$nfolds)
+      if (k < 3L || k > nrow(X) || ncol(X) < 2L) stop("glmnet requires >=2 markers and 3..n folds.")
+      foldid <- sample(rep(seq_len(k), length.out = nrow(X)))
+      fit <- glmnet::cv.glmnet(X, y, alpha = if (model == "lasso") 1 else cfg$alpha,
+                               foldid = foldid, standardize = TRUE)
+      train <- as.numeric(stats::predict(fit, newx = X, s = "lambda.min"))
+      test <- as.numeric(stats::predict(fit, newx = T, s = "lambda.min"))
+      extra$inner_foldid <- foldid
+    } else if (model == "svm") {
+      .gp_require("e1071")
+      fit <- e1071::svm(x = Xs, y = y, type = "eps-regression", kernel = "radial", scale = FALSE)
+      train <- as.numeric(stats::predict(fit, Xs)); test <- as.numeric(stats::predict(fit, Ts))
+    } else if (model == "random_forest") {
+      .gp_require("ranger")
+      fit <- ranger::ranger(x = as.data.frame(X), y = y, num.trees = cfg$trees,
+                             seed = seed, num.threads = 1L)
+      train <- stats::predict(fit, data = as.data.frame(X))$predictions
+      test <- stats::predict(fit, data = as.data.frame(T))$predictions
+    } else if (model == "gbm") {
+      .gp_require("gbm")
+      fit <- gbm::gbm.fit(x = X, y = y, distribution = "gaussian", n.trees = cfg$trees,
+                           interaction.depth = cfg$depth, shrinkage = cfg$learning_rate,
+                           n.minobsinnode = 2L, verbose = FALSE)
+      train <- as.numeric(stats::predict(fit, X, n.trees = cfg$trees))
+      test <- as.numeric(stats::predict(fit, T, n.trees = cfg$trees))
+    } else if (model == "xgboost") {
+      .gp_require("xgboost")
+      d <- xgboost::xgb.DMatrix(X, label = y)
+      fit <- xgboost::xgb.train(params = list(objective = "reg:squarederror",
+        eta = cfg$learning_rate, max_depth = cfg$depth, seed = seed, nthread = 1L),
+        data = d, nrounds = cfg$trees, verbose = 0L)
+      train <- as.numeric(stats::predict(fit, d))
+      test <- as.numeric(stats::predict(fit, xgboost::xgb.DMatrix(T)))
+    } else if (model %in% c("bayesian_ridge", "bayesian_lasso")) {
+      .gp_require("BGLR")
+      if (cfg$n_iter <= cfg$burn_in || cfg$burn_in < 0) stop("Require n_iter > burn_in >= 0.")
+      prefix <- tempfile("gp-bglr-")
+      on.exit(unlink(Sys.glob(paste0(prefix, "*"))), add = TRUE)
+      fit <- BGLR::BGLR(y = y, ETA = list(list(X = Xs,
+        model = if (model == "bayesian_ridge") "BRR" else "BL")),
+        nIter = cfg$n_iter, burnIn = cfg$burn_in, verbose = FALSE, saveAt = prefix)
+      train <- as.numeric(fit$mu + Xs %*% fit$ETA[[1]]$b)
+      test <- as.numeric(fit$mu + Ts %*% fit$ETA[[1]]$b)
+    } else {
+      nn <- .gp_neural(Xs, y, Ts, model, cfg, seed, p$map)
+      fit <- nn$fit; train <- nn$train; test <- nn$test; history <- nn$history
+      extra <- nn$extra
+    }
+    list(fit = fit, train = train, test = test, history = history, extra = extra)
+  })
+  predictions <- data.frame(sample = rownames(T), observed = as.numeric(p$y_test),
+                             predicted = result$test)
+  list(model = model, fit = result$fit, train_predicted = result$train,
+       val_predicted = result$test, predictions = predictions,
+       metrics = gp_metrics(predictions$observed, predictions$predicted),
+       history = result$history, preprocessing = p$preprocessor, markers = p$markers,
+       center = center, scale = scale, split = p$split, gwas = p$gwas,
+       seed = seed, control = cfg, extra = result$extra, session = utils::sessionInfo())
+}
+
+.gp_neural <- function(X, y, T, model, cfg, seed, map) {
+  .gp_require("keras3")
+  if (model == "cnn" && is.null(map)) {
+    if (!isTRUE(cfg$cnn_allow_unmapped))
+      stop("CNN requires a marker map, or explicit cnn_allow_unmapped=TRUE for exploratory column-order convolution.")
+    warning("CNN uses supplied marker-column order: no physical genomic neighborhood is assumed.", call. = FALSE)
+  }
+  if (!is.finite(cfg$validation_fraction) || cfg$validation_fraction <= 0 || cfg$validation_fraction >= 0.5)
+    stop("validation_fraction must be in (0, 0.5).")
+  if (cfg$batch_size < 1L || cfg$epochs < 1L || cfg$patience < 0L) stop("Invalid neural training controls.")
+  # Caller restores R's RNG afterward. Python/backend seeds remain set.
+  keras3::set_random_seed(seed)
+  nval <- max(2L, floor(nrow(X) * cfg$validation_fraction))
+  validation <- sample(seq_len(nrow(X)), nval)
+  training <- setdiff(seq_len(nrow(X)), validation)
+  ym <- mean(y[training]); ys <- stats::sd(y[training])
+  if (!is.finite(ys) || ys <= 0) stop("Neural fitting subset has a constant trait.")
+  z <- (y - ym) / ys
+  p <- ncol(X)
+  regularizer <- keras3::regularizer_l2(0.001)
+  input <- keras3::keras_input(shape = c(p))
+  if (model %in% c("dnn", "dnn_rnn")) {
+    h <- keras3::layer_dense(input, units = 256L, activation = "relu", kernel_regularizer = regularizer)
+    h <- keras3::layer_dropout(h, rate = 0.1)
+    h <- keras3::layer_dense(h, units = 128L, activation = "relu", kernel_regularizer = regularizer)
+    h <- keras3::layer_dense(h, units = 64L, activation = "relu")
+    if (model == "dnn_rnn") {
+      # Retain the original single-step gated latent-vector idea, explicitly.
+      # This is end-to-end: no separate extractor can skip input preprocessing.
+      h <- keras3::layer_reshape(h, target_shape = c(1L, 64L))
+      h <- keras3::layer_lstm(h, units = 32L)
+    } else h <- keras3::layer_dense(h, units = 32L, activation = "relu")
+  } else if (model == "rnn") {
+    # Matches the old one-step architecture, NOT a sequence over SNPs.
+    h <- keras3::layer_reshape(input, target_shape = c(1L, p))
+    h <- keras3::layer_lstm(h, units = 64L)
+    h <- keras3::layer_dense(h, units = 32L, activation = "relu")
+  } else {
+    # Original height-one 2D convolution expressed as a 1D marker convolution.
+    # Each chromosome is handled separately so kernels cannot cross boundaries.
+    # Map columns were sorted in gp_prepare().
+    blocks <- if (is.null(map)) list(column_order = seq_len(p)) else
+      split(seq_len(p), as.character(map$chromosome))
+    sequence <- keras3::layer_reshape(input, target_shape = c(p, 1L))
+    branches <- lapply(blocks, function(index) {
+      if (!identical(as.integer(index), seq.int(min(index), max(index))))
+        stop("CNN markers must be ordered by chromosome and position.")
+      b <- if (length(index) == p) sequence else keras3::layer_cropping_1d(
+        sequence, cropping = c(min(index) - 1L, p - max(index)))
+      b <- keras3::layer_conv_1d(b, filters = 32L, kernel_size = 14L, strides = 4L,
+                                padding = "same", activation = "relu")
+      b <- keras3::layer_dropout(b, rate = 0.2)
+      b <- keras3::layer_conv_1d(b, filters = 16L, kernel_size = 10L, strides = 3L,
+                                padding = "same", activation = "relu")
+      b <- keras3::layer_conv_1d(b, filters = 8L, kernel_size = 8L, strides = 2L,
+                                padding = "same", activation = "relu")
+      keras3::layer_global_average_pooling_1d(b)
+    })
+    h <- if (length(branches) == 1L) branches[[1]] else keras3::layer_concatenate(unname(branches))
+    h <- keras3::layer_dense(h, units = 64L, activation = "relu")
+    h <- keras3::layer_batch_normalization(h)
+    h <- keras3::layer_dense(h, units = 32L, activation = "relu")
+  }
+  output <- keras3::layer_dense(h, units = 1L, activation = "linear")
+  fit <- keras3::keras_model(input, output)
+  keras3::compile(fit, optimizer = keras3::optimizer_adamax(learning_rate = cfg$learning_rate), loss = "mse")
+  history <- keras3::fit(fit, X[training, , drop = FALSE], z[training],
+    validation_data = list(X[validation, , drop = FALSE], z[validation]),
+    epochs = as.integer(cfg$epochs), batch_size = as.integer(cfg$batch_size),
+    verbose = cfg$verbose, callbacks = list(
+      keras3::callback_early_stopping(monitor = "val_loss", patience = cfg$patience, restore_best_weights = TRUE),
+      keras3::callback_reduce_lr_on_plateau(monitor = "val_loss", factor = 0.5, patience = 5L)))
+  list(fit = fit, train = as.numeric(stats::predict(fit, X, verbose = 0L)) * ys + ym,
+       test = as.numeric(stats::predict(fit, T, verbose = 0L)) * ys + ym,
+       history = history, extra = list(y_center = ym, y_scale = ys,
+         inner_training_ids = rownames(X)[training], inner_validation_ids = rownames(X)[validation],
+         architecture = model,
+         cnn_order = if (model != "cnn") NULL else if (is.null(map))
+           "supplied_column_order_no_genomic_map" else "chromosome_position"))
+}
+
+# All requested models receive the same split and selected markers. Errors are
+# recorded explicitly, not retried silently or converted into zero accuracy.
+gp_compare <- function(prepared, models = c("rrblup", "lasso"), seed = 123L, controls = list()) {
+  if (!length(models) || anyDuplicated(models)) stop("Supply unique model names.")
+  fits <- stats::setNames(vector("list", length(models)), models)
+  rows <- vector("list", length(models))
+  for (i in seq_along(models)) {
+    name <- models[i]
+    cfg <- controls[[name]]
+    if (is.null(cfg)) cfg <- list()
+    outcome <- tryCatch(list(fit = gp_fit(prepared, name, seed, cfg), error = NULL),
+                        error = function(e) list(fit = NULL, error = conditionMessage(e)))
+    fits[i] <- list(outcome$fit)
+    if (is.null(outcome$error)) {
+      rows[[i]] <- cbind(model = name, outcome$fit$metrics, status = "ok", error = "")
+    } else {
+      rows[[i]] <- data.frame(model = name, n = nrow(prepared$X_test), correlation = NA_real_,
+                              rmse = NA_real_, mae = NA_real_, status = "failed", error = outcome$error)
+    }
+  }
+  list(metrics = do.call(rbind, rows), fits = fits, split = prepared$split,
+       markers = prepared$markers)
+}
