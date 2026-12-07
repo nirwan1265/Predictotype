@@ -1,5 +1,8 @@
 # predictotype: installable genomic prediction workflows
 
+New users: follow the [getting-started guide](GETTING_STARTED.md) for installation,
+Conda, a one-fit trial and fully worked custom-data formatting.
+
 Install from the repository (the repository name does not need to match the R package name):
 
 ```r

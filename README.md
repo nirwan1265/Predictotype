@@ -1,4 +1,4 @@
-# Genomic prediction with machine learning and deep learning
+# Predictotype — Genomic phenotype prediction
 
 **predictotype** is an installable R package with functions and reproducible comparisons for predicting plant phenotypes from
 genetic markers. Completed benchmarks cover maize flowering time, wheat grain
@@ -43,6 +43,10 @@ These Bayesian methods are not BayesR. Historical `src/BayesR.R` is unfinished
 and is not evidence of a completed BayesR benchmark.
 
 ## Install predictotype from GitHub
+
+**Start here:** [installation, Conda, a one-fit trial, and your own data](docs/GETTING_STARTED.md).
+Includes exact CSV layouts, ID checks, genotype encodings and prediction examples.
+
 
 ```r
 install.packages("remotes")
