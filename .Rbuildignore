@@ -14,3 +14,4 @@
 ^tests/check_.*\.R$
 ^predictotype.*\.tar\.gz$
 ^predictotype\.Rcheck$
+^environments$

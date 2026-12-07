@@ -65,6 +65,9 @@ examples, neural settings, tuning grids, installation and limitations.
 These package tuning workflows are new; the figures below retain the original
 fixed-setting experiments. Version 0.1.0 is distributed through GitHub.
 
+For neural models, see the [Conda/reticulate setup guide](docs/PYTHON_SETUP.md).
+It provides an environment recipe and fresh-session backend selection.
+
 ## Maize: flowering time
 
 The TASSEL maize panel contains 281 genotyped lines; 276 have aligned, observed

@@ -1,0 +1,14 @@
+# Python backend only; install R packages in your usual R/RStudio library.
+# CPU setup. Pins match the versions in the author's working neural environment,
+# with Python 3.11 for this separate Conda environment.
+name: predictotype
+channels:
+  - conda-forge
+  - nodefaults
+dependencies:
+  - python=3.11
+  - pip
+  - pip:
+      - tensorflow==2.20.0
+      - keras==3.10.0
+      - numpy==1.26.4

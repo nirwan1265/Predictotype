@@ -22,6 +22,9 @@ install.packages(c("BGLR", "readxl"))
 # keras3::install_keras()
 ```
 
+For neural models, see the [Conda/reticulate setup guide](PYTHON_SETUP.md).
+It provides an environment recipe and fresh-session backend selection.
+
 ## Dataset experiment functions
 
 These calls fit models. Run them yourself when ready. Defaults are five seeds
