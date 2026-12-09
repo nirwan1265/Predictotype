@@ -2,7 +2,7 @@
 
 **predictotype** is an installable R package with functions and reproducible comparisons for predicting plant phenotypes from
 genetic markers. Completed benchmarks cover maize flowering time, wheat grain
-yield and rice plant height, plus a maize GWAS-filtering experiment.
+yield, rice plant height and Arabidopsis flowering time, plus a maize GWAS-filtering experiment.
 
 Each experiment below has its own figure, ordered **best to worst by mean test
 Pearson correlation**. Blue denotes **ML** (including statistical baselines such
@@ -31,7 +31,7 @@ and early stopping with patience 15 and best-weight restoration. They reserve
 **384 fitting + 95 validation** for wheat, and **121 fitting + 30 validation** for rice. Classical models fit all outer-training
 samples; no full-training neural refit follows epoch selection.
 
-**Architecture limits:** the maize and rice CNNs use separate chromosome branches. Wheat
+**Architecture limits:** the maize, rice and Arabidopsis CNNs use separate chromosome branches. Wheat
 has no supplied genomic map, so its CNN explicitly convolves over the supplied
 column order; it does not establish physical genomic neighborhoods. The RNN is
 a single-step gated-vector model, not recurrence over SNP positions. Neither
@@ -119,6 +119,47 @@ models under these settings.
 RMSE and MAE in the linked tables are in centimetres.*
 [PDF](docs/figures/rice_benchmark.pdf) · [Summary CSV](docs/results/rice_summary.csv) · [Split scores CSV](docs/results/rice_splits.csv)
 
+## Arabidopsis: flowering time (FT10)
+
+AtPolyDB (call method 75, Horton et al.) provides 214,051 SNPs for 1,307
+accessions, but only 194 have observed FT10 values in this archive. We selected
+10,000 markers by even spacing along chromosome/position-sorted marker indices,
+independently of phenotype values, then applied training-only missingness and
+MAF filtering. Each split has 155 training and 39 test accessions; neural models
+reserve 31 of the 155 training samples for early stopping. This is a fixed-setting
+comparison, not a full-training neural refit or a tuning experiment.
+[Dataset and publication details](https://easygwas.biochem.mpg.de/data/public/dataset/view/1/)
+· [Archived PLINK download](https://zenodo.org/records/5596117).
+
+The one-step RNN leads on mean correlation (0.730), RMSE (10.820) and MAE
+(8.569), compared with rrBLUP (0.712, 11.210 and 8.740). These modest differences
+are descriptive; the overlapping holdouts do not establish statistical superiority.
+This cross-dataset result does not show that more SNPs improve neural prediction:
+species, trait, sample size and genetic architecture also changed. A marker-density
+experiment must vary marker count within this same dataset and sample splits.
+
+![Arabidopsis FT10 models ranked by mean test correlation](docs/figures/arabidopsis_benchmark.png)
+
+*FT10: nine models on five matching splits, mean ± descriptive SD. CNN uses the
+real chromosome map; RNN is a single-timestep LSTM.*
+[PDF](docs/figures/arabidopsis_benchmark.pdf) · [Summary CSV](docs/results/arabidopsis_summary.csv) · [Split scores CSV](docs/results/arabidopsis_splits.csv)
+
+To reproduce from the downloaded archive, run the preparation command in Terminal,
+then the R commands from the repository root. Input tables stay in Downloads:
+
+```sh
+python3 scripts/prepare_atpoly_ft10.py
+```
+
+```r
+source("scripts/use_conda_backend.R")
+source("examples/arabidopsis_ft10_five_splits.R")
+# Set this to the output directory printed above:
+Sys.setenv(ATPOLY_BASELINE_DIR = arabidopsis_ft10$output_dir)
+source("examples/arabidopsis_ft10_ml_five_splits.R")
+arabidopsis_ft10_ml$combined_summary
+```
+
 ## Maize: all SNPs versus training-only GWAS selection
 
 For the same maize `dpoll` phenotype and sample splits, rrBLUP mixed-model GWAS
@@ -135,9 +176,9 @@ Both algorithms are in the ML category.*
 
 ## Saved results and figure code
 
-- [Combined summary CSV](docs/results/benchmark_summary.csv): 27 dataset/selection/model combinations, including all three rice neural networks.
-- [Combined split scores CSV](docs/results/benchmark_splits.csv): 135 unique scores; repeated rrBLUP baselines count only once.
-- [Original run CSV archives](docs/results/runs/): all 13 completed five-split runs, including test predictions, original summaries and paired comparisons.
+- [Combined summary CSV](docs/results/benchmark_summary.csv): 36 dataset/selection/model combinations, including all three rice neural networks.
+- [Combined split scores CSV](docs/results/benchmark_splits.csv): 180 unique scores; repeated rrBLUP baselines count only once.
+- [Original run CSV archives](docs/results/runs/): all 15 completed five-split runs, including test predictions, original summaries and paired comparisons.
 - [Export script](scripts/export_benchmark_results.py): rebuilds tables and archives from the named local runs; checks duplicated baseline scores for agreement.
 - [Figure script](scripts/plot_benchmarks.R): uses ggplot2 and the supplied 24-point theme; creates one PNG/PDF per experiment with captions in this README and no embedded titles.
 
@@ -165,7 +206,7 @@ scales should not be compared directly.
    In maize, exclude and report 48 markers whose calls conflict with their
    declared alleles; do not guess a strand correction or alternate genotype.
 3. Split samples 80/20 with seeds **123–127**. Within training, remove constant,
-   insufficiently observed, or excessively missing markers. Maize and rice additionally
+   insufficiently observed, or excessively missing markers. Maize, rice and Arabidopsis additionally
    uses MAF ≥0.05; wheat DArT does not use this diploid SNP filter.
 4. Learn marker means and scaling from training samples and apply those same
    values to test data. Full-marker comparisons do not use phenotype-based
@@ -198,7 +239,7 @@ live in `R/`. Preprocessing checks are in `tests/`.
 ## What these experiments establish
 
 These fixed-setting exploratory benchmarks favour different models in different
-datasets. None of the tested neural architectures leads its dataset overall.
+datasets. The one-step RNN leads the Arabidopsis FT10 comparison on mean correlation, RMSE and MAE; classical methods lead the other datasets.
 A larger marker panel or a mapping population would be a new experiment, not a
 guarantee that DL wins. Future comparisons should predefine tuning and reserve
 independent evaluation data, with population/family holdouts where relevant.

@@ -24,3 +24,13 @@
 # Local R package build/check artifacts
 /predictotype*.tar.gz
 /predictotype.Rcheck/
+
+/wheat-neural-tuned-*/
+
+/wheat-neural-refit-*/
+
+/arabidopsis-ft10-five-splits-*/
+
+/arabidopsis-ft10-ml-five-splits-*/
+
+__pycache__/

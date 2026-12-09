@@ -57,9 +57,9 @@ plot_one <- function(x, filename, selection_labels = FALSE) {
   ggsave(file.path("docs/figures", paste0(filename, ".pdf")), p,
          width = 14, height = height, bg = "white")
 }
-for (dataset in c("Maize", "Wheat", "Rice"))
+for (dataset in c("Maize", "Wheat", "Rice", "Arabidopsis"))
   plot_one(d[d$dataset == dataset & d$selection == "all", ],
            paste0(tolower(dataset), "_benchmark"))
 plot_one(d[d$dataset == "Maize" & d$model %in% c("rrblup", "lasso"), ],
          "maize_gwas_comparison", selection_labels = TRUE)
-message("Saved four separate experiments as PNG and PDF. No models were fitted.")
+message("Saved five separate experiments as PNG and PDF. No models were fitted.")

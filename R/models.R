@@ -137,56 +137,7 @@ gp_fit <- function(prepared, model = c("rrblup", "lasso", "elastic_net", "svm", 
   ym <- mean(y[training]); ys <- stats::sd(y[training])
   if (!is.finite(ys) || ys <= 0) stop("Neural fitting subset has a constant trait.")
   z <- (y - ym) / ys
-  p <- ncol(X)
-  regularizer <- keras3::regularizer_l2(cfg$l2)
-  input <- keras3::keras_input(shape = c(p))
-  if (model %in% c("dnn", "dnn_rnn")) {
-    units <- cfg$hidden_units
-    if (model == "dnn_rnn" && identical(units, c(256L, 128L, 64L, 32L))) units <- c(256L, 128L, 64L)
-    h <- input
-    for (j in seq_along(units)) {
-      h <- keras3::layer_dense(h, units = as.integer(units[j]), activation = "relu",
-        kernel_regularizer = if (j <= 2L) regularizer else NULL)
-      if (j == 1L) h <- keras3::layer_dropout(h, rate = cfg$dropout)
-    }
-    if (model == "dnn_rnn") {
-      h <- keras3::layer_reshape(h, target_shape = c(1L, utils::tail(units, 1L)))
-      h <- keras3::layer_lstm(h, units = cfg$lstm_units)
-    }
-  } else if (model == "rnn") {
-    # Matches the old one-step architecture, NOT a sequence over SNPs.
-    h <- keras3::layer_reshape(input, target_shape = c(1L, p))
-    h <- keras3::layer_lstm(h, units = cfg$lstm_units)
-    h <- keras3::layer_dense(h, units = 32L, activation = "relu")
-  } else {
-    # Original height-one 2D convolution expressed as a 1D marker convolution.
-    # Each chromosome is handled separately so kernels cannot cross boundaries.
-    # Map columns were sorted in gp_prepare().
-    blocks <- if (is.null(map)) list(column_order = seq_len(p)) else
-      split(seq_len(p), as.character(map$chromosome))
-    sequence <- keras3::layer_reshape(input, target_shape = c(p, 1L))
-    branches <- lapply(blocks, function(index) {
-      if (!identical(as.integer(index), seq.int(min(index), max(index))))
-        stop("CNN markers must be ordered by chromosome and position.")
-      b <- if (length(index) == p) sequence else keras3::layer_cropping_1d(
-        sequence, cropping = c(min(index) - 1L, p - max(index)))
-      b <- keras3::layer_conv_1d(b, filters = cfg$cnn_filters[1], kernel_size = 14L, strides = 4L,
-                                padding = "same", activation = "relu")
-      b <- keras3::layer_dropout(b, rate = 0.2)
-      b <- keras3::layer_conv_1d(b, filters = cfg$cnn_filters[2], kernel_size = 10L, strides = 3L,
-                                padding = "same", activation = "relu")
-      b <- keras3::layer_conv_1d(b, filters = cfg$cnn_filters[3], kernel_size = 8L, strides = 2L,
-                                padding = "same", activation = "relu")
-      keras3::layer_global_average_pooling_1d(b)
-    })
-    h <- if (length(branches) == 1L) branches[[1]] else keras3::layer_concatenate(unname(branches))
-    h <- keras3::layer_dense(h, units = 64L, activation = "relu")
-    h <- keras3::layer_batch_normalization(h)
-    h <- keras3::layer_dense(h, units = 32L, activation = "relu")
-  }
-  output <- keras3::layer_dense(h, units = 1L, activation = "linear")
-  fit <- keras3::keras_model(input, output)
-  keras3::compile(fit, optimizer = keras3::optimizer_adamax(learning_rate = cfg$learning_rate), loss = "mse")
+  fit <- .gp_build_network(ncol(X), model, cfg, map)
   history <- keras3::fit(fit, X[training, , drop = FALSE], z[training],
     validation_data = list(X[validation, , drop = FALSE], z[validation]),
     epochs = as.integer(cfg$epochs), batch_size = as.integer(cfg$batch_size),
@@ -260,4 +211,57 @@ gp_compare <- function(prepared, models = c("rrblup", "lasso"), seed = 123L, con
       "patience", "n_iter", "burn_in", "hidden_units", "lstm_units", "cnn_filters") && any(v != as.integer(v))) stop("Invalid integer control: ", name)
   }
   invisible(TRUE)
+}
+
+.gp_build_network <- function(p, model, cfg, map) {
+  regularizer <- keras3::regularizer_l2(cfg$l2)
+  input <- keras3::keras_input(shape = c(p))
+  if (model %in% c("dnn", "dnn_rnn")) {
+    units <- cfg$hidden_units
+    if (model == "dnn_rnn" && identical(units, c(256L, 128L, 64L, 32L))) units <- c(256L, 128L, 64L)
+    h <- input
+    for (j in seq_along(units)) {
+      h <- keras3::layer_dense(h, units = as.integer(units[j]), activation = "relu",
+        kernel_regularizer = if (j <= 2L) regularizer else NULL)
+      if (j == 1L) h <- keras3::layer_dropout(h, rate = cfg$dropout)
+    }
+    if (model == "dnn_rnn") {
+      h <- keras3::layer_reshape(h, target_shape = c(1L, utils::tail(units, 1L)))
+      h <- keras3::layer_lstm(h, units = cfg$lstm_units)
+    }
+  } else if (model == "rnn") {
+    # Matches the old one-step architecture, NOT a sequence over SNPs.
+    h <- keras3::layer_reshape(input, target_shape = c(1L, p))
+    h <- keras3::layer_lstm(h, units = cfg$lstm_units)
+    h <- keras3::layer_dense(h, units = 32L, activation = "relu")
+  } else {
+    # Original height-one 2D convolution expressed as a 1D marker convolution.
+    # Each chromosome is handled separately so kernels cannot cross boundaries.
+    # Map columns were sorted in gp_prepare().
+    blocks <- if (is.null(map)) list(column_order = seq_len(p)) else
+      split(seq_len(p), as.character(map$chromosome))
+    sequence <- keras3::layer_reshape(input, target_shape = c(p, 1L))
+    branches <- lapply(blocks, function(index) {
+      if (!identical(as.integer(index), seq.int(min(index), max(index))))
+        stop("CNN markers must be ordered by chromosome and position.")
+      b <- if (length(index) == p) sequence else keras3::layer_cropping_1d(
+        sequence, cropping = c(min(index) - 1L, p - max(index)))
+      b <- keras3::layer_conv_1d(b, filters = cfg$cnn_filters[1], kernel_size = 14L, strides = 4L,
+                                padding = "same", activation = "relu")
+      b <- keras3::layer_dropout(b, rate = 0.2)
+      b <- keras3::layer_conv_1d(b, filters = cfg$cnn_filters[2], kernel_size = 10L, strides = 3L,
+                                padding = "same", activation = "relu")
+      b <- keras3::layer_conv_1d(b, filters = cfg$cnn_filters[3], kernel_size = 8L, strides = 2L,
+                                padding = "same", activation = "relu")
+      keras3::layer_global_average_pooling_1d(b)
+    })
+    h <- if (length(branches) == 1L) branches[[1]] else keras3::layer_concatenate(unname(branches))
+    h <- keras3::layer_dense(h, units = 64L, activation = "relu")
+    h <- keras3::layer_batch_normalization(h)
+    h <- keras3::layer_dense(h, units = 32L, activation = "relu")
+  }
+  output <- keras3::layer_dense(h, units = 1L, activation = "linear")
+  fit <- keras3::keras_model(input, output)
+  keras3::compile(fit, optimizer = keras3::optimizer_adamax(learning_rate = cfg$learning_rate), loss = "mse")
+  fit
 }

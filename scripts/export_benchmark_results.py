@@ -9,6 +9,8 @@ import shutil
 from pathlib import Path
 
 RUNS = {
+    'Arabidopsis': ['arabidopsis-ft10-five-splits-154984f324167',
+                    'arabidopsis-ft10-ml-five-splits-15498416b8b7d'],
     'Maize': ['maize-five-splits-13e382ff42a3e', 'maize-ml-five-splits-1549817faf826',
               'maize-dnn-five-splits-154986a5ec825', 'maize-cnn-five-splits-1549824a44cf1',
               'maize-rnn-five-splits-154983b8d3d71'],
