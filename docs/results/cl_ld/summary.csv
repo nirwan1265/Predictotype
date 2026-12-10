@@ -1,0 +1,11 @@
+selection,family,model,n_train,n_snps,n_predicted,n,correlation,rmse,mae,bias,status,error,source_run
+ld,ML,rrblup,818,141292,194,86,0.73582572324971,4.11316582115173,2.92785134419159,0.205635560323244,ok,,atpoly-cl-ld-gwas-comparison/atpoly-cl-genomewide-ld-external-models-1549837fca68a
+ld,ML,xgboost,818,141292,194,86,0.713931468441427,4.36510391172657,3.21315009458388,0.148802897742346,ok,,atpoly-cl-ld-gwas-comparison/atpoly-cl-genomewide-ld-external-models-1549837fca68a
+ld,ML,svm,818,141292,194,86,0.68441092513566,5.18474593579937,3.74072768334206,-0.492868751361817,ok,,atpoly-cl-ld-gwas-comparison/atpoly-cl-genomewide-ld-external-models-1549837fca68a
+ld,ML,random_forest,818,141292,194,86,0.681947629309196,4.62965089843269,3.364945754853,0.196521760865618,ok,,atpoly-cl-ld-gwas-comparison/atpoly-cl-genomewide-ld-external-models-1549837fca68a
+ld,ML,elastic_net,818,141292,194,86,0.674557834871728,4.41520432809116,3.19280751925983,0.452558152659859,ok,,atpoly-cl-ld-gwas-comparison/atpoly-cl-genomewide-ld-external-models-1549837fca68a
+ld,ML,lasso,818,141292,194,86,0.670869181327966,4.43583663022678,3.2198779258428,0.473915703072932,ok,,atpoly-cl-ld-gwas-comparison/atpoly-cl-genomewide-ld-external-models-1549837fca68a
+ld,DL,rnn,818,141292,194,86,0.665150509543874,4.398280284121,3.19897166395493,0.587565851486125,ok,,atpoly-cl-ld-gwas-comparison/atpoly-cl-genomewide-ld-external-models-1549837fca68a
+ld,DL,cnn,818,141292,194,86,0.623562846333274,4.61264382262702,3.50177035798268,0.377285550589331,ok,,atpoly-cl-ld-gwas-comparison/atpoly-cl-genomewide-ld-external-models-1549837fca68a
+ld,DL,dnn,818,141292,194,86,0.381817872186434,5.46421982048491,3.99912948781837,0.329264704653594,ok,,atpoly-cl-ld-gwas-comparison/atpoly-cl-genomewide-ld-external-models-1549837fca68a
+ld,Baseline,source_mean,818,141292,194,86,NA,5.81736521007205,4.34286925951564,-0.00925162518135796,ok,,atpoly-cl-ld-gwas-comparison/atpoly-cl-genomewide-ld-external-models-1549837fca68a

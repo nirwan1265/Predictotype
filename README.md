@@ -2,8 +2,8 @@
 
 **predictotype** is an installable R package with functions and reproducible comparisons for predicting plant phenotypes from
 genetic markers. Completed benchmarks cover maize flowering time, wheat grain
-yield, rice plant height and Arabidopsis flowering time, including flowering-time
-prediction from 1001 Genomes into AtPolyDB.
+yield, rice plant height, and Arabidopsis flowering time and cauline leaf number,
+including prediction from 1001 Genomes into AtPolyDB.
 
 **Transfer learning across datasets:** train nine prediction models on **1001
 Genomes** genotypes and measured flowering time, then apply those trained models
@@ -11,6 +11,9 @@ to **AtPolyDB** genotypes to predict flowering time in a different accession pan
 Reference-based imputation bridges the different SNP panels. The best observed
 target-panel correlation is **0.819** (LD-selected rrBLUP; 868 training accessions,
 194 prediction targets). [See the transfer-learning workflow and results](#transfer-learning-train-on-1001-genomes-predict-atpolydb).
+The [cauline leaf number experiment](#transfer-learning-cauline-leaf-number-from-1001-genomes-to-atpolydb)
+also predicts 194 targets: 86 with measured values for evaluation and 108 without
+measured values in the phenotype file.
 
 Each experiment below has its own figure, ordered **best to worst by test
 Pearson correlation**. Blue denotes **ML** (including statistical baselines such
@@ -247,6 +250,42 @@ or setting makes this panel development data; final claims need new evaluation.
 [All target predictions](docs/results/ft10_transfer/target_predictions.csv) ·
 [Original outputs and provenance](docs/results/ft10_transfer/README.md).
 
+## Transfer learning: cauline leaf number from 1001 Genomes to AtPolyDB
+
+**Train on 818 1001 Genomes accessions → predict cauline leaf number for 194
+AtPolyDB accessions → evaluate against the 86 available measured values.**
+
+Cauline leaf number (**CL**, [AraPheno phenotype 705](https://arapheno.1001genomes.org/phenotype/705/))
+is the number of leaves on the flowering stem. Nine source-trained models use
+**141,292 LD-selected SNPs** to predict the imputed AtPoly genotypes. The other
+**108 targets have no measured CL in this phenotype file**: their predictions
+are saved, but they do not contribute to the accuracy scores. All exact target
+IDs are excluded from source training; target outcomes are withheld from fitting.
+
+This experiment transfers prediction across genotype panels using held-out
+accessions. Source and measured-target outcomes come from the **same phenotype
+study**, so it is not independent replication in another growing experiment.
+It uses one fixed cohort, not five random splits. Source-only QC and LD pruning
+(50 kb window, step 1, r² = 0.2) define the prediction markers; no GWAS-selected
+results are included in this comparison. Neural models reserve 20% of source
+samples for early stopping; the RNN is a one-step LSTM.
+
+rrBLUP leads this LD comparison on correlation (**0.736**), RMSE (**4.113 leaves**)
+and MAE (**2.928 leaves**), with mean bias **+0.206 leaves**. The source-mean baseline
+has RMSE **5.817 leaves** and MAE **4.343 leaves**. These are descriptive results
+on 86 evaluated accessions, not evidence of universal model superiority.
+
+![Cauline leaf number LD models ranked by held-out target correlation](docs/figures/cl_transfer_ld.png)
+
+*Cauline leaf number: 818 source-training accessions, 194 AtPoly predictions,
+86 measured targets used for scoring, and 141,292 LD-selected SNPs. Ranked by
+Pearson correlation, with blue for ML/statistical methods and orange for DL.
+One fixed evaluation; no between-split SD bars. The constant source-mean baseline
+has undefined correlation and is retained in the CSVs.*
+[PDF](docs/figures/cl_transfer_ld.pdf) · [Results CSV](docs/results/cl_ld/summary.csv) ·
+[All target predictions](docs/results/cl_ld/target_predictions.csv) ·
+[Original outputs and provenance](docs/results/cl_ld/README.md)
+
 ## Saved results and figure code
 
 - [Combined summary CSV](docs/results/benchmark_summary.csv): 36 dataset/selection/model combinations, including all three rice neural networks.
@@ -256,6 +295,7 @@ or setting makes this panel development data; final claims need new evaluation.
 - [Figure script](scripts/plot_benchmarks.R): uses ggplot2 and the supplied 24-point theme; creates one PNG/PDF per experiment with captions in this README and no embedded titles.
 - [FT10 transfer archive](docs/results/ft10_transfer/README.md): 30 scores (nine models plus a source-mean baseline for each of three experiments) and 5,820 target predictions, kept separate from the five-split results.
 - [Transfer export script](scripts/export_ft10_transfer_results.py) verifies all saved metrics against individual predictions; [transfer figure script](scripts/plot_ft10_transfer.R) uses the same supplied theme for three separate PNG/PDF figures.
+- [Cauline leaf number LD archive](docs/results/cl_ld/README.md): 10 scores including the source-mean baseline and 1,940 predictions, with missing outcomes preserved. [Export script](scripts/export_cl_ld_results.py) and [figure script](scripts/plot_cl_ld.R).
 
 To regenerate figures from committed CSVs (no model fitting):
 
@@ -263,6 +303,7 @@ To regenerate figures from committed CSVs (no model fitting):
 # If needed: install.packages("ggplot2")
 source("scripts/plot_benchmarks.R")
 source("scripts/plot_ft10_transfer.R")
+source("scripts/plot_cl_ld.R")
 ```
 
 To re-export from the original local run folders:
@@ -270,6 +311,7 @@ To re-export from the original local run folders:
 ```sh
 python3 scripts/export_benchmark_results.py
 python3 scripts/export_ft10_transfer_results.py
+python3 scripts/export_cl_ld_results.py
 ```
 
 The CSV archives preserve numerical outputs, not fitted models or raw genotype

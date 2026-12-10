@@ -1,0 +1,22 @@
+{
+  "trait": "CL",
+  "evaluated_target_samples": 86,
+  "imputation_directory": "/Users/nirwantandukar/Documents/Research/data/Arabidopsis/1001_Genomes_Data/atpoly-cl-ld-gwas-comparison/ld_panel",
+  "source_samples": 818,
+  "target_samples": 194,
+  "markers_before_source_qc": 141292,
+  "min_estimated_dr2": 0.8,
+  "observed_anchors": 3984,
+  "chromosome": "1-5",
+  "start": 1,
+  "end": null,
+  "design": "Genome-wide ld direct cross-study prediction; no target-label fitting or neural fine-tuning.",
+  "genotype_selection": "Observed anchors plus imputed DR2 threshold: uses target genotype information, not target phenotypes.",
+  "phenotype_note": "Cauline leaf number (AraPheno 705). Measured outcomes are from the same phenotype study. Held-out accession/genotype-platform evaluation, not independent growing-experiment replication. Unmeasured targets remain NA.",
+  "limitations": [
+    "Complete selected marker set; no SNP cap.",
+    "Imputation reference QC used all eligible reference genotypes, including unphenotyped lines.",
+    "Exact IDs excluded; unresolved aliases and previously flagged target accessions remain.",
+    "Estimated DR2 is not empirical genotype accuracy."
+  ]
+}

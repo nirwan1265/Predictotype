@@ -1,0 +1,8 @@
+source_file,archive_file,sha256
+atpoly-cl-ld-gwas-comparison/atpoly-cl-genomewide-ld-external-models-1549837fca68a/summary.csv,run/summary.csv,24b25dce912338ed90a5eb75d3381dc82d53202c83e39c8d27bb41513efb59f4
+atpoly-cl-ld-gwas-comparison/atpoly-cl-genomewide-ld-external-models-1549837fca68a/metrics.csv,run/metrics.csv,947393ec73b2ea3ab9c619b5d9e801e6784cc21c172cac35849184e8674c5d78
+atpoly-cl-ld-gwas-comparison/atpoly-cl-genomewide-ld-external-models-1549837fca68a/target_predictions.csv,run/target_predictions.csv,ba12ad61033dd5ef0a357e0da0ac57e6e07032382148e1e24937711ee8f65121
+atpoly-cl-ld-gwas-comparison/atpoly-cl-genomewide-ld-external-models-1549837fca68a/inputs/phenotypes.csv,run/inputs/phenotypes.csv,6c0cc43f222614a540e03b54599ecd64469d515209a1faa38f840488fc47307d
+atpoly-cl-ld-gwas-comparison/atpoly-cl-genomewide-ld-external-models-1549837fca68a/inputs/settings.json,run/inputs/settings.json,156b567fe20399276c4e4dbadbfd736ef37a255033fc4be2534a40937c26699e
+atpoly-cl-ld-gwas-comparison/atpoly-cl-genomewide-ld-external-models-1549837fca68a/inputs/input_checksums.json,run/inputs/input_checksums.json,ebb71f7789cfc5f36c592c0b41161b94315a58e43fca32b43958fa59c962dbe5
+atpoly-cl-ld-gwas-comparison/atpoly-cl-genomewide-ld-external-models-1549837fca68a/sessionInfo.txt,run/sessionInfo.txt,5b96bc78d82c76c75440d3ae0e7b498ad1622ae848d177818d905f190ea26fa7

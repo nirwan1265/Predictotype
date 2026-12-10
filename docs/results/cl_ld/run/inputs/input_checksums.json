@@ -1,0 +1,22 @@
+[
+  {
+    "file": "/Users/nirwantandukar/Documents/Research/data/Arabidopsis/1001_Genomes_Data/atpoly-cl-ld-gwas-comparison/ld_panel/variants.csv",
+    "sha256": "dad92c0da062b2bdbb01a2d055a46e3d642166215a34aadc0557bc7f8ee1c318"
+  },
+  {
+    "file": "/Users/nirwantandukar/Documents/Research/data/Arabidopsis/1001_Genomes_Data/atpoly-cl-ld-gwas-comparison/ld_panel/variant_quality.csv",
+    "sha256": "a655fa795a7ac71ee9e6d65081c34f1bc894f5be1a71fd6578c7a0d0af794fa7"
+  },
+  {
+    "file": "/Users/nirwantandukar/Documents/Research/data/Arabidopsis/1001_Genomes_Data/atpoly-cl-ld-gwas-comparison/ld_panel/imputed_dosages.npz",
+    "sha256": "bc3e94f36b8f2e4a77bd5faec10ba82c67632c3113285ae02dca0421f329ef44"
+  },
+  {
+    "file": "/Users/nirwantandukar/Documents/Research/data/Arabidopsis/1001_Genomes_Data/cl-phenotype-audit/source_CL_training.csv",
+    "sha256": "f065ff1203f989727b1260a9e4759818213f9b8fc84c0c217558e739186ef1d6"
+  },
+  {
+    "file": "/Users/nirwantandukar/Documents/Research/data/Arabidopsis/1001_Genomes_Data/cl-phenotype-audit/target_CL_observed.csv",
+    "sha256": "cd64e83361578e8686f1a069fb70a6ec6745c6c2099973fc504b5a62d44de13d"
+  }
+]
