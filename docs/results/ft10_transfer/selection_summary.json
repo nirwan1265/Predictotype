@@ -1,0 +1,21 @@
+{
+  "source_samples": 868,
+  "target_samples": 194,
+  "quality_pool": 2993500,
+  "source_qc_snps": 2971232,
+  "ld_pruned_snps": 141491,
+  "gwas_selected_snps": 165144,
+  "association_rows": 2971232,
+  "finite_p_values": 2971232,
+  "invalid_p_values": 0,
+  "no_snp_cap": true,
+  "output_dir": "/Users/nirwantandukar/Documents/Research/data/Arabidopsis/1001_Genomes_Data/atpoly-ld-gwas-rrblup-comparison",
+  "dense_matrix_gib_lower_bound": {
+    "ld": 1.12,
+    "gwas": 1.307
+  },
+  "memory_note": "Single dense genotype matrix only. Actual R/model memory is several times higher; no automatic thinning.",
+  "design": "Fixed LD and p-value thresholds. No tuning or target phenotype access. Source labels used only for GWAS.",
+  "gwas_backend": "rrBLUP_P3D_blockwise_GLS",
+  "note": "R rrBLUP null mixed model; GLS F tests with source-mean imputation. Collinear/unusable markers have NA p-values. Kinship is genome-wide, not LOCO."
+}

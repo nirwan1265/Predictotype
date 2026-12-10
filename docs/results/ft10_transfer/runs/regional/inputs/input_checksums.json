@@ -1,0 +1,22 @@
+[
+  {
+    "file": "/Users/nirwantandukar/Documents/Research/data/Arabidopsis/1001_Genomes_Data/atpoly-regional-imputation-20261209-215053/variants.csv",
+    "sha256": "ed162cb83fae898fdb0d268c1595d41e8e6c433352b0940aa9878f632fcd8ea6"
+  },
+  {
+    "file": "/Users/nirwantandukar/Documents/Research/data/Arabidopsis/1001_Genomes_Data/atpoly-regional-imputation-20261209-215053/variant_quality.csv",
+    "sha256": "80d57d01d2e0fd95edd1f5533d6cfe0656b94a9efb92750e0eb9621e777f90ee"
+  },
+  {
+    "file": "/Users/nirwantandukar/Documents/Research/data/Arabidopsis/1001_Genomes_Data/atpoly-regional-imputation-20261209-215053/imputed_dosages.npz",
+    "sha256": "c8eeea0102d12c92424125d9bf79e8756201cf094d5b89e9a9f958d91e5ba5c2"
+  },
+  {
+    "file": "/Users/nirwantandukar/Documents/Research/data/Arabidopsis/1001_Genomes_Data/1001-ft10-qc-ld-154987b92dd18/matched_FT10.csv",
+    "sha256": "7ea43cf136b128b075ff6d4e995bc9f3565bc02538bb83904f8a62fd20c958e0"
+  },
+  {
+    "file": "/Users/nirwantandukar/Documents/Research/data/Arabidopsis/1001_Genomes_Data/imputation-audit-20261209-160253/target_FT10.csv",
+    "sha256": "8539f1cdf8bdff68c817b38f1e37a8e9996718d86c6bdbf71ceb0f614bff02b4"
+  }
+]

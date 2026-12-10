@@ -2,14 +2,24 @@
 
 **predictotype** is an installable R package with functions and reproducible comparisons for predicting plant phenotypes from
 genetic markers. Completed benchmarks cover maize flowering time, wheat grain
-yield, rice plant height and Arabidopsis flowering time, plus a maize GWAS-filtering experiment.
+yield, rice plant height and Arabidopsis flowering time, plus a maize GWAS-filtering experiment
+and flowering-time prediction from 1001 Genomes into AtPolyDB.
 
-Each experiment below has its own figure, ordered **best to worst by mean test
+**Transfer learning across datasets:** train nine prediction models on **1001
+Genomes** genotypes and measured flowering time, then apply those trained models
+to **AtPolyDB** genotypes to predict flowering time in a different accession panel.
+Reference-based imputation bridges the different SNP panels. The best observed
+target-panel correlation is **0.819** (LD-selected rrBLUP; 868 training accessions,
+194 prediction targets). [See the transfer-learning workflow and results](#transfer-learning-train-on-1001-genomes-predict-atpolydb).
+
+Each experiment below has its own figure, ordered **best to worst by test
 Pearson correlation**. Blue denotes **ML** (including statistical baselines such
-as rrBLUP); orange denotes **DL**. Points are five-split means and lines are
-**±1 descriptive SD**, not confidence intervals. All methods within a dataset
-share five outer 80/20 splits (seeds 123–127). RMSE and MAE are preserved in the
-linked CSV tables; their rankings can differ from correlation.
+as rrBLUP); orange denotes **DL**. For within-panel benchmarks, points are
+five-split means and lines are **±1 descriptive SD**, not confidence intervals.
+These methods share five outer 80/20 splits (seeds 123–127). The separate external
+prediction experiments use one fixed source/target cohort and show individual
+scores without SD bars. RMSE, MAE and external prediction bias are preserved in
+the linked CSV tables; their rankings can differ from correlation.
 
 ## Algorithms benchmarked
 
@@ -160,6 +170,101 @@ source("examples/arabidopsis_ft10_ml_five_splits.R")
 arabidopsis_ft10_ml$combined_summary
 ```
 
+## Transfer learning: train on 1001 Genomes, predict AtPolyDB
+
+**1001 Genomes genotypes + measured flowering time → trained prediction model →
+AtPolyDB genotypes → predicted AtPolyDB flowering time.**
+
+The task is to predict flowering time in a different Arabidopsis dataset using
+what the model learned from 1001 Genomes. Here, **transfer learning means direct
+application of source-trained predictors across datasets**, with no target-data
+fine-tuning. The same workflow is evaluated with six statistical/ML models and
+three neural networks.
+
+| Stage | Dataset | What happens |
+|---|---|---|
+| Train | **1001 Genomes: 868 accessions** | Learn the relationship between source genotypes and measured flowering time. SNP selection and model fitting use source data. |
+| Predict | **AtPolyDB: 194 accessions** | Apply the trained model to imputed target genotypes to predict flowering time. |
+| Evaluate | **The same 194 AtPolyDB accessions** | Compare predictions with measured target flowering time, withheld from model fitting. |
+
+Reference-based imputation supplies target dosages at additional source-panel
+SNP positions, allowing the trained models to use features beyond the original
+shared SNPs. All exact target IDs were excluded from phenotype training and the
+imputation reference. No offset correction uses target phenotypes. Each experiment
+uses this same fixed source/target cohort, not five random splits.
+
+Both datasets label the trait **FT10**, but the source endpoint is days to the
+first open flower and the target endpoint is days to the first buds. Their
+measurement difference and growing conditions limit absolute agreement. Positive
+**bias = mean(predicted − observed)** means predictions are later than observed.
+The source-mean baseline has RMSE **26.947 days**, MAE **24.555 days**, and bias
+**+20.253 days**. Its correlation is undefined, so it appears in the CSVs but not
+the correlation plots. [Regional design](docs/ARABIDOPSIS_EXTERNAL_PREDICTION.md)
+and [genome-wide selection methods](docs/ARABIDOPSIS_LD_GWAS_COMPARISON.md).
+
+### Regional transfer: chromosome 1, first 3 Mb
+
+This initial experiment uses **45,803 SNPs** after source-training QC. XGBoost
+has the highest correlation (**0.705**), while CNN has the lowest RMSE
+(**21.970 days**) and DNN the lowest MAE (**19.181 days**). Ranking the accessions
+well does not necessarily give the smallest prediction errors.
+
+![Regional flowering-time transfer ranked by external test correlation](docs/figures/ft10_transfer_regional.png)
+
+*Train on 868 1001 Genomes accessions; predict 194 AtPolyDB accessions.
+Chromosome 1: positions 1–3,000,000. Nine models; individual
+correlations, without between-split uncertainty bars. All models overpredict on
+average, with bias from +16.78 to +19.66 days.*
+[PDF](docs/figures/ft10_transfer_regional.pdf) · [Results CSV](docs/results/ft10_transfer/regional_summary.csv)
+
+### Genome-wide transfer: LD-selected SNPs
+
+The imputation-quality pool contains **2,993,500 SNPs**, of which **2,971,232**
+pass source-training QC. Source-only LD pruning (50 kb window, step 1,
+r² = 0.2) retains **141,491 SNPs**, with no subsequent marker cap. rrBLUP leads
+this arm on correlation (**0.819**), RMSE (**19.984 days**) and MAE
+(**17.980 days**), with bias **+17.150 days**.
+
+![LD-selected flowering-time transfer ranked by external test correlation](docs/figures/ft10_transfer_ld.png)
+
+*Train on 868 1001 Genomes accessions; predict 194 AtPolyDB accessions.
+Genome-wide LD arm: 141,491 SNPs.
+Individual external correlations. SNP selection uses source genotypes; the
+initial imputation-quality pool also uses target genotype information.*
+[PDF](docs/figures/ft10_transfer_ld.pdf) · [Results CSV](docs/results/ft10_transfer/ld_summary.csv)
+
+### Genome-wide transfer: training-only GWAS-selected SNPs
+
+A mixed-model GWAS using the **868 source outcomes**, source kinship and three
+source PCs retains **165,144 SNPs** at nominal **p < 0.05** from the full source-QC
+pool. This is a predictive filter, not genome-wide significance. LD and GWAS are
+separate selection arms; the GWAS set is not the intersection with LD pruning.
+
+XGBoost has the highest correlation (**0.818**), closely followed by rrBLUP
+(**0.813**) and the one-step RNN (**0.811**). rrBLUP has the lowest RMSE
+(**19.595 days**) and MAE (**17.584 days**), with bias **+16.633 days**.
+
+![GWAS-selected flowering-time transfer ranked by external test correlation](docs/figures/ft10_transfer_gwas.png)
+
+*Train on 868 1001 Genomes accessions; predict 194 AtPolyDB accessions.
+Genome-wide GWAS arm: 165,144 SNPs and
+individual external correlations. Target phenotypes are used for scoring only.
+Different marker counts are part of the two selection strategies, not a controlled
+marker-density comparison.*
+[PDF](docs/figures/ft10_transfer_gwas.pdf) · [Results CSV](docs/results/ft10_transfer/gwas_summary.csv)
+
+The genome-wide GWAS arm has higher correlation than the regional run for every
+model except DNN, but coverage and selection both changed, and substantial
+positive bias remains. These descriptive rankings
+do not establish statistical superiority. Exact-ID exclusion does not resolve
+aliases or near-duplicates, and imputation DR2 is estimated quality rather than
+measured target accuracy. Reusing these target results to choose the next model
+or setting makes this panel development data; final claims need new evaluation.
+
+[All transfer scores](docs/results/ft10_transfer/summary.csv) ·
+[All target predictions](docs/results/ft10_transfer/target_predictions.csv) ·
+[Original outputs and provenance](docs/results/ft10_transfer/README.md).
+
 ## Maize: all SNPs versus training-only GWAS selection
 
 For the same maize `dpoll` phenotype and sample splits, rrBLUP mixed-model GWAS
@@ -181,25 +286,29 @@ Both algorithms are in the ML category.*
 - [Original run CSV archives](docs/results/runs/): all 15 completed five-split runs, including test predictions, original summaries and paired comparisons.
 - [Export script](scripts/export_benchmark_results.py): rebuilds tables and archives from the named local runs; checks duplicated baseline scores for agreement.
 - [Figure script](scripts/plot_benchmarks.R): uses ggplot2 and the supplied 24-point theme; creates one PNG/PDF per experiment with captions in this README and no embedded titles.
+- [FT10 transfer archive](docs/results/ft10_transfer/README.md): 30 scores (nine models plus a source-mean baseline for each of three experiments) and 5,820 target predictions, kept separate from the five-split results.
+- [Transfer export script](scripts/export_ft10_transfer_results.py) verifies all saved metrics against individual predictions; [transfer figure script](scripts/plot_ft10_transfer.R) uses the same supplied theme for three separate PNG/PDF figures.
 
 To regenerate figures from committed CSVs (no model fitting):
 
 ```r
 # If needed: install.packages("ggplot2")
 source("scripts/plot_benchmarks.R")
+source("scripts/plot_ft10_transfer.R")
 ```
 
 To re-export from the original local run folders:
 
 ```sh
 python3 scripts/export_benchmark_results.py
+python3 scripts/export_ft10_transfer_results.py
 ```
 
 The CSV archives preserve numerical outputs, not fitted models or raw genotype
 matrices; those remain in the local run folders. RMSE/MAE across different trait
 scales should not be compared directly.
 
-## Preprocessing and evaluation
+## Within-panel preprocessing and evaluation
 
 1. Read marker calls with an explicit encoding and align samples by ID.
 2. Treat documented missing calls as `NA`, never automatically as reference.
@@ -243,6 +352,11 @@ datasets. The one-step RNN leads the Arabidopsis FT10 comparison on mean correla
 A larger marker panel or a mapping population would be a new experiment, not a
 guarantee that DL wins. Future comparisons should predefine tuning and reserve
 independent evaluation data, with population/family holdouts where relevant.
+
+The external flowering-time experiments show useful ranking across studies,
+alongside large systematic prediction offsets. The LD arm favors rrBLUP; in the
+GWAS arm XGBoost leads correlation and rrBLUP leads RMSE/MAE. These external
+results assess a different task from the within-panel five-split benchmarks.
 
 ## References
 

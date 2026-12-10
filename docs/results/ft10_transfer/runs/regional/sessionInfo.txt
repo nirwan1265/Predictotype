@@ -1,0 +1,29 @@
+R version 4.3.3 (2024-02-29)
+Platform: aarch64-apple-darwin20 (64-bit)
+Running under: macOS Sonoma 14.3
+
+Matrix products: default
+BLAS:   /System/Library/Frameworks/Accelerate.framework/Versions/A/Frameworks/vecLib.framework/Versions/A/libBLAS.dylib 
+LAPACK: /Library/Frameworks/R.framework/Versions/4.3-arm64/Resources/lib/libRlapack.dylib;  LAPACK version 3.11.0
+
+locale:
+[1] en_US.UTF-8/en_US.UTF-8/en_US.UTF-8/C/en_US.UTF-8/en_US.UTF-8
+
+time zone: America/New_York
+tzcode source: internal
+
+attached base packages:
+[1] stats     graphics  grDevices utils     datasets  methods   base     
+
+other attached packages:
+ [1] readxl_1.5.0      e1071_1.7-17      xgboost_3.2.1.1   ranger_0.18.0     keras3_1.4.0      reticulate_1.46.0
+ [7] BGLR_1.1.4        glmnet_5.0        Matrix_1.6-5      rrBLUP_4.6.3     
+
+loaded via a namespace (and not attached):
+ [1] jsonlite_2.0.0      BiocManager_1.30.27 compiler_4.3.3      Rcpp_1.1.2          zeallot_0.2.0       tensorflow_2.20.0  
+ [7] parallel_4.3.3      splines_4.3.3       tfruns_1.5.4        png_0.1-9           fastmap_1.2.0       lattice_0.22-9     
+[13] dotty_0.1.0         generics_0.1.4      shape_1.4.6.1       iterators_1.0.14    MASS_7.3-60.0.1     tibble_3.3.1       
+[19] pillar_1.11.1       rlang_1.3.0         truncnorm_1.0-9     cli_3.6.6           withr_3.0.3         magrittr_2.0.5     
+[25] class_7.3-24        foreach_1.5.2       grid_4.3.3          rstudioapi_0.19.0   base64enc_0.1-6     lifecycle_1.0.5    
+[31] vctrs_0.7.3         proxy_0.4-29        data.table_1.18.4   glue_1.8.1          cellranger_1.1.0    whisker_0.4.1      
+[37] codetools_0.2-20    survival_3.8-9      pkgconfig_2.0.3     tools_4.3.3        
