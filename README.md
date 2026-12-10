@@ -2,8 +2,8 @@
 
 **predictotype** is an installable R package with functions and reproducible comparisons for predicting plant phenotypes from
 genetic markers. Completed benchmarks cover maize flowering time, wheat grain
-yield, rice plant height and Arabidopsis flowering time, plus a maize GWAS-filtering experiment
-and flowering-time prediction from 1001 Genomes into AtPolyDB.
+yield, rice plant height and Arabidopsis flowering time, including flowering-time
+prediction from 1001 Genomes into AtPolyDB.
 
 **Transfer learning across datasets:** train nine prediction models on **1001
 Genomes** genotypes and measured flowering time, then apply those trained models
@@ -199,23 +199,7 @@ measurement difference and growing conditions limit absolute agreement. Positive
 **bias = mean(predicted − observed)** means predictions are later than observed.
 The source-mean baseline has RMSE **26.947 days**, MAE **24.555 days**, and bias
 **+20.253 days**. Its correlation is undefined, so it appears in the CSVs but not
-the correlation plots. [Regional design](docs/ARABIDOPSIS_EXTERNAL_PREDICTION.md)
-and [genome-wide selection methods](docs/ARABIDOPSIS_LD_GWAS_COMPARISON.md).
-
-### Regional transfer: chromosome 1, first 3 Mb
-
-This initial experiment uses **45,803 SNPs** after source-training QC. XGBoost
-has the highest correlation (**0.705**), while CNN has the lowest RMSE
-(**21.970 days**) and DNN the lowest MAE (**19.181 days**). Ranking the accessions
-well does not necessarily give the smallest prediction errors.
-
-![Regional flowering-time transfer ranked by external test correlation](docs/figures/ft10_transfer_regional.png)
-
-*Train on 868 1001 Genomes accessions; predict 194 AtPolyDB accessions.
-Chromosome 1: positions 1–3,000,000. Nine models; individual
-correlations, without between-split uncertainty bars. All models overpredict on
-average, with bias from +16.78 to +19.66 days.*
-[PDF](docs/figures/ft10_transfer_regional.pdf) · [Results CSV](docs/results/ft10_transfer/regional_summary.csv)
+the correlation plots. See the [genome-wide selection methods](docs/ARABIDOPSIS_LD_GWAS_COMPARISON.md).
 
 ### Genome-wide transfer: LD-selected SNPs
 
@@ -253,10 +237,8 @@ Different marker counts are part of the two selection strategies, not a controll
 marker-density comparison.*
 [PDF](docs/figures/ft10_transfer_gwas.pdf) · [Results CSV](docs/results/ft10_transfer/gwas_summary.csv)
 
-The genome-wide GWAS arm has higher correlation than the regional run for every
-model except DNN, but coverage and selection both changed, and substantial
-positive bias remains. These descriptive rankings
-do not establish statistical superiority. Exact-ID exclusion does not resolve
+Substantial positive bias remains in both genome-wide experiments. These
+descriptive rankings do not establish statistical superiority. Exact-ID exclusion does not resolve
 aliases or near-duplicates, and imputation DR2 is estimated quality rather than
 measured target accuracy. Reusing these target results to choose the next model
 or setting makes this panel development data; final claims need new evaluation.
@@ -264,20 +246,6 @@ or setting makes this panel development data; final claims need new evaluation.
 [All transfer scores](docs/results/ft10_transfer/summary.csv) ·
 [All target predictions](docs/results/ft10_transfer/target_predictions.csv) ·
 [Original outputs and provenance](docs/results/ft10_transfer/README.md).
-
-## Maize: all SNPs versus training-only GWAS selection
-
-For the same maize `dpoll` phenotype and sample splits, rrBLUP mixed-model GWAS
-runs within each training set, using three training-derived PCs and kinship.
-Raw `p < 0.05` retains 113–127 SNPs (mean 121). All QC-passing SNPs outperform this
-filter on every split for both rrBLUP and LASSO by correlation and RMSE. This
-result concerns this prediction filter; raw p < 0.05 is not genome-wide significance.
-
-![Maize all-SNP and GWAS-selected predictions ranked by mean test correlation](docs/figures/maize_gwas_comparison.png)
-
-*Maize GWAS-filtering experiment: mean ± SD across the same five repeated holdouts.
-Both algorithms are in the ML category.*
-[PDF](docs/figures/maize_gwas_comparison.pdf) · [Summary CSV](docs/results/maize_summary.csv) · [Split scores CSV](docs/results/maize_splits.csv)
 
 ## Saved results and figure code
 
@@ -319,7 +287,7 @@ scales should not be compared directly.
    uses MAF ≥0.05; wheat DArT does not use this diploid SNP filter.
 4. Learn marker means and scaling from training samples and apply those same
    values to test data. Full-marker comparisons do not use phenotype-based
-   feature selection. The separate GWAS experiment uses only training outcomes.
+   feature selection. The archived GWAS-selection comparison uses only training outcomes.
 5. Evaluate each method on matching test samples. Save predictions, marker order,
    QC, settings, sample IDs, and software versions; failures remain visible.
 
@@ -357,6 +325,10 @@ The external flowering-time experiments show useful ranking across studies,
 alongside large systematic prediction offsets. The LD arm favors rrBLUP; in the
 GWAS arm XGBoost leads correlation and rrBLUP leads RMSE/MAE. These external
 results assess a different task from the within-panel five-split benchmarks.
+
+Future large-panel prediction experiments will use genotype QC and LD pruning
+as the default marker-selection workflow, without an additional GWAS-selection
+arm. Completed GWAS comparisons remain available in the results archives.
 
 ## References
 
