@@ -1,0 +1,72 @@
+{
+  "gwas_dir": "/Users/nirwantandukar/Documents/Research/data/Arabidopsis/1001_Genomes_Data/atpoly-d13c-ld/atpoly-d13c-genomewide-ld-external-models-1549829d840d6/d13c-predicted-score-gwas-154986703d842",
+  "gff": "/Users/nirwantandukar/Documents/Research/data/GFF3/Arabidopsis_thaliana.TAIR10.62.gff3",
+  "gff_header": [
+    "#!genome-build The Arabidopsis Information Resource TAIR10",
+    "#!genome-version TAIR10",
+    "#!genome-date 2008-04",
+    "#!genome-build-accession GCA_000001735.1",
+    "#!genebuild-last-updated 2010-09"
+  ],
+  "window_bp": 10000,
+  "coordinate_system": "1-based inclusive; assumes source marker positions are TAIR10; no liftover or genomic REF allele verification",
+  "landadapt_method": "scripts/gwas_v2/01_snp_gene_orthogroup.R; Arabidopsis +/-10 kb gene-body window; all genes preserved here including ncRNA_gene",
+  "all_models_model_snp_hits": 32,
+  "all_models_unique_snps": 23,
+  "all_models_snps_inside_genes": 8,
+  "all_models_unique_overlapping_genes": 9,
+  "all_models_snps_without_gene_in_window": 3,
+  "all_models_candidate_genes_in_window": 133,
+  "per_model_model_snp_hits": 75,
+  "interpretation": "Positional candidates from genotype-predicted score mapping, not proven delta-13C loci or causal genes. Feature labels are unions across annotated transcripts, not amino-acid consequences.",
+  "files": [
+    {
+      "path": "/Users/nirwantandukar/Documents/Research/data/Arabidopsis/1001_Genomes_Data/atpoly-d13c-ld/atpoly-d13c-genomewide-ld-external-models-1549829d840d6/d13c-predicted-score-gwas-154986703d842/summary.csv",
+      "sha256": "a8f66e755d4e622e7c796bd9f4c0096f3629b5852bf3e030a995398234ee2bca"
+    },
+    {
+      "path": "/Users/nirwantandukar/Documents/Research/data/Arabidopsis/1001_Genomes_Data/atpoly-d13c-ld/atpoly-d13c-genomewide-ld-external-models-1549829d840d6/d13c-predicted-score-gwas-154986703d842/rrblup_associations.csv",
+      "sha256": "f1d7bf8a96eb08afcb03c3313b0e045446e0f848841da3a50ea98e81e80cb9c1"
+    },
+    {
+      "path": "/Users/nirwantandukar/Documents/Research/data/Arabidopsis/1001_Genomes_Data/atpoly-d13c-ld/atpoly-d13c-genomewide-ld-external-models-1549829d840d6/d13c-predicted-score-gwas-154986703d842/lasso_associations.csv",
+      "sha256": "ae68e2409ab0e5e4d54f5639f62accb1a341081617cc6a365f600807d6b2394c"
+    },
+    {
+      "path": "/Users/nirwantandukar/Documents/Research/data/Arabidopsis/1001_Genomes_Data/atpoly-d13c-ld/atpoly-d13c-genomewide-ld-external-models-1549829d840d6/d13c-predicted-score-gwas-154986703d842/elastic_net_associations.csv",
+      "sha256": "8bf548575643c2f8079c4d39902c89261995fc994f1235de3ba4eb1b9f46d8bd"
+    },
+    {
+      "path": "/Users/nirwantandukar/Documents/Research/data/Arabidopsis/1001_Genomes_Data/atpoly-d13c-ld/atpoly-d13c-genomewide-ld-external-models-1549829d840d6/d13c-predicted-score-gwas-154986703d842/random_forest_associations.csv",
+      "sha256": "37a07e27225144702d9bccb0bddb7f7d1c1a986b5446a73f885354a8f3aab013"
+    },
+    {
+      "path": "/Users/nirwantandukar/Documents/Research/data/Arabidopsis/1001_Genomes_Data/atpoly-d13c-ld/atpoly-d13c-genomewide-ld-external-models-1549829d840d6/d13c-predicted-score-gwas-154986703d842/xgboost_associations.csv",
+      "sha256": "e792c7df74ef67a41f6a132c407cfe230e3569ca1b5a3f7375905134b04ed738"
+    },
+    {
+      "path": "/Users/nirwantandukar/Documents/Research/data/Arabidopsis/1001_Genomes_Data/atpoly-d13c-ld/atpoly-d13c-genomewide-ld-external-models-1549829d840d6/d13c-predicted-score-gwas-154986703d842/svm_associations.csv",
+      "sha256": "bde81813c6db22fc6ab88acedf89825f5492c8710db27fc50942e89d8e0045ee"
+    },
+    {
+      "path": "/Users/nirwantandukar/Documents/Research/data/Arabidopsis/1001_Genomes_Data/atpoly-d13c-ld/atpoly-d13c-genomewide-ld-external-models-1549829d840d6/d13c-predicted-score-gwas-154986703d842/dnn_associations.csv",
+      "sha256": "302452babc4fcac0ebeaedee8e518ca3c6a85e651e065c177326076da003acee"
+    },
+    {
+      "path": "/Users/nirwantandukar/Documents/Research/data/Arabidopsis/1001_Genomes_Data/atpoly-d13c-ld/atpoly-d13c-genomewide-ld-external-models-1549829d840d6/d13c-predicted-score-gwas-154986703d842/cnn_associations.csv",
+      "sha256": "3b826b100232a8a358c8d1f5027f5ac049fa5bec7032db01f015965a24189267"
+    },
+    {
+      "path": "/Users/nirwantandukar/Documents/Research/data/Arabidopsis/1001_Genomes_Data/atpoly-d13c-ld/atpoly-d13c-genomewide-ld-external-models-1549829d840d6/d13c-predicted-score-gwas-154986703d842/rnn_associations.csv",
+      "sha256": "5944f7aa2edb8213b908a88d2360ce63c49e762894541677ebe356219325288b"
+    },
+    {
+      "path": "/Users/nirwantandukar/Documents/Research/data/GFF3/Arabidopsis_thaliana.TAIR10.62.gff3",
+      "sha256": "dd1e304a0b3fccb95f5f95ac990b4746ca751ab95e90960f4b40d1d029c96440"
+    },
+    {
+      "path": "/Users/nirwantandukar/Documents/Github/Phentype-Prediction-using-ML-DL/scripts/annotate_d13c_gwas.py",
+      "sha256": "3ce611ada2dae51d42125feac9102ccfa81ebdf8ab76a2399938fb0099a44e11"
+    }
+  ]
+}

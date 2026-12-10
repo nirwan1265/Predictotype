@@ -1,0 +1,10 @@
+gene_id,gene_name,description,biotype,models,n_models,n_snps,snps,minimum_distance_bp,overlaps_any_hit,min_p
+AT1G08630,THA1,threonine aldolase 1 [Source:NCBI gene (formerly Entrezgene);Acc:837385],protein_coding,xgboost,1,1,Chr1_2745383.0,0,True,3.08267343660176e-11
+AT1G34460,CYCB1;5,CYCLIN B1;5 [Source:NCBI gene (formerly Entrezgene);Acc:840348],protein_coding,dnn,1,1,Chr1_12599920.0,0,True,2.00321494864072e-08
+AT1G62580,NOGC1,flavin containing monooxygenase FMO GS-OX-like protein [Source:NCBI gene (formerly Entrezgene);Acc:842555],protein_coding,rnn,1,1,Chr1_23176754.0,0,True,5.53454277373861e-08
+AT2G43710,SSI2,Plant stearoyl-acyl-carrier-protein desaturase family protein [Source:NCBI gene (formerly Entrezgene);Acc:818973],protein_coding,random_forest;svm,2,1,Chr2_18120736.0,0,True,2.66959788262743e-10
+AT4G24410,AT4G24410,uncharacterized protein [Source:NCBI gene (formerly Entrezgene);Acc:828543],protein_coding,rnn,1,1,Chr4_12624018.0,0,True,6.43643761514825e-09
+AT4G28640,IAA11,indole-3-acetic acid inducible 11 [Source:NCBI gene (formerly Entrezgene);Acc:828982],protein_coding,elastic_net;lasso,2,1,Chr4_14143967.0,0,True,4.29352997176607e-09
+AT4G28650,AT4G28650,Leucine-rich repeat transmembrane protein kinase family protein [Source:NCBI gene (formerly Entrezgene);Acc:828983],protein_coding,elastic_net;lasso,2,1,Chr4_14143967.0,0,True,4.29352997176607e-09
+AT4G32200,ASY2,DNA-binding HORMA family protein [Source:NCBI gene (formerly Entrezgene);Acc:829353],protein_coding,random_forest;svm,2,1,Chr4_15550499.0,0,True,2.80571082081325e-10
+AT5G58610,AT5G58610,PHD finger transcription factor [Source:NCBI gene (formerly Entrezgene);Acc:835975],protein_coding,svm,1,1,Chr5_23690804.0,0,True,5.48027786061298e-08
