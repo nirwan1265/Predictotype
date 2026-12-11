@@ -1,0 +1,21 @@
+# Tiny synthetic checks; no project-data models or neural training.
+source("R/preprocessing.R");source("R/models.R")
+ids <- paste0("s",1:30)
+folds <- setNames(rep(1:5,each=6),ids)
+stopifnot(identical(.gp_resolve_foldid(rev(ids),folds,5),as.integer(rev(folds))),
+          identical(.gp_resolve_validation(ids,ids[1:6],.2),1:6))
+bad <- try(.gp_resolve_foldid(ids,unname(folds),5),silent=TRUE)
+stopifnot(inherits(bad,"try-error"))
+bad <- try(.gp_resolve_validation(ids,c("target",ids[1]),.2),silent=TRUE)
+stopifnot(inherits(bad,"try-error"))
+.gp_validate_controls("rnn",list(validation_ids=ids[1:6]))
+.gp_validate_controls("lasso",list(foldid=folds))
+set.seed(42)
+X <- matrix(rbinom(35*8,2,.4),35,8,dimnames=list(c(ids,paste0("t",1:5)),paste0("v",1:8)))
+y <- setNames(X[,1]+rnorm(35),rownames(X))
+source("R/experiments.R")
+p <- .gp_prepare_ids(X,y,ids,rownames(X)[31:35],NULL,"dosage012","all",list(min_maf=0),123)
+p$y_test[] <- NA_real_
+fit <- gp_fit(p,"lasso",123,list(nfolds=5L,foldid=folds),score=FALSE)
+stopifnot(identical(fit$extra$inner_foldid,as.integer(folds)),all(is.finite(fit$predictions$predicted)))
+cat("Explicit geographic folds and validation IDs preserve alignment; synthetic LASSO used the supplied folds.\n")

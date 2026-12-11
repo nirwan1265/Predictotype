@@ -1,0 +1,25 @@
+{
+  "trait": "STOMATAL_SIZE",
+  "units": "um2",
+  "source_train": 286,
+  "prediction_targets": 194,
+  "measured_targets": 44,
+  "unmeasured_targets": 150,
+  "source_target_overlap": 0,
+  "source_range": [
+    95.000906619,
+    135.0944
+  ],
+  "selection_arms": [
+    "ld"
+  ],
+  "phenotype_url": "https://arapheno.1001genomes.org/phenotype/750/",
+  "manifest": "/Users/nirwantandukar/Documents/Research/data/Arabidopsis/1001_Genomes_Data/stomatal-size-phenotype-audit/STOMATAL_SIZE_cohort.json",
+  "interpretation": "Absent from the downloaded AtPoly phenotype file; measurements for some target accessions exist in AraPheno 750. These targets are held out, not fitted.",
+  "audit_date": "2026-12-10",
+  "raw_sha256": "f3dfccfef9db2e24627ccc59b85736375b5e7c5a934c099cc849c23e16c5c031",
+  "atpoly_phenotype_header": "FID IID Emco5 At1 After_Vern_Growth Secondary_Dormancy Germ_in_dark DSDS50 Seed_bank_133-91 Storage_7_days Storage_28_days Storage_56_days At1_CFU2 As As_CFU2 Bs Bs_CFU2 At2 At2_CFU2 As2 As2_CFU2 Emwa1 Trichome_avg_C Trichome_avg_JA Aphid_number Bacterial_titer LD LDV SD SDV FT10 FT16 Emoy* FT22 0W 2W 4W 8W FLC FRI 8W_GH_FT 8W_GH_LN 0W_GH_FT Hiks1 0W_GH_LN FT_Field FT_GH LN10 LN16 LN22 Li7 B11 Na23 Mg25 Noco2 P31 S34 K39 Ca43 Mn55 Fe56 Co59 Ni60 Cu65 Zn66 <i>avrPphB</i> As75 Se82 Mo98 Cd114 Seed_Dormancy FT_Diameter_Field FT_Duration_GH LC_Duration_GH LFS_GH MT_GH <i>avrRpm1</i> RP_GH FW DW LES YEL LY Silique_16 Silique_22 Germ_10 Germ_16 <i>avrRpt2</i> Germ_22 Width_10 Width_16 Width_22 Chlorosis_10 Chlorosis_16 Chlorosis_22 Anthocyanin_10 Anthocyanin_16 Anthocyanin_22 <i>avrB</i> Leaf_serr_10 Leaf_serr_16 Leaf_serr_22 Leaf_roll_10 Leaf_roll_16 Leaf_roll_22 Rosette_Erect_22 Hypocotyl_length Seedling_Growth Vern_Growth",
+  "atpoly_header_sha256": "4284cca8a009f7bb690a49d7b65b5274fca3fc5ebb2824722913440882476ea2",
+  "absence_scope": "No stomatal-size column in downloaded AtPoly phenotype file; 44 target labels exist separately in AraPheno 750.",
+  "units_note": "Paper reports square micrometers; AraPheno millimeter ontology is inconsistent. Raw range 95.000906619 to 135.0944 retained without rescaling."
+}

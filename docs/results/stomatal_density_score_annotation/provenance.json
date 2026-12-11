@@ -1,0 +1,82 @@
+{
+  "gwas_dir": "/Users/nirwantandukar/Documents/Research/data/Arabidopsis/1001_Genomes_Data/atpoly-stomatal-density-ld/atpoly-stomatal-density-genomewide-ld-external-models-154982d6b09e4/stomatal-density-predicted-score-gwas-15498330f0d90",
+  "gff": "/Users/nirwantandukar/Documents/Research/data/GFF3/Arabidopsis_thaliana.TAIR10.62.gff3",
+  "gff_header": [
+    "#!genome-build The Arabidopsis Information Resource TAIR10",
+    "#!genome-version TAIR10",
+    "#!genome-date 2008-04",
+    "#!genome-build-accession GCA_000001735.1",
+    "#!genebuild-last-updated 2010-09"
+  ],
+  "window_bp": 10000,
+  "coordinate_system": "1-based inclusive; assumes source marker positions are TAIR10; no liftover or genomic REF allele verification",
+  "landadapt_method": "scripts/gwas_v2/01_snp_gene_orthogroup.R; Arabidopsis +/-10 kb gene-body window; all genes preserved here including ncRNA_gene",
+  "all_models_model_snp_hits": 120,
+  "all_models_unique_snps": 111,
+  "all_models_snps_inside_genes": 37,
+  "all_models_unique_overlapping_genes": 37,
+  "all_models_snps_without_gene_in_window": 12,
+  "all_models_candidate_genes_in_window": 573,
+  "per_model_model_snp_hits": 214,
+  "interpretation": "Positional candidates from genotype-predicted stomatal-density scores, not independently validated trait loci or causal genes. Feature labels are unions across annotated transcripts, not amino-acid consequences.",
+  "files": [
+    {
+      "path": "/Users/nirwantandukar/Documents/Research/data/Arabidopsis/1001_Genomes_Data/atpoly-stomatal-density-ld/atpoly-stomatal-density-genomewide-ld-external-models-154982d6b09e4/stomatal-density-predicted-score-gwas-15498330f0d90/summary.csv",
+      "sha256": "a7df4619150e2fd6980a508bb0e9e932a5f187d7440658cd21a9f93b2fffb7ff"
+    },
+    {
+      "path": "/Users/nirwantandukar/Documents/Research/data/Arabidopsis/1001_Genomes_Data/atpoly-stomatal-density-ld/atpoly-stomatal-density-genomewide-ld-external-models-154982d6b09e4/stomatal-density-predicted-score-gwas-15498330f0d90/rrblup_associations.csv",
+      "sha256": "e630a5a9a27fd9d2527ea04a1fdd1338ad4e4047a9850208e1045c68fcf3499d"
+    },
+    {
+      "path": "/Users/nirwantandukar/Documents/Research/data/Arabidopsis/1001_Genomes_Data/atpoly-stomatal-density-ld/atpoly-stomatal-density-genomewide-ld-external-models-154982d6b09e4/stomatal-density-predicted-score-gwas-15498330f0d90/lasso_associations.csv",
+      "sha256": "d04a465f5851a06633316055db4c1afb4a33628273af08d5f27172d683761b46"
+    },
+    {
+      "path": "/Users/nirwantandukar/Documents/Research/data/Arabidopsis/1001_Genomes_Data/atpoly-stomatal-density-ld/atpoly-stomatal-density-genomewide-ld-external-models-154982d6b09e4/stomatal-density-predicted-score-gwas-15498330f0d90/elastic_net_associations.csv",
+      "sha256": "d95f45e6edcbe8040e661290adc4dce9ddaa3770778fdaa7d387ad94dbc5876b"
+    },
+    {
+      "path": "/Users/nirwantandukar/Documents/Research/data/Arabidopsis/1001_Genomes_Data/atpoly-stomatal-density-ld/atpoly-stomatal-density-genomewide-ld-external-models-154982d6b09e4/stomatal-density-predicted-score-gwas-15498330f0d90/random_forest_associations.csv",
+      "sha256": "21f6d996df52cd273fbcfbf44da53aa1b76de9d6cf3f9d1c73a3ab79db45bc9d"
+    },
+    {
+      "path": "/Users/nirwantandukar/Documents/Research/data/Arabidopsis/1001_Genomes_Data/atpoly-stomatal-density-ld/atpoly-stomatal-density-genomewide-ld-external-models-154982d6b09e4/stomatal-density-predicted-score-gwas-15498330f0d90/xgboost_associations.csv",
+      "sha256": "1464fb51920991a692d7c2d75d0960977abace78d53c2f0cf0611d72e9769483"
+    },
+    {
+      "path": "/Users/nirwantandukar/Documents/Research/data/Arabidopsis/1001_Genomes_Data/atpoly-stomatal-density-ld/atpoly-stomatal-density-genomewide-ld-external-models-154982d6b09e4/stomatal-density-predicted-score-gwas-15498330f0d90/svm_associations.csv",
+      "sha256": "86126db7bcac13d8b0939b1b0d96d819a0cdd641e1b33ce64031de46b6ea351f"
+    },
+    {
+      "path": "/Users/nirwantandukar/Documents/Research/data/Arabidopsis/1001_Genomes_Data/atpoly-stomatal-density-ld/atpoly-stomatal-density-genomewide-ld-external-models-154982d6b09e4/stomatal-density-predicted-score-gwas-15498330f0d90/dnn_associations.csv",
+      "sha256": "69bbdc45141570f093808d8e7d3586f9bfdd2a12371f2f7e90ff2cc19fb710ce"
+    },
+    {
+      "path": "/Users/nirwantandukar/Documents/Research/data/Arabidopsis/1001_Genomes_Data/atpoly-stomatal-density-ld/atpoly-stomatal-density-genomewide-ld-external-models-154982d6b09e4/stomatal-density-predicted-score-gwas-15498330f0d90/cnn_associations.csv",
+      "sha256": "a401f3dda289d57d5cc2516b6c005f8f9a3f47d639cd04a383d29bc8a55929ba"
+    },
+    {
+      "path": "/Users/nirwantandukar/Documents/Research/data/Arabidopsis/1001_Genomes_Data/atpoly-stomatal-density-ld/atpoly-stomatal-density-genomewide-ld-external-models-154982d6b09e4/stomatal-density-predicted-score-gwas-15498330f0d90/rnn_associations.csv",
+      "sha256": "a9e313ee0994d5eb083fbf0f65ef5f3be26f37562723d802b2996b51126d25dd"
+    },
+    {
+      "path": "/Users/nirwantandukar/Documents/Research/data/GFF3/Arabidopsis_thaliana.TAIR10.62.gff3",
+      "sha256": "dd1e304a0b3fccb95f5f95ac990b4746ca751ab95e90960f4b40d1d029c96440"
+    },
+    {
+      "path": "/Users/nirwantandukar/Documents/Github/Phentype-Prediction-using-ML-DL/scripts/annotate_d13c_gwas.py",
+      "sha256": "3ce611ada2dae51d42125feac9102ccfa81ebdf8ab76a2399938fb0099a44e11"
+    },
+    {
+      "path": "/Users/nirwantandukar/Documents/Research/data/Arabidopsis/1001_Genomes_Data/atpoly-stomatal-density-ld/atpoly-stomatal-density-genomewide-ld-external-models-154982d6b09e4/stomatal-density-predicted-score-gwas-15498330f0d90/design.json",
+      "sha256": "16475764c509d6bd6db3df08226cf96b5de1f630d2332959d77f4ff835d7d34c"
+    },
+    {
+      "path": "/Users/nirwantandukar/Documents/Github/Phentype-Prediction-using-ML-DL/scripts/annotate_stomatal_density_gwas.py",
+      "sha256": "5d38bbdf3a477ffb7168a34ed953fa7c789d13d117ff6ee17ba4fd9af3bd7028"
+    }
+  ],
+  "trait": "STOMATAL_DENSITY",
+  "units": "stomata per mm2"
+}

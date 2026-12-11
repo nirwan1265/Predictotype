@@ -14,9 +14,11 @@ gp_metrics <- function(observed, predicted) {
 # Returns the backend fit and predictions with the same field names for every model.
 gp_fit <- function(prepared, model = c("rrblup", "lasso", "elastic_net", "svm", "gbm",
                    "xgboost", "random_forest", "bayesian_ridge", "bayesian_lasso",
-                   "dnn", "cnn", "rnn", "dnn_rnn"), seed = 123L, control = list()) {
+                   "dnn", "cnn", "rnn", "dnn_rnn"), seed = 123L, control = list(), score = TRUE) {
   model <- match.arg(model)
+  if (!is.logical(score) || length(score)!=1L || is.na(score)) stop("score must be TRUE or FALSE.")
   p <- prepared
+  if (score && any(!is.finite(p$y_test))) stop("Scoring requires observed test outcomes; use score=FALSE for unlabelled targets.")
   X <- p$X_train; T <- p$X_test; y <- as.numeric(p$y_train)
   if (!identical(colnames(X), colnames(T)) || !identical(rownames(X), names(p$y_train)) ||
       !identical(rownames(T), names(p$y_test)) || length(intersect(rownames(X), rownames(T))))
@@ -27,7 +29,7 @@ gp_fit <- function(prepared, model = c("rrblup", "lasso", "elastic_net", "svm", 
                    depth = 3L, epochs = 100L, batch_size = 32L, patience = 15L,
                    validation_fraction = 0.2, n_iter = 6000L, burn_in = 1000L,
                    verbose = 0L, cnn_allow_unmapped = FALSE,
-                   lambda = NULL, cost = 1, gamma = NULL, epsilon = 0.1,
+                   lambda = NULL, foldid = NULL, validation_ids = NULL, cost = 1, gamma = NULL, epsilon = 0.1,
                    mtry = NULL, min_node_size = 5L,
                    hidden_units = c(256L, 128L, 64L, 32L), dropout = 0.1,
                    l2 = 0.001, lstm_units = if (model == "dnn_rnn") 32L else 64L, cnn_filters = c(32L, 16L, 8L))
@@ -59,7 +61,7 @@ gp_fit <- function(prepared, model = c("rrblup", "lasso", "elastic_net", "svm", 
       } else {
       k <- as.integer(cfg$nfolds)
       if (k < 3L || k > nrow(X) || ncol(X) < 2L) stop("glmnet requires >=2 markers and 3..n folds.")
-      foldid <- sample(rep(seq_len(k), length.out = nrow(X)))
+      foldid <- .gp_resolve_foldid(rownames(X),cfg$foldid,k)
       fit <- glmnet::cv.glmnet(X, y, alpha = if (model == "lasso") 1 else cfg$alpha,
                                foldid = foldid, standardize = TRUE)
       train <- as.numeric(stats::predict(fit, newx = X, s = "lambda.min"))
@@ -113,7 +115,7 @@ gp_fit <- function(prepared, model = c("rrblup", "lasso", "elastic_net", "svm", 
                              predicted = result$test)
   list(model = model, fit = result$fit, train_predicted = result$train,
        val_predicted = result$test, predictions = predictions,
-       metrics = gp_metrics(predictions$observed, predictions$predicted),
+       metrics = if (score) gp_metrics(predictions$observed, predictions$predicted) else NULL,
        history = result$history, preprocessing = p$preprocessor, markers = p$markers,
        center = center, scale = scale, split = p$split, gwas = p$gwas,
        seed = seed, control = cfg, extra = result$extra, session = utils::sessionInfo())
@@ -131,8 +133,7 @@ gp_fit <- function(prepared, model = c("rrblup", "lasso", "elastic_net", "svm", 
   if (cfg$batch_size < 1L || cfg$epochs < 1L || cfg$patience < 0L) stop("Invalid neural training controls.")
   # Caller restores R's RNG afterward. Python/backend seeds remain set.
   keras3::set_random_seed(seed)
-  nval <- max(2L, floor(nrow(X) * cfg$validation_fraction))
-  validation <- sample(seq_len(nrow(X)), nval)
+  validation <- .gp_resolve_validation(rownames(X),cfg$validation_ids,cfg$validation_fraction)
   training <- setdiff(seq_len(nrow(X)), validation)
   ym <- mean(y[training]); ys <- stats::sd(y[training])
   if (!is.finite(ys) || ys <= 0) stop("Neural fitting subset has a constant trait.")
@@ -177,14 +178,31 @@ gp_compare <- function(prepared, models = c("rrblup", "lasso"), seed = 123L, con
        markers = prepared$markers)
 }
 
+.gp_resolve_foldid <- function(ids, foldid, k) {
+  if(is.null(foldid)) return(sample(rep(seq_len(k),length.out=length(ids))))
+  if(is.null(names(foldid)) || anyDuplicated(names(foldid)) || !setequal(names(foldid),ids))
+    stop("foldid must be named by every training sample ID exactly once.")
+  v <- as.integer(foldid[ids])
+  if(!setequal(unique(v),seq_len(k))) stop("foldid must cover folds 1..nfolds.")
+  v
+}
+
+.gp_resolve_validation <- function(ids, validation_ids, fraction) {
+  if(is.null(validation_ids)) return(sample(seq_along(ids),max(2L,floor(length(ids)*fraction))))
+  if(anyDuplicated(validation_ids) || !all(validation_ids %in% ids) ||
+     length(validation_ids)<2L || length(setdiff(ids,validation_ids))<10L)
+    stop("validation_ids must identify >=2 unique training samples and leave >=10 for fitting.")
+  match(validation_ids,ids)
+}
+
 .gp_validate_controls <- function(model, control) {
   allowed <- switch(model,
-    rrblup = character(), lasso = c("lambda", "nfolds"),
-    elastic_net = c("alpha", "lambda", "nfolds"),
+    rrblup = character(), lasso = c("lambda", "nfolds", "foldid"),
+    elastic_net = c("alpha", "lambda", "nfolds", "foldid"),
     svm = c("cost", "gamma", "epsilon"), random_forest = c("trees", "mtry", "min_node_size"),
     xgboost = c("trees", "depth", "learning_rate"), gbm = c("trees", "depth", "learning_rate"),
     bayesian_ridge = c("n_iter", "burn_in"), bayesian_lasso = c("n_iter", "burn_in"),
-    c("epochs", "batch_size", "learning_rate", "patience", "validation_fraction", "verbose",
+    c("epochs", "batch_size", "learning_rate", "patience", "validation_fraction", "validation_ids", "verbose",
       if (model %in% c("dnn", "dnn_rnn")) c("hidden_units", "dropout", "l2"),
       if (model %in% c("rnn", "dnn_rnn")) "lstm_units",
       if (model == "cnn") c("cnn_filters", "cnn_allow_unmapped")))
@@ -196,6 +214,14 @@ gp_compare <- function(prepared, models = c("rrblup", "lasso"), seed = 123L, con
   for (name in names(control)) {
     v <- control[[name]]
     if (is.null(v)) next
+    if (name=="validation_ids") {
+      if(!is.character(v) || anyNA(v) || any(!nzchar(v)) || anyDuplicated(v)) stop("Invalid validation_ids")
+      next
+    }
+    if (name=="foldid") {
+      if(!is.numeric(v) || any(!is.finite(v)) || any(v<1 | v!=as.integer(v))) stop("Invalid foldid")
+      next
+    }
     if (name == "cnn_allow_unmapped") {
       if (!is.logical(v) || length(v) != 1L || is.na(v)) stop("Invalid ", name)
       next

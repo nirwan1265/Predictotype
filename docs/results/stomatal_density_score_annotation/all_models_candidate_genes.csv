@@ -1,0 +1,574 @@
+gene_id,gene_name,description,biotype,models,n_models,n_snps,snps,minimum_distance_bp,overlaps_any_hit,min_p
+AT1G02580,MEA,SET domain-containing protein [Source:NCBI gene (formerly Entrezgene);Acc:839422],protein_coding,svm,1,1,Chr1_555448.0,6246,False,1.34513802099104e-12
+AT1G02590,AT1G02590,"Aldehyde oxidase/xanthine dehydrogenase, molybdopterin binding protein [Source:NCBI gene (formerly Entrezgene);Acc:839372]",protein_coding,svm,1,1,Chr1_555448.0,2687,False,1.34513802099104e-12
+AT1G02600,AT1G02600,,tRNA,svm,1,1,Chr1_555448.0,2737,False,1.34513802099104e-12
+AT1G02610,AT1G02610,RING/FYVE/PHD zinc finger superfamily protein [Source:NCBI gene (formerly Entrezgene);Acc:837915],protein_coding,svm,1,1,Chr1_555448.0,0,True,1.34513802099104e-12
+AT1G02620,AT1G02620,Ras-related small GTP-binding family protein [Source:NCBI gene (formerly Entrezgene);Acc:839269],protein_coding,svm,1,1,Chr1_555448.0,1644,False,1.34513802099104e-12
+AT1G02630,AT1G02630,Nucleoside transporter family protein [Source:NCBI gene (formerly Entrezgene);Acc:839240],protein_coding,svm,1,1,Chr1_555448.0,5162,False,1.34513802099104e-12
+AT1G02640,BXL2,beta-xylosidase 2 [Source:NCBI gene (formerly Entrezgene);Acc:837940],protein_coding,svm,1,1,Chr1_555448.0,8570,False,1.34513802099104e-12
+AT1G04127,AT1G04127,ncRNA [Source:NCBI gene (formerly Entrezgene);Acc:28716057],lncRNA,svm,1,1,Chr1_555448.0,3919,False,1.34513802099104e-12
+AT1G04133,AT1G04133,ncRNA [Source:NCBI gene (formerly Entrezgene);Acc:28716058],lncRNA,svm,1,1,Chr1_555448.0,2623,False,1.34513802099104e-12
+AT1G04137,AT1G04137,ncRNA [Source:NCBI gene (formerly Entrezgene);Acc:28716059],lncRNA,svm,1,1,Chr1_555448.0,4287,False,1.34513802099104e-12
+AT1G04293,AT1G04293,ncRNA [Source:NCBI gene (formerly Entrezgene);Acc:28716090],lncRNA,svm,1,1,Chr1_1386444.0,3385,False,7.2096672030963e-15
+AT1G04297,AT1G04297,ncRNA [Source:NCBI gene (formerly Entrezgene);Acc:28716091],lncRNA,svm,1,1,Chr1_1386444.0,312,False,7.2096672030963e-15
+AT1G04303,AT1G04303,ncRNA [Source:NCBI gene (formerly Entrezgene);Acc:28716092],lncRNA,svm,1,1,Chr1_1386444.0,2544,False,7.2096672030963e-15
+AT1G04337,AT1G04337,ncRNA [Source:NCBI gene (formerly Entrezgene);Acc:28716099],lncRNA,dnn,1,1,Chr1_1487151.0,9584,False,9.19580435212015e-09
+AT1G04880,AT1G04880,HMG (high mobility group) box protein with ARID/BRIGHT DNA-binding domain-containing protein [Source:NCBI gene (formerly Entrezgene);Acc:839388],protein_coding,svm,1,1,Chr1_1386444.0,7216,False,7.2096672030963e-15
+AT1G04890,AT1G04890,"zein-binding protein (Protein of unknown function, DUF593) [Source:NCBI gene (formerly Entrezgene);Acc:839387]",protein_coding,svm,1,1,Chr1_1386444.0,3845,False,7.2096672030963e-15
+AT1G04895,AT1G04895,uncharacterized protein [Source:NCBI gene (formerly Entrezgene);Acc:28716202],protein_coding,svm,1,1,Chr1_1386444.0,3022,False,7.2096672030963e-15
+AT1G04900,AT1G04900,"NADH dehydrogenase ubiquinone complex I, assembly factor-like protein (DUF185) [Source:NCBI gene (formerly Entrezgene);Acc:839386]",protein_coding,svm,1,1,Chr1_1386444.0,0,True,7.2096672030963e-15
+AT1G04910,AT1G04910,O-fucosyltransferase family protein [Source:NCBI gene (formerly Entrezgene);Acc:839373],protein_coding,svm,1,1,Chr1_1386444.0,1427,False,7.2096672030963e-15
+AT1G04920,SPS3F,sucrose phosphate synthase 3F [Source:NCBI gene (formerly Entrezgene);Acc:839382],protein_coding,svm,1,1,Chr1_1386444.0,4990,False,7.2096672030963e-15
+AT1G04927,AT1G04927,ncRNA [Source:NCBI gene (formerly Entrezgene);Acc:28716209],lncRNA,dnn,1,1,Chr1_4113013.0,9053,False,1.72371822214642e-10
+AT1G04930,AT1G04930,hydroxyproline-rich glycoprotein family protein [Source:NCBI gene (formerly Entrezgene);Acc:839377],protein_coding,svm,1,1,Chr1_1386444.0,9821,False,7.2096672030963e-15
+AT1G04973,AT1G04973,ncRNA [Source:NCBI gene (formerly Entrezgene);Acc:28716218],lncRNA,dnn,1,1,Chr1_4358903.0,8865,False,1.29725081965903e-08
+AT1G05136,AT1G05136,uncharacterized protein [Source:NCBI gene (formerly Entrezgene);Acc:6240520],protein_coding,dnn,1,1,Chr1_1487151.0,8088,False,9.19580435212015e-09
+AT1G05140,AT1G05140,Peptidase M50 family protein [Source:NCBI gene (formerly Entrezgene);Acc:839307],protein_coding,dnn,1,1,Chr1_1487151.0,3092,False,9.19580435212015e-09
+AT1G05150,AT1G05150,Calcium-binding tetratricopeptide family protein [Source:NCBI gene (formerly Entrezgene);Acc:839312],protein_coding,dnn,1,1,Chr1_1487151.0,124,False,9.19580435212015e-09
+AT1G05160,CYP88A3,"cytochrome P450, family 88, subfamily A, polypeptide 3 [Source:NCBI gene (formerly Entrezgene);Acc:839311]",protein_coding,dnn,1,1,Chr1_1487151.0,227,False,9.19580435212015e-09
+AT1G05170,AT1G05170,Galactosyltransferase family protein [Source:NCBI gene (formerly Entrezgene);Acc:839292],protein_coding,dnn,1,1,Chr1_1487151.0,3823,False,9.19580435212015e-09
+AT1G06507,AT1G06507,ncRNA [Source:NCBI gene (formerly Entrezgene);Acc:28716507],lncRNA,svm,1,1,Chr1_11508130.0,9535,False,2.74450736395005e-09
+AT1G06513,AT1G06513,ncRNA [Source:NCBI gene (formerly Entrezgene);Acc:28716508],lncRNA,svm,1,1,Chr1_11508130.0,9419,False,2.74450736395005e-09
+AT1G06517,AT1G06517,ncRNA [Source:NCBI gene (formerly Entrezgene);Acc:28716509],lncRNA,svm,1,1,Chr1_11508130.0,8611,False,2.74450736395005e-09
+AT1G06523,ath-MIR5648,ath-MIR5648 [Source:miRBase;Acc:MI0019224],miRNA,svm,1,1,Chr1_11508130.0,8247,False,2.74450736395005e-09
+AT1G06757,AT1G06757,ncRNA [Source:NCBI gene (formerly Entrezgene);Acc:28716556],lncRNA,dnn,1,1,Chr1_12599920.0,1094,False,1.10424773656003e-11
+AT1G06773,AT1G06773,ncRNA [Source:NCBI gene (formerly Entrezgene);Acc:28716558],lncRNA,dnn,1,1,Chr1_12599920.0,2978,False,1.10424773656003e-11
+AT1G07827,U6.8p,ncRNA [Source:NCBI gene (formerly Entrezgene);Acc:28716723],snRNA,svm,1,1,Chr1_19601707.0,5231,False,1.16675992283558e-16
+AT1G07833,AT1G07833,ncRNA [Source:NCBI gene (formerly Entrezgene);Acc:28716724],lncRNA,svm,1,1,Chr1_19601707.0,1240,False,1.16675992283558e-16
+AT1G08927,AT1G08927,ncRNA [Source:NCBI gene (formerly Entrezgene);Acc:28716946],lncRNA,dnn,1,1,Chr1_25229013.0,9203,False,1.10435672836429e-13
+AT1G08933,AT1G08933,ncRNA [Source:NCBI gene (formerly Entrezgene);Acc:28716947],ncRNA,dnn,1,1,Chr1_25229013.0,9059,False,1.10435672836429e-13
+AT1G09673,AT1G09673,ncRNA [Source:NCBI gene (formerly Entrezgene);Acc:28717137],lncRNA,dnn,1,1,Chr1_28824255.0,6285,False,1.83580408684727e-10
+AT1G12110,NRT1.1,nitrate transporter 1.1 [Source:NCBI gene (formerly Entrezgene);Acc:837763],protein_coding,dnn,1,1,Chr1_4113013.0,3412,False,1.72371822214642e-10
+AT1G12120,AT1G12120,,protein_coding,dnn,1,1,Chr1_4113013.0,1661,False,1.72371822214642e-10
+AT1G12130,AT1G12130,Flavin-binding monooxygenase family protein [Source:NCBI gene (formerly Entrezgene);Acc:837765],protein_coding,dnn,1,1,Chr1_4113013.0,5581,False,1.72371822214642e-10
+AT1G12140,FMO GS-OX5,flavin-monooxygenase glucosinolate S-oxygenase 5 [Source:NCBI gene (formerly Entrezgene);Acc:837766],protein_coding,dnn,1,1,Chr1_4113013.0,8272,False,1.72371822214642e-10
+AT1G12760,AT1G12760,"Zinc finger, C3HC4 type (RING finger) family protein [Source:NCBI gene (formerly Entrezgene);Acc:837832]",protein_coding,dnn,1,1,Chr1_4358903.0,7910,False,1.29725081965903e-08
+AT1G12770,EMB1586,P-loop containing nucleoside triphosphate hydrolases superfamily protein [Source:NCBI gene (formerly Entrezgene);Acc:837833],protein_coding,dnn,1,1,Chr1_4358903.0,5106,False,1.29725081965903e-08
+AT1G12775,AT1G12775,Pentatricopeptide repeat (PPR) superfamily protein [Source:NCBI gene (formerly Entrezgene);Acc:3766712],protein_coding,dnn,1,1,Chr1_4358903.0,2974,False,1.29725081965903e-08
+AT1G12780,UGE1,UDP-D-glucose/UDP-D-galactose 4-epimerase 1 [Source:NCBI gene (formerly Entrezgene);Acc:837834],protein_coding,dnn,1,1,Chr1_4358903.0,9,False,1.29725081965903e-08
+AT1G12790,AT1G12790,DNA ligase-like protein [Source:NCBI gene (formerly Entrezgene);Acc:837835],protein_coding,dnn,1,1,Chr1_4358903.0,0,True,1.29725081965903e-08
+AT1G12800,AT1G12800,"Nucleic acid-binding, OB-fold-like protein [Source:NCBI gene (formerly Entrezgene);Acc:837836]",protein_coding,dnn,1,1,Chr1_4358903.0,2648,False,1.29725081965903e-08
+AT1G12805,AT1G12805,nucleotide binding protein [Source:NCBI gene (formerly Entrezgene);Acc:2745749],protein_coding,dnn,1,1,Chr1_4358903.0,7674,False,1.29725081965903e-08
+AT1G12810,AT1G12810,proline-rich family protein [Source:NCBI gene (formerly Entrezgene);Acc:837837],protein_coding,dnn,1,1,Chr1_4358903.0,8353,False,1.29725081965903e-08
+AT1G12820,AFB3,auxin signaling F-box 3 [Source:NCBI gene (formerly Entrezgene);Acc:837838],protein_coding,dnn,1,1,Chr1_4358903.0,9857,False,1.29725081965903e-08
+AT1G19940,GH9B5,glycosyl hydrolase 9B5 [Source:NCBI gene (formerly Entrezgene);Acc:838583],protein_coding,svm,1,1,Chr1_6930191.0,8212,False,1.21640365141716e-16
+AT1G19950,HVA22H,HVA22-like protein H (ATHVA22H) [Source:NCBI gene (formerly Entrezgene);Acc:838584],protein_coding,svm,1,1,Chr1_6930191.0,3450,False,1.21640365141716e-16
+AT1G19960,AT1G19960,transcription factor [Source:NCBI gene (formerly Entrezgene);Acc:838585],protein_coding,svm,1,1,Chr1_6930191.0,1535,False,1.21640365141716e-16
+AT1G19968,AT1G19968,ncRNA [Source:NCBI gene (formerly Entrezgene);Acc:6240971],ncRNA,svm,1,1,Chr1_6930191.0,70,False,1.21640365141716e-16
+AT1G19970,AT1G19970,ER lumen protein retaining receptor family protein [Source:NCBI gene (formerly Entrezgene);Acc:838586],protein_coding,svm,1,1,Chr1_6930191.0,821,False,1.21640365141716e-16
+AT1G19980,AT1G19980,cytomatrix protein-like protein [Source:NCBI gene (formerly Entrezgene);Acc:838587],protein_coding,svm,1,1,Chr1_6930191.0,2824,False,1.21640365141716e-16
+AT1G19990,AT1G19990,nucleolin [Source:NCBI gene (formerly Entrezgene);Acc:838588],protein_coding,svm,1,1,Chr1_6930191.0,5027,False,1.21640365141716e-16
+AT1G20000,TAF11b,TBP-associated factor 11B [Source:NCBI gene (formerly Entrezgene);Acc:838589],protein_coding,svm,1,1,Chr1_6930191.0,6707,False,1.21640365141716e-16
+AT1G20010,TUB5,tubulin beta-5 chain [Source:NCBI gene (formerly Entrezgene);Acc:838590],protein_coding,svm,1,1,Chr1_6930191.0,7528,False,1.21640365141716e-16
+AT1G24310,AT1G24310,nuclear pore complex protein [Source:NCBI gene (formerly Entrezgene);Acc:839047],protein_coding,svm,1,1,Chr1_8631765.0,5360,False,2.39412588530096e-08
+AT1G24320,AT1G24320,Six-hairpin glycosidases superfamily protein [Source:NCBI gene (formerly Entrezgene);Acc:839048],protein_coding,svm,1,1,Chr1_8631765.0,738,False,2.39412588530096e-08
+AT1G24330,AT1G24330,ARM repeat superfamily protein [Source:NCBI gene (formerly Entrezgene);Acc:839049],protein_coding,svm,1,1,Chr1_8631765.0,0,True,2.39412588530096e-08
+AT1G24340,EMB2421,FAD/NAD(P)-binding oxidoreductase family protein [Source:NCBI gene (formerly Entrezgene);Acc:839050],protein_coding,svm,1,1,Chr1_8631765.0,3422,False,2.39412588530096e-08
+AT1G24350,AT1G24350,Acid phosphatase/vanadium-dependent haloperoxidase-related protein [Source:NCBI gene (formerly Entrezgene);Acc:839051],protein_coding,svm,1,1,Chr1_8631765.0,6755,False,2.39412588530096e-08
+AT1G24360,AT1G24360,NAD(P)-binding Rossmann-fold superfamily protein [Source:NCBI gene (formerly Entrezgene);Acc:839053],protein_coding,svm,1,1,Chr1_8631765.0,8817,False,2.39412588530096e-08
+AT1G29330,ERD2,ER lumen protein retaining receptor family protein [Source:NCBI gene (formerly Entrezgene);Acc:839807],protein_coding,dnn,1,1,Chr1_10268678.0,7446,False,2.65483731729443e-08
+AT1G29340,PUB17,plant U-box 17 [Source:NCBI gene (formerly Entrezgene);Acc:839808],protein_coding,dnn,1,1,Chr1_10268678.0,1761,False,2.65483731729443e-08
+AT1G29350,AT1G29350,RNA polymerase II degradation factor-like protein (DUF1296) [Source:NCBI gene (formerly Entrezgene);Acc:839809],protein_coding,dnn,1,1,Chr1_10268678.0,0,True,2.65483731729443e-08
+AT1G29355,AT1G29355,uncharacterized protein [Source:NCBI gene (formerly Entrezgene);Acc:839810],protein_coding,dnn,1,1,Chr1_10268678.0,5370,False,2.65483731729443e-08
+AT1G29357,AT1G29357,ncRNA [Source:NCBI gene (formerly Entrezgene);Acc:5007738],lncRNA,dnn,1,1,Chr1_10268678.0,5253,False,2.65483731729443e-08
+AT1G29370,AT1G29370,RNA polymerase II degradation factor-like protein (DUF1296) [Source:NCBI gene (formerly Entrezgene);Acc:839812],protein_coding,dnn,1,1,Chr1_10268678.0,9070,False,2.65483731729443e-08
+AT1G31580,ECS1,ECS1 [Source:NCBI gene (formerly Entrezgene);Acc:840047],protein_coding,svm,1,1,Chr1_11318267.0,6278,False,7.52638367407634e-16
+AT1G31600,TRM9,RNA-binding (RRM/RBD/RNP motifs) family protein [Source:NCBI gene (formerly Entrezgene);Acc:840048],protein_coding,svm,1,1,Chr1_11318267.0,1685,False,7.52638367407634e-16
+AT1G31620,AT1G31620,uncharacterized protein [Source:NCBI gene (formerly Entrezgene);Acc:840049],protein_coding,svm,1,2,Chr1_11318267.0;Chr1_11327077.0,373,False,7.52638367407634e-16
+AT1G31630,AGL86,AGAMOUS-like 86 [Source:NCBI gene (formerly Entrezgene);Acc:840050],protein_coding,svm,1,2,Chr1_11318267.0;Chr1_11327077.0,261,False,7.52638367407634e-16
+AT1G31640,AGL92,AGAMOUS-like 92 [Source:NCBI gene (formerly Entrezgene);Acc:840051],protein_coding,svm,1,2,Chr1_11318267.0;Chr1_11327077.0,2901,False,7.52638367407634e-16
+AT1G31650,ROPGEF14,RHO guanyl-nucleotide exchange factor 14 [Source:NCBI gene (formerly Entrezgene);Acc:840052],protein_coding,svm,1,2,Chr1_11318267.0;Chr1_11327077.0,0,True,7.52638367407634e-16
+AT1G31660,AT1G31660,bystin-like protein [Source:NCBI gene (formerly Entrezgene);Acc:840053],protein_coding,svm,1,1,Chr1_11327077.0,3847,False,1.06565840332482e-08
+AT1G32000,AT1G32000,uncharacterized protein [Source:NCBI gene (formerly Entrezgene);Acc:840091],protein_coding,svm,1,1,Chr1_11508130.0,155,False,2.74450736395005e-09
+AT1G32010,AT1G32010,myosin heavy chain-like protein [Source:NCBI gene (formerly Entrezgene);Acc:840092],protein_coding,svm,1,1,Chr1_11508130.0,1211,False,2.74450736395005e-09
+AT1G32020,AT1G32020,F-box family protein [Source:NCBI gene (formerly Entrezgene);Acc:840093],protein_coding,svm,1,1,Chr1_11508130.0,4422,False,2.74450736395005e-09
+AT1G32030,AT1G32030,plant-specific B3-DNA-binding domain protein (DUF313) [Source:NCBI gene (formerly Entrezgene);Acc:840094],protein_coding,svm,1,1,Chr1_11508130.0,6464,False,2.74450736395005e-09
+AT1G34430,EMB3003,2-oxoacid dehydrogenases acyltransferase family protein [Source:NCBI gene (formerly Entrezgene);Acc:840346],protein_coding,dnn,1,1,Chr1_12599920.0,9697,False,1.10424773656003e-11
+AT1G34440,AT1G34440,uncharacterized protein [Source:NCBI gene (formerly Entrezgene);Acc:840347],protein_coding,dnn,1,1,Chr1_12599920.0,6341,False,1.10424773656003e-11
+AT1G34460,CYCB1;5,CYCLIN B1;5 [Source:NCBI gene (formerly Entrezgene);Acc:840348],protein_coding,dnn,1,1,Chr1_12599920.0,0,True,1.10424773656003e-11
+AT1G34470,AT1G34470,"magnesium transporter, putative (DUF803) [Source:NCBI gene (formerly Entrezgene);Acc:840349]",protein_coding,dnn,1,1,Chr1_12599920.0,4241,False,1.10424773656003e-11
+AT1G34480,AT1G34480,Cysteine/Histidine-rich C1 domain family protein [Source:NCBI gene (formerly Entrezgene);Acc:840350],protein_coding,dnn,1,1,Chr1_12599920.0,7302,False,1.10424773656003e-11
+AT1G34490,AT1G34490,MBOAT (membrane bound O-acyl transferase) family protein [Source:NCBI gene (formerly Entrezgene);Acc:840351],protein_coding,dnn,1,1,Chr1_12599920.0,9520,False,1.10424773656003e-11
+AT1G34570,AT1G34570,"Essential protein Yae1, N-terminal [Source:NCBI gene (formerly Entrezgene);Acc:840360]",protein_coding,svm,1,1,Chr1_12666572.0,9967,False,2.69434993361694e-08
+AT1G34575,AT1G34575,FAD-binding Berberine family protein [Source:NCBI gene (formerly Entrezgene);Acc:840361],protein_coding,svm,1,1,Chr1_12666572.0,7816,False,2.69434993361694e-08
+AT1G34580,AT1G34580,Major facilitator superfamily protein [Source:NCBI gene (formerly Entrezgene);Acc:840362],protein_coding,svm,1,1,Chr1_12666572.0,2702,False,2.69434993361694e-08
+AT1G39060,AT1G39060,uncharacterized protein [Source:NCBI gene (formerly Entrezgene);Acc:28717317],protein_coding,svm,1,1,Chr1_14693333.0,8385,False,2.34392423985069e-08
+AT1G40087,AT1G40087,Plant transposase (Ptta/En/Spm family) [Source:NCBI gene (formerly Entrezgene);Acc:840721],protein_coding,svm,1,1,Chr1_15009334.0,7466,False,2.67449502181856e-13
+AT1G40090,AT1G40090,uncharacterized protein [Source:NCBI gene (formerly Entrezgene);Acc:28717320],protein_coding,svm,1,1,Chr1_15009334.0,4458,False,2.67449502181856e-13
+AT1G40390,AT1G40390,DNAse I-like superfamily protein [Source:NCBI gene (formerly Entrezgene);Acc:840761],protein_coding,svm,1,1,Chr1_15434387.0,0,True,4.94162696404831e-08
+AT1G43040,AT1G43040,SAUR-like auxin-responsive protein family [Source:NCBI gene (formerly Entrezgene);Acc:28717322],protein_coding,svm,1,1,Chr1_16193714.0,8938,False,4.13248340443693e-15
+AT1G44810,AT1G44810,DNA-binding storekeeper protein-related transcriptional regulator [Source:NCBI gene (formerly Entrezgene);Acc:841045],protein_coding,svm,1,1,Chr1_16928878.0,4057,False,2.06339404821404e-08
+AT1G44820,AT1G44820,Peptidase M20/M25/M40 family protein [Source:NCBI gene (formerly Entrezgene);Acc:841046],protein_coding,svm,1,1,Chr1_16928878.0,0,True,2.06339404821404e-08
+AT1G44830,AT1G44830,Integrase-type DNA-binding superfamily protein [Source:NCBI gene (formerly Entrezgene);Acc:841047],protein_coding,svm,1,1,Chr1_16928878.0,4821,False,2.06339404821404e-08
+AT1G52600,AT1G52600,Peptidase S24/S26A/S26B/S26C family protein [Source:NCBI gene (formerly Entrezgene);Acc:841692],protein_coding,svm,1,1,Chr1_19601707.0,8976,False,1.16675992283558e-16
+AT1G52603,AT1G52603,GRF zinc finger protein [Source:NCBI gene (formerly Entrezgene);Acc:28717348],protein_coding,svm,1,1,Chr1_19601707.0,5412,False,1.16675992283558e-16
+AT1G52615,AT1G52615,ncRNA [Source:NCBI gene (formerly Entrezgene);Acc:2745822],ncRNA,svm,1,1,Chr1_19601707.0,0,True,1.16675992283558e-16
+AT1G52618,AT1G52618,uncharacterized protein [Source:NCBI gene (formerly Entrezgene);Acc:5007794],protein_coding,svm,1,1,Chr1_19601707.0,1440,False,1.16675992283558e-16
+AT1G52620,AT1G52620,Pentatricopeptide repeat (PPR) superfamily protein [Source:NCBI gene (formerly Entrezgene);Acc:841694],protein_coding,svm,1,1,Chr1_19601707.0,2089,False,1.16675992283558e-16
+AT1G52630,AT1G52630,O-fucosyltransferase family protein [Source:NCBI gene (formerly Entrezgene);Acc:841695],protein_coding,svm,1,1,Chr1_19601707.0,4628,False,1.16675992283558e-16
+AT1G52640,AT1G52640,Pentatricopeptide repeat (PPR) superfamily protein [Source:NCBI gene (formerly Entrezgene);Acc:841696],protein_coding,svm,1,1,Chr1_19601707.0,7002,False,1.16675992283558e-16
+AT1G52650,AT1G52650,F-box/RNI superfamily protein [Source:NCBI gene (formerly Entrezgene);Acc:841697],protein_coding,svm,1,1,Chr1_19601707.0,9149,False,1.16675992283558e-16
+AT1G62975,AT1G62975,basic helix-loop-helix (bHLH) DNA-binding superfamily protein [Source:NCBI gene (formerly Entrezgene);Acc:842600],protein_coding,svm,1,1,Chr1_23336708.0,5896,False,7.77227184079299e-11
+AT1G62978,AT1G62978,uncharacterized protein [Source:NCBI gene (formerly Entrezgene);Acc:6240616],protein_coding,svm,1,1,Chr1_23336708.0,5100,False,7.77227184079299e-11
+AT1G62980,EXPA18,expansin A18 [Source:NCBI gene (formerly Entrezgene);Acc:842601],protein_coding,svm,1,1,Chr1_23336708.0,3462,False,7.77227184079299e-11
+AT1G62981,AT1G62981,"transmembrane protein, putative (DUF1191) [Source:NCBI gene (formerly Entrezgene);Acc:6240864]",protein_coding,svm,1,1,Chr1_23336708.0,1313,False,7.77227184079299e-11
+AT1G62990,KNAT7,homeobox knotted-like protein [Source:NCBI gene (formerly Entrezgene);Acc:842602],protein_coding,svm,1,1,Chr1_23336708.0,459,False,7.77227184079299e-11
+AT1G63000,NRS/ER,nucleotide-rhamnose synthase/epimerase-reductase [Source:NCBI gene (formerly Entrezgene);Acc:842603],protein_coding,svm,1,1,Chr1_23336708.0,5503,False,7.77227184079299e-11
+AT1G63005,ath-MIR399b,ath-MIR399b [Source:miRBase;Acc:MI0001021],miRNA,svm,1,1,Chr1_23336708.0,8669,False,7.77227184079299e-11
+AT1G67340,AT1G67340,HCP-like superfamily protein with MYND-type zinc finger [Source:NCBI gene (formerly Entrezgene);Acc:843055],protein_coding,dnn,1,1,Chr1_25229013.0,1226,False,1.10435672836429e-13
+AT1G67350,AT1G67350,NADH-ubiquinone oxidoreductase [Source:NCBI gene (formerly Entrezgene);Acc:843056],protein_coding,dnn,1,1,Chr1_25229013.0,6258,False,1.10435672836429e-13
+AT1G67360,AT1G67360,Rubber elongation factor protein (REF) [Source:NCBI gene (formerly Entrezgene);Acc:843057],protein_coding,dnn,1,1,Chr1_25229013.0,7768,False,1.10435672836429e-13
+AT1G67365,AT1G67365,ncRNA [Source:NCBI gene (formerly Entrezgene);Acc:5007838],lncRNA,dnn,1,1,Chr1_25229013.0,9382,False,1.10435672836429e-13
+AT1G69280,AT1G69280,uncharacterized protein [Source:NCBI gene (formerly Entrezgene);Acc:843259],protein_coding,dnn,1,1,Chr1_26052823.0,4633,False,4.62140451063535e-08
+AT1G69290,AT1G69290,Pentatricopeptide repeat (PPR) superfamily protein [Source:NCBI gene (formerly Entrezgene);Acc:843260],protein_coding,dnn,1,1,Chr1_26052823.0,3475,False,4.62140451063535e-08
+AT1G69295,PDCB4,plasmodesmata callose-binding protein 4 [Source:NCBI gene (formerly Entrezgene);Acc:843261],protein_coding,dnn,1,1,Chr1_26052823.0,102,False,4.62140451063535e-08
+AT1G69300,AT1G69300,,tRNA,dnn,1,1,Chr1_26052823.0,3272,False,4.62140451063535e-08
+AT1G69310,WRKY57,WRKY DNA-binding protein 57 [Source:NCBI gene (formerly Entrezgene);Acc:843262],protein_coding,dnn,1,1,Chr1_26052823.0,1452,False,4.62140451063535e-08
+AT1G69320,CLE10,CLAVATA3/ESR-RELATED 10 [Source:NCBI gene (formerly Entrezgene);Acc:843263],protein_coding,dnn,1,1,Chr1_26052823.0,8951,False,4.62140451063535e-08
+AT1G69730,AT1G69730,Wall-associated kinase family protein [Source:NCBI gene (formerly Entrezgene);Acc:843309],protein_coding,dnn,1,1,Chr1_26240589.0,9214,False,4.6140937946601e-13
+AT1G69740,HEMB1,Aldolase superfamily protein [Source:NCBI gene (formerly Entrezgene);Acc:843310],protein_coding,dnn,1,1,Chr1_26240589.0,5546,False,4.6140937946601e-13
+AT1G69750,COX19-2,cytochrome c oxidase 19-2 [Source:NCBI gene (formerly Entrezgene);Acc:843311],protein_coding,dnn,1,1,Chr1_26240589.0,2047,False,4.6140937946601e-13
+AT1G69760,AT1G69760,suppressor SRP40-like protein [Source:NCBI gene (formerly Entrezgene);Acc:843312],protein_coding,dnn,1,1,Chr1_26240589.0,0,True,4.6140937946601e-13
+AT1G69770,CMT3,chromomethylase 3 [Source:NCBI gene (formerly Entrezgene);Acc:843313],protein_coding,dnn,1,1,Chr1_26240589.0,7529,False,4.6140937946601e-13
+AT1G76770,AT1G76770,HSP20-like chaperones superfamily protein [Source:NCBI gene (formerly Entrezgene);Acc:844011],protein_coding,dnn,1,1,Chr1_28824255.0,9877,False,1.83580408684727e-10
+AT1G76780,AT1G76780,HSP20-like chaperones superfamily protein [Source:NCBI gene (formerly Entrezgene);Acc:844012],protein_coding,dnn,1,1,Chr1_28824255.0,1999,False,1.83580408684727e-10
+AT1G76790,IGMT5,O-methyltransferase family protein [Source:NCBI gene (formerly Entrezgene);Acc:844013],protein_coding,dnn,1,1,Chr1_28824255.0,528,False,1.83580408684727e-10
+AT1G76800,AT1G76800,Vacuolar iron transporter (VIT) family protein [Source:NCBI gene (formerly Entrezgene);Acc:844014],protein_coding,dnn,1,1,Chr1_28824255.0,4988,False,1.83580408684727e-10
+AT1G76810,AT1G76810,eukaryotic translation initiation factor 2 (eIF-2) family protein [Source:NCBI gene (formerly Entrezgene);Acc:844015],protein_coding,dnn,1,1,Chr1_28824255.0,6647,False,1.83580408684727e-10
+AT2G03330,AT2G03330,uncharacterized protein [Source:NCBI gene (formerly Entrezgene);Acc:814862],protein_coding,svm,1,1,Chr2_1022373.0,8251,False,5.67903968325349e-10
+AT2G03340,WRKY3,WRKY DNA-binding protein 3 [Source:NCBI gene (formerly Entrezgene);Acc:814863],protein_coding,svm,1,1,Chr2_1022373.0,5151,False,5.67903968325349e-10
+AT2G03350,AT2G03350,"DUF538 family protein (Protein of unknown function, DUF538) [Source:NCBI gene (formerly Entrezgene);Acc:814864]",protein_coding,svm,1,1,Chr2_1022373.0,1187,False,5.67903968325349e-10
+AT2G03360,AT2G03360,Glycosyltransferase family 61 protein [Source:NCBI gene (formerly Entrezgene);Acc:814865],protein_coding,svm,1,1,Chr2_1022373.0,0,True,5.67903968325349e-10
+AT2G03370,AT2G03370,"O-linked-mannose beta-1,4-N-acetylglucosaminyltransferase-like protein [Source:NCBI gene (formerly Entrezgene);Acc:814866]",protein_coding,svm,1,1,Chr2_1022373.0,2270,False,5.67903968325349e-10
+AT2G03380,AT2G03380,Pentatricopeptide repeat (PPR) superfamily protein [Source:NCBI gene (formerly Entrezgene);Acc:814867],protein_coding,svm,1,1,Chr2_1022373.0,5855,False,5.67903968325349e-10
+AT2G03390,AT2G03390,uvrB/uvrC motif-containing protein [Source:NCBI gene (formerly Entrezgene);Acc:814868],protein_coding,svm,1,1,Chr2_1022373.0,8029,False,5.67903968325349e-10
+AT2G03810,AT2G03810,18S pre-ribosomal assembly protein gar2-like protein [Source:NCBI gene (formerly Entrezgene);Acc:814907],protein_coding,svm,1,1,Chr2_1171698.0,7041,False,6.17820910515769e-16
+AT2G03820,NMD3,nonsense-mediated mRNA decay NMD3 family protein [Source:NCBI gene (formerly Entrezgene);Acc:814908],protein_coding,svm,1,1,Chr2_1171698.0,4583,False,6.17820910515769e-16
+AT2G03821,AT2G03821,uncharacterized protein [Source:NCBI gene (formerly Entrezgene);Acc:7922300],protein_coding,svm,1,1,Chr2_1171698.0,3492,False,6.17820910515769e-16
+AT2G03822,AT2G03822,uncharacterized protein [Source:NCBI gene (formerly Entrezgene);Acc:6241405],protein_coding,svm,1,1,Chr2_1171698.0,3325,False,6.17820910515769e-16
+AT2G03823,AT2G03823,uncharacterized protein [Source:NCBI gene (formerly Entrezgene);Acc:28717525],protein_coding,svm,1,1,Chr2_1171698.0,4206,False,6.17820910515769e-16
+AT2G03830,RGF8,root meristem growth factor [Source:NCBI gene (formerly Entrezgene);Acc:814909],protein_coding,svm,1,1,Chr2_1171698.0,0,True,6.17820910515769e-16
+AT2G03840,TET13,tetraspanin13 [Source:NCBI gene (formerly Entrezgene);Acc:814910],protein_coding,svm,1,1,Chr2_1171698.0,1394,False,6.17820910515769e-16
+AT2G03850,AT2G03850,Late embryosis abundant protein (LEA) family protein [Source:NCBI gene (formerly Entrezgene);Acc:814911],protein_coding,svm,1,1,Chr2_1171698.0,3883,False,6.17820910515769e-16
+AT2G03870,EMB2816,Small nuclear ribonucleoprotein family protein [Source:NCBI gene (formerly Entrezgene);Acc:814913],protein_coding,svm,1,1,Chr2_1171698.0,8273,False,6.17820910515769e-16
+AT2G03880,REME1,Pentatricopeptide repeat (PPR) superfamily protein [Source:NCBI gene (formerly Entrezgene);Acc:814914],protein_coding,svm,1,1,Chr2_1171698.0,9814,False,6.17820910515769e-16
+AT2G04360,AT2G04360,uncharacterized protein [Source:NCBI gene (formerly Entrezgene);Acc:814975],protein_coding,svm,1,1,Chr2_1530544.0,9421,False,3.1024827923604e-16
+AT2G04378,AT2G04378,Beta-galactosidase related protein [Source:NCBI gene (formerly Entrezgene);Acc:6241027],protein_coding,svm,1,2,Chr2_1530544.0;Chr2_1536525.0,3669,False,3.55011669191038e-18
+AT2G04380,AT2G04380,uncharacterized protein [Source:NCBI gene (formerly Entrezgene);Acc:814977],protein_coding,svm,1,2,Chr2_1530544.0;Chr2_1536525.0,3777,False,3.55011669191038e-18
+AT2G04390,AT2G04390,Ribosomal S17 family protein [Source:NCBI gene (formerly Entrezgene);Acc:814978],protein_coding,svm,1,2,Chr2_1530544.0;Chr2_1536525.0,1967,False,3.55011669191038e-18
+AT2G04395,AT2G04395,"Nucleic acid-binding, OB-fold-like protein [Source:NCBI gene (formerly Entrezgene);Acc:814979]",protein_coding,svm,1,2,Chr2_1530544.0;Chr2_1536525.0,549,False,3.55011669191038e-18
+AT2G04400,AT2G04400,Aldolase-type TIM barrel family protein [Source:NCBI gene (formerly Entrezgene);Acc:814980],protein_coding,svm,1,2,Chr2_1530544.0;Chr2_1536525.0,604,False,3.55011669191038e-18
+AT2G04410,AT2G04410,RPM1-interacting protein 4 (RIN4) family protein [Source:NCBI gene (formerly Entrezgene);Acc:814981],protein_coding,svm,1,2,Chr2_1530544.0;Chr2_1536525.0,1407,False,3.55011669191038e-18
+AT2G04420,AT2G04420,"Polynucleotidyl transferase, ribonuclease H-like superfamily protein [Source:NCBI gene (formerly Entrezgene);Acc:814982]",protein_coding,svm,1,2,Chr2_1530544.0;Chr2_1536525.0,275,False,3.55011669191038e-18
+AT2G04425,LCR82,low-molecular-weight cysteine-rich 82 [Source:NCBI gene (formerly Entrezgene);Acc:3768214],protein_coding,svm,1,2,Chr2_1530544.0;Chr2_1536525.0,450,False,3.55011669191038e-18
+AT2G04430,NUDT5,nudix hydrolase homolog 5 [Source:NCBI gene (formerly Entrezgene);Acc:814983],protein_coding,svm,1,2,Chr2_1530544.0;Chr2_1536525.0,1947,False,3.55011669191038e-18
+AT2G04440,AT2G04440,MutT/nudix family protein [Source:NCBI gene (formerly Entrezgene);Acc:814984],protein_coding,svm,1,1,Chr2_1536525.0,4986,False,3.55011669191038e-18
+AT2G04450,NUDT6,nudix hydrolase homolog 6 [Source:NCBI gene (formerly Entrezgene);Acc:814985],protein_coding,svm,1,1,Chr2_1536525.0,6795,False,3.55011669191038e-18
+AT2G07640,AT2G07640,NAD(P)-binding Rossmann-fold superfamily protein [Source:NCBI gene (formerly Entrezgene);Acc:815336],protein_coding,dnn,1,1,Chr2_3224902.0,3480,False,4.84566267631237e-08
+AT2G07895,ath-MIR5016,ath-MIR5016 [Source:miRBase;Acc:MI0017884],miRNA,dnn,1,1,Chr2_9924439.0,4242,False,2.50164342349948e-09
+AT2G07900,AT2G07900,ncRNA [Source:NCBI gene (formerly Entrezgene);Acc:28717859],lncRNA,dnn,1,1,Chr2_9924439.0,8248,False,2.50164342349948e-09
+AT2G08390,AT2G08390,ncRNA [Source:NCBI gene (formerly Entrezgene);Acc:28717947],snoRNA,dnn,1,1,Chr2_12985223.0,9278,False,2.51090506686483e-09
+AT2G08535,AT2G08535,ncRNA [Source:NCBI gene (formerly Entrezgene);Acc:28717976],lncRNA,dnn;rnn,2,1,Chr2_13863064.0,6577,False,2.59524727752296e-08
+AT2G08550,AT2G08550,ncRNA [Source:NCBI gene (formerly Entrezgene);Acc:28717979],lncRNA,dnn;rnn,2,1,Chr2_13939621.0,7294,False,2.61408399773659e-08
+AT2G09110,AT2G09110,ncRNA [Source:NCBI gene (formerly Entrezgene);Acc:28718086],lncRNA,dnn,1,1,Chr2_16740184.0,4383,False,4.99454440670929e-11
+AT2G09405,AT2G09405,ncRNA [Source:NCBI gene (formerly Entrezgene);Acc:28718143],lncRNA,svm,1,1,Chr2_17848530.0,9934,False,1.40460735908333e-16
+AT2G18950,HPT1,homogentisate phytyltransferase 1 [Source:NCBI gene (formerly Entrezgene);Acc:816412],protein_coding,svm,1,1,Chr2_8219870.0,9357,False,6.21993582842006e-17
+AT2G18960,HA1,H[+]-ATPase 1 [Source:NCBI gene (formerly Entrezgene);Acc:816413],protein_coding,svm,1,1,Chr2_8219870.0,1644,False,6.21993582842006e-17
+AT2G18969,AT2G18969,transcription factor/transcription regulator [Source:NCBI gene (formerly Entrezgene);Acc:6240648],protein_coding,svm,1,1,Chr2_8219870.0,9130,False,6.21993582842006e-17
+AT2G18970,AT2G18970,uncharacterized protein [Source:NCBI gene (formerly Entrezgene);Acc:816414],protein_coding,svm,1,1,Chr2_8219870.0,9246,False,6.21993582842006e-17
+AT2G19780,AT2G19780,Leucine-rich repeat (LRR) family protein [Source:NCBI gene (formerly Entrezgene);Acc:816497],protein_coding,dnn,1,1,Chr2_8534016.0,8778,False,5.10874737323689e-09
+AT2G19790,AT2G19790,SNARE-like superfamily protein [Source:NCBI gene (formerly Entrezgene);Acc:816498],protein_coding,dnn,1,1,Chr2_8534016.0,5331,False,5.10874737323689e-09
+AT2G19796,AT2G19796,ncRNA [Source:NCBI gene (formerly Entrezgene);Acc:6241440],ncRNA,dnn,1,1,Chr2_8534016.0,3829,False,5.10874737323689e-09
+AT2G19800,MIOX2,myo-inositol oxygenase 2 [Source:NCBI gene (formerly Entrezgene);Acc:816499],protein_coding,dnn,1,1,Chr2_8534016.0,237,False,5.10874737323689e-09
+AT2G19802,AT2G19802,uncharacterized protein [Source:NCBI gene (formerly Entrezgene);Acc:3768170],protein_coding,dnn,1,1,Chr2_8534016.0,4760,False,5.10874737323689e-09
+AT2G21320,BBX18,B-box zinc finger family protein [Source:NCBI gene (formerly Entrezgene);Acc:816671],protein_coding,svm,1,1,Chr2_9135171.0,7184,False,1.73081735272611e-09
+AT2G21330,FBA1,fructose-bisphosphate aldolase 1 [Source:NCBI gene (formerly Entrezgene);Acc:816672],protein_coding,svm,1,1,Chr2_9135171.0,4552,False,1.73081735272611e-09
+AT2G21340,AT2G21340,MATE efflux family protein [Source:NCBI gene (formerly Entrezgene);Acc:816673],protein_coding,svm,1,1,Chr2_9135171.0,0,True,1.73081735272611e-09
+AT2G21350,AT2G21350,RNA-binding CRS1 / YhbY (CRM) domain protein [Source:NCBI gene (formerly Entrezgene);Acc:816674],protein_coding,svm,1,1,Chr2_9135171.0,1032,False,1.73081735272611e-09
+AT2G21360,AT2G21360,,tRNA,svm,1,1,Chr2_9135171.0,2185,False,1.73081735272611e-09
+AT2G21370,XK-1,xylulose kinase-1 [Source:NCBI gene (formerly Entrezgene);Acc:816675],protein_coding,svm,1,1,Chr2_9135171.0,2280,False,1.73081735272611e-09
+AT2G21380,AT2G21380,Kinesin motor family protein [Source:NCBI gene (formerly Entrezgene);Acc:816676],protein_coding,svm,1,1,Chr2_9135171.0,6294,False,1.73081735272611e-09
+AT2G23300,AT2G23300,Leucine-rich repeat protein kinase family protein [Source:NCBI gene (formerly Entrezgene);Acc:816862],protein_coding,dnn,1,1,Chr2_9924439.0,7012,False,2.50164342349948e-09
+AT2G23310,ATRER1C1,Rer1 family protein [Source:NCBI gene (formerly Entrezgene);Acc:816863],protein_coding,dnn,1,1,Chr2_9924439.0,5060,False,2.50164342349948e-09
+AT2G23320,WRKY15,WRKY DNA-binding protein 15 [Source:NCBI gene (formerly Entrezgene);Acc:816864],protein_coding,dnn,1,1,Chr2_9924439.0,447,False,2.50164342349948e-09
+AT2G23321,AT2G23321,uncharacterized protein [Source:NCBI gene (formerly Entrezgene);Acc:6240975],protein_coding,dnn,1,1,Chr2_9924439.0,1939,False,2.50164342349948e-09
+AT2G27500,AT2G27500,Glycosyl hydrolase superfamily protein [Source:NCBI gene (formerly Entrezgene);Acc:817295],protein_coding,svm,1,1,Chr2_11761937.0,7871,False,1.65713146888874e-08
+AT2G27505,AT2G27505,FBD-like domain family protein [Source:NCBI gene (formerly Entrezgene);Acc:817296],protein_coding,svm,1,1,Chr2_11761937.0,4039,False,1.65713146888874e-08
+AT2G27507,AT2G27507,uncharacterized protein [Source:NCBI gene (formerly Entrezgene);Acc:28718309],protein_coding,svm,1,1,Chr2_11761937.0,4988,False,1.65713146888874e-08
+AT2G27510,FD3,ferredoxin 3 [Source:NCBI gene (formerly Entrezgene);Acc:817297],protein_coding,svm,1,1,Chr2_11761937.0,2349,False,1.65713146888874e-08
+AT2G27520,AT2G27520,F-box and associated interaction domains-containing protein [Source:NCBI gene (formerly Entrezgene);Acc:817298],protein_coding,svm,1,1,Chr2_11761937.0,124,False,1.65713146888874e-08
+AT2G27530,PGY1,Ribosomal protein L1p/L10e family [Source:NCBI gene (formerly Entrezgene);Acc:817299],protein_coding,svm,1,1,Chr2_11761937.0,1280,False,1.65713146888874e-08
+AT2G27535,AT2G27535,ribosomal protein L10A family protein [Source:NCBI gene (formerly Entrezgene);Acc:817300],protein_coding,svm,1,1,Chr2_11761937.0,3344,False,1.65713146888874e-08
+AT2G27540,AT2G27540,F-box associated ubiquitination effector family protein [Source:NCBI gene (formerly Entrezgene);Acc:817301],protein_coding,svm,1,1,Chr2_11761937.0,7014,False,1.65713146888874e-08
+AT2G28360,AT2G28360,SIT4 phosphatase-associated family protein [Source:NCBI gene (formerly Entrezgene);Acc:817384],protein_coding,svm,1,1,Chr2_12135648.0,5556,False,2.53631384925204e-11
+AT2G28370,AT2G28370,Uncharacterized protein family (UPF0497) [Source:NCBI gene (formerly Entrezgene);Acc:817385],protein_coding,svm,1,1,Chr2_12135648.0,1876,False,2.53631384925204e-11
+AT2G28380,DRB2,dsRNA-binding protein 2 [Source:NCBI gene (formerly Entrezgene);Acc:817386],protein_coding,svm,1,1,Chr2_12135648.0,0,True,2.53631384925204e-11
+AT2G28390,AT2G28390,SAND family protein [Source:NCBI gene (formerly Entrezgene);Acc:817387],protein_coding,svm,1,1,Chr2_12135648.0,3930,False,2.53631384925204e-11
+AT2G30440,TPP,thylakoid processing peptide [Source:NCBI gene (formerly Entrezgene);Acc:817595],protein_coding,dnn,1,1,Chr2_12985223.0,9681,False,2.51090506686483e-09
+AT2G30450,AT2G30450,,tRNA,dnn,1,1,Chr2_12985223.0,9205,False,2.51090506686483e-09
+AT2G30460,AT2G30460,Nucleotide/sugar transporter family protein [Source:NCBI gene (formerly Entrezgene);Acc:817596],protein_coding,dnn,1,1,Chr2_12985223.0,6274,False,2.51090506686483e-09
+AT2G30470,HSI2,B3 domain-containing transcription repressor VAL1 [Source:NCBI gene (formerly Entrezgene);Acc:817597],protein_coding,dnn,1,1,Chr2_12985223.0,0,True,2.51090506686483e-09
+AT2G30480,AT2G30480,uncharacterized protein [Source:NCBI gene (formerly Entrezgene);Acc:817598],protein_coding,dnn,1,1,Chr2_12985223.0,1828,False,2.51090506686483e-09
+AT2G30490,C4H,cinnamate-4-hydroxylase [Source:NCBI gene (formerly Entrezgene);Acc:817599],protein_coding,dnn,1,1,Chr2_12985223.0,8402,False,2.51090506686483e-09
+AT2G31130,AT2G31130,uncharacterized protein [Source:NCBI gene (formerly Entrezgene);Acc:817669],protein_coding,svm,1,1,Chr2_13273062.0,6497,False,2.51508192772159e-16
+AT2G31140,AT2G31140,Peptidase S24/S26A/S26B/S26C family protein [Source:NCBI gene (formerly Entrezgene);Acc:817670],protein_coding,svm,1,1,Chr2_13273062.0,1251,False,2.51508192772159e-16
+AT2G31141,AT2G31141,uncharacterized protein [Source:NCBI gene (formerly Entrezgene);Acc:6240467],protein_coding,svm,1,1,Chr2_13273062.0,528,False,2.51508192772159e-16
+AT2G31150,AT2G31150,ATP binding / ATPase [Source:NCBI gene (formerly Entrezgene);Acc:817671],protein_coding,svm,1,1,Chr2_13273062.0,0,True,2.51508192772159e-16
+AT2G31160,LSH3,LIGHT-DEPENDENT SHORT HYPOCOTYLS-like protein (DUF640) [Source:NCBI gene (formerly Entrezgene);Acc:817672],protein_coding,svm,1,1,Chr2_13273062.0,4648,False,2.51508192772159e-16
+AT2G31170,SYCO ARATH,"Cysteinyl-tRNA synthetase, class Ia family protein [Source:NCBI gene (formerly Entrezgene);Acc:817673]",protein_coding,svm,1,1,Chr2_13273062.0,9293,False,2.51508192772159e-16
+AT2G31450,ATNTH1,DNA glycosylase superfamily protein [Source:NCBI gene (formerly Entrezgene);Acc:817703],protein_coding,dnn,1,1,Chr2_13411491.0,7269,False,2.44032569374063e-11
+AT2G31460,AT2G31460,"B3 domain protein, putative (DUF313) [Source:NCBI gene (formerly Entrezgene);Acc:817704]",protein_coding,dnn,1,1,Chr2_13411491.0,5981,False,2.44032569374063e-11
+AT2G31470,DOR,F-box and associated interaction domains-containing protein [Source:NCBI gene (formerly Entrezgene);Acc:817705],protein_coding,dnn,1,1,Chr2_13411491.0,2771,False,2.44032569374063e-11
+AT2G31480,AT2G31480,uncharacterized protein [Source:NCBI gene (formerly Entrezgene);Acc:817706],protein_coding,dnn,1,1,Chr2_13411491.0,460,False,2.44032569374063e-11
+AT2G31490,AT2G31490,neuronal acetylcholine receptor subunit alpha-5 [Source:NCBI gene (formerly Entrezgene);Acc:817707],protein_coding,dnn,1,1,Chr2_13411491.0,449,False,2.44032569374063e-11
+AT2G31500,CPK24,calcium-dependent protein kinase 24 [Source:NCBI gene (formerly Entrezgene);Acc:817708],protein_coding,dnn,1,1,Chr2_13411491.0,2247,False,2.44032569374063e-11
+AT2G31510,ARI7,IBR domain-containing protein [Source:NCBI gene (formerly Entrezgene);Acc:817709],protein_coding,dnn,1,1,Chr2_13411491.0,5060,False,2.44032569374063e-11
+AT2G32645,AT2G32645,"B3 domain protein, putative (DUF313) [Source:NCBI gene (formerly Entrezgene);Acc:6241414]",protein_coding,dnn;rnn,2,1,Chr2_13863064.0,9721,False,2.59524727752296e-08
+AT2G32660,RLP22,receptor like protein 22 [Source:NCBI gene (formerly Entrezgene);Acc:817826],protein_coding,dnn;rnn,2,1,Chr2_13863064.0,6767,False,2.59524727752296e-08
+AT2G32670,VAMP725,vesicle-associated membrane protein 725 [Source:NCBI gene (formerly Entrezgene);Acc:817827],protein_coding,dnn;rnn,2,1,Chr2_13863064.0,3290,False,2.59524727752296e-08
+AT2G32680,RLP23,receptor like protein 23 [Source:NCBI gene (formerly Entrezgene);Acc:817828],protein_coding,dnn;rnn,2,1,Chr2_13863064.0,450,False,2.59524727752296e-08
+AT2G32690,GRP23,glycine-rich protein 23 [Source:NCBI gene (formerly Entrezgene);Acc:3768391],protein_coding,dnn;rnn,2,1,Chr2_13863064.0,571,False,2.59524727752296e-08
+AT2G32698,ath-MIR407,ath-MIR407 [Source:miRBase;Acc:MI0001079],miRNA,dnn;rnn,2,1,Chr2_13863064.0,3141,False,2.59524727752296e-08
+AT2G32700,LUH,LEUNIG-like protein [Source:NCBI gene (formerly Entrezgene);Acc:817830],protein_coding,dnn;rnn,2,1,Chr2_13863064.0,3657,False,2.59524727752296e-08
+AT2G32830,PHT1;5,phosphate transporter 1;5 [Source:NCBI gene (formerly Entrezgene);Acc:817844],protein_coding,dnn;rnn,2,1,Chr2_13939621.0,9858,False,2.61408399773659e-08
+AT2G32835,RALFL16,RALF-like 16 [Source:NCBI gene (formerly Entrezgene);Acc:5007923],protein_coding,dnn;rnn,2,1,Chr2_13939621.0,8168,False,2.61408399773659e-08
+AT2G32840,AT2G32840,proline-rich family protein [Source:NCBI gene (formerly Entrezgene);Acc:817845],protein_coding,dnn;rnn,2,1,Chr2_13939621.0,4672,False,2.61408399773659e-08
+AT2G32850,AT2G32850,Protein kinase superfamily protein [Source:NCBI gene (formerly Entrezgene);Acc:817846],protein_coding,dnn;rnn,2,1,Chr2_13939621.0,776,False,2.61408399773659e-08
+AT2G32860,BGLU33,beta glucosidase 33 [Source:NCBI gene (formerly Entrezgene);Acc:817847],protein_coding,dnn;rnn,2,1,Chr2_13939621.0,566,False,2.61408399773659e-08
+AT2G32870,AT2G32870,TRAF-like family protein [Source:NCBI gene (formerly Entrezgene);Acc:817848],protein_coding,dnn;rnn,2,1,Chr2_13939621.0,4917,False,2.61408399773659e-08
+AT2G32880,AT2G32880,TRAF-like family protein [Source:NCBI gene (formerly Entrezgene);Acc:817849],protein_coding,dnn;rnn,2,1,Chr2_13939621.0,9112,False,2.61408399773659e-08
+AT2G34480,AT2G34480,Ribosomal protein L18ae/LX family protein [Source:NCBI gene (formerly Entrezgene);Acc:818011],protein_coding,dnn;rnn,2,1,Chr2_14543607.0,9198,False,2.20956416138666e-08
+AT2G34490,CYP710A2,"cytochrome P450, family 710, subfamily A, polypeptide 2 [Source:NCBI gene (formerly Entrezgene);Acc:818012]",protein_coding,dnn;rnn,2,1,Chr2_14543607.0,6051,False,2.20956416138666e-08
+AT2G34500,CYP710A1,"cytochrome P450, family 710, subfamily A, polypeptide 1 [Source:NCBI gene (formerly Entrezgene);Acc:818013]",protein_coding,dnn;rnn,2,1,Chr2_14543607.0,1990,False,2.20956416138666e-08
+AT2G34510,AT2G34510,"choice-of-anchor C domain protein, putative (Protein of unknown function, DUF642) [Source:NCBI gene (formerly Entrezgene);Acc:818014]",protein_coding,dnn;rnn,2,1,Chr2_14543607.0,287,False,2.20956416138666e-08
+AT2G34520,RPS14,mitochondrial ribosomal protein S14 [Source:NCBI gene (formerly Entrezgene);Acc:818015],protein_coding,dnn;rnn,2,1,Chr2_14543607.0,4101,False,2.20956416138666e-08
+AT2G34530,AT2G34530,uncharacterized protein [Source:NCBI gene (formerly Entrezgene);Acc:818016],protein_coding,dnn;rnn,2,1,Chr2_14543607.0,5298,False,2.20956416138666e-08
+AT2G34540,AT2G34540,uncharacterized protein [Source:NCBI gene (formerly Entrezgene);Acc:818017],protein_coding,dnn;rnn,2,1,Chr2_14543607.0,7007,False,2.20956416138666e-08
+AT2G40070,AT2G40070,flocculation FLO11-like protein [Source:NCBI gene (formerly Entrezgene);Acc:818595],protein_coding,dnn,1,1,Chr2_16740184.0,8448,False,4.99454440670929e-11
+AT2G40080,ELF4,EARLY FLOWERING-like protein (DUF1313) [Source:NCBI gene (formerly Entrezgene);Acc:818596],protein_coding,dnn,1,1,Chr2_16740184.0,5231,False,4.99454440670929e-11
+AT2G40085,AT2G40085,uncharacterized protein [Source:NCBI gene (formerly Entrezgene);Acc:2745588],protein_coding,dnn,1,1,Chr2_16740184.0,2890,False,4.99454440670929e-11
+AT2G40090,ATH9,ABC2 homolog 9 [Source:NCBI gene (formerly Entrezgene);Acc:818597],protein_coding,dnn,1,1,Chr2_16740184.0,0,True,4.99454440670929e-11
+AT2G40095,AT2G40095,Alpha/beta hydrolase related protein [Source:NCBI gene (formerly Entrezgene);Acc:818598],protein_coding,dnn,1,1,Chr2_16740184.0,2712,False,4.99454440670929e-11
+AT2G40100,LHCB4.3,light harvesting complex photosystem II [Source:NCBI gene (formerly Entrezgene);Acc:818599],protein_coding,dnn,1,1,Chr2_16740184.0,5444,False,4.99454440670929e-11
+AT2G40110,AT2G40110,Yippee family putative zinc-binding protein [Source:NCBI gene (formerly Entrezgene);Acc:818600],protein_coding,dnn,1,1,Chr2_16740184.0,7647,False,4.99454440670929e-11
+AT2G40113,AT2G40113,Pollen Ole e 1 allergen and extensin family protein [Source:NCBI gene (formerly Entrezgene);Acc:818601],protein_coding,dnn,1,1,Chr2_16740184.0,9851,False,4.99454440670929e-11
+AT2G42880,MPK20,MAP kinase 20 [Source:NCBI gene (formerly Entrezgene);Acc:818888],protein_coding,svm,1,1,Chr2_17848530.0,4150,False,1.40460735908333e-16
+AT2G42885,AT2G42885,Defensin-like (DEFL) family protein [Source:NCBI gene (formerly Entrezgene);Acc:818889],protein_coding,svm,1,1,Chr2_17848530.0,1927,False,1.40460735908333e-16
+AT2G42890,ML2,MEI2-like 2 [Source:NCBI gene (formerly Entrezgene);Acc:818890],protein_coding,svm,1,1,Chr2_17848530.0,1289,False,1.40460735908333e-16
+AT2G42900,AT2G42900,Plant basic secretory protein (BSP) family protein [Source:NCBI gene (formerly Entrezgene);Acc:818891],protein_coding,svm,1,1,Chr2_17848530.0,6027,False,1.40460735908333e-16
+AT2G42910,AT2G42910,Phosphoribosyltransferase family protein [Source:NCBI gene (formerly Entrezgene);Acc:818892],protein_coding,svm,1,1,Chr2_17848530.0,7719,False,1.40460735908333e-16
+AT2G43680,IQD14,IQ-domain 14 [Source:NCBI gene (formerly Entrezgene);Acc:818970],protein_coding,svm,1,1,Chr2_18121086.0,9255,False,5.34574805833456e-09
+AT2G43690,AT2G43690,Concanavalin A-like lectin protein kinase family protein [Source:NCBI gene (formerly Entrezgene);Acc:818971],protein_coding,svm,1,1,Chr2_18121086.0,6252,False,5.34574805833456e-09
+AT2G43700,AT2G43700,Concanavalin A-like lectin protein kinase family protein [Source:NCBI gene (formerly Entrezgene);Acc:818972],protein_coding,svm,1,1,Chr2_18121086.0,2208,False,5.34574805833456e-09
+AT2G43710,SSI2,Plant stearoyl-acyl-carrier-protein desaturase family protein [Source:NCBI gene (formerly Entrezgene);Acc:818973],protein_coding,svm,1,1,Chr2_18121086.0,0,True,5.34574805833456e-09
+AT2G43720,AT2G43720,FAM136A-like protein (DUF842) [Source:NCBI gene (formerly Entrezgene);Acc:818974],protein_coding,svm,1,1,Chr2_18121086.0,2081,False,5.34574805833456e-09
+AT2G43730,AT2G43730,Mannose-binding lectin superfamily protein [Source:NCBI gene (formerly Entrezgene);Acc:818975],protein_coding,svm,1,1,Chr2_18121086.0,3562,False,5.34574805833456e-09
+AT2G43740,AT2G43740,Mannose-binding lectin superfamily protein [Source:NCBI gene (formerly Entrezgene);Acc:818976],protein_coding,svm,1,1,Chr2_18121086.0,5492,False,5.34574805833456e-09
+AT2G43745,AT2G43745,jacalin lectin-like protein [Source:NCBI gene (formerly Entrezgene);Acc:818977],protein_coding,svm,1,1,Chr2_18121086.0,7443,False,5.34574805833456e-09
+AT2G43750,OASB,O-acetylserine (thiol) lyase B [Source:NCBI gene (formerly Entrezgene);Acc:818978],protein_coding,svm,1,1,Chr2_18121086.0,8349,False,5.34574805833456e-09
+AT3G01855,AT3G01855,ncRNA [Source:NCBI gene (formerly Entrezgene);Acc:28718522],lncRNA,svm,1,1,Chr3_2003341.0,5086,False,5.18912394314586e-09
+AT3G02985,AT3G02985,ncRNA [Source:NCBI gene (formerly Entrezgene);Acc:28718619],lncRNA,svm,1,1,Chr3_4895514.0,8228,False,1.16675992283558e-16
+AT3G04145,AT3G04145,ncRNA [Source:NCBI gene (formerly Entrezgene);Acc:28718726],lncRNA,dnn,1,1,Chr3_7634720.0,1003,False,7.49984564097035e-09
+AT3G05005,AT3G05005,ncRNA [Source:NCBI gene (formerly Entrezgene);Acc:28718803],lncRNA,svm,1,1,Chr3_9577530.0,4636,False,1.1621965458942e-08
+AT3G06045,AT3G06045,ncRNA [Source:NCBI gene (formerly Entrezgene);Acc:28718885],lncRNA,dnn,1,1,Chr3_11932156.0,6906,False,5.02116613660913e-08
+AT3G06490,MYB108,myb domain protein 108 [Source:NCBI gene (formerly Entrezgene);Acc:819827],protein_coding,svm,1,1,Chr3_2003341.0,52,False,5.18912394314586e-09
+AT3G06500,A/N-InvC,Plant neutral invertase family protein [Source:NCBI gene (formerly Entrezgene);Acc:819828],protein_coding,svm,1,1,Chr3_2003341.0,8652,False,5.18912394314586e-09
+AT3G06675,AT3G06675,ncRNA [Source:NCBI gene (formerly Entrezgene);Acc:28718940],lncRNA,lasso,1,1,Chr3_15675328.0,5010,False,2.2632670090731e-08
+AT3G06755,AT3G06755,ncRNA [Source:NCBI gene (formerly Entrezgene);Acc:28718948],lncRNA,svm,1,1,Chr3_15967933.0,3922,False,2.60684295531803e-15
+AT3G07915,AT3G07915,ncRNA [Source:NCBI gene (formerly Entrezgene);Acc:28719040],lncRNA,svm,1,1,Chr3_17868634.0,5022,False,7.92611249325146e-10
+AT3G14550,GGPS3,geranylgeranyl pyrophosphate synthase 3 [Source:NCBI gene (formerly Entrezgene);Acc:820681],protein_coding,svm,1,1,Chr3_4895514.0,8027,False,1.16675992283558e-16
+AT3G14560,AT3G14560,uncharacterized protein [Source:NCBI gene (formerly Entrezgene);Acc:820682],protein_coding,svm,1,1,Chr3_4895514.0,5299,False,1.16675992283558e-16
+AT3G14570,GSL04,glucan synthase-like 4 [Source:NCBI gene (formerly Entrezgene);Acc:820683],protein_coding,svm,1,1,Chr3_4895514.0,0,True,1.16675992283558e-16
+AT3G14580,AT3G14580,Pentatricopeptide repeat (PPR) superfamily protein [Source:NCBI gene (formerly Entrezgene);Acc:820684],protein_coding,svm,1,1,Chr3_4895514.0,7439,False,1.16675992283558e-16
+AT3G14590,NTMC2T6.2,Calcium-dependent lipid-binding (CaLB domain) family protein [Source:NCBI gene (formerly Entrezgene);Acc:820685],protein_coding,svm,1,1,Chr3_4895514.0,8756,False,1.16675992283558e-16
+AT3G21660,AT3G21660,UBX domain-containing protein [Source:NCBI gene (formerly Entrezgene);Acc:821720],protein_coding,dnn,1,1,Chr3_7634720.0,8066,False,7.49984564097035e-09
+AT3G21670,AT3G21670,Major facilitator superfamily protein [Source:NCBI gene (formerly Entrezgene);Acc:821721],protein_coding,dnn,1,1,Chr3_7634720.0,5515,False,7.49984564097035e-09
+AT3G21680,AT3G21680,uncharacterized protein [Source:NCBI gene (formerly Entrezgene);Acc:28719297],protein_coding,dnn,1,1,Chr3_7634720.0,497,False,7.49984564097035e-09
+AT3G21690,AT3G21690,MATE efflux family protein [Source:NCBI gene (formerly Entrezgene);Acc:821723],protein_coding,dnn,1,1,Chr3_7634720.0,3864,False,7.49984564097035e-09
+AT3G21700,SGP2,Ras-related small GTP-binding family protein [Source:NCBI gene (formerly Entrezgene);Acc:821724],protein_coding,dnn,1,1,Chr3_7634720.0,9545,False,7.49984564097035e-09
+AT3G26160,CYP71B17,"cytochrome P450, family 71, subfamily B, polypeptide 17 [Source:NCBI gene (formerly Entrezgene);Acc:822216]",protein_coding,svm,1,1,Chr3_9577530.0,7644,False,1.1621965458942e-08
+AT3G26170,CYP71B19,"cytochrome P450, family 71, subfamily B, polypeptide 19 [Source:NCBI gene (formerly Entrezgene);Acc:822218]",protein_coding,svm,1,1,Chr3_9577530.0,2315,False,1.1621965458942e-08
+AT3G26180,CYP71B20,"cytochrome P450, family 71, subfamily B, polypeptide 20 [Source:NCBI gene (formerly Entrezgene);Acc:822219]",protein_coding,svm,1,1,Chr3_9577530.0,502,False,1.1621965458942e-08
+AT3G26190,CYP71B21,"cytochrome P450, family 71, subfamily B, polypeptide 21 [Source:NCBI gene (formerly Entrezgene);Acc:822220]",protein_coding,svm,1,1,Chr3_9577530.0,5935,False,1.1621965458942e-08
+AT3G26610,AT3G26610,Pectin lyase-like superfamily protein [Source:NCBI gene (formerly Entrezgene);Acc:822270],protein_coding,svm,1,1,Chr3_9784908.0,4355,False,4.01105246382599e-08
+AT3G26612,AT3G26612,ncRNA [Source:NCBI gene (formerly Entrezgene);Acc:5008029],ncRNA,svm,1,1,Chr3_9784908.0,1496,False,4.01105246382599e-08
+AT3G26616,AT3G26616,uncharacterized protein [Source:NCBI gene (formerly Entrezgene);Acc:822272],protein_coding,svm,1,1,Chr3_9784908.0,2666,False,4.01105246382599e-08
+AT3G26618,ERF1-3,eukaryotic release factor 1-3 [Source:NCBI gene (formerly Entrezgene);Acc:822273],protein_coding,svm,1,1,Chr3_9784908.0,3323,False,4.01105246382599e-08
+AT3G26620,LBD23,LOB domain-containing protein 23 [Source:NCBI gene (formerly Entrezgene);Acc:822274],protein_coding,svm,1,1,Chr3_9784908.0,5720,False,4.01105246382599e-08
+AT3G26630,AT3G26630,Tetratricopeptide repeat (TPR)-like superfamily protein [Source:NCBI gene (formerly Entrezgene);Acc:822275],protein_coding,svm,1,1,Chr3_9784908.0,6359,False,4.01105246382599e-08
+AT3G26640,LWD2,Transducin/WD40 repeat-like superfamily protein [Source:NCBI gene (formerly Entrezgene);Acc:822276],protein_coding,svm,1,1,Chr3_9784908.0,8271,False,4.01105246382599e-08
+AT3G26650,GAPA,glyceraldehyde 3-phosphate dehydrogenase A subunit [Source:NCBI gene (formerly Entrezgene);Acc:822277],protein_coding,svm,1,1,Chr3_9784908.0,9954,False,4.01105246382599e-08
+AT3G29390,RIK,RS2-interacting KH protein [Source:NCBI gene (formerly Entrezgene);Acc:822600],protein_coding,svm,1,1,Chr3_11296340.0,1566,False,4.4945135022154e-09
+AT3G29400,EXO70E1,exocyst subunit exo70 family protein E1 [Source:NCBI gene (formerly Entrezgene);Acc:822601],protein_coding,svm,1,1,Chr3_11296340.0,840,False,4.4945135022154e-09
+AT3G29410,AT3G29410,Terpenoid cyclases/Protein prenyltransferases superfamily protein [Source:NCBI gene (formerly Entrezgene);Acc:822602],protein_coding,svm,1,1,Chr3_11296340.0,6091,False,4.4945135022154e-09
+AT3G30300,AT3G30300,O-fucosyltransferase family protein [Source:NCBI gene (formerly Entrezgene);Acc:822730],protein_coding,dnn,1,1,Chr3_11932156.0,7539,False,5.02116613660913e-08
+AT3G30305,AT3G30305,uncharacterized protein [Source:NCBI gene (formerly Entrezgene);Acc:28719347],protein_coding,dnn,1,1,Chr3_11932156.0,6017,False,5.02116613660913e-08
+AT3G30320,AT3G30320,uncharacterized protein [Source:NCBI gene (formerly Entrezgene);Acc:822732],protein_coding,dnn,1,1,Chr3_11932156.0,0,True,5.02116613660913e-08
+AT3G31402,AT3G31402,ral transcription factor 2-related zinc finger protein [Source:NCBI gene (formerly Entrezgene);Acc:7922520],protein_coding,random_forest,1,1,Chr3_12762097.0,8834,False,4.13362261728986e-08
+AT3G42310,AT3G42310,uncharacterized protein [Source:NCBI gene (formerly Entrezgene);Acc:823222],protein_coding,svm,1,1,Chr3_14464097.0,2600,False,1.48191981823474e-09
+AT3G43540,AT3G43540,initiation factor 4F subunit (DUF1350) [Source:NCBI gene (formerly Entrezgene);Acc:823446],protein_coding,svm,1,1,Chr3_15429260.0,1400,False,4.89308907624692e-11
+AT3G43810,CAM7,calmodulin 7 [Source:NCBI gene (formerly Entrezgene);Acc:823492],protein_coding,lasso,1,1,Chr3_15675328.0,8859,False,2.2632670090731e-08
+AT3G44280,AT3G44280,peptidyl-prolyl cis-trans isomerase G [Source:NCBI gene (formerly Entrezgene);Acc:823553],protein_coding,svm,1,1,Chr3_15967933.0,582,False,2.60684295531803e-15
+AT3G44290,NAC060,NAC domain containing protein 60 [Source:NCBI gene (formerly Entrezgene);Acc:823554],protein_coding,svm,1,1,Chr3_15967933.0,4740,False,2.60684295531803e-15
+AT3G44660,hda10,histone deacetylase 10 [Source:NCBI gene (formerly Entrezgene);Acc:823592],protein_coding,svm,1,1,Chr3_16215378.0,0,True,4.16891065122922e-12
+AT3G44665,AT3G44665,tyrosine phosphatase [Source:NCBI gene (formerly Entrezgene);Acc:28719375],protein_coding,svm,1,1,Chr3_16215378.0,719,False,4.16891065122922e-12
+AT3G44670,AT3G44670,Disease resistance protein (TIR-NBS-LRR class) family [Source:NCBI gene (formerly Entrezgene);Acc:823593],protein_coding,svm,1,1,Chr3_16215378.0,1428,False,4.16891065122922e-12
+AT3G48231,LCR48,low-molecular-weight cysteine-rich 48 [Source:NCBI gene (formerly Entrezgene);Acc:3769681],protein_coding,svm,1,1,Chr3_17868634.0,9760,False,7.92611249325146e-10
+AT3G48240,AT3G48240,Octicosapeptide/Phox/Bem1p family protein [Source:NCBI gene (formerly Entrezgene);Acc:823982],protein_coding,svm,1,1,Chr3_17868634.0,174,False,7.92611249325146e-10
+AT3G48250,BIR6,Pentatricopeptide repeat (PPR) superfamily protein [Source:NCBI gene (formerly Entrezgene);Acc:823983],protein_coding,svm,1,1,Chr3_17868634.0,881,False,7.92611249325146e-10
+AT3G48260,WNK3,with no lysine (K) kinase 3 [Source:NCBI gene (formerly Entrezgene);Acc:823984],protein_coding,svm,1,1,Chr3_17868634.0,4186,False,7.92611249325146e-10
+AT3G48270,CYP71A26,"cytochrome P450, family 71, subfamily A, polypeptide 26 [Source:NCBI gene (formerly Entrezgene);Acc:823985]",protein_coding,svm,1,1,Chr3_17868634.0,7937,False,7.92611249325146e-10
+AT3G48830,AT3G48830,tRNA nucleotidyltransferase/polyA polymerase family protein [Source:NCBI gene (formerly Entrezgene);Acc:824044],protein_coding,random_forest,1,1,Chr3_18116116.0,9656,False,2.76948144228462e-08
+AT3G48835,AT3G48835,polynucleotide adenylyltransferase domain/RNA recognition motif protein [Source:NCBI gene (formerly Entrezgene);Acc:28719390],protein_coding,random_forest,1,1,Chr3_18116116.0,5827,False,2.76948144228462e-08
+AT3G48840,AT3G48840,RNA-binding (RRM/RBD/RNP motifs) family protein [Source:NCBI gene (formerly Entrezgene);Acc:824045],protein_coding,random_forest,1,1,Chr3_18116116.0,2046,False,2.76948144228462e-08
+AT3G48850,PHT3;2,phosphate transporter 3;2 [Source:NCBI gene (formerly Entrezgene);Acc:824046],protein_coding,random_forest,1,1,Chr3_18116116.0,0,True,2.76948144228462e-08
+AT3G48860,AT3G48860,coiled-coil protein [Source:NCBI gene (formerly Entrezgene);Acc:824047],protein_coding,random_forest,1,1,Chr3_18116116.0,1121,False,2.76948144228462e-08
+AT3G48870,HSP93-III,Clp ATPase [Source:NCBI gene (formerly Entrezgene);Acc:824048],protein_coding,random_forest,1,1,Chr3_18116116.0,6002,False,2.76948144228462e-08
+AT3G51850,CPK13,calcium-dependent protein kinase 13 [Source:NCBI gene (formerly Entrezgene);Acc:824348],protein_coding,random_forest;rrblup;svm,3,1,Chr3_19242932.0,7041,False,1.82528587616873e-13
+AT3G51860,CAX3,cation exchanger 3 [Source:NCBI gene (formerly Entrezgene);Acc:824349],protein_coding,random_forest;rrblup;svm,3,1,Chr3_19242932.0,19,False,1.82528587616873e-13
+AT3G51870,AT3G51870,Mitochondrial substrate carrier family protein [Source:NCBI gene (formerly Entrezgene);Acc:824350],protein_coding,random_forest;rrblup;svm,3,1,Chr3_19242932.0,970,False,1.82528587616873e-13
+AT3G51880,HMGB1,high mobility group B1 [Source:NCBI gene (formerly Entrezgene);Acc:824351],protein_coding,random_forest;rrblup;svm,3,1,Chr3_19242932.0,4004,False,1.82528587616873e-13
+AT3G51890,AT3G51890,Clathrin light chain protein [Source:NCBI gene (formerly Entrezgene);Acc:824352],protein_coding,random_forest;rrblup;svm,3,1,Chr3_19242932.0,6543,False,1.82528587616873e-13
+AT3G51895,SULTR3;1,sulfate transporter 3;1 [Source:NCBI gene (formerly Entrezgene);Acc:824353],protein_coding,random_forest;rrblup;svm,3,1,Chr3_19242932.0,8355,False,1.82528587616873e-13
+AT3G54580,AT3G54580,Proline-rich extensin-like family protein [Source:NCBI gene (formerly Entrezgene);Acc:824623],protein_coding,svm,1,1,Chr3_20209311.0,5392,False,1.10029587041758e-16
+AT3G54590,HRGP1,hydroxyproline-rich glycoprotein [Source:NCBI gene (formerly Entrezgene);Acc:824624],protein_coding,svm,1,1,Chr3_20209311.0,528,False,1.10029587041758e-16
+AT3G54600,DJ1F,Class I glutamine amidotransferase-like superfamily protein [Source:NCBI gene (formerly Entrezgene);Acc:824625],protein_coding,svm,1,1,Chr3_20209311.0,1481,False,1.10029587041758e-16
+AT3G54610,HAG1,histone acetyltransferase of the GNAT family 1 [Source:NCBI gene (formerly Entrezgene);Acc:824626],protein_coding,svm,1,1,Chr3_20209311.0,4095,False,1.10029587041758e-16
+AT3G54620,BZIP25,basic leucine zipper 25 [Source:NCBI gene (formerly Entrezgene);Acc:824627],protein_coding,svm,1,1,Chr3_20209311.0,8543,False,1.10029587041758e-16
+AT4G03455,ath-MIR447b,ath-MIR447b [Source:miRBase;Acc:MI0002408],miRNA,rnn,1,1,Chr4_1544811.0,9150,False,5.18112155257529e-08
+AT4G03460,AT4G03460,Ankyrin repeat family protein [Source:NCBI gene (formerly Entrezgene);Acc:827916],protein_coding,rnn,1,1,Chr4_1544811.0,4098,False,5.18112155257529e-08
+AT4G03470,AT4G03470,Ankyrin repeat family protein [Source:NCBI gene (formerly Entrezgene);Acc:827915],protein_coding,rnn,1,1,Chr4_1544811.0,354,False,5.18112155257529e-08
+AT4G03480,AT4G03480,Ankyrin repeat family protein [Source:NCBI gene (formerly Entrezgene);Acc:827906],protein_coding,rnn,1,1,Chr4_1544811.0,659,False,5.18112155257529e-08
+AT4G03490,AT4G03490,Ankyrin repeat family protein [Source:NCBI gene (formerly Entrezgene);Acc:827426],protein_coding,rnn,1,1,Chr4_1544811.0,4365,False,5.18112155257529e-08
+AT4G03495,AT4G03495,uncharacterized protein [Source:NCBI gene (formerly Entrezgene);Acc:28719496],protein_coding,rnn,1,1,Chr4_1544811.0,4704,False,5.18112155257529e-08
+AT4G03500,AT4G03500,Ankyrin repeat family protein [Source:NCBI gene (formerly Entrezgene);Acc:827731],protein_coding,rnn,1,1,Chr4_1544811.0,8281,False,5.18112155257529e-08
+AT4G05845,AT4G05845,ncRNA [Source:NCBI gene (formerly Entrezgene);Acc:28719684],lncRNA,svm,1,1,Chr4_6755328.0,8416,False,9.48853236240743e-17
+AT4G05910,AT4G05910,ncRNA [Source:NCBI gene (formerly Entrezgene);Acc:28719697],lncRNA,svm,1,1,Chr4_7035021.0,8767,False,1.04283400666135e-11
+AT4G07745,AT4G07745,ncRNA [Source:NCBI gene (formerly Entrezgene);Acc:28719940],lncRNA,svm,1,1,Chr4_13584171.0,5666,False,6.93054701446866e-14
+AT4G07765,AT4G07765,ncRNA [Source:NCBI gene (formerly Entrezgene);Acc:28719941],lncRNA,svm,1,1,Chr4_13584171.0,3423,False,6.93054701446866e-14
+AT4G07775,AT4G07775,ncRNA [Source:NCBI gene (formerly Entrezgene);Acc:28719942],lncRNA,svm,1,1,Chr4_13584171.0,3574,False,6.93054701446866e-14
+AT4G08045,AT4G08045,ncRNA [Source:NCBI gene (formerly Entrezgene);Acc:28719960],lncRNA,svm,1,1,Chr4_14340624.0,4535,False,1.0308835002443e-08
+AT4G09955,AT4G09955,ncRNA [Source:NCBI gene (formerly Entrezgene);Acc:28720112],lncRNA,svm,1,1,Chr4_18531061.0,2766,False,1.08027157146344e-09
+AT4G09975,AT4G09975,ncRNA [Source:NCBI gene (formerly Entrezgene);Acc:28720113],lncRNA,svm,1,1,Chr4_18531061.0,7072,False,1.08027157146344e-09
+AT4G11040,AT4G11040,Protein phosphatase 2C family protein [Source:NCBI gene (formerly Entrezgene);Acc:826705],protein_coding,svm,1,1,Chr4_6755328.0,8384,False,9.48853236240743e-17
+AT4G11050,GH9C3,glycosyl hydrolase 9C3 [Source:NCBI gene (formerly Entrezgene);Acc:826706],protein_coding,svm,1,1,Chr4_6755328.0,3792,False,9.48853236240743e-17
+AT4G11060,MTSSB,mitochondrially targeted single-stranded DNA binding protein [Source:NCBI gene (formerly Entrezgene);Acc:826707],protein_coding,svm,1,1,Chr4_6755328.0,0,True,9.48853236240743e-17
+AT4G11070,WRKY41,WRKY family transcription factor [Source:NCBI gene (formerly Entrezgene);Acc:826708],protein_coding,svm,1,1,Chr4_6755328.0,3770,False,9.48853236240743e-17
+AT4G11080,3xHMG-box1,HMG (high mobility group) box protein [Source:NCBI gene (formerly Entrezgene);Acc:826709],protein_coding,svm,1,1,Chr4_6755328.0,4950,False,9.48853236240743e-17
+AT4G11090,TBL23,TRICHOME BIREFRINGENCE-LIKE 23 [Source:NCBI gene (formerly Entrezgene);Acc:826710],protein_coding,svm,1,1,Chr4_6755328.0,9051,False,9.48853236240743e-17
+AT4G11650,OSM34,osmotin 34 [Source:NCBI gene (formerly Entrezgene);Acc:826770],protein_coding,svm,1,1,Chr4_7035021.0,8797,False,1.04283400666135e-11
+AT4G11653,RALFL29,RALF-like 29 [Source:NCBI gene (formerly Entrezgene);Acc:5008133],protein_coding,svm,1,1,Chr4_7035021.0,2063,False,1.04283400666135e-11
+AT4G11655,AT4G11655,Uncharacterized protein family (UPF0497) [Source:NCBI gene (formerly Entrezgene);Acc:2745700],protein_coding,svm,1,1,Chr4_7035021.0,3416,False,1.04283400666135e-11
+AT4G11660,AT-HSFB2B,winged-helix DNA-binding transcription factor family protein [Source:NCBI gene (formerly Entrezgene);Acc:826771],protein_coding,svm,1,1,Chr4_7035021.0,7333,False,1.04283400666135e-11
+AT4G11670,AT4G11670,DNA topoisomerase 4 subunit B (DUF810) [Source:NCBI gene (formerly Entrezgene);Acc:826772],protein_coding,svm,1,1,Chr4_7035021.0,9380,False,1.04283400666135e-11
+AT4G12430,TPPF,Haloacid dehalogenase-like hydrolase (HAD) superfamily protein [Source:NCBI gene (formerly Entrezgene);Acc:826855],protein_coding,svm,1,1,Chr4_7378546.0,9816,False,2.90286716861184e-08
+AT4G12440,APT4,adenine phosphoribosyl transferase 4 [Source:NCBI gene (formerly Entrezgene);Acc:826856],protein_coding,svm,1,1,Chr4_7378546.0,0,True,2.90286716861184e-08
+AT4G12450,AT4G12450,zinc finger (C2H2 type) family protein [Source:NCBI gene (formerly Entrezgene);Acc:826857],protein_coding,svm,1,1,Chr4_7378546.0,7149,False,2.90286716861184e-08
+AT4G14990,AT4G14990,Topoisomerase II-associated protein PAT1 [Source:NCBI gene (formerly Entrezgene);Acc:827158],protein_coding,svm,1,1,Chr4_8574112.0,4241,False,3.87819567825161e-09
+AT4G15000,AT4G15000,Ribosomal L27e protein family [Source:NCBI gene (formerly Entrezgene);Acc:827159],protein_coding,svm,1,1,Chr4_8574112.0,1431,False,3.87819567825161e-09
+AT4G15010,AT4G15010,Mitochondrial substrate carrier family protein [Source:NCBI gene (formerly Entrezgene);Acc:827160],protein_coding,svm,1,1,Chr4_8574112.0,0,True,3.87819567825161e-09
+AT4G15020,AT4G15020,hAT transposon superfamily [Source:NCBI gene (formerly Entrezgene);Acc:827161],protein_coding,svm,1,1,Chr4_8574112.0,1230,False,3.87819567825161e-09
+AT4G15025,AT4G15025,uncharacterized protein [Source:NCBI gene (formerly Entrezgene);Acc:28720130],protein_coding,svm,1,1,Chr4_8574112.0,1294,False,3.87819567825161e-09
+AT4G15030,AT4G15030,folate-sensitive fragile site protein [Source:NCBI gene (formerly Entrezgene);Acc:827162],protein_coding,svm,1,1,Chr4_8574112.0,4629,False,3.87819567825161e-09
+AT4G15040,AT4G15040,Subtilisin-like serine endopeptidase family protein [Source:NCBI gene (formerly Entrezgene);Acc:827163],protein_coding,svm,1,1,Chr4_8574112.0,7261,False,3.87819567825161e-09
+AT4G15610,AT4G15610,Uncharacterized protein family (UPF0497) [Source:NCBI gene (formerly Entrezgene);Acc:827238],protein_coding,dnn,1,1,Chr4_8910099.0,0,True,1.38284342850813e-08
+AT4G15620,AT4G15620,Uncharacterized protein family (UPF0497) [Source:NCBI gene (formerly Entrezgene);Acc:827239],protein_coding,dnn,1,1,Chr4_8910099.0,3554,False,1.38284342850813e-08
+AT4G15630,AT4G15630,Uncharacterized protein family (UPF0497) [Source:NCBI gene (formerly Entrezgene);Acc:827240],protein_coding,dnn,1,1,Chr4_8910099.0,7161,False,1.38284342850813e-08
+AT4G15640,AT4G15640,adenylyl cyclase [Source:NCBI gene (formerly Entrezgene);Acc:827241],protein_coding,dnn,1,1,Chr4_8910099.0,8869,False,1.38284342850813e-08
+AT4G20460,AT4G20460,NAD(P)-binding Rossmann-fold superfamily protein [Source:NCBI gene (formerly Entrezgene);Acc:827794],protein_coding,svm,1,1,Chr4_11039579.0,6902,False,3.41943467039914e-10
+AT4G20470,AT4G20470,uncharacterized protein [Source:NCBI gene (formerly Entrezgene);Acc:827795],protein_coding,svm,1,1,Chr4_11039579.0,6825,False,3.41943467039914e-10
+AT4G20480,AT4G20480,Putative endonuclease or glycosyl hydrolase [Source:NCBI gene (formerly Entrezgene);Acc:827796],protein_coding,svm,1,1,Chr4_11039579.0,3702,False,3.41943467039914e-10
+AT4G20520,AT4G20520,RNA binding / RNA-directed DNA polymerase [Source:NCBI gene (formerly Entrezgene);Acc:827800],protein_coding,svm,1,1,Chr4_11039579.0,6333,False,3.41943467039914e-10
+AT4G20530,AT4G20530,cysteine-rich repeat secretory-like protein [Source:NCBI gene (formerly Entrezgene);Acc:827802],protein_coding,svm,1,1,Chr4_11039579.0,8855,False,3.41943467039914e-10
+AT4G22400,AT4G22400,uncharacterized protein [Source:NCBI gene (formerly Entrezgene);Acc:828335],protein_coding,dnn,1,1,Chr4_11826695.0,8783,False,3.16051419348429e-14
+AT4G22410,AT4G22410,U4/U6.U5 tri-snRNP-associated-like protein [Source:NCBI gene (formerly Entrezgene);Acc:828336],protein_coding,dnn,1,1,Chr4_11826695.0,552,False,3.16051419348429e-14
+AT4G22430,AT4G22430,LOW protein: F-box/kelch-repeat protein [Source:NCBI gene (formerly Entrezgene);Acc:828338],protein_coding,dnn,1,1,Chr4_11826695.0,964,False,3.16051419348429e-14
+AT4G22440,AT4G22440,uncharacterized protein [Source:NCBI gene (formerly Entrezgene);Acc:828339],protein_coding,dnn,1,1,Chr4_11826695.0,4329,False,3.16051419348429e-14
+AT4G22540,ORP2A,OSBP(oxysterol binding protein)-related protein 2A [Source:NCBI gene (formerly Entrezgene);Acc:828349],protein_coding,svm,1,1,Chr4_11871034.0,4559,False,3.80704059640271e-09
+AT4G22550,LPPbeta,Phosphatidic acid phosphatase (PAP2) family protein [Source:NCBI gene (formerly Entrezgene);Acc:828351],protein_coding,svm,1,1,Chr4_11871034.0,6915,False,3.80704059640271e-09
+AT4G22560,AT4G22560,sulfated surface-like glycoprotein [Source:NCBI gene (formerly Entrezgene);Acc:828352],protein_coding,svm,1,1,Chr4_11871034.0,9046,False,3.80704059640271e-09
+AT4G25600,AT4G25600,Oxoglutarate/iron-dependent oxygenase [Source:NCBI gene (formerly Entrezgene);Acc:828665],protein_coding,svm,1,1,Chr4_13071727.0,9047,False,3.37369515623264e-09
+AT4G25610,AT4G25610,C2H2-like zinc finger protein [Source:NCBI gene (formerly Entrezgene);Acc:828666],protein_coding,svm,1,1,Chr4_13071727.0,4499,False,3.37369515623264e-09
+AT4G25620,AT4G25620,hydroxyproline-rich glycoprotein family protein [Source:NCBI gene (formerly Entrezgene);Acc:828667],protein_coding,svm,1,1,Chr4_13071727.0,1965,False,3.37369515623264e-09
+AT4G25630,FIB2,fibrillarin 2 [Source:NCBI gene (formerly Entrezgene);Acc:828668],protein_coding,svm,1,1,Chr4_13071727.0,2363,False,3.37369515623264e-09
+AT4G25631,U60.2F,ncRNA [Source:NCBI gene (formerly Entrezgene);Acc:3769900],snoRNA,svm,1,1,Chr4_13071727.0,3836,False,3.37369515623264e-09
+AT4G25635,AT4G25635,,tRNA,svm,1,1,Chr4_13071727.0,4847,False,3.37369515623264e-09
+AT4G25640,DTX35,detoxifying efflux carrier 35 [Source:NCBI gene (formerly Entrezgene);Acc:828669],protein_coding,svm,1,1,Chr4_13071727.0,4717,False,3.37369515623264e-09
+AT4G25650,ACD1-LIKE,ACD1-like protein [Source:NCBI gene (formerly Entrezgene);Acc:828670],protein_coding,svm,1,1,Chr4_13071727.0,9100,False,3.37369515623264e-09
+AT4G27040,VPS22,EAP30/Vps36 family protein [Source:NCBI gene (formerly Entrezgene);Acc:828812],protein_coding,svm,1,1,Chr4_13584171.0,8532,False,6.93054701446866e-14
+AT4G27050,AT4G27050,F-box/RNI-like superfamily protein [Source:NCBI gene (formerly Entrezgene);Acc:828813],protein_coding,svm,1,1,Chr4_13584171.0,6110,False,6.93054701446866e-14
+AT4G27060,TOR1,ARM repeat superfamily protein [Source:NCBI gene (formerly Entrezgene);Acc:828814],protein_coding,svm,1,1,Chr4_13584171.0,0,True,6.93054701446866e-14
+AT4G27070,TSB2,tryptophan synthase beta-subunit 2 [Source:NCBI gene (formerly Entrezgene);Acc:828815],protein_coding,svm,1,1,Chr4_13584171.0,2097,False,6.93054701446866e-14
+AT4G27080,PDIL5-4,PDI-like 5-4 [Source:NCBI gene (formerly Entrezgene);Acc:828816],protein_coding,svm,1,1,Chr4_13584171.0,4777,False,6.93054701446866e-14
+AT4G27090,AT4G27090,Ribosomal protein L14 [Source:NCBI gene (formerly Entrezgene);Acc:828817],protein_coding,svm,1,1,Chr4_13584171.0,9673,False,6.93054701446866e-14
+AT4G27240,AT4G27240,zinc finger (C2H2 type) family protein [Source:NCBI gene (formerly Entrezgene);Acc:828832],protein_coding,svm,1,1,Chr4_13651214.0,8799,False,1.19830262611796e-16
+AT4G27250,AT4G27250,NAD(P)-binding Rossmann-fold superfamily protein [Source:NCBI gene (formerly Entrezgene);Acc:828833],protein_coding,svm,1,1,Chr4_13651214.0,6707,False,1.19830262611796e-16
+AT4G27260,WES1,Auxin-responsive GH3 family protein [Source:NCBI gene (formerly Entrezgene);Acc:828834],protein_coding,svm,1,1,Chr4_13651214.0,2365,False,1.19830262611796e-16
+AT4G27270,AT4G27270,Quinone reductase family protein [Source:NCBI gene (formerly Entrezgene);Acc:828835],protein_coding,svm,1,1,Chr4_13651214.0,9987,False,1.19830262611796e-16
+AT4G29090,AT4G29090,Ribonuclease H-like superfamily protein [Source:NCBI gene (formerly Entrezgene);Acc:829030],protein_coding,svm,1,1,Chr4_14340624.0,5369,False,1.0308835002443e-08
+AT4G29100,AT4G29100,basic helix-loop-helix (bHLH) DNA-binding superfamily protein [Source:NCBI gene (formerly Entrezgene);Acc:829031],protein_coding,svm,1,1,Chr4_14340624.0,327,False,1.0308835002443e-08
+AT4G29103,AT4G29103,uncharacterized protein [Source:NCBI gene (formerly Entrezgene);Acc:6240454],protein_coding,svm,1,1,Chr4_14340624.0,5664,False,1.0308835002443e-08
+AT4G29110,AT4G29110,cotton fiber protein [Source:NCBI gene (formerly Entrezgene);Acc:829032],protein_coding,svm,1,1,Chr4_14340624.0,8013,False,1.0308835002443e-08
+AT4G32330,AT4G32330,TPX2 (targeting protein for Xklp2) protein family [Source:NCBI gene (formerly Entrezgene);Acc:829367],protein_coding,dnn;rnn,2,1,Chr4_15617834.0,5495,False,2.00288623955852e-08
+AT4G32340,AT4G32340,Tetratricopeptide repeat (TPR)-like superfamily protein [Source:NCBI gene (formerly Entrezgene);Acc:829368],protein_coding,dnn;rnn,2,1,Chr4_15617834.0,3290,False,2.00288623955852e-08
+AT4G32342,AT4G32342,uncharacterized protein [Source:NCBI gene (formerly Entrezgene);Acc:6241086],protein_coding,dnn;rnn,2,1,Chr4_15617834.0,1452,False,2.00288623955852e-08
+AT4G32350,AT4G32350,Regulator of Vps4 activity in the MVB pathway protein [Source:NCBI gene (formerly Entrezgene);Acc:829369],protein_coding,dnn;rnn,2,1,Chr4_15617834.0,0,True,2.00288623955852e-08
+AT4G32360,AT4G32360,Pyridine nucleotide-disulfide oxidoreductase family protein [Source:NCBI gene (formerly Entrezgene);Acc:829370],protein_coding,dnn;rnn,2,1,Chr4_15617834.0,3241,False,2.00288623955852e-08
+AT4G32370,AT4G32370,Pectin lyase-like superfamily protein [Source:NCBI gene (formerly Entrezgene);Acc:829371],protein_coding,dnn;rnn,2,1,Chr4_15617834.0,7724,False,2.00288623955852e-08
+AT4G33140,AT4G33140,Haloacid dehalogenase-like hydrolase (HAD) superfamily protein [Source:NCBI gene (formerly Entrezgene);Acc:829451],protein_coding,svm,1,1,Chr4_15993504.0,9152,False,3.28817216033546e-08
+AT4G33145,AT4G33145,uncharacterized protein [Source:NCBI gene (formerly Entrezgene);Acc:6240963],protein_coding,svm,1,1,Chr4_15993504.0,8440,False,3.28817216033546e-08
+AT4G33150,AT4G33150,lysine-ketoglutarate reductase/saccharopine dehydrogenase bifunctional enzyme [Source:NCBI gene (formerly Entrezgene);Acc:829452],protein_coding,svm,1,1,Chr4_15993504.0,1871,False,3.28817216033546e-08
+AT4G33160,AT4G33160,F-box family protein [Source:NCBI gene (formerly Entrezgene);Acc:829453],protein_coding,svm,1,1,Chr4_15993504.0,453,False,3.28817216033546e-08
+AT4G33170,AT4G33170,Tetratricopeptide repeat (TPR)-like superfamily protein [Source:NCBI gene (formerly Entrezgene);Acc:829454],protein_coding,svm,1,1,Chr4_15993504.0,2197,False,3.28817216033546e-08
+AT4G33180,AT4G33180,alpha/beta-Hydrolases superfamily protein [Source:NCBI gene (formerly Entrezgene);Acc:829455],protein_coding,svm,1,1,Chr4_15993504.0,6511,False,3.28817216033546e-08
+AT4G33200,XI-I,myosin [Source:NCBI gene (formerly Entrezgene);Acc:829456],protein_coding,svm,1,1,Chr4_15993504.0,8962,False,3.28817216033546e-08
+AT4G37130,AT4G37130,hydroxyproline-rich glycoprotein family protein [Source:NCBI gene (formerly Entrezgene);Acc:829867],protein_coding,svm,1,1,Chr4_17501378.0,9366,False,2.91753489237256e-08
+AT4G37140,MEE69,alpha/beta-Hydrolases superfamily protein [Source:NCBI gene (formerly Entrezgene);Acc:829868],protein_coding,svm,1,1,Chr4_17501378.0,8572,False,2.91753489237256e-08
+AT4G37150,MES9,methyl esterase 9 [Source:NCBI gene (formerly Entrezgene);Acc:829869],protein_coding,svm,1,1,Chr4_17501378.0,7099,False,2.91753489237256e-08
+AT4G37160,sks15,SKU5 similar 15 [Source:NCBI gene (formerly Entrezgene);Acc:829870],protein_coding,svm,1,1,Chr4_17501378.0,4102,False,2.91753489237256e-08
+AT4G37170,AT4G37170,Pentatricopeptide repeat (PPR) superfamily protein [Source:NCBI gene (formerly Entrezgene);Acc:829871],protein_coding,svm,1,1,Chr4_17501378.0,723,False,2.91753489237256e-08
+AT4G37175,AT4G37175,,tRNA,svm,1,1,Chr4_17501378.0,500,False,2.91753489237256e-08
+AT4G37180,AT4G37180,Homeodomain-like superfamily protein [Source:NCBI gene (formerly Entrezgene);Acc:829872],protein_coding,svm,1,1,Chr4_17501378.0,3050,False,2.91753489237256e-08
+AT4G37190,AT4G37190,"plasma membrane, autoregulation-binding site, misato segment II, myosin-like, tubulin/FtsZ protein [Source:NCBI gene (formerly Entrezgene);Acc:829873]",protein_coding,svm,1,1,Chr4_17501378.0,5626,False,2.91753489237256e-08
+AT4G37200,HCF164,Thioredoxin superfamily protein [Source:NCBI gene (formerly Entrezgene);Acc:829874],protein_coding,svm,1,1,Chr4_17501378.0,8243,False,2.91753489237256e-08
+AT4G39940,AKN2,APS-kinase 2 [Source:NCBI gene (formerly Entrezgene);Acc:830153],protein_coding,svm,1,1,Chr4_18531061.0,9456,False,1.08027157146344e-09
+AT4G39950,CYP79B2,"cytochrome P450, family 79, subfamily B, polypeptide 2 [Source:NCBI gene (formerly Entrezgene);Acc:830154]",protein_coding,svm,1,1,Chr4_18531061.0,3459,False,1.08027157146344e-09
+AT4G39952,AT4G39952,Pentatricopeptide repeat (PPR) superfamily protein [Source:NCBI gene (formerly Entrezgene);Acc:830155],protein_coding,svm,1,1,Chr4_18531061.0,787,False,1.08027157146344e-09
+AT4G39955,AT4G39955,alpha/beta-Hydrolases superfamily protein [Source:NCBI gene (formerly Entrezgene);Acc:830156],protein_coding,svm,1,1,Chr4_18531061.0,0,True,1.08027157146344e-09
+AT4G39960,AT4G39960,Molecular chaperone Hsp40/DnaJ family protein [Source:NCBI gene (formerly Entrezgene);Acc:830157],protein_coding,svm,1,1,Chr4_18531061.0,2673,False,1.08027157146344e-09
+AT4G39970,AT4G39970,Haloacid dehalogenase-like hydrolase (HAD) superfamily protein [Source:NCBI gene (formerly Entrezgene);Acc:830158],protein_coding,svm,1,1,Chr4_18531061.0,5477,False,1.08027157146344e-09
+AT4G39980,DHS1,3-deoxy-D-arabino-heptulosonate 7-phosphate synthase 1 [Source:NCBI gene (formerly Entrezgene);Acc:830159],protein_coding,svm,1,1,Chr4_18531061.0,8450,False,1.08027157146344e-09
+AT5G01635,AT5G01635,ncRNA [Source:NCBI gene (formerly Entrezgene);Acc:28720399],lncRNA,rnn,1,1,Chr5_3087974.0,7298,False,8.81302039617137e-09
+AT5G02355,AT5G02355,ncRNA [Source:NCBI gene (formerly Entrezgene);Acc:28720464],lncRNA,dnn;rnn,2,1,Chr5_4969267.0,2619,False,2.59524727752296e-08
+AT5G02365,AT5G02365,ncRNA [Source:NCBI gene (formerly Entrezgene);Acc:28720465],lncRNA,dnn;rnn,2,1,Chr5_4969267.0,2688,False,2.59524727752296e-08
+AT5G02375,AT5G02375,ncRNA [Source:NCBI gene (formerly Entrezgene);Acc:28720466],lncRNA,dnn;rnn,2,1,Chr5_4969267.0,3547,False,2.59524727752296e-08
+AT5G02395,AT5G02395,ncRNA [Source:NCBI gene (formerly Entrezgene);Acc:28720467],lncRNA,dnn;rnn,2,1,Chr5_4969267.0,3839,False,2.59524727752296e-08
+AT5G02525,AT5G02525,ncRNA [Source:NCBI gene (formerly Entrezgene);Acc:28720477],lncRNA,random_forest,1,1,Chr5_5346549.0,2523,False,3.09542406565123e-08
+AT5G03085,AT5G03085,ncRNA [Source:NCBI gene (formerly Entrezgene);Acc:28720527],lncRNA,dnn,1,1,Chr5_6664183.0,3,False,1.41945899789357e-08
+AT5G03090,AT5G03090,Mto 1 responding down protein [Source:NCBI gene (formerly Entrezgene);Acc:831803],protein_coding,dnn,1,1,Chr5_735404.0,9442,False,4.10358641368879e-08
+AT5G03095,AT5G03095,ncRNA [Source:NCBI gene (formerly Entrezgene);Acc:28720528],lncRNA,dnn,1,1,Chr5_6664183.0,4925,False,1.41945899789357e-08
+AT5G03100,AT5G03100,F-box/RNI-like superfamily protein [Source:NCBI gene (formerly Entrezgene);Acc:831808],protein_coding,dnn,1,1,Chr5_735404.0,6549,False,4.10358641368879e-08
+AT5G03105,AT5G03105,ncRNA [Source:NCBI gene (formerly Entrezgene);Acc:28720529],lncRNA,dnn,1,1,Chr5_6664183.0,5032,False,1.41945899789357e-08
+AT5G03110,AT5G03110,protamine P1 family protein [Source:NCBI gene (formerly Entrezgene);Acc:831797],protein_coding,dnn,1,1,Chr5_735404.0,3942,False,4.10358641368879e-08
+AT5G03120,AT5G03120,uncharacterized protein [Source:NCBI gene (formerly Entrezgene);Acc:831807],protein_coding,dnn,1,1,Chr5_735404.0,23,False,4.10358641368879e-08
+AT5G03130,AT5G03130,uncharacterized protein [Source:NCBI gene (formerly Entrezgene);Acc:831922],protein_coding,dnn,1,1,Chr5_735404.0,463,False,4.10358641368879e-08
+AT5G03140,AT5G03140,Concanavalin A-like lectin protein kinase family protein [Source:NCBI gene (formerly Entrezgene);Acc:831590],protein_coding,dnn,1,1,Chr5_735404.0,2064,False,4.10358641368879e-08
+AT5G05905,AT5G05905,ncRNA [Source:NCBI gene (formerly Entrezgene);Acc:28720765],lncRNA,svm,1,1,Chr5_15762196.0,4487,False,8.53017096671637e-09
+AT5G05915,ath-MIR3933,ath-MIR3933 [Source:miRBase;Acc:MI0016589],miRNA,svm,1,1,Chr5_15762196.0,4004,False,8.53017096671637e-09
+AT5G05925,AT5G05925,ncRNA [Source:NCBI gene (formerly Entrezgene);Acc:28720767],lncRNA,svm,1,1,Chr5_15762196.0,8491,False,8.53017096671637e-09
+AT5G06405,AT5G06405,ncRNA [Source:NCBI gene (formerly Entrezgene);Acc:28720804],lncRNA,dnn,1,1,Chr5_17194644.0,3946,False,5.59566357218667e-08
+AT5G06415,AT5G06415,ncRNA [Source:NCBI gene (formerly Entrezgene);Acc:28720805],lncRNA,dnn,1,1,Chr5_17194644.0,3127,False,5.59566357218667e-08
+AT5G08890,AT5G08890,ncRNA [Source:NCBI gene (formerly Entrezgene);Acc:28721018],lncRNA,svm,1,1,Chr5_23832570.0,9058,False,1.17718906221384e-08
+AT5G09140,U6.2,ncRNA [Source:NCBI gene (formerly Entrezgene);Acc:28721067],snRNA,dnn;rnn,2,1,Chr5_25305954.0,9028,False,3.5038311060187e-08
+AT5G09145,AT5G09145,ncRNA [Source:NCBI gene (formerly Entrezgene);Acc:28721068],lncRNA,dnn;rnn,2,1,Chr5_25305954.0,2226,False,3.5038311060187e-08
+AT5G09870,CESA5,cellulose synthase 5 [Source:NCBI gene (formerly Entrezgene);Acc:830847],protein_coding,rnn,1,1,Chr5_3087974.0,9558,False,8.81302039617137e-09
+AT5G09876,AT5G09876,uncharacterized protein [Source:NCBI gene (formerly Entrezgene);Acc:7922554],protein_coding,rnn,1,1,Chr5_3087974.0,7539,False,8.81302039617137e-09
+AT5G09880,AT5G09880,"Splicing factor, CC1-like protein [Source:NCBI gene (formerly Entrezgene);Acc:830848]",protein_coding,rnn,1,1,Chr5_3087974.0,2683,False,8.81302039617137e-09
+AT5G09890,AT5G09890,Protein kinase family protein [Source:NCBI gene (formerly Entrezgene);Acc:830849],protein_coding,rnn,1,1,Chr5_3087974.0,0,True,8.81302039617137e-09
+AT5G09900,EMB2107,"26S proteasome regulatory subunit, putative (RPN5) [Source:NCBI gene (formerly Entrezgene);Acc:830850]",protein_coding,rnn,1,1,Chr5_3087974.0,1304,False,8.81302039617137e-09
+AT5G09910,AT5G09910,Ras-related small GTP-binding family protein [Source:NCBI gene (formerly Entrezgene);Acc:830852],protein_coding,rnn,1,1,Chr5_3087974.0,4759,False,8.81302039617137e-09
+AT5G09920,NRPB4,"RNA polymerase II, Rpb4, core protein [Source:NCBI gene (formerly Entrezgene);Acc:830853]",protein_coding,rnn,1,1,Chr5_3087974.0,8209,False,8.81302039617137e-09
+AT5G09930,ABCF2,ABC transporter family protein [Source:NCBI gene (formerly Entrezgene);Acc:830854],protein_coding,rnn,1,1,Chr5_3087974.0,9581,False,8.81302039617137e-09
+AT5G09945,U2.8,ncRNA [Source:NCBI gene (formerly Entrezgene);Acc:28721143],snRNA,svm,1,1,Chr5_26974387.0,7308,False,1.21103175065757e-16
+AT5G09955,AT5G09955,ncRNA [Source:NCBI gene (formerly Entrezgene);Acc:28721144],lncRNA,svm,1,1,Chr5_26974387.0,2698,False,1.21103175065757e-16
+AT5G09965,AT5G09965,ncRNA [Source:NCBI gene (formerly Entrezgene);Acc:28721145],lncRNA,svm,1,1,Chr5_26974387.0,1743,False,1.21103175065757e-16
+AT5G15270,AT5G15270,RNA-binding KH domain-containing protein [Source:NCBI gene (formerly Entrezgene);Acc:831379],protein_coding,dnn;rnn,2,1,Chr5_4969267.0,7165,False,2.59524727752296e-08
+AT5G15280,AT5G15280,Pentatricopeptide repeat (PPR) superfamily protein [Source:NCBI gene (formerly Entrezgene);Acc:831380],protein_coding,dnn;rnn,2,1,Chr5_4969267.0,3097,False,2.59524727752296e-08
+AT5G15290,CASP5,Uncharacterized protein family (UPF0497) [Source:NCBI gene (formerly Entrezgene);Acc:831381],protein_coding,dnn;rnn,2,1,Chr5_4969267.0,1175,False,2.59524727752296e-08
+AT5G15300,AT5G15300,Pentatricopeptide repeat (PPR) superfamily protein [Source:NCBI gene (formerly Entrezgene);Acc:831382],protein_coding,dnn;rnn,2,1,Chr5_4969267.0,0,True,2.59524727752296e-08
+AT5G15310,MYB16,myb domain protein 16 [Source:NCBI gene (formerly Entrezgene);Acc:831383],protein_coding,dnn;rnn,2,1,Chr5_4969267.0,5404,False,2.59524727752296e-08
+AT5G15320,AT5G15320,ATP synthase E chain [Source:NCBI gene (formerly Entrezgene);Acc:831384],protein_coding,dnn;rnn,2,1,Chr5_4969267.0,8203,False,2.59524727752296e-08
+AT5G16290,VAT1,VALINE-TOLERANT 1 [Source:NCBI gene (formerly Entrezgene);Acc:831490],protein_coding,random_forest,1,1,Chr5_5346549.0,8765,False,3.09542406565123e-08
+AT5G16300,AT5G16300,Vps51/Vps67 family (components of vesicular transport) protein [Source:NCBI gene (formerly Entrezgene);Acc:831491],protein_coding,random_forest,1,1,Chr5_5346549.0,4117,False,3.09542406565123e-08
+AT5G16310,UCH1,"Peptidase C12, ubiquitin carboxyl-terminal hydrolase 1 [Source:NCBI gene (formerly Entrezgene);Acc:831492]",protein_coding,random_forest,1,1,Chr5_5346549.0,2264,False,3.09542406565123e-08
+AT5G16320,FRL1,FRIGIDA like 1 [Source:NCBI gene (formerly Entrezgene);Acc:831493],protein_coding,random_forest,1,1,Chr5_5346549.0,443,False,3.09542406565123e-08
+AT5G16330,AT5G16330,NC domain-containing protein-like protein [Source:NCBI gene (formerly Entrezgene);Acc:831494],protein_coding,random_forest,1,1,Chr5_5346549.0,0,True,3.09542406565123e-08
+AT5G16340,AT5G16340,AMP-dependent synthetase and ligase family protein [Source:NCBI gene (formerly Entrezgene);Acc:831495],protein_coding,random_forest,1,1,Chr5_5346549.0,2444,False,3.09542406565123e-08
+AT5G16350,AT5G16350,O-acyltransferase (WSD1-like) family protein [Source:NCBI gene (formerly Entrezgene);Acc:831496],protein_coding,random_forest,1,1,Chr5_5346549.0,6023,False,3.09542406565123e-08
+AT5G16360,AT5G16360,NC domain-containing protein-like protein [Source:NCBI gene (formerly Entrezgene);Acc:831497],protein_coding,random_forest,1,1,Chr5_5346549.0,8327,False,3.09542406565123e-08
+AT5G19690,STT3A,staurosporin and temperature sensitive 3-like A [Source:NCBI gene (formerly Entrezgene);Acc:832089],protein_coding,dnn,1,1,Chr5_6664183.0,5475,False,1.41945899789357e-08
+AT5G19700,AT5G19700,MATE efflux family protein [Source:NCBI gene (formerly Entrezgene);Acc:832090],protein_coding,dnn,1,1,Chr5_6664183.0,1720,False,1.41945899789357e-08
+AT5G19710,AT5G19710,histidine containing phosphotransfer protein [Source:NCBI gene (formerly Entrezgene);Acc:832091],protein_coding,dnn,1,1,Chr5_6664183.0,562,False,1.41945899789357e-08
+AT5G19720,AT5G19720,"Ribosomal protein L25/Gln-tRNA synthetase, anti-codon-binding domain-containing protein [Source:NCBI gene (formerly Entrezgene);Acc:832092]",protein_coding,dnn,1,1,Chr5_6664183.0,3481,False,1.41945899789357e-08
+AT5G19730,AT5G19730,Pectin lyase-like superfamily protein [Source:NCBI gene (formerly Entrezgene);Acc:832093],protein_coding,dnn,1,1,Chr5_6664183.0,6092,False,1.41945899789357e-08
+AT5G19740,AT5G19740,Peptidase M28 family protein [Source:NCBI gene (formerly Entrezgene);Acc:832094],protein_coding,dnn,1,1,Chr5_6664183.0,9691,False,1.41945899789357e-08
+AT5G26860,LON1,lon protease 1 [Source:NCBI gene (formerly Entrezgene);Acc:832744],protein_coding,random_forest,1,1,Chr5_9463427.0,6427,False,2.70661846916384e-08
+AT5G26865,AT5G26865,AGAMOUS-like MADS-box protein [Source:NCBI gene (formerly Entrezgene);Acc:28721199],protein_coding,random_forest,1,1,Chr5_9463427.0,5548,False,2.70661846916384e-08
+AT5G26880,AGL26,tRNA (cytidine(34)-2'-O)-methyltransferase [Source:NCBI gene (formerly Entrezgene);Acc:832746],protein_coding,random_forest,1,1,Chr5_9463427.0,4206,False,2.70661846916384e-08
+AT5G26890,AT5G26890,uncharacterized protein [Source:NCBI gene (formerly Entrezgene);Acc:832747],protein_coding,random_forest,1,1,Chr5_9463427.0,2711,False,2.70661846916384e-08
+AT5G26900,CDC20.4,Transducin family protein / WD-40 repeat family protein [Source:NCBI gene (formerly Entrezgene);Acc:832748],protein_coding,random_forest,1,1,Chr5_9463427.0,325,False,2.70661846916384e-08
+AT5G26910,TRM8,GPI-anchored adhesin-like protein [Source:NCBI gene (formerly Entrezgene);Acc:832749],protein_coding,random_forest,1,1,Chr5_9463427.0,2422,False,2.70661846916384e-08
+AT5G34828,AT5G34828,Plant thionin family protein [Source:NCBI gene (formerly Entrezgene);Acc:5008236],protein_coding,random_forest,1,1,Chr5_13085538.0,8531,False,2.99307098157405e-08
+AT5G34871,AT5G34871,ncRNA [Source:NCBI gene (formerly Entrezgene);Acc:5008235],ncRNA,random_forest,1,1,Chr5_13085538.0,0,True,2.99307098157405e-08
+AT5G35067,AT5G35067,uncharacterized protein [Source:NCBI gene (formerly Entrezgene);Acc:28721213],protein_coding,dnn,1,1,Chr5_13335804.0,122,False,1.12192369542469e-08
+AT5G35069,AT5G35069,uncharacterized protein [Source:NCBI gene (formerly Entrezgene);Acc:6241402],protein_coding,dnn,1,1,Chr5_13335804.0,671,False,1.12192369542469e-08
+AT5G35570,AT5G35570,O-fucosyltransferase family protein [Source:NCBI gene (formerly Entrezgene);Acc:833522],protein_coding,dnn,1,1,Chr5_13759915.0,6348,False,4.53024186576093e-09
+AT5G35580,AT5G35580,Protein kinase superfamily protein [Source:NCBI gene (formerly Entrezgene);Acc:833523],protein_coding,dnn,1,1,Chr5_13759915.0,1908,False,4.53024186576093e-09
+AT5G35590,PAA1,proteasome alpha subunit A1 [Source:NCBI gene (formerly Entrezgene);Acc:833524],protein_coding,dnn,1,1,Chr5_13759915.0,5161,False,4.53024186576093e-09
+AT5G35980,YAK1,YAK1-like protein 1 [Source:NCBI gene (formerly Entrezgene);Acc:833590],protein_coding,svm,1,1,Chr5_14146044.0,9693,False,9.20770487990867e-18
+AT5G35995,AT5G35995,F-box/RNI-like superfamily protein [Source:NCBI gene (formerly Entrezgene);Acc:833592],protein_coding,svm,1,1,Chr5_14146044.0,7397,False,9.20770487990867e-18
+AT5G36000,AT5G36000,F-box protein RMF [Source:NCBI gene (formerly Entrezgene);Acc:833593],protein_coding,svm,1,1,Chr5_14146044.0,4152,False,9.20770487990867e-18
+AT5G36001,AT5G36001,RING/U-box superfamily protein [Source:NCBI gene (formerly Entrezgene);Acc:3771315],protein_coding,svm,1,1,Chr5_14146044.0,2608,False,9.20770487990867e-18
+AT5G36002,AT5G36002,ncRNA [Source:NCBI gene (formerly Entrezgene);Acc:5008244],lncRNA,svm,1,1,Chr5_14146044.0,2741,False,9.20770487990867e-18
+AT5G36280,AT5G36280,acyl carrier protein [Source:NCBI gene (formerly Entrezgene);Acc:833626],protein_coding,svm,1,1,Chr5_14309241.0,9698,False,2.34392305331365e-10
+AT5G36290,AT5G36290,Uncharacterized protein family (UPF0016) [Source:NCBI gene (formerly Entrezgene);Acc:833627],protein_coding,svm,1,1,Chr5_14309241.0,4059,False,2.34392305331365e-10
+AT5G38180,AT5G38180,Bifunctional inhibitor/lipid-transfer protein/seed storage 2S albumin superfamily protein [Source:NCBI gene (formerly Entrezgene);Acc:833798],protein_coding,random_forest,1,1,Chr5_15239149.0,8906,False,4.35630551440542e-08
+AT5G38190,AT5G38190,myosin heavy chain-like protein [Source:NCBI gene (formerly Entrezgene);Acc:833799],protein_coding,random_forest,1,1,Chr5_15239149.0,1243,False,4.35630551440542e-08
+AT5G38195,AT5G38195,Bifunctional inhibitor/lipid-transfer protein/seed storage 2S albumin superfamily protein [Source:NCBI gene (formerly Entrezgene);Acc:833801],protein_coding,random_forest,1,1,Chr5_15239149.0,7761,False,4.35630551440542e-08
+AT5G39350,AT5G39350,Tetratricopeptide repeat (TPR)-like superfamily protein [Source:NCBI gene (formerly Entrezgene);Acc:833931],protein_coding,svm,1,1,Chr5_15762196.0,9234,False,8.53017096671637e-09
+AT5G39360,EDL2,EID1-like 2 [Source:NCBI gene (formerly Entrezgene);Acc:833932],protein_coding,svm,1,1,Chr5_15762196.0,7506,False,8.53017096671637e-09
+AT5G39365,AT5G39365,Defensin-like (DEFL) family protein [Source:NCBI gene (formerly Entrezgene);Acc:3771374],protein_coding,svm,1,1,Chr5_15762196.0,5285,False,8.53017096671637e-09
+AT5G39370,AT5G39370,Curculin-like (mannose-binding) lectin family protein [Source:NCBI gene (formerly Entrezgene);Acc:833933],protein_coding,svm,1,1,Chr5_15762196.0,4087,False,8.53017096671637e-09
+AT5G39380,AT5G39380,Plant calmodulin-binding protein-like protein [Source:NCBI gene (formerly Entrezgene);Acc:833934],protein_coding,svm,1,1,Chr5_15762196.0,449,False,8.53017096671637e-09
+AT5G39390,AT5G39390,Leucine-rich repeat protein kinase family protein [Source:NCBI gene (formerly Entrezgene);Acc:833935],protein_coding,svm,1,1,Chr5_15762196.0,1519,False,8.53017096671637e-09
+AT5G39400,PTEN1,Calcium/lipid-binding (CaLB) phosphatase [Source:NCBI gene (formerly Entrezgene);Acc:833936],protein_coding,svm,1,1,Chr5_15762196.0,3841,False,8.53017096671637e-09
+AT5G39410,AT5G39410,Saccharopine dehydrogenase [Source:NCBI gene (formerly Entrezgene);Acc:833937],protein_coding,svm,1,1,Chr5_15762196.0,5702,False,8.53017096671637e-09
+AT5G39420,cdc2cAt,CDC2C [Source:NCBI gene (formerly Entrezgene);Acc:833938],protein_coding,svm,1,1,Chr5_15762196.0,9735,False,8.53017096671637e-09
+AT5G42250,AT5G42250,Zinc-binding alcohol dehydrogenase family protein [Source:NCBI gene (formerly Entrezgene);Acc:834230],protein_coding,random_forest,1,1,Chr5_16907283.0,9593,False,6.66619963026818e-11
+AT5G42260,BGLU12,beta glucosidase 12 [Source:NCBI gene (formerly Entrezgene);Acc:834231],protein_coding,random_forest,1,1,Chr5_16907283.0,6966,False,6.66619963026818e-11
+AT5G42270,VAR1,FtsH extracellular protease family [Source:NCBI gene (formerly Entrezgene);Acc:834232],protein_coding,random_forest,1,1,Chr5_16907283.0,1989,False,6.66619963026818e-11
+AT5G42280,AT5G42280,Cysteine/Histidine-rich C1 domain family protein [Source:NCBI gene (formerly Entrezgene);Acc:834233],protein_coding,random_forest,1,1,Chr5_16907283.0,0,True,6.66619963026818e-11
+AT5G42290,AT5G42290,transcription activator-like protein [Source:NCBI gene (formerly Entrezgene);Acc:834234],protein_coding,random_forest,1,1,Chr5_16907283.0,4297,False,6.66619963026818e-11
+AT5G42300,UBL5,ubiquitin-like protein 5 [Source:NCBI gene (formerly Entrezgene);Acc:834235],protein_coding,random_forest,1,1,Chr5_16907283.0,4296,False,6.66619963026818e-11
+AT5G42310,AT5G42310,Pentatricopeptide repeat (PPR-like) superfamily protein [Source:NCBI gene (formerly Entrezgene);Acc:834236],protein_coding,random_forest,1,1,Chr5_16907283.0,8445,False,6.66619963026818e-11
+AT5G42860,AT5G42860,"late embryosis abundant protein, group 2 [Source:NCBI gene (formerly Entrezgene);Acc:834297]",protein_coding,dnn,1,1,Chr5_17194644.0,9612,False,5.59566357218667e-08
+AT5G42870,PAH2,phosphatidic acid phosphohydrolase 2 [Source:NCBI gene (formerly Entrezgene);Acc:834298],protein_coding,dnn,1,1,Chr5_17194644.0,4666,False,5.59566357218667e-08
+AT5G42880,AT5G42880,WEAK CHLOROPLAST MOVEMENT UNDER BLUE LIGHT-like protein (DUF827) [Source:NCBI gene (formerly Entrezgene);Acc:834299],protein_coding,dnn,1,1,Chr5_17194644.0,513,False,5.59566357218667e-08
+AT5G42890,SCP2,sterol carrier protein 2 [Source:NCBI gene (formerly Entrezgene);Acc:834300],protein_coding,dnn,1,1,Chr5_17194644.0,0,True,5.59566357218667e-08
+AT5G42895,AT5G42895,ECA1 gametosis related family protein [Source:NCBI gene (formerly Entrezgene);Acc:5008290],protein_coding,dnn,1,1,Chr5_17194644.0,2118,False,5.59566357218667e-08
+AT5G42900,COR27,cold regulated protein 27 [Source:NCBI gene (formerly Entrezgene);Acc:834301],protein_coding,dnn,1,1,Chr5_17194644.0,2997,False,5.59566357218667e-08
+AT5G42905,AT5G42905,"Polynucleotidyl transferase, ribonuclease H-like superfamily protein [Source:NCBI gene (formerly Entrezgene);Acc:834302]",protein_coding,dnn,1,1,Chr5_17194644.0,6770,False,5.59566357218667e-08
+AT5G42910,AT5G42910,Basic-leucine zipper (bZIP) transcription factor family protein [Source:NCBI gene (formerly Entrezgene);Acc:834303],protein_coding,dnn,1,1,Chr5_17194644.0,9098,False,5.59566357218667e-08
+AT5G44340,TUB4,tubulin beta chain 4 [Source:NCBI gene (formerly Entrezgene);Acc:834459],protein_coding,random_forest,1,1,Chr5_17870874.0,9724,False,2.69367519426132e-08
+AT5G44345,AT5G44345,F-box associated ubiquitination effector family protein [Source:NCBI gene (formerly Entrezgene);Acc:834460],protein_coding,random_forest,1,1,Chr5_17870874.0,7795,False,2.69367519426132e-08
+AT5G44350,AT5G44350,ethylene-responsive nuclear protein-like protein [Source:NCBI gene (formerly Entrezgene);Acc:834461],protein_coding,random_forest,1,1,Chr5_17870874.0,5118,False,2.69367519426132e-08
+AT5G44360,AT5G44360,FAD-binding Berberine family protein [Source:NCBI gene (formerly Entrezgene);Acc:834462],protein_coding,random_forest,1,1,Chr5_17870874.0,1050,False,2.69367519426132e-08
+AT5G44370,PHT4;6,phosphate transporter 4;6 [Source:NCBI gene (formerly Entrezgene);Acc:834463],protein_coding,random_forest,1,1,Chr5_17870874.0,3860,False,2.69367519426132e-08
+AT5G44375,AT5G44375,,tRNA,random_forest,1,1,Chr5_17870874.0,6806,False,2.69367519426132e-08
+AT5G44380,AT5G44380,FAD-binding Berberine family protein [Source:NCBI gene (formerly Entrezgene);Acc:834464],protein_coding,random_forest,1,1,Chr5_17870874.0,7798,False,2.69367519426132e-08
+AT5G52040,RS41,RNA-binding (RRM/RBD/RNP motifs) family protein [Source:NCBI gene (formerly Entrezgene);Acc:835279],protein_coding,svm,1,1,Chr5_21141409.0,7700,False,3.36116718295596e-09
+AT5G52045,AT5G52045,uncharacterized protein [Source:NCBI gene (formerly Entrezgene);Acc:28721265],protein_coding,svm,1,1,Chr5_21141409.0,9709,False,3.36116718295596e-09
+AT5G52050,AT5G52050,MATE efflux family protein [Source:NCBI gene (formerly Entrezgene);Acc:835280],protein_coding,svm,1,1,Chr5_21141409.0,533,False,3.36116718295596e-09
+AT5G52400,CYP715A1,"cytochrome P450, family 715, subfamily A, polypeptide 1 [Source:NCBI gene (formerly Entrezgene);Acc:835316]",protein_coding,dnn,1,1,Chr5_21282254.0,6499,False,4.9222056437887e-08
+AT5G52410,AT5G52410,oxidoreductase/transition metal ion-binding protein [Source:NCBI gene (formerly Entrezgene);Acc:835317],protein_coding,dnn,1,1,Chr5_21282254.0,2732,False,4.9222056437887e-08
+AT5G52420,AT5G52420,uncharacterized protein [Source:NCBI gene (formerly Entrezgene);Acc:835318],protein_coding,dnn,1,1,Chr5_21282254.0,0,True,4.9222056437887e-08
+AT5G52430,AT5G52430,hydroxyproline-rich glycoprotein family protein [Source:NCBI gene (formerly Entrezgene);Acc:835319],protein_coding,dnn,1,1,Chr5_21282254.0,496,False,4.9222056437887e-08
+AT5G52440,HCF106,Bacterial sec-independent translocation protein mttA/Hcf106 [Source:NCBI gene (formerly Entrezgene);Acc:835320],protein_coding,dnn,1,1,Chr5_21282254.0,4481,False,4.9222056437887e-08
+AT5G52450,AT5G52450,MATE efflux family protein [Source:NCBI gene (formerly Entrezgene);Acc:835321],protein_coding,dnn,1,1,Chr5_21282254.0,6596,False,4.9222056437887e-08
+AT5G59010,BSK5,kinase with tetratricopeptide repeat domain-containing protein [Source:NCBI gene (formerly Entrezgene);Acc:836018],protein_coding,svm,1,1,Chr5_23832570.0,9253,False,1.17718906221384e-08
+AT5G59020,AT5G59020,"hepatocyte growth factor activator, putative (DUF3527) [Source:NCBI gene (formerly Entrezgene);Acc:836019]",protein_coding,svm,1,1,Chr5_23832570.0,2050,False,1.17718906221384e-08
+AT5G59030,COPT1,copper transporter 1 [Source:NCBI gene (formerly Entrezgene);Acc:836020],protein_coding,svm,1,1,Chr5_23832570.0,923,False,1.17718906221384e-08
+AT5G59040,COPT3,copper transporter 3 [Source:NCBI gene (formerly Entrezgene);Acc:836021],protein_coding,svm,1,1,Chr5_23832570.0,4055,False,1.17718906221384e-08
+AT5G59050,AT5G59050,G patch domain protein [Source:NCBI gene (formerly Entrezgene);Acc:836022],protein_coding,svm,1,1,Chr5_23832570.0,6538,False,1.17718906221384e-08
+AT5G63060,AT5G63060,Sec14p-like phosphatidylinositol transfer family protein [Source:NCBI gene (formerly Entrezgene);Acc:836426],protein_coding,dnn;rnn,2,1,Chr5_25305954.0,9058,False,3.5038311060187e-08
+AT5G63063,AT5G63063,Plant thionin family protein [Source:NCBI gene (formerly Entrezgene);Acc:5008325],protein_coding,dnn;rnn,2,1,Chr5_25305954.0,7748,False,3.5038311060187e-08
+AT5G63070,AT5G63070,Ribosomal protein S19 family protein [Source:NCBI gene (formerly Entrezgene);Acc:836427],protein_coding,dnn;rnn,2,1,Chr5_25305954.0,6281,False,3.5038311060187e-08
+AT5G63080,AT5G63080,2-oxoglutarate (2OG) and Fe(II)-dependent oxygenase superfamily protein [Source:NCBI gene (formerly Entrezgene);Acc:836428],protein_coding,dnn;rnn,2,1,Chr5_25305954.0,3478,False,3.5038311060187e-08
+AT5G63085,AT5G63085,Plant thionin family protein [Source:NCBI gene (formerly Entrezgene);Acc:5008327],protein_coding,dnn;rnn,2,1,Chr5_25305954.0,2599,False,3.5038311060187e-08
+AT5G63087,AT5G63087,Plant thionin family protein [Source:NCBI gene (formerly Entrezgene);Acc:5008328],protein_coding,dnn;rnn,2,1,Chr5_25305954.0,583,False,3.5038311060187e-08
+AT5G63090,LOB,Lateral organ boundaries (LOB) domain family protein [Source:NCBI gene (formerly Entrezgene);Acc:836429],protein_coding,dnn;rnn,2,1,Chr5_25305954.0,2562,False,3.5038311060187e-08
+AT5G63100,AT5G63100,S-adenosyl-L-methionine-dependent methyltransferases superfamily protein [Source:NCBI gene (formerly Entrezgene);Acc:836430],protein_coding,dnn;rnn,2,1,Chr5_25305954.0,8150,False,3.5038311060187e-08
+AT5G63110,HDA6,histone deacetylase 6 [Source:NCBI gene (formerly Entrezgene);Acc:836431],protein_coding,dnn;rnn,2,1,Chr5_25305954.0,9552,False,3.5038311060187e-08
+AT5G67620,AT5G67620,DUF4228 domain protein [Source:NCBI gene (formerly Entrezgene);Acc:836898],protein_coding,svm,1,1,Chr5_26974387.0,8377,False,1.21103175065757e-16
+AT5G67630,AT5G67630,P-loop containing nucleoside triphosphate hydrolases superfamily protein [Source:NCBI gene (formerly Entrezgene);Acc:836899],protein_coding,svm,1,1,Chr5_26974387.0,4987,False,1.21103175065757e-16
+AT5G67640,AT5G67640,uncharacterized protein [Source:NCBI gene (formerly Entrezgene);Acc:836900],protein_coding,svm,1,1,Chr5_26974387.0,3719,False,1.21103175065757e-16

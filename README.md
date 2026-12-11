@@ -286,6 +286,28 @@ has undefined correlation and is retained in the CSVs.*
 [All target predictions](docs/results/cl_ld/target_predictions.csv) ·
 [Original outputs and provenance](docs/results/cl_ld/README.md)
 
+### Exploratory mapping of transferred prediction scores
+
+Completed δ¹³C and stomatal-density experiments trained models on measured
+1001 Genomes accessions and predicted 194 AtPoly targets. Accuracy was evaluated
+on 40 and 44 separately measured targets, respectively. Subsequent mixed-model
+scans mapped each model's predicted scores, not independently measured phenotypes.
+
+- [δ¹³C gene annotations and literature evidence](docs/results/d13c_score_annotation/README.md)
+- [Stomatal-density gene annotations and literature evidence](docs/results/stomatal_density_score_annotation/README.md)
+- [Prediction metrics, observed pattern and interpretation](docs/results/transfer_candidate_review/README.md)
+
+Some neural-network score hits overlap or lie near biologically relevant genes,
+despite modest held-out prediction accuracy. This motivates follow-up; it does
+not establish superior neural-network gene discovery or validate the unmeasured
+phenotypes. All-model results and the limitations of genotype-derived score
+mapping are retained in the linked reports.
+
+The next prepared experiment is [stomatal size](docs/ARABIDOPSIS_STOMATAL_SIZE.md):
+286 source accessions, 44 measured targets for evaluation and 150 unmeasured
+targets, using source-only QC/LD and nine models. Scripts are ready; training
+has not been run.
+
 ## Saved results and figure code
 
 - [Combined summary CSV](docs/results/benchmark_summary.csv): 36 dataset/selection/model combinations, including all three rice neural networks.

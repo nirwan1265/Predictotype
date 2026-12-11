@@ -1,0 +1,17 @@
+{
+  "review_date": "2026-12-10",
+  "files": [
+    {
+      "trait": "d13c",
+      "source": "/Users/nirwantandukar/Documents/Research/data/Arabidopsis/1001_Genomes_Data/atpoly-d13c-ld/atpoly-d13c-genomewide-ld-external-models-1549829d840d6/summary.csv",
+      "saved": "d13c_prediction_summary.csv",
+      "sha256": "d7cdb18deac6790863b30723a3f28caf061aaba0f73f2ef12c596fb2ec864445"
+    },
+    {
+      "trait": "stomatal_density",
+      "source": "/Users/nirwantandukar/Documents/Research/data/Arabidopsis/1001_Genomes_Data/atpoly-stomatal-density-ld/atpoly-stomatal-density-genomewide-ld-external-models-154982d6b09e4/summary.csv",
+      "saved": "stomatal_density_prediction_summary.csv",
+      "sha256": "407d3cf8f6b8e96c951ee24fb8372a0cb13cd5d789e0538c76a08b2da1761152"
+    }
+  ]
+}

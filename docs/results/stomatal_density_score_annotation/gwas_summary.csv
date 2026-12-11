@@ -1,0 +1,10 @@
+model,n,n_snps,n_testable,bonferroni_model_hits,bonferroni_all_models_hits,status,error
+rrblup,194,82189,82189,5,1,ok,
+lasso,194,82189,82189,4,1,ok,
+elastic_net,194,82189,82189,0,0,ok,
+random_forest,194,82189,82189,18,10,ok,
+xgboost,194,82189,82189,2,0,ok,
+svm,194,82189,82189,93,66,ok,
+dnn,194,82189,82189,74,33,ok,
+cnn,194,82189,82189,0,0,ok,
+rnn,194,82189,82189,18,9,ok,
