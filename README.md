@@ -286,27 +286,187 @@ has undefined correlation and is retained in the CSVs.*
 [All target predictions](docs/results/cl_ld/target_predictions.csv) ·
 [Original outputs and provenance](docs/results/cl_ld/README.md)
 
-### Exploratory mapping of transferred prediction scores
+## Transfer learning: stomatal traits from 1001 Genomes to AtPolyDB
 
-Completed δ¹³C and stomatal-density experiments trained models on measured
-1001 Genomes accessions and predicted 194 AtPoly targets. Accuracy was evaluated
-on 40 and 44 separately measured targets, respectively. Subsequent mixed-model
-scans mapped each model's predicted scores, not independently measured phenotypes.
+We trained source models to predict **leaf carbon isotope composition (δ¹³C,
+‰ relative to VPDB), stomatal density (stomata/mm²), and stomatal size (µm²)**
+from genotypes, then transferred those models to 194 imputed AtPolyDB accessions.
+The microscopy and isotope measurements come from the same controlled-growth
+[Dittberner et al. study](https://pmc.ncbi.nlm.nih.gov/articles/PMC7611081/)
+([AraPheno 752](https://arapheno.1001genomes.org/phenotype/752/),
+[748](https://arapheno.1001genomes.org/phenotype/748/) and
+[750](https://arapheno.1001genomes.org/phenotype/750/)). These traits are absent
+from the downloaded AtPoly phenotype file, but separate AraPheno observations
+exist for some targets. Those measurements are held out for evaluation; the
+remaining target phenotypes are predicted only. This is transfer across genotype
+panels with disjoint accession IDs, without target fine-tuning, rather than
+replication in an independent growing environment.
 
-- [δ¹³C gene annotations and literature evidence](docs/results/d13c_score_annotation/README.md)
-- [Stomatal-density gene annotations and literature evidence](docs/results/stomatal_density_score_annotation/README.md)
-- [Prediction metrics, observed pattern and interpretation](docs/results/transfer_candidate_review/README.md)
+| Phenotype | Source accessions | Measured / unmeasured targets | Source-QC/LD prediction SNPs |
+|---|---:|---:|---:|
+| δ¹³C | 270 | 40 / 154 | 83,032 |
+| Stomatal density | 286 | 44 / 150 | 85,815 |
+| Stomatal size | 286 | 44 / 150 | 85,815 |
 
-Some neural-network score hits overlap or lie near biologically relevant genes,
-despite modest held-out prediction accuracy. This motivates follow-up; it does
-not establish superior neural-network gene discovery or validate the unmeasured
-phenotypes. All-model results and the limitations of genotype-derived score
-mapping are retained in the linked reports.
+All nine models use source-only QC and LD selection, with no GWAS-based marker
+selection. Neural models reserve source samples for early stopping; the RNN is
+a one-step LSTM. Target measurements do not enter model fitting. These are
+fixed external evaluations, not five repeated splits.
 
-The next prepared experiment is [stomatal size](docs/ARABIDOPSIS_STOMATAL_SIZE.md):
-286 source accessions, 44 measured targets for evaluation and 150 unmeasured
-targets, using source-only QC/LD and nine models. Scripts are ready; training
-has not been run.
+### 1. Relationships among the measured phenotypes
+
+The three comparisons are **stomatal size versus density (panel A), stomatal
+size versus δ¹³C (panel B), and stomatal density versus δ¹³C (panel C)**.
+Each correlation compares two measured phenotypes across the same accessions.
+All three pairs use the same 270 source accessions and, separately, the same 40 targets
+with complete measurements. Size and density are moderately negatively
+correlated; size–δ¹³C is weaker, and density–δ¹³C is weak. These are descriptive
+phenotypic correlations, not estimates of genetic correlation or evidence of
+causal relationships.
+
+![Measured phenotype relationships, separated into source and target cohorts](docs/figures/stomatal_measured_correlations.png)
+
+*Columns A–C show size–density, size–δ¹³C and density–δ¹³C, respectively.
+Each point is an accession with all three measured traits. Top: 270 source
+accessions; bottom: 40 held-out targets. Pearson r is printed in each panel.
+No missing phenotype is imputed for this figure. The additional 16 source and
+four target accessions with size/density but without δ¹³C are excluded from
+all three plotted comparisons. Correlations are descriptive and unadjusted for
+population structure.*
+[PDF](docs/figures/stomatal_measured_correlations.pdf) ·
+[Measurements](docs/results/stomatal_transfer/measured_phenotypes.csv) ·
+[Pearson and Spearman correlations](docs/results/stomatal_transfer/measured_correlations.csv)
+
+| Measured pair | Source Pearson r (n = 270) | Target Pearson r (n = 40) |
+|---|---:|---:|
+| Size–density | −0.486 | −0.521 |
+| Size–δ¹³C | −0.205 | −0.219 |
+| Density–δ¹³C | 0.026 | 0.147 |
+
+### 2. Prediction performance on measured AtPoly targets
+
+Each figure ranks models by held-out target correlation, best at the top, with
+blue for statistical/ML methods and orange for DL. Correlation does not replace
+error metrics: all RMSE, MAE, bias and source-mean baselines are retained in the
+[30-row results table](docs/results/stomatal_transfer/prediction_summary.csv).
+The constant baseline has undefined correlation and is omitted from the figures.
+No between-split SD or confidence intervals are invented for these fixed cohorts.
+
+**δ¹³C — 40 measured targets.** SVM leads correlation (0.477), RMSE (1.130‰)
+and MAE (0.885‰); the source-mean RMSE is 1.263‰.
+
+![Carbon isotope prediction models ranked by held-out correlation](docs/figures/d13c_transfer_prediction.png)
+
+[PDF](docs/figures/d13c_transfer_prediction.pdf)
+
+**Stomatal density — 44 measured targets.** XGBoost leads correlation (0.399)
+and RMSE (18.357 stomata/mm²), compared with source-mean RMSE 20.050.
+LASSO has the lowest MAE (12.985 stomata/mm²).
+
+![Stomatal density prediction models ranked by held-out correlation](docs/figures/stomatal_density_transfer_prediction.png)
+
+[PDF](docs/figures/stomatal_density_transfer_prediction.pdf)
+
+**Stomatal size — 44 measured targets.** XGBoost leads correlation (0.298),
+RMSE (6.502 µm²) and MAE (5.374 µm²); source-mean RMSE is 6.706 µm².
+
+![Stomatal size prediction models ranked by held-out correlation](docs/figures/stomatal_size_transfer_prediction.png)
+
+[PDF](docs/figures/stomatal_size_transfer_prediction.pdf) ·
+[All target predictions, including unmeasured targets](docs/results/stomatal_transfer/target_predictions.csv)
+
+### 3. Mapping each model's predicted scores
+
+The following are **mixed-model scans of predictions for all 194 targets**,
+including those without measured traits. They use target kinship and three
+PCs, with a P3D-style null fit per outcome and GLS SNP tests. The response is a
+model output calculated from genotypes, so these associations are not independent
+confirmation of measured-trait loci. Smaller p-values and more hits do not mean
+better prediction or more accurate gene discovery.
+
+One figure per trait contains nine model panels. Each model has the same color
+across figures; panels share genomic positions and, within each trait, the same
+y scale. Every scanned SNP is drawn—no background thinning. Larger dots pass
+Bonferroni correction across all nine models × tested SNPs; the dashed line
+marks that threshold. Counts in panels are significant SNPs, not independent
+loci. Standard Bonferroni correction does not account for prediction uncertainty
+or remove the circularity of mapping genotype-derived scores.
+
+<details>
+<summary>δ¹³C: nine-model Manhattan figure — 79,646 SNPs per model</summary>
+
+![Carbon isotope predicted-score Manhattan plots by model](docs/figures/d13c_score_manhattan.png)
+
+[PDF](docs/figures/d13c_score_manhattan.pdf) ·
+[Full plotted associations, CSV.gz](docs/results/stomatal_transfer/d13c_associations.csv.gz) ·
+[Gene annotations](docs/results/d13c_score_annotation/README.md)
+
+</details>
+
+<details>
+<summary>Stomatal density: nine-model Manhattan figure — 82,189 SNPs per model</summary>
+
+![Stomatal density predicted-score Manhattan plots by model](docs/figures/stomatal_density_score_manhattan.png)
+
+[PDF](docs/figures/stomatal_density_score_manhattan.pdf) ·
+[Full plotted associations, CSV.gz](docs/results/stomatal_transfer/stomatal_density_associations.csv.gz) ·
+[Gene annotations](docs/results/stomatal_density_score_annotation/README.md)
+
+</details>
+
+<details>
+<summary>Stomatal size: nine-model Manhattan figure — 82,189 SNPs per model</summary>
+
+![Stomatal size predicted-score Manhattan plots by model](docs/figures/stomatal_size_score_manhattan.png)
+
+[PDF](docs/figures/stomatal_size_score_manhattan.pdf) ·
+[Full plotted associations, CSV.gz](docs/results/stomatal_transfer/stomatal_size_associations.csv.gz) ·
+[Gene annotations and checked results](docs/results/stomatal_size_score_annotation/REVIEW.md)
+
+</details>
+
+[All scan counts](docs/results/stomatal_transfer/gwas_summary.csv).
+The lower tested counts reflect target MAF/nonzero-variance QC after prediction.
+
+### 4. Candidate genes and biological interpretation
+
+The table highlights previously reviewed candidates in the strict across-model
+set. It is **illustrative, not an exhaustive or enriched gene set**. A dash means
+no strict hit within the ±10 kb gene-body window for that trait. RF denotes
+random forest. The literature describes gene-level function, not effects of our
+specific SNPs on these traits.
+
+| Candidate | δ¹³C score | Density score | Size score | SNP–gene relationship | Published evidence |
+|---|---|---|---|---|---|
+| **NOGC1** · AT1G62580 | RNN | — | — | Overlaps gene | [Guard-cell closure](https://pmc.ncbi.nlm.nih.gov/articles/PMC3608778/) |
+| **MIR824** · AT4G24415 | RNN | — | DNN | 1,076 bp away | [Stomatal development](https://pmc.ncbi.nlm.nih.gov/articles/PMC2002609/) |
+| **MYB16** · AT5G15310 | — | DNN / RNN | DNN | 5,404 bp away | [Stomatal development/density](https://pmc.ncbi.nlm.nih.gov/articles/PMC8774054/) |
+| **HDA6** · AT5G63110 | — | DNN / RNN | DNN | 9,552 bp away | [Stomatal development/density](https://pmc.ncbi.nlm.nih.gov/articles/PMC13594222/) |
+| **CMT3** · AT1G69770 | — | DNN | DNN | 7,529 bp away | [Stomatal and epidermal cell density](https://pmc.ncbi.nlm.nih.gov/articles/PMC3733579/) |
+| **CAX3** · AT3G51860 | — | RF / rrBLUP / SVM | RF / rrBLUP / SVM | 19 bp away | [Guard-cell physiology](https://pmc.ncbi.nlm.nih.gov/articles/PMC3490596/) |
+| **CPK13** · AT3G51850 | — | RF / rrBLUP / SVM | RF / rrBLUP / SVM | 7,041 bp away | [Guard-cell opening](https://pmc.ncbi.nlm.nih.gov/articles/PMC4149717/) |
+
+MYB16, HDA6 and CMT3 provide developmental/density connections; NOGC1, CAX3
+and CPK13 concern mature guard-cell function. CMT3 affects both epidermal and
+stomatal cell density without a corresponding increase in stomatal index in
+the cited study. MIR824 is a nearby regulatory candidate, not a directly hit gene.
+CAX3 and CPK13 are alternative candidates around the **same SNP**, not independent
+signals. The full [candidate-support CSV](docs/results/stomatal_transfer/candidate_gene_support.csv)
+records exact SNPs, models, distances and adjusted p-values.
+
+Recurrence between size and density is consistent with their phenotypic
+relationship, but does not demonstrate pleiotropy: shared accessions, marker
+panels, LD, population structure and modeling choices can also produce recurrence.
+The weaker correlations with δ¹³C further argue against treating all three traits
+as interchangeable. There are 133, 573 and 912 window candidates for δ¹³C,
+density and size, respectively; no matched-background enrichment test was done.
+DNN's many score hits despite weak prediction illustrate why candidate biology
+and prediction accuracy must be reported separately.
+
+[Literature: δ¹³C](docs/results/d13c_score_annotation/LITERATURE.md) ·
+[Literature: density](docs/results/stomatal_density_score_annotation/LITERATURE.md) ·
+[Evidence limits and follow-up](docs/results/transfer_candidate_review/README.md) ·
+[Figure/data methods and reproduction](docs/results/stomatal_transfer/README.md)
 
 ## Saved results and figure code
 

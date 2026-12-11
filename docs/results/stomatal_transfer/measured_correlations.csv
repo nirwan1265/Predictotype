@@ -1,0 +1,7 @@
+cohort,x,y,n,pearson_r,spearman_rho,selection
+source,stomatal_size,stomatal_density,270,-0.4859254082569969,-0.4651978483980449,all_three_measured
+source,stomatal_size,d13c,270,-0.20516294009487154,-0.21337253521234098,all_three_measured
+source,stomatal_density,d13c,270,0.026302678390281952,0.03557181520458897,all_three_measured
+target,stomatal_size,stomatal_density,40,-0.5214322458283842,-0.4753723953576459,all_three_measured
+target,stomatal_size,d13c,40,-0.21884617038756532,-0.19399624765478424,all_three_measured
+target,stomatal_density,d13c,40,0.14708349026666126,0.17542387090637743,all_three_measured

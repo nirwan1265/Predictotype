@@ -1,0 +1,82 @@
+{
+  "gwas_dir": "/Users/nirwantandukar/Documents/Research/data/Arabidopsis/1001_Genomes_Data/atpoly-stomatal-size-ld/atpoly-stomatal-size-genomewide-ld-external-models-1549821438320/stomatal-size-predicted-score-gwas-15498241aa74b",
+  "gff": "/Users/nirwantandukar/Documents/Research/data/GFF3/Arabidopsis_thaliana.TAIR10.62.gff3",
+  "gff_header": [
+    "#!genome-build The Arabidopsis Information Resource TAIR10",
+    "#!genome-version TAIR10",
+    "#!genome-date 2008-04",
+    "#!genome-build-accession GCA_000001735.1",
+    "#!genebuild-last-updated 2010-09"
+  ],
+  "window_bp": 10000,
+  "coordinate_system": "1-based inclusive; assumes source marker positions are TAIR10; no liftover or genomic REF allele verification",
+  "landadapt_method": "scripts/gwas_v2/01_snp_gene_orthogroup.R; Arabidopsis +/-10 kb gene-body window; all genes preserved here including ncRNA_gene",
+  "all_models_model_snp_hits": 173,
+  "all_models_unique_snps": 153,
+  "all_models_snps_inside_genes": 51,
+  "all_models_unique_overlapping_genes": 51,
+  "all_models_snps_without_gene_in_window": 11,
+  "all_models_candidate_genes_in_window": 912,
+  "per_model_model_snp_hits": 250,
+  "interpretation": "Positional candidates from genotype-predicted stomatal-size scores, not independently validated trait loci or causal genes. Feature labels are unions across annotated transcripts, not amino-acid consequences.",
+  "files": [
+    {
+      "path": "/Users/nirwantandukar/Documents/Research/data/Arabidopsis/1001_Genomes_Data/atpoly-stomatal-size-ld/atpoly-stomatal-size-genomewide-ld-external-models-1549821438320/stomatal-size-predicted-score-gwas-15498241aa74b/summary.csv",
+      "sha256": "d4dd2e5aa68a3883814e6fa62b861cde58535e10d2d6e47ce158523dfe0f611e"
+    },
+    {
+      "path": "/Users/nirwantandukar/Documents/Research/data/Arabidopsis/1001_Genomes_Data/atpoly-stomatal-size-ld/atpoly-stomatal-size-genomewide-ld-external-models-1549821438320/stomatal-size-predicted-score-gwas-15498241aa74b/rrblup_associations.csv",
+      "sha256": "bd7e411db8381529162dde1bf006828510b86923a80525725818f847b9243b84"
+    },
+    {
+      "path": "/Users/nirwantandukar/Documents/Research/data/Arabidopsis/1001_Genomes_Data/atpoly-stomatal-size-ld/atpoly-stomatal-size-genomewide-ld-external-models-1549821438320/stomatal-size-predicted-score-gwas-15498241aa74b/lasso_associations.csv",
+      "sha256": "39af1c85abf965df8b6d590e0369da4c3f18953e511b1ca0d45d49cee4319007"
+    },
+    {
+      "path": "/Users/nirwantandukar/Documents/Research/data/Arabidopsis/1001_Genomes_Data/atpoly-stomatal-size-ld/atpoly-stomatal-size-genomewide-ld-external-models-1549821438320/stomatal-size-predicted-score-gwas-15498241aa74b/elastic_net_associations.csv",
+      "sha256": "ba163727841bbfe9da798f953e2c74dfd318c4ecc90be884151ffc100f912e64"
+    },
+    {
+      "path": "/Users/nirwantandukar/Documents/Research/data/Arabidopsis/1001_Genomes_Data/atpoly-stomatal-size-ld/atpoly-stomatal-size-genomewide-ld-external-models-1549821438320/stomatal-size-predicted-score-gwas-15498241aa74b/random_forest_associations.csv",
+      "sha256": "f1df2cd2d7808859a6404b3c245b719dad81d16d49df4e7096b286f03dd81cb0"
+    },
+    {
+      "path": "/Users/nirwantandukar/Documents/Research/data/Arabidopsis/1001_Genomes_Data/atpoly-stomatal-size-ld/atpoly-stomatal-size-genomewide-ld-external-models-1549821438320/stomatal-size-predicted-score-gwas-15498241aa74b/xgboost_associations.csv",
+      "sha256": "8767aebd545faaebaa070a6ab45604428c22d232414b0130e7137830a7d27639"
+    },
+    {
+      "path": "/Users/nirwantandukar/Documents/Research/data/Arabidopsis/1001_Genomes_Data/atpoly-stomatal-size-ld/atpoly-stomatal-size-genomewide-ld-external-models-1549821438320/stomatal-size-predicted-score-gwas-15498241aa74b/svm_associations.csv",
+      "sha256": "774e9aba77887e7c3d2e7e467a03149335ed73f1d4f6db8b65b87fe50c5ff26e"
+    },
+    {
+      "path": "/Users/nirwantandukar/Documents/Research/data/Arabidopsis/1001_Genomes_Data/atpoly-stomatal-size-ld/atpoly-stomatal-size-genomewide-ld-external-models-1549821438320/stomatal-size-predicted-score-gwas-15498241aa74b/dnn_associations.csv",
+      "sha256": "7187596c0c9113569c8531c173529cd0c172725a5dd03098499984d8d174a970"
+    },
+    {
+      "path": "/Users/nirwantandukar/Documents/Research/data/Arabidopsis/1001_Genomes_Data/atpoly-stomatal-size-ld/atpoly-stomatal-size-genomewide-ld-external-models-1549821438320/stomatal-size-predicted-score-gwas-15498241aa74b/cnn_associations.csv",
+      "sha256": "f7dd7ef2892c015b48dc8683c476eb65bb64d62e9995fe6c8ba05558cd9c371f"
+    },
+    {
+      "path": "/Users/nirwantandukar/Documents/Research/data/Arabidopsis/1001_Genomes_Data/atpoly-stomatal-size-ld/atpoly-stomatal-size-genomewide-ld-external-models-1549821438320/stomatal-size-predicted-score-gwas-15498241aa74b/rnn_associations.csv",
+      "sha256": "1b475954044b5098d3611094975ef2deca11a709295b635d68eea5c39cf59b74"
+    },
+    {
+      "path": "/Users/nirwantandukar/Documents/Research/data/GFF3/Arabidopsis_thaliana.TAIR10.62.gff3",
+      "sha256": "dd1e304a0b3fccb95f5f95ac990b4746ca751ab95e90960f4b40d1d029c96440"
+    },
+    {
+      "path": "/Users/nirwantandukar/Documents/Github/Phentype-Prediction-using-ML-DL/scripts/annotate_d13c_gwas.py",
+      "sha256": "28e0d0ca2d35228d8ee69d1b74032d97d99546a2c35b7c57e1bc79fcff2cbf83"
+    },
+    {
+      "path": "/Users/nirwantandukar/Documents/Research/data/Arabidopsis/1001_Genomes_Data/atpoly-stomatal-size-ld/atpoly-stomatal-size-genomewide-ld-external-models-1549821438320/stomatal-size-predicted-score-gwas-15498241aa74b/design.json",
+      "sha256": "14248f91a8fcd92f2fbc214c1ce35c09ce5377d0ed83d2ee50547930dc4f890f"
+    },
+    {
+      "path": "/Users/nirwantandukar/Documents/Github/Phentype-Prediction-using-ML-DL/scripts/annotate_stomatal_size_gwas.py",
+      "sha256": "86ecdeca12f4b6eaa1b22e6eb8e5ef0c5154a52a2de4eeadeed715c6204af79c"
+    }
+  ],
+  "trait": "STOMATAL_SIZE",
+  "units": "um2"
+}

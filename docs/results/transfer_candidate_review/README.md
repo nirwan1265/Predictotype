@@ -84,4 +84,8 @@ with source-only QC/LD and the same nine models. It is absent from the downloade
 AtPoly phenotype file, but separate measurements exist for 44 targets in AraPheno.
 Those provide evaluation; the remaining 150 receive estimates only. Size and
 density come from the same study, so this extends the phenotype comparison rather
-than providing an independent cohort replication. Model fitting remains unrun.
+than providing an independent cohort replication. Prediction fitting has since
+completed: [all size metrics](../stomatal_size_transfer/prediction_summary.csv)
+are saved. [Score GWAS and annotation are also complete](../stomatal_size_score_annotation/REVIEW.md).
+The [three-trait comparison](../stomatal_transfer/README.md) includes measured
+phenotype correlations, prediction figures and all-model Manhattan plots.

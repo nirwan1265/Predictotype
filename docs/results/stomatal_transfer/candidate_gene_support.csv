@@ -1,0 +1,24 @@
+trait,gene_id,gene_name,model,chromosome,position,distance_bp,relation,p_value,p_bonferroni_all_models,evidence_category,reference_url
+d13c,AT1G62580,NOGC1,rnn,1,23176754,0,overlap,5.53454277373861e-08,0.0396723774381467,Guard-cell closure,https://pmc.ncbi.nlm.nih.gov/articles/PMC3608778/
+d13c,AT4G24415,MIR824,rnn,4,12624018,1076,within_window,6.43643761514825e-09,0.00461372859266487,Stomatal development,https://pmc.ncbi.nlm.nih.gov/articles/PMC2002609/
+stomatal_density,AT3G51860,CAX3,rrblup,3,19242932,19,within_window,8.38900610304318e-09,0.00620535620342714,Guard-cell physiology,https://pmc.ncbi.nlm.nih.gov/articles/PMC3490596/
+stomatal_density,AT3G51850,CPK13,rrblup,3,19242932,7041,within_window,8.38900610304318e-09,0.00620535620342714,Guard-cell opening,https://pmc.ncbi.nlm.nih.gov/articles/PMC4149717/
+stomatal_density,AT3G51860,CAX3,random_forest,3,19242932,19,within_window,1.01532467264835e-11,7.5103667568266e-06,Guard-cell physiology,https://pmc.ncbi.nlm.nih.gov/articles/PMC3490596/
+stomatal_density,AT3G51850,CPK13,random_forest,3,19242932,7041,within_window,1.01532467264835e-11,7.5103667568266e-06,Guard-cell opening,https://pmc.ncbi.nlm.nih.gov/articles/PMC4149717/
+stomatal_density,AT3G51860,CAX3,svm,3,19242932,19,within_window,1.82528587616873e-13,1.35016578788789e-07,Guard-cell physiology,https://pmc.ncbi.nlm.nih.gov/articles/PMC3490596/
+stomatal_density,AT3G51850,CPK13,svm,3,19242932,7041,within_window,1.82528587616873e-13,1.35016578788789e-07,Guard-cell opening,https://pmc.ncbi.nlm.nih.gov/articles/PMC4149717/
+stomatal_density,AT1G69770,CMT3,dnn,1,26240589,7529,within_window,4.6140937946601e-13,3.41304979400387e-07,Stomatal and epidermal cell density,https://pmc.ncbi.nlm.nih.gov/articles/PMC3733579/
+stomatal_density,AT5G15310,MYB16,dnn,5,4969267,5404,within_window,2.59524727752296e-08,0.0191970700643101,Stomatal development/density,https://pmc.ncbi.nlm.nih.gov/articles/PMC8774054/
+stomatal_density,AT5G63110,HDA6,dnn,5,25305954,9552,within_window,3.99873147712184e-08,0.029578656723585,Stomatal development/density,https://pmc.ncbi.nlm.nih.gov/articles/PMC13594222/
+stomatal_density,AT5G15310,MYB16,rnn,5,4969267,5404,within_window,2.80009006593968e-08,0.0207122942186565,Stomatal development/density,https://pmc.ncbi.nlm.nih.gov/articles/PMC8774054/
+stomatal_density,AT5G63110,HDA6,rnn,5,25305954,9552,within_window,3.5038311060187e-08,0.0259178737295314,Stomatal development/density,https://pmc.ncbi.nlm.nih.gov/articles/PMC13594222/
+stomatal_size,AT3G51860,CAX3,rrblup,3,19242932,19,within_window,3.17620446063834e-08,0.0234944161573864,Guard-cell physiology,https://pmc.ncbi.nlm.nih.gov/articles/PMC3490596/
+stomatal_size,AT3G51850,CPK13,rrblup,3,19242932,7041,within_window,3.17620446063834e-08,0.0234944161573864,Guard-cell opening,https://pmc.ncbi.nlm.nih.gov/articles/PMC4149717/
+stomatal_size,AT3G51860,CAX3,random_forest,3,19242932,19,within_window,1.50526574078483e-08,0.0111344657372428,Guard-cell physiology,https://pmc.ncbi.nlm.nih.gov/articles/PMC3490596/
+stomatal_size,AT3G51850,CPK13,random_forest,3,19242932,7041,within_window,1.50526574078483e-08,0.0111344657372428,Guard-cell opening,https://pmc.ncbi.nlm.nih.gov/articles/PMC4149717/
+stomatal_size,AT3G51860,CAX3,svm,3,19242932,19,within_window,9.0633007531399e-12,6.70413263039834e-06,Guard-cell physiology,https://pmc.ncbi.nlm.nih.gov/articles/PMC3490596/
+stomatal_size,AT3G51850,CPK13,svm,3,19242932,7041,within_window,9.0633007531399e-12,6.70413263039834e-06,Guard-cell opening,https://pmc.ncbi.nlm.nih.gov/articles/PMC4149717/
+stomatal_size,AT1G69770,CMT3,dnn,1,26240589,7529,within_window,3.9732428860562e-16,2.93901173605865e-10,Stomatal and epidermal cell density,https://pmc.ncbi.nlm.nih.gov/articles/PMC3733579/
+stomatal_size,AT4G24415,MIR824,dnn,4,12624018,1076,within_window,5.35384987150346e-08,0.0396024810380098,Stomatal development,https://pmc.ncbi.nlm.nih.gov/articles/PMC2002609/
+stomatal_size,AT5G15310,MYB16,dnn,5,4969267,5404,within_window,1.24611468279988e-13,9.21752276981751e-08,Stomatal development/density,https://pmc.ncbi.nlm.nih.gov/articles/PMC8774054/
+stomatal_size,AT5G63110,HDA6,dnn,5,25305954,9552,within_window,1.39934491153176e-13,1.03509683040496e-07,Stomatal development/density,https://pmc.ncbi.nlm.nih.gov/articles/PMC13594222/

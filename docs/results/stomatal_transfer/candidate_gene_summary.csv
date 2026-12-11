@@ -1,0 +1,8 @@
+gene_id,gene_name,snp,distance_bp,d13c,stomatal_density,stomatal_size,evidence_category,reference_url
+AT1G62580,NOGC1,1:23176754,0,rnn,,,Guard-cell closure,https://pmc.ncbi.nlm.nih.gov/articles/PMC3608778/
+AT4G24415,MIR824,4:12624018,1076,rnn,,dnn,Stomatal development,https://pmc.ncbi.nlm.nih.gov/articles/PMC2002609/
+AT5G15310,MYB16,5:4969267,5404,,dnn;rnn,dnn,Stomatal development/density,https://pmc.ncbi.nlm.nih.gov/articles/PMC8774054/
+AT5G63110,HDA6,5:25305954,9552,,dnn;rnn,dnn,Stomatal development/density,https://pmc.ncbi.nlm.nih.gov/articles/PMC13594222/
+AT1G69770,CMT3,1:26240589,7529,,dnn,dnn,Stomatal and epidermal cell density,https://pmc.ncbi.nlm.nih.gov/articles/PMC3733579/
+AT3G51860,CAX3,3:19242932,19,,random_forest;rrblup;svm,random_forest;rrblup;svm,Guard-cell physiology,https://pmc.ncbi.nlm.nih.gov/articles/PMC3490596/
+AT3G51850,CPK13,3:19242932,7041,,random_forest;rrblup;svm,random_forest;rrblup;svm,Guard-cell opening,https://pmc.ncbi.nlm.nih.gov/articles/PMC4149717/

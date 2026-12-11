@@ -1,0 +1,7 @@
+{
+  "source": "/Users/nirwantandukar/Documents/Research/data/Arabidopsis/1001_Genomes_Data/atpoly-stomatal-size-ld/atpoly-stomatal-size-genomewide-ld-external-models-1549821438320/summary.csv",
+  "sha256": "23f554d3ff37f296bca5293de21ebf14a44678dae027c4819d7a6de445fce37e",
+  "trait": "STOMATAL_SIZE",
+  "units": "um2",
+  "note": "Saved completed user-run prediction metrics; no training or GWAS run during this export."
+}
