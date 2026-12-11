@@ -540,6 +540,70 @@ and prediction accuracy must be reported separately.
 [Evidence limits and follow-up](docs/results/transfer_candidate_review/README.md) ·
 [Figure/data methods and reproduction](docs/results/stomatal_transfer/README.md)
 
+## Transfer learning: raffinose at 32°C from 1001 Genomes to AtPolyDB
+
+**Train on 207 measured 1001 Genomes accessions → predict 194 AtPoly accessions**
+using 82,882 source-QC/LD-selected SNPs. The phenotype is raffinose concentration
+in nmol/g fresh weight after four hours at 32°C
+([AraPheno 1910](https://arapheno.1001genomes.org/phenotype/1910/)), not direct heat
+survival. It is absent from the downloaded AtPoly phenotype file, but AraPheno
+provides measurements for **43 targets**, held out for evaluation; the other
+**151 targets are prediction-only**. Source and target measurements belong to
+the same study, so this tests transfer across genotype panels rather than
+independent phenotyping environments. No target outcomes enter fitting or early stopping.
+
+![Raffinose prediction models ranked by measured-target correlation](docs/figures/raffinose_32c_transfer_prediction.png)
+
+*Models ranked by correlation on the same 43 measured targets; ML includes
+statistical predictors, DL denotes neural networks. Constant LASSO and elastic-net
+predictions have undefined correlation and appear below the ranked models.
+RNN leads on correlation (0.467) and RMSE (72.443), versus rrBLUP correlation
+0.442 and RMSE 74.433. rrBLUP has lower MAE (58.053 versus RNN 59.429).
+The source-mean RMSE is 78.627; SVM, DNN and XGBoost exceed this baseline RMSE.
+One external cohort is shown, with no between-split error bars.*
+
+[Prediction PDF](docs/figures/raffinose_32c_transfer_prediction.pdf) ·
+[All prediction metrics](docs/results/raffinose_32c/prediction_summary.csv) ·
+[All target predictions](docs/results/raffinose_32c/target_predictions.csv)
+
+### Raffinose predicted-score GWAS and candidate genes
+
+We mapped six models' predicted scores on all **194 targets**, using target
+kinship, three genotype PCs and rrBLUP P3D-style GLS tests. CNN, LASSO and elastic
+net were excluded after inspection of prediction performance. Target MAF/variance
+QC retained **79,919 SNPs** from the LD prediction panel; this is not a scan of
+all imputed variants. Measured phenotypes were not substituted into score scans.
+
+![Six-model raffinose predicted-score Manhattan plots](docs/figures/raffinose_32c_score_manhattan.png)
+
+*Every tested SNP is plotted, colored by model, with common axes. The dashed line
+is Bonferroni 0.05/(6 × 79,919). Strict SNP counts: rrBLUP 36, random forest 1,
+XGBoost 28, SVM 9, DNN 31 and RNN 0. Across models there are 101 distinct SNPs,
+30 directly overlapped genes and 538 genes within ±10 kb. RNN has two hits under
+within-model correction only; prediction quality and hit counts are different outcomes.*
+
+| Candidate | Model; nearest significant SNP distance | Biological context |
+|---|---|---|
+| **HSFB1 / HSF4 — AT4G36990** | rrBLUP; 1,422 bp | Galactinol-related regulation of translation provides a plausible link to raffinose-family sugar metabolism. [Study](https://www.sciencedirect.com/science/article/abs/pii/S0098847218306944) |
+| **HSP1 — AT4G14830** | rrBLUP; 132 bp | Small heat-shock protein; broad stress biology, not specific raffinose evidence. [NCBI](https://www.ncbi.nlm.nih.gov/gene/827140) |
+| **ERD2 — AT1G56410** | XGBoost; 470 bp | HSP70-family annotation in the GFF3; a general stress-response hypothesis. |
+
+All three highlighted genes are **nearby candidates, not direct overlaps**.
+HSFB1 is a plausible follow-up lead, not a validated raffinose locus. These are
+associations with genotype-derived predictions, so they are not independent
+trait-discovery evidence. Neither correction nor recognizable gene names removes
+that circularity. The gene review is targeted, not an enrichment analysis.
+
+[Manhattan PDF](docs/figures/raffinose_32c_score_manhattan.pdf) ·
+[GWAS summary](docs/results/raffinose_32c/gwas_summary.csv) ·
+[All plotted associations](docs/results/raffinose_32c/score_associations.csv.gz) ·
+[Complete candidate genes](docs/results/raffinose_32c/gene_annotation/all_models_candidate_genes.csv) ·
+[Directly overlapped genes](docs/results/raffinose_32c/gene_annotation/all_models_overlapping_genes.csv) ·
+[Literature note](docs/results/raffinose_32c/LITERATURE.md) ·
+[Archive and reproduction](docs/results/raffinose_32c/README.md) ·
+[Workflow](docs/ARABIDOPSIS_RAFFINOSE_32C.md) ·
+[Plotting code](scripts/plot_raffinose_results.R)
+
 ## Saved results and figure code
 
 - [Combined summary CSV](docs/results/benchmark_summary.csv): 36 dataset/selection/model combinations, including all three rice neural networks.

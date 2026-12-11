@@ -140,8 +140,8 @@ def main():
     cohort=load_cohort(a.cohort) if a.cohort else None
     trait=cohort['trait'] if cohort else 'FT10'
     if trait=='BIO12' and not a.ld_only:raise ValueError('Rainfall uses LD-only selection; pass --ld-only')
-    if trait in ('STOMATAL_DENSITY','STOMATAL_SIZE') and not a.ld_only:
-        raise ValueError('Stomatal traits use LD-only selection; pass --ld-only')
+    if trait in ('STOMATAL_DENSITY','STOMATAL_SIZE','RAFFINOSE_32C') and not a.ld_only:
+        raise ValueError('This trait uses LD-only selection; pass --ld-only')
     if cohort and a.source_phenotypes.resolve()!=Path(cohort['source_phenotypes']).resolve():
         raise ValueError('Source phenotype path differs from cohort')
     sy=phenotype_dict(read_csv(a.source_phenotypes),'IID',trait)

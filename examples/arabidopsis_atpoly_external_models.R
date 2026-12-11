@@ -46,7 +46,7 @@ run_atpoly_external_models <- function(
   stopifnot(!anyDuplicated(ids),!anyDuplicated(names(y)),identical(ids,ph$sample),
     !length(intersect(train,test)),length(train)>10,length(test)>1,
     all(is.finite(y[train])),!any(is.infinite(y[test])),
-    if(trait %in% c("CL","BIO12","D13C","STOMATAL_DENSITY","STOMATAL_SIZE")) sum(is.finite(y[test]))>=2L else all(is.finite(y[test])),
+    if(trait %in% c("CL","BIO12","D13C","STOMATAL_DENSITY","STOMATAL_SIZE","RAFFINOSE_32C")) sum(is.finite(y[test]))>=2L else all(is.finite(y[test])),
     identical(colnames(X),map$marker))
   # Additional QC and mean imputation learned from phenotype-training accessions only.
   p <- .gp_prepare_ids(X,y,train,test,map,"dosage012","all",

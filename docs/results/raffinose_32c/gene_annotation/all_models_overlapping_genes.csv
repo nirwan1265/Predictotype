@@ -1,0 +1,31 @@
+gene_id,gene_name,description,biotype,models,n_models,n_snps,snps,minimum_distance_bp,overlaps_any_hit,min_p
+AT1G40087,AT1G40087,Plant transposase (Ptta/En/Spm family) [Source:NCBI gene (formerly Entrezgene);Acc:840721],protein_coding,svm,1,1,Chr1_15001781.0,0,True,9.29351916229912e-09
+AT1G62520,AT1G62520,sulfated surface-like glycoprotein [Source:NCBI gene (formerly Entrezgene);Acc:842549],protein_coding,rrblup,1,1,Chr1_23145393.0,0,True,9.18590658240746e-13
+AT1G63870,AT1G63870,Disease resistance protein (TIR-NBS-LRR class) family [Source:NCBI gene (formerly Entrezgene);Acc:842691],protein_coding,dnn,1,1,Chr1_23711721.0,0,True,6.83117920154397e-10
+AT1G69560,MYB105,myb domain protein 105 [Source:NCBI gene (formerly Entrezgene);Acc:843292],protein_coding,xgboost,1,1,Chr1_26158856.0,0,True,1.88067781377221e-10
+AT1G69740,HEMB1,Aldolase superfamily protein [Source:NCBI gene (formerly Entrezgene);Acc:843310],protein_coding,xgboost,1,1,Chr1_26233052.0,0,True,1.89253723988585e-08
+AT1G71800,CSTF64,cleavage stimulating factor 64 [Source:NCBI gene (formerly Entrezgene);Acc:843510],protein_coding,xgboost,1,1,Chr1_27001480.0,0,True,7.96550809804185e-11
+AT1G73110,AT1G73110,P-loop containing nucleoside triphosphate hydrolases superfamily protein [Source:NCBI gene (formerly Entrezgene);Acc:843642],protein_coding,xgboost,1,1,Chr1_27496709.0,0,True,5.62872673538737e-11
+AT1G74580,AT1G74580,Pentatricopeptide repeat (PPR) superfamily protein [Source:NCBI gene (formerly Entrezgene);Acc:843798],protein_coding,xgboost,1,1,Chr1_28020567.0,0,True,8.77222892854634e-12
+AT1G75717,AT1G75717,uncharacterized protein [Source:NCBI gene (formerly Entrezgene);Acc:6240874],protein_coding,xgboost,1,1,Chr1_28433943.0,0,True,8.85934093085615e-08
+AT1G79060,AT1G79060,TPRXL [Source:NCBI gene (formerly Entrezgene);Acc:844247],protein_coding,xgboost,1,1,Chr1_29742162.0,0,True,3.1761842491201e-08
+AT2G20340,AAS,Pyridoxal phosphate (PLP)-dependent transferases superfamily protein [Source:NCBI gene (formerly Entrezgene);Acc:816553],protein_coding,rrblup,1,1,Chr2_8779708.0,0,True,1.01701225960563e-07
+AT2G24340,AT2G24340,sequence-specific DNA binding transcription factor [Source:NCBI gene (formerly Entrezgene);Acc:816970],protein_coding,xgboost,1,1,Chr2_10356304.0,0,True,9.89517968711858e-08
+AT2G25737,AT2G25737,Sulfite exporter TauE/SafE family protein [Source:NCBI gene (formerly Entrezgene);Acc:817116],protein_coding,xgboost,1,1,Chr2_10979549.0,0,True,9.98200714201135e-09
+AT2G37860,LCD1,"reticulata-like protein, putative (DUF3411) [Source:NCBI gene (formerly Entrezgene);Acc:818362]",protein_coding,rrblup,1,1,Chr2_15857271.0,0,True,1.26359677880455e-09
+AT2G39230,LOJ,LATERAL ORGAN JUNCTION [Source:NCBI gene (formerly Entrezgene);Acc:818508],protein_coding,rrblup,1,1,Chr2_16383231.0,0,True,7.87362405717224e-08
+AT2G43710,SSI2,Plant stearoyl-acyl-carrier-protein desaturase family protein [Source:NCBI gene (formerly Entrezgene);Acc:818973],protein_coding,rrblup,1,1,Chr2_18120736.0,0,True,1.44451925758787e-24
+AT3G29160,KIN11,SNF1 kinase homolog 11 [Source:NCBI gene (formerly Entrezgene);Acc:822566],protein_coding,dnn,1,1,Chr3_11131340.0,0,True,6.1923778573157e-08
+AT3G44070,AT3G44070,Glycosyl hydrolase family 35 protein [Source:NCBI gene (formerly Entrezgene);Acc:823525],protein_coding,dnn,1,1,Chr3_15828434.0,0,True,1.08202441489627e-08
+AT3G45780,PHOT1,phototropin 1 [Source:NCBI gene (formerly Entrezgene);Acc:823721],protein_coding,xgboost,1,1,Chr3_16818887.0,0,True,2.65304064208452e-10
+AT4G06701,AT4G06701,ncRNA [Source:NCBI gene (formerly Entrezgene);Acc:5008126],ncRNA,dnn,1,1,Chr4_3940143.0,0,True,4.47931050016802e-08
+AT4G14880,OASA1,O-acetylserine (thiol) lyase (OAS-TL) isoform A1 [Source:NCBI gene (formerly Entrezgene);Acc:827145],protein_coding,rrblup,1,2,Chr4_8510546.0;Chr4_8519273.0,0,True,1.70967753890299e-09
+AT4G21820,AT4G21820,binding / calmodulin binding protein [Source:NCBI gene (formerly Entrezgene);Acc:828270],protein_coding,rrblup,1,1,Chr4_11579380.0,0,True,2.83584815085335e-23
+AT4G32200,ASY2,DNA-binding HORMA family protein [Source:NCBI gene (formerly Entrezgene);Acc:829353],protein_coding,rrblup,1,1,Chr4_15550499.0,0,True,1.16751580786945e-24
+AT4G37000,ACD2,accelerated cell death 2 (ACD2) [Source:NCBI gene (formerly Entrezgene);Acc:829854],protein_coding,rrblup,1,1,Chr4_17443573.0,0,True,1.92183231433817e-10
+AT5G06495,AT5G06495,ncRNA [Source:NCBI gene (formerly Entrezgene);Acc:28720812],lncRNA,dnn,1,1,Chr5_17345642.0,0,True,7.75836304983373e-09
+AT5G20600,AT5G20600,ribosomal RNA processing-like protein [Source:NCBI gene (formerly Entrezgene);Acc:832182],protein_coding,dnn,1,1,Chr5_6967947.0,0,True,4.71619715538994e-16
+AT5G24010,AT5G24010,Protein kinase superfamily protein [Source:NCBI gene (formerly Entrezgene);Acc:832466],protein_coding,rrblup,1,1,Chr5_8116143.0,0,True,8.02392847194164e-25
+AT5G35210,PTM,PHD type transcription factor with transmembrane domain protein (PTM) [Source:NCBI gene (formerly Entrezgene);Acc:833475],protein_coding,dnn,1,1,Chr5_13480752.0,0,True,1.62442959065993e-09
+AT5G41970,AT5G41970,Metal-dependent protein hydrolase [Source:NCBI gene (formerly Entrezgene);Acc:834202],protein_coding,svm,1,1,Chr5_16791903.0,0,True,1.01284467392779e-07
+AT5G44840,AT5G44840,Pectin lyase-like superfamily protein [Source:NCBI gene (formerly Entrezgene);Acc:834514],protein_coding,rrblup,1,1,Chr5_18107059.0,0,True,9.65201793291155e-10

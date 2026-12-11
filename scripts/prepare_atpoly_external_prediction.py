@@ -60,7 +60,7 @@ def prepare(a):
         train=sorted(reference & sy.keys())
         target_file=audit/'target_FT10.csv'
     ty=phenotype_dict(read_csv(target_file),'sample',trait)
-    if cohort and trait in ('CL','BIO12','D13C','STOMATAL_DENSITY','STOMATAL_SIZE'):
+    if cohort and trait in ('CL','BIO12','D13C','STOMATAL_DENSITY','STOMATAL_SIZE','RAFFINOSE_32C'):
         if set(ty)!=set(cohort['evaluation_ids']):raise ValueError('Measured target subset differs from cohort')
     elif set(target_ids)-ty.keys():raise ValueError('Missing phenotype matches')
     if len(train)<10:raise ValueError('Too few training phenotype matches')
@@ -142,7 +142,7 @@ def prepare(a):
 
 if __name__=='__main__':
     p=argparse.ArgumentParser(description=__doc__)
-    p.add_argument('--trait',default='FT10',choices=['FT10','P31','CL','BIO12','D13C','STOMATAL_DENSITY','STOMATAL_SIZE'])
+    p.add_argument('--trait',default='FT10',choices=['FT10','P31','CL','BIO12','D13C','STOMATAL_DENSITY','STOMATAL_SIZE','RAFFINOSE_32C'])
     p.add_argument('--imputation',type=Path,default=BASE/'atpoly-regional-imputation-20261209-215053')
     p.add_argument('--source-phenotypes',type=Path,default=BASE/'1001-ft10-qc-ld-154987b92dd18/matched_FT10.csv')
     p.add_argument('--output',type=Path,required=True);p.add_argument('--min-dr2',type=float,default=.8)

@@ -15,9 +15,9 @@ def validate_cohort(cohort):
             raise ValueError('Invalid/duplicate cohort IDs: '+key)
     if set(cohort['train_ids']) & set(cohort['target_ids']):
         raise ValueError('Cohort train/test overlap')
-    if cohort['trait'] not in ('P31','CL','BIO12','D13C','STOMATAL_DENSITY','STOMATAL_SIZE'):
-        raise ValueError('Only audited P31, CL, BIO12, D13C, STOMATAL_DENSITY and STOMATAL_SIZE cohorts are supported')
-    if cohort['trait'] in ('CL','BIO12','D13C','STOMATAL_DENSITY','STOMATAL_SIZE'):
+    if cohort['trait'] not in ('P31','CL','BIO12','D13C','STOMATAL_DENSITY','STOMATAL_SIZE','RAFFINOSE_32C'):
+        raise ValueError('Only audited P31, CL, BIO12, D13C, STOMATAL_DENSITY, STOMATAL_SIZE and RAFFINOSE_32C cohorts are supported')
+    if cohort['trait'] in ('CL','BIO12','D13C','STOMATAL_DENSITY','STOMATAL_SIZE','RAFFINOSE_32C'):
         evaluated=cohort.get('evaluation_ids',[])
         if len(evaluated)<2 or len(evaluated)!=len(set(evaluated)) or not set(evaluated)<=set(cohort['target_ids']):
             raise ValueError('Invalid measured target subset')

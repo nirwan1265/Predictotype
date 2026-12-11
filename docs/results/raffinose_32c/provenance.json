@@ -1,0 +1,110 @@
+{
+  "files": [
+    {
+      "path": "/Users/nirwantandukar/Documents/Research/data/Arabidopsis/1001_Genomes_Data/atpoly-raffinose-32c-ld/atpoly-raffinose-32c-genomewide-ld-external-models-15498ef25426/summary.csv",
+      "sha256": "46b358b6bf19dbe2769ba75ac99ce9bf1ce9dbefeaeee29f80d6027440ffded5",
+      "archive": "docs/results/raffinose_32c/prediction_summary.csv"
+    },
+    {
+      "path": "/Users/nirwantandukar/Documents/Research/data/Arabidopsis/1001_Genomes_Data/atpoly-raffinose-32c-ld/atpoly-raffinose-32c-genomewide-ld-external-models-15498ef25426/target_predictions.csv",
+      "sha256": "8bbfd5772469dc5ff7e1a90dfbee5521d05573c027ff28c15d29a1f6dad775e8",
+      "archive": "docs/results/raffinose_32c/target_predictions.csv"
+    },
+    {
+      "path": "/Users/nirwantandukar/Documents/Research/data/Arabidopsis/1001_Genomes_Data/atpoly-raffinose-32c-ld/atpoly-raffinose-32c-genomewide-ld-external-models-15498ef25426/measured_target_predictions.csv",
+      "sha256": "cd59650ec21ab071a9ff84a397498047802e5c21d6f53f017ab7b00625f13903",
+      "archive": "docs/results/raffinose_32c/measured_target_predictions.csv"
+    },
+    {
+      "path": "/Users/nirwantandukar/Documents/Research/data/Arabidopsis/1001_Genomes_Data/atpoly-raffinose-32c-ld/atpoly-raffinose-32c-genomewide-ld-external-models-15498ef25426/unmeasured_target_predictions.csv",
+      "sha256": "e3df7e6e86dca3c6c64033a7c1ae448bd65acc364bd7570937e8298173d9a987",
+      "archive": "docs/results/raffinose_32c/unmeasured_target_predictions.csv"
+    },
+    {
+      "path": "/Users/nirwantandukar/Documents/Research/data/Arabidopsis/1001_Genomes_Data/atpoly-raffinose-32c-ld/atpoly-raffinose-32c-genomewide-ld-external-models-15498ef25426/raffinose-32c-predicted-score-gwas-15498716c8873/rrblup_associations.csv",
+      "sha256": "ab8c5cf11ad93e9062f801a574eabacb565b5b83ab39b07f380ec581ca022a61"
+    },
+    {
+      "path": "/Users/nirwantandukar/Documents/Research/data/Arabidopsis/1001_Genomes_Data/atpoly-raffinose-32c-ld/atpoly-raffinose-32c-genomewide-ld-external-models-15498ef25426/raffinose-32c-predicted-score-gwas-15498716c8873/random_forest_associations.csv",
+      "sha256": "148f646231774b450eaf01a3649152633f2ee4b5e6ff17133c75206318d6ab45"
+    },
+    {
+      "path": "/Users/nirwantandukar/Documents/Research/data/Arabidopsis/1001_Genomes_Data/atpoly-raffinose-32c-ld/atpoly-raffinose-32c-genomewide-ld-external-models-15498ef25426/raffinose-32c-predicted-score-gwas-15498716c8873/xgboost_associations.csv",
+      "sha256": "8ac4c113a429a6f6dd212800db2d6d589d5a70bdfb39524f55ffbe90fa2d180b"
+    },
+    {
+      "path": "/Users/nirwantandukar/Documents/Research/data/Arabidopsis/1001_Genomes_Data/atpoly-raffinose-32c-ld/atpoly-raffinose-32c-genomewide-ld-external-models-15498ef25426/raffinose-32c-predicted-score-gwas-15498716c8873/svm_associations.csv",
+      "sha256": "4516e3e93521cb57b0bff50bc638a01264a1bfe76429dffab02fbed8e0307850"
+    },
+    {
+      "path": "/Users/nirwantandukar/Documents/Research/data/Arabidopsis/1001_Genomes_Data/atpoly-raffinose-32c-ld/atpoly-raffinose-32c-genomewide-ld-external-models-15498ef25426/raffinose-32c-predicted-score-gwas-15498716c8873/dnn_associations.csv",
+      "sha256": "629c3dd51c2c3e4d980fdb737ffe744fa8c4b7e8c48d3ef214a4d45bc40390f8"
+    },
+    {
+      "path": "/Users/nirwantandukar/Documents/Research/data/Arabidopsis/1001_Genomes_Data/atpoly-raffinose-32c-ld/atpoly-raffinose-32c-genomewide-ld-external-models-15498ef25426/raffinose-32c-predicted-score-gwas-15498716c8873/rnn_associations.csv",
+      "sha256": "5bef6cf87462d5a5c28221d139e6a3454a3af71f264fd2c9ca3fd1b06f1d0d45"
+    },
+    {
+      "path": "/Users/nirwantandukar/Documents/Research/data/Arabidopsis/1001_Genomes_Data/atpoly-raffinose-32c-ld/atpoly-raffinose-32c-genomewide-ld-external-models-15498ef25426/raffinose-32c-predicted-score-gwas-15498716c8873/summary.csv",
+      "sha256": "53b4c485357cf58f0869af7734432ad2e28799346fe7d4e605c58e6416594982",
+      "archive": "docs/results/raffinose_32c/gwas_summary.csv"
+    },
+    {
+      "path": "/Users/nirwantandukar/Documents/Research/data/Arabidopsis/1001_Genomes_Data/atpoly-raffinose-32c-ld/atpoly-raffinose-32c-genomewide-ld-external-models-15498ef25426/raffinose-32c-predicted-score-gwas-15498716c8873/design.json",
+      "sha256": "54a926a5df13370b032b99418d096226048b3b30099211f78c1905dc8fe536b1",
+      "archive": "docs/results/raffinose_32c/gwas_design.json"
+    },
+    {
+      "path": "/Users/nirwantandukar/Documents/Research/data/Arabidopsis/1001_Genomes_Data/atpoly-raffinose-32c-ld/atpoly-raffinose-32c-genomewide-ld-external-models-15498ef25426/raffinose-32c-predicted-score-gwas-15498716c8873/gene_annotation/README.md",
+      "sha256": "2007c8cf99d477eb30be26fee3f04b1ea0ebf4348a7a8a966f2b1c775fa481bf",
+      "archive": "docs/results/raffinose_32c/gene_annotation/README.md"
+    },
+    {
+      "path": "/Users/nirwantandukar/Documents/Research/data/Arabidopsis/1001_Genomes_Data/atpoly-raffinose-32c-ld/atpoly-raffinose-32c-genomewide-ld-external-models-15498ef25426/raffinose-32c-predicted-score-gwas-15498716c8873/gene_annotation/all_models_candidate_genes.csv",
+      "sha256": "fe5606e4ddb6902dbd736b54ec23c3cd0a4bf2995cf764a1d7fc94523910fd89",
+      "archive": "docs/results/raffinose_32c/gene_annotation/all_models_candidate_genes.csv"
+    },
+    {
+      "path": "/Users/nirwantandukar/Documents/Research/data/Arabidopsis/1001_Genomes_Data/atpoly-raffinose-32c-ld/atpoly-raffinose-32c-genomewide-ld-external-models-15498ef25426/raffinose-32c-predicted-score-gwas-15498716c8873/gene_annotation/all_models_overlapping_genes.csv",
+      "sha256": "f534159ad127087f6485c59b9c314404efaed05ea2cf4adf5f962288fbe46a76",
+      "archive": "docs/results/raffinose_32c/gene_annotation/all_models_overlapping_genes.csv"
+    },
+    {
+      "path": "/Users/nirwantandukar/Documents/Research/data/Arabidopsis/1001_Genomes_Data/atpoly-raffinose-32c-ld/atpoly-raffinose-32c-genomewide-ld-external-models-15498ef25426/raffinose-32c-predicted-score-gwas-15498716c8873/gene_annotation/all_models_significant_snp_genes.csv",
+      "sha256": "3a36ad32e38ee1f4ce351061bd622866ee82b983f3cc32a15ad8a5bf574490cc",
+      "archive": "docs/results/raffinose_32c/gene_annotation/all_models_significant_snp_genes.csv"
+    },
+    {
+      "path": "/Users/nirwantandukar/Documents/Research/data/Arabidopsis/1001_Genomes_Data/atpoly-raffinose-32c-ld/atpoly-raffinose-32c-genomewide-ld-external-models-15498ef25426/raffinose-32c-predicted-score-gwas-15498716c8873/gene_annotation/all_models_significant_snps.csv",
+      "sha256": "b8331c6aa77262827c03e6a791e87672c29fd7ee2b36f2606d7491b2b32ade19",
+      "archive": "docs/results/raffinose_32c/gene_annotation/all_models_significant_snps.csv"
+    },
+    {
+      "path": "/Users/nirwantandukar/Documents/Research/data/Arabidopsis/1001_Genomes_Data/atpoly-raffinose-32c-ld/atpoly-raffinose-32c-genomewide-ld-external-models-15498ef25426/raffinose-32c-predicted-score-gwas-15498716c8873/gene_annotation/gwas_summary.csv",
+      "sha256": "1b95ca1e4c1f73489e48813acdd521a17a1f79f28b485151d2f8e886285638bb",
+      "archive": "docs/results/raffinose_32c/gene_annotation/gwas_summary.csv"
+    },
+    {
+      "path": "/Users/nirwantandukar/Documents/Research/data/Arabidopsis/1001_Genomes_Data/atpoly-raffinose-32c-ld/atpoly-raffinose-32c-genomewide-ld-external-models-15498ef25426/raffinose-32c-predicted-score-gwas-15498716c8873/gene_annotation/model_shared_snps.csv",
+      "sha256": "b77f0d6d00a6f00bf2e0bb87f566b9e72109bcd70151c498f380c9878802f31a",
+      "archive": "docs/results/raffinose_32c/gene_annotation/model_shared_snps.csv"
+    },
+    {
+      "path": "/Users/nirwantandukar/Documents/Research/data/Arabidopsis/1001_Genomes_Data/atpoly-raffinose-32c-ld/atpoly-raffinose-32c-genomewide-ld-external-models-15498ef25426/raffinose-32c-predicted-score-gwas-15498716c8873/gene_annotation/per_model_significant_snp_genes.csv",
+      "sha256": "0cbe6279a59a1f6311c7b23b9f24dc6f39b84de903a941cd5874197ea03fd419",
+      "archive": "docs/results/raffinose_32c/gene_annotation/per_model_significant_snp_genes.csv"
+    },
+    {
+      "path": "/Users/nirwantandukar/Documents/Research/data/Arabidopsis/1001_Genomes_Data/atpoly-raffinose-32c-ld/atpoly-raffinose-32c-genomewide-ld-external-models-15498ef25426/raffinose-32c-predicted-score-gwas-15498716c8873/gene_annotation/provenance.json",
+      "sha256": "c9dcb22a7f012c987dca04720798365cfe05763e8a477d868dc1f0345cd1027c",
+      "archive": "docs/results/raffinose_32c/gene_annotation/provenance.json"
+    },
+    {
+      "path": "/Users/nirwantandukar/Documents/Github/Phentype-Prediction-using-ML-DL/docs/results/cl_score_review/chromosomes.csv",
+      "sha256": "c778fa7a8c30c358e16202245c2255cb948c6844e6625ad7a5466a2fd00e888f",
+      "archive": "docs/results/raffinose_32c/chromosomes.csv"
+    }
+  ],
+  "distinct_strict_snps": 101,
+  "verification": "Metrics recomputed from measured target predictions; six-model Bonferroni and hit counts verified."
+}

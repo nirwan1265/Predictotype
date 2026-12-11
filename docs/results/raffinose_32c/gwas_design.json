@@ -1,0 +1,20 @@
+{
+  "trait": "RAFFINOSE_32C",
+  "units": "nmol/g FW",
+  "models": ["rrblup", "random_forest", "xgboost", "svm", "dnn", "rnn"],
+  "excluded_models": ["cnn", "lasso", "elastic_net", "source_mean"],
+  "model_selection_note": "Six models selected after viewing target prediction metrics; exploratory selection, not preregistered.",
+  "n_targets": 194,
+  "n_measured_targets": 43,
+  "source_prediction_run": "/Users/nirwantandukar/Documents/Research/data/Arabidopsis/1001_Genomes_Data/atpoly-raffinose-32c-ld/atpoly-raffinose-32c-genomewide-ld-external-models-15498ef25426",
+  "selection": "ld",
+  "outcome": "Predictions for every target, including those with measured values; no observed/predicted mixing",
+  "marker_scope": "Actual retained source-LD prediction panel plus target MAF/variance QC; not a dense whole-genome scan",
+  "n_pcs": 3,
+  "min_maf": 0.01,
+  "block_size": 2048,
+  "method": "Shared target kinship and three genotype PCs; rrBLUP P3D null per model; GLS F tests",
+  "multiplicity": "Per-model Bonferroni/BH and Bonferroni over all requested models x retained markers; untestable markers remain in denominators",
+  "interpretation": "Exploratory mapping of genotype-derived model scores, not independent evidence of raffinose-32c loci or validation of prediction accuracy. Standard p-value corrections do not remove this circularity or propagate prediction/imputation uncertainty.",
+  "limitations": ["Kinship uses the scanned panel; proximal contamination may reduce sensitivity.", "Prediction performance was inspected on the measured target subset; this is exploratory.", "No target GWAS phenotype measurements are used; alias/relatedness and imputation limitations remain."]
+}
