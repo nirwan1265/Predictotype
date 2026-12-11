@@ -604,6 +604,63 @@ that circularity. The gene review is targeted, not an enrichment analysis.
 [Workflow](docs/ARABIDOPSIS_RAFFINOSE_32C.md) ·
 [Plotting code](scripts/plot_raffinose_results.R)
 
+## Maize transfer learning: train on Ames, predict Goodman plant height
+
+**Train on 1,942 Ames accessions → predict plant height for 207 Goodman/282 accessions.**
+This regional experiment uses **2,187 SNPs on chromosome 1, positions 1–5 Mb (AGPv4)**.
+Sparse Ames GBS genotypes were imputed using the dense Goodman panel; variants passed
+estimated Beagle DR2 ≥0.8 and source-only missingness/MAF/variance filters. No GWAS
+selection or LD pruning was used for this prediction panel. Goodman phenotype labels
+were withheld from model fitting, but Goodman genotypes supplied the imputation reference:
+**this is transductive transfer, not independent external validation**. The regional
+imputation pilot had limited accuracy and does not validate previously untyped Ames sites.
+
+![Regional Ames to Goodman plant-height prediction ranked by correlation](docs/figures/maize_transfer_regional.png)
+
+*Models ranked best to worst by Pearson correlation on the same 207 Goodman targets;
+ML includes statistical predictors, DL denotes neural networks. LASSO has the highest
+correlation (0.476), while random forest has the lowest RMSE (20.707) and MAE (17.010).
+The source-mean baseline has RMSE 23.851. This is one fixed cohort, with no between-split
+error bars. The RNN uses the existing one-step LSTM implementation.*
+
+[Prediction metrics](docs/results/maize_transfer/prediction_summary.csv) ·
+[Target predictions](docs/results/maize_transfer/target_predictions.csv) ·
+[Figure PDF](docs/figures/maize_transfer_regional.pdf) ·
+[Plotting code](scripts/plot_maize_transfer.R) ·
+[Prediction workflow](docs/MAIZE_REGIONAL_TRANSFER.md)
+
+### Regional maize candidate genes and published evidence
+
+Observed height and all nine predicted scores were scanned on **207 targets / 2,187 SNPs**,
+using rrBLUP P3D-style GLS tests, with kinship and three PCs from fingerprint markers on
+chromosomes 2–10. Annotation includes gene-body overlaps and genes within **25 kb**.
+The observed-height scan had **no Bonferroni-significant hits**. Predicted-score hits,
+corrected over nine models × markers, nominate **39 genes**. These are exploratory
+associations with genotype-derived predictions, not independent trait discoveries.
+
+| Candidate (v4 → v5) | Models; closest SNP distance | Published evidence |
+|---|---|---|
+| **Bestrophin**: Zm00001d027298 → Zm00001eb000510 | XGBoost; 7,062 bp | Candidate near a measured 21-day shoot-height signal in [Wang & Du (2026), Table 1](https://doi.org/10.3390/genes17050570). |
+| **polm1 / MED12a**: Zm00001d027299 → Zm00001eb000520 | XGBoost; overlap | Nominated at the same published shoot-height signal as bestrophin. Regional overlap, not proof of the same causal variant. |
+| **DCL1 / fuzzy tassel**: Zm00001d027412 → Zm00001eb001570 | rrBLUP, SVM; overlap | Maize mutant evidence for reduced height and altered vegetative/inflorescence development: [Thompson et al. (2014)](https://doi.org/10.1105/tpc.114.132670). |
+| **NAC78**: Zm00001d027395 → Zm00001eb001460 | CNN, elastic net, LASSO, RNN, rrBLUP, SVM, XGBoost; overlap | Flowering-time candidate in [Wang et al. (2026)](https://doi.org/10.1002/tpg2.70185); a related trait, not a demonstrated height effect. |
+| **Histone annotation**: Zm00001d027394 → no counterpart listed | Same seven models as NAC78; 5 bp | Also nominated by Wang et al.; retained under its v4 identifier. |
+| **Remorin**: Zm00001d027403 → Zm00001eb001510 | SVM; 561 bp | Exact gene appears in the flowering-time candidate table of Wang et al.; not established as a causal regulator. |
+| **Callose synthase 9**: Zm00001d027392 → Zm00001eb001430 | rrBLUP, SVM; overlap | Plausible functional annotation. The callose gene discussed by [Guo et al. (2022)](https://doi.org/10.3390/plants11101339) has a different identifier, so that paper is not exact-gene confirmation. |
+
+Distances and SNP coordinates remain **v4**; gene-ID conversion is not coordinate liftover.
+The shoot-height study measured seedlings, whereas this benchmark uses PH. Neighboring
+candidates and agreement across models are not independent replications; LD/conditional
+analysis is needed to distinguish regional signals. No Manhattan figure is included here.
+
+[Full strict gene table with v5 IDs](docs/results/maize_transfer/gene_annotation/predicted_primary_candidate_genes_with_v5.csv) ·
+[Within-scan Bonferroni genes (55)](docs/results/maize_transfer/gene_annotation/within_scan_bonferroni_candidate_genes_with_v5.csv) ·
+[Within-scan FDR genes (123)](docs/results/maize_transfer/gene_annotation/within_scan_fdr_candidate_genes_with_v5.csv) ·
+[GWAS summary](docs/results/maize_transfer/gwas_summary.csv) ·
+[Literature review and references](docs/results/maize_transfer/LITERATURE.md) ·
+[Archive](docs/results/maize_transfer/README.md) ·
+[GWAS workflow](docs/MAIZE_REGIONAL_GWAS.md)
+
 ## Saved results and figure code
 
 - [Combined summary CSV](docs/results/benchmark_summary.csv): 36 dataset/selection/model combinations, including all three rice neural networks.

@@ -1,0 +1,30 @@
+{
+  "design": "regional_transductive_Ames_to_Goodman",
+  "trait": "PH",
+  "imputation": "/Users/nirwantandukar/Documents/Research/data/Maize/Ames_Goodman/maize-ames-imputation-20261211-110328",
+  "source_accessions": 1942,
+  "target_accessions": 207,
+  "variants_before_dr2": 14881,
+  "variants_after_dr2": 2245,
+  "min_estimated_dr2": 0.8,
+  "quality_counts": {
+    "kept": 2245,
+    "missing_or_low_estimated_dr2": 12636
+  },
+  "region": {
+    "chromosome": "1",
+    "start": 1,
+    "end": 5000000
+  },
+  "target_genotypes": "Observed GT from reference.unphased.vcf; missing retained as NA",
+  "source_genotypes": "DS from final all-anchor ames.imputed.vcf.gz; not the masked validation VCF",
+  "target_reference_overlap": 207,
+  "gwas": false,
+  "ld_pruning": false,
+  "limitations": [
+    "All evaluated Goodman genotypes served as the imputation reference; not independent external validation.",
+    "DR2 is estimated imputation quality, not measured accuracy at untyped sites.",
+    "Identity screening is provisional; BLUP construction/shared trial effects remain to be reviewed.",
+    "Source-only preprocessing follows in R; target outcomes must be withheld from model fitting."
+  ]
+}

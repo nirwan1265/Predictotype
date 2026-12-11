@@ -1,0 +1,19 @@
+{
+  "trait": "PH",
+  "genome_build": "AGPv4",
+  "region": {
+    "chromosome": "1",
+    "start": 1,
+    "end": 5000000
+  },
+  "models": ["rrblup", "lasso", "elastic_net", "random_forest", "xgboost", "svm", "dnn", "cnn", "rnn"],
+  "source_prediction_run": "/Users/nirwantandukar/Documents/Research/data/Maize/Ames_Goodman/maize-regional-transfer-15498c727032",
+  "n": 207,
+  "n_snps": 2187,
+  "window_bp": 25000,
+  "method": "rrBLUP REML null per outcome; P3D GLS F tests; 3 PCs and kinship from chromosomes 2-10 fingerprints",
+  "marker_scope": "Source-retained regional prediction panel, then target MAF >= 0.01, missingness <= 0.05 and variance QC. Not all variants in the region.",
+  "missing_genotypes": "Association cohort observed means; no change to previously fitted prediction models",
+  "multiplicity": "Observed: within-scan Bonferroni. Predicted: Bonferroni over nine models x retained SNPs. Within-scan Bonferroni and BH also exported.",
+  "limitations": ["Predicted-score associations are circular, exploratory model explanations, not independent phenotype discoveries.", "Goodman genotypes were used to impute Ames: transductive transfer, not independent external validation.", "Fingerprint kinship is sparse and not LD-pruned; structure adjustment is approximate.", "Genome build/identity and regional imputation limitations persist; uncertainty is not propagated.", "Positional annotation does not establish causal genes or functional effects."]
+}

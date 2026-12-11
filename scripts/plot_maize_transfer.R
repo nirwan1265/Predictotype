@@ -1,0 +1,47 @@
+# Plot archived regional prediction metrics only; no training or GWAS.
+library(ggplot2)
+
+plot_theme <- theme_minimal(base_size = 24) +
+  theme(
+    plot.title = element_text(size = 24, face = "bold", hjust = 0.5, margin = margin(b = 10)),
+    axis.title.x = element_text(size = 24, face = "bold"),
+    axis.title.y = element_text(size = 24, face = "bold"),
+    axis.text.x = element_text(size = 24, color = "black"),
+    axis.text.y = element_text(size = 24, color = "black"),
+    axis.line = element_line(color = "black"),
+    panel.grid.major = element_line(color = "grey90", linewidth = 0.4),
+    panel.grid.minor = element_line(color = "grey95", linewidth = 0.25),
+    legend.position = "top",
+    legend.title = element_blank(),
+    legend.text = element_text(size = 24)
+  )
+strip_t <- theme(strip.text = element_text(size = 22, face = "bold"),
+                 legend.key.width = grid::unit(3.5, "lines"))
+NOTITLE <- theme(plot.title = element_blank(), plot.caption = element_blank())
+TAG <- theme(plot.tag = element_text(size = 34, face = "bold"))
+
+d <- read.csv("docs/results/maize_transfer/prediction_summary.csv")
+stopifnot(nrow(d)==10L, all(d$status=="ok"), all(d$n_train==1942L), all(d$n==207L), all(d$n_snps==2187L))
+labels <- c(rrblup="rrBLUP", xgboost="XGBoost", svm="SVR", random_forest="Random forest",
+            elastic_net="Elastic net", lasso="LASSO", rnn="RNN (one-step LSTM)", cnn="CNN", dnn="DNN")
+x <- d[d$model!="source_mean", ]
+stopifnot(nrow(x)==9L, all(is.finite(x$correlation)), setequal(x$model,names(labels)))
+x <- x[order(x$correlation,x$model), ]
+x$label <- factor(unname(labels[x$model]), levels=unname(labels[x$model]))
+x$family <- factor(ifelse(x$model %in% c("dnn","cnn","rnn"),"DL","ML"), levels=c("ML","DL"))
+# One fixed cohort: no between-split SD or invented confidence intervals.
+# The constant baseline is preserved in CSVs; its correlation is undefined.
+p <- ggplot(x, aes(x=correlation, y=label, color=family)) +
+  geom_point(size=4.5) +
+  geom_text(aes(x=correlation+0.025,label=sprintf("%.3f",correlation)),
+            hjust=0,size=6,show.legend=FALSE) +
+  scale_color_manual(values=c(ML="#0072B2",DL="#D55E00")) +
+  scale_x_continuous(limits=c(0,1),breaks=seq(0,1,0.2),expand=expansion(mult=c(0.01,0.01))) +
+  scale_y_discrete(expand=expansion(add=0.6)) +
+  labs(x="Goodman target Pearson correlation (higher is better)",y=NULL) +
+  plot_theme + strip_t + NOTITLE + theme(plot.margin=margin(15,25,15,15))
+dir.create("docs/figures",recursive=TRUE,showWarnings=FALSE)
+for(ext in c("png","pdf"))
+  ggsave(file.path("docs/figures",paste0("maize_transfer_regional.",ext)),p,
+         width=15,height=9,dpi=180,bg="white")
+message("Saved regional maize transfer figure as PNG/PDF. No models fitted.")
