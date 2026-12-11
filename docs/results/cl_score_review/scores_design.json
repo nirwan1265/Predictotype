@@ -1,0 +1,18 @@
+{
+  "trait": "CL",
+  "units": "leaves",
+  "models": ["rrblup", "lasso", "elastic_net", "random_forest", "xgboost", "svm", "dnn", "cnn", "rnn"],
+  "n_targets": 194,
+  "n_measured_targets": 86,
+  "source_prediction_run": "/Users/nirwantandukar/Documents/Research/data/Arabidopsis/1001_Genomes_Data/atpoly-cl-ld-gwas-comparison/atpoly-cl-genomewide-ld-external-models-1549837fca68a",
+  "selection": "ld",
+  "outcome": "Predictions for every target, including those with measured values; no observed/predicted mixing",
+  "marker_scope": "Actual retained source-LD prediction panel plus target MAF/variance QC; not a dense whole-genome scan",
+  "n_pcs": 3,
+  "min_maf": 0.01,
+  "block_size": 2048,
+  "method": "Shared target kinship and three genotype PCs; rrBLUP P3D null per model; GLS F tests",
+  "multiplicity": "Per-model Bonferroni/BH and Bonferroni over all requested models x retained markers; untestable markers remain in denominators",
+  "interpretation": "Exploratory mapping of genotype-derived model scores, not independent evidence of cauline-leaf-number loci or validation of prediction accuracy. Standard p-value corrections do not remove this circularity or propagate prediction/imputation uncertainty.",
+  "limitations": ["Kinship uses the scanned panel; proximal contamination may reduce sensitivity.", "Prediction performance was inspected on the measured target subset; this is exploratory.", "No target GWAS phenotype measurements are used; alias/relatedness and imputation limitations remain."]
+}

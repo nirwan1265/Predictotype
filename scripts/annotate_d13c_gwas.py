@@ -147,7 +147,7 @@ def run(a):
                 p_bonferroni_all_models=row['p_bonferroni_all_models'],passes_all_models=all_model))
         if count_model!=int(metric['bonferroni_model_hits']) or count_all!=int(metric['bonferroni_all_models_hits']):
             raise ValueError('Hit counts differ from GWAS summary: '+model)
-    if not hits:raise ValueError('No per-model Bonferroni hits to annotate')
+    # No discoveries is a valid completed scan: retain empty tables and provenance.
     if len({(r['model'],r['marker']) for r in hits})!=len(hits):raise ValueError('Duplicate model-marker hits')
     sites = {(r['chromosome'],r['position']) for r in hits}
     genes,contexts,header = parse_gff(a.gff,sites)
@@ -181,7 +181,12 @@ def run(a):
             overlaps_any_hit=any(r['gene_relation']=='overlap' for r in records),
             min_p=min(float(r['p_value']) for r in records)))
     out.mkdir(parents=True,exist_ok=True)
-    fields = list(rows[0])
+    fields = list(rows[0]) if rows else [
+        'model','marker','chromosome','position','counted_allele','beta','p_value',
+        'p_bonferroni_model','p_bonferroni_all_models','passes_all_models',
+        'gene_id','gene_name','gene_start','gene_end','strand','biotype','description',
+        'distance_to_gene_bp','gene_relation','is_nearest','within_window',
+        'position_relative_to_gene','overlapping_features']
     write(out/'per_model_significant_snp_genes.csv',rows,fields)
     write(out/'all_models_significant_snp_genes.csv',strict,fields)
     write(out/'all_models_significant_snps.csv',snps,list(snps[0]) if snps else ['chromosome','position'])

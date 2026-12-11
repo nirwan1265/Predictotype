@@ -286,6 +286,78 @@ has undefined correlation and is retained in the CSVs.*
 [All target predictions](docs/results/cl_ld/target_predictions.csv) ·
 [Original outputs and provenance](docs/results/cl_ld/README.md)
 
+### Cauline leaf number GWAS and candidate genes
+
+We mapped each model's predicted CL scores across **194 AtPoly targets**, using
+the retained source-LD panel after target MAF/variance QC (**131,873 SNPs**).
+All nine scans use target kinship and three genotype PCs, with an outcome-specific
+P3D null fit and GLS SNP tests. These are associations with genotype-derived
+scores; they do not independently validate measured-trait loci.
+
+All nine scans completed. Bonferroni correction across nine models × tested SNPs
+retained **49 distinct SNPs**, overlapping 26 genes and placing 341 genes within
+±10 kb. Counts are significant SNPs and positional candidates, not independent
+loci. DNN and RNN had no hits at this strict threshold; CNN had one.
+
+![Cauline leaf number predicted-score Manhattan plots for nine models](docs/figures/cl_score_manhattan.png)
+
+*Each panel maps one model's predictions for all 194 targets. Model colors are
+consistent with the stomatal-trait figures. All SNPs are plotted, with shared
+physical chromosome positions and a common y scale. Larger dots and the dashed
+line identify the across-nine-model Bonferroni threshold. Panel counts are
+significant SNPs, not independent loci. Multiple-testing correction does not
+remove dependence between genotype-derived scores and the genotypes scanned.*
+[PDF](docs/figures/cl_score_manhattan.pdf) ·
+[Scan summary](docs/results/cl_score_review/scores_summary.csv) ·
+[Full plotted associations, CSV.gz](docs/results/cl_score_review/score_associations.csv.gz)
+
+We also compared **measured CL and rrBLUP-predicted CL on exactly the same 86
+targets**, using shared kinship, PCs and 125,997 target-QC markers. Measured CL
+had **eight** within-scan Bonferroni-significant SNPs; predicted CL had **zero**.
+No significant-marker replication was demonstrated. The smaller target subset
+and different correction family distinguish this comparison from the nine-model
+194-target scans above.
+
+<details>
+<summary>Measured versus rrBLUP-predicted CL: paired Manhattan figure, 86 targets</summary>
+
+![Measured and rrBLUP-predicted cauline leaf number on the same 86 targets](docs/figures/cl_paired_manhattan.png)
+
+*Both panels use the same accessions, marker panel and axis scales. The dashed
+line is the within-scan Bonferroni threshold, 0.05 / 125,997. Measured outcomes
+are shown separately from model predictions; they are never mixed.*
+[PDF](docs/figures/cl_paired_manhattan.pdf) ·
+[Paired summary](docs/results/cl_score_review/paired_comparison_summary.csv) ·
+[Full plotted associations, CSV.gz](docs/results/cl_score_review/paired_associations.csv.gz)
+
+</details>
+
+The following candidates have relevant published functions. This is an
+illustrative literature shortlist, not an exhaustive gene list or enrichment
+test. RF denotes random forest; distances are to the annotated gene body.
+
+| Candidate | Evidence in this experiment | Published relevance |
+|---|---|---|
+| **HUA2** · AT5G23150 | SNP overlaps CDS/exon; rrBLUP, LASSO, elastic net, RF and XGBoost scores | Natural variation affects flowering and shoot morphology. [Paper](https://pubmed.ncbi.nlm.nih.gov/17764945/) |
+| **SPL5** · AT3G15270 | 4,447 bp from a hit; RF, XGBoost and SVM scores | The spl3 spl4 spl5 triple mutant forms extra cauline leaves; redundant gene-function evidence. [Paper](https://pmc.ncbi.nlm.nih.gov/articles/PMC4991793/) |
+| **SPL15** · AT3G57920 | 6,754 bp from a hit; XGBoost scores | Cauline leaf identity and floral-transition regulation. [Paper](https://pmc.ncbi.nlm.nih.gov/articles/PMC12177290/) |
+| **AGL19** · AT4G22950 | 1,156 bp from a hit; RF, XGBoost and SVM scores | Floral activator in an FLC-independent vernalization pathway. [Paper](https://pmc.ncbi.nlm.nih.gov/articles/PMC1482485/) |
+| **FLK** · AT3G04610 | 6,512 bp from a **measured-CL** hit in 86 targets | Promotes flowering through repression of FLC. [Paper](https://pmc.ncbi.nlm.nih.gov/articles/PMC515126/) |
+
+HUA2's direct overlap and established biology make it an interesting follow-up
+candidate, but no variant consequence or causal effect has been established.
+The other genes are nearby candidates with alternative neighbors. The four
+highlighted score loci are not significant in the 86-target measured scan.
+Their support comes from statistical/ML models; this experiment does not show
+superior neural-network gene discovery. Models share data and markers, so
+agreement across them is not independent replication.
+
+[Exact candidate support](docs/results/cl_score_review/literature_candidate_support.csv) ·
+[Measured-target annotations](docs/results/cl_score_review/measured_target_snp_genes.csv) ·
+[Literature review](docs/results/cl_score_review/LITERATURE.md) ·
+[Checks, complete tables and reproduction](docs/results/cl_score_review/README.md) ·
+[Plotting script](scripts/plot_cl_gwas.R)
+
 ## Transfer learning: stomatal traits from 1001 Genomes to AtPolyDB
 
 We trained source models to predict **leaf carbon isotope composition (δ¹³C,

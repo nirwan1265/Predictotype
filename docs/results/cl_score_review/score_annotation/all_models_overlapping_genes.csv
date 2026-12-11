@@ -1,0 +1,27 @@
+gene_id,gene_name,description,biotype,models,n_models,n_snps,snps,minimum_distance_bp,overlaps_any_hit,min_p
+AT1G03340,AT1G03340,uncharacterized protein [Source:NCBI gene (formerly Entrezgene);Acc:839525],protein_coding,elastic_net;lasso;random_forest;rrblup;xgboost,5,1,Chr1_820710.0,0,True,3.51884488290696e-13
+AT1G19300,PARVUS,Nucleotide-diphospho-sugar transferases superfamily protein [Source:NCBI gene (formerly Entrezgene);Acc:838512],protein_coding,xgboost,1,1,Chr1_6671190.0,0,True,1.0079355262601e-08
+AT1G49500,AT1G49500,transcription initiation factor TFIID subunit 1b-like protein [Source:NCBI gene (formerly Entrezgene);Acc:841374],protein_coding,xgboost,1,1,Chr1_18321765.0,0,True,1.40985284650528e-08
+AT2G43710,SSI2,Plant stearoyl-acyl-carrier-protein desaturase family protein [Source:NCBI gene (formerly Entrezgene);Acc:818973],protein_coding,elastic_net;lasso;random_forest;rrblup;xgboost,5,1,Chr2_18120736.0,0,True,4.99797889329535e-13
+AT3G14860,AT3G14860,NHL domain-containing protein [Source:NCBI gene (formerly Entrezgene);Acc:820715],protein_coding,random_forest;svm;xgboost,3,1,Chr3_5000182.0,0,True,1.26533505941549e-09
+AT3G15290,AT3G15290,3-hydroxyacyl-CoA dehydrogenase family protein [Source:NCBI gene (formerly Entrezgene);Acc:820760],protein_coding,random_forest;svm;xgboost,3,1,Chr3_5146770.0,0,True,1.17563979605825e-09
+AT3G15410,AT3G15410,Leucine-rich repeat (LRR) family protein [Source:NCBI gene (formerly Entrezgene);Acc:820780],protein_coding,random_forest;svm;xgboost,3,1,Chr3_5206387.0,0,True,1.2703150284667e-10
+AT3G59410,GCN2,protein kinase family protein [Source:NCBI gene (formerly Entrezgene);Acc:825110],protein_coding,xgboost,1,1,Chr3_21950318.0,0,True,2.74494640083672e-08
+AT4G02440,EID1,F-box family protein [Source:NCBI gene (formerly Entrezgene);Acc:828008],protein_coding,elastic_net;lasso;random_forest;rrblup;xgboost,5,1,Chr4_1072537.0,0,True,4.13446089613772e-13
+AT4G02840,AT4G02840,Small nuclear ribonucleoprotein family protein [Source:NCBI gene (formerly Entrezgene);Acc:828163],protein_coding,elastic_net;lasso;random_forest;rrblup;xgboost,5,1,Chr4_1265505.0,0,True,4.1078305417776e-13
+AT4G06280,AT4G06280,ncRNA [Source:NCBI gene (formerly Entrezgene);Acc:28719764],lncRNA,xgboost,1,1,Chr4_8468262.0,0,True,2.06895797445587e-08
+AT4G08805,AT4G08805,ncRNA [Source:NCBI gene (formerly Entrezgene);Acc:28720016],lncRNA,elastic_net;lasso;random_forest;rrblup;xgboost,5,1,Chr4_16160071.0,0,True,3.79538474047664e-13
+AT4G21820,AT4G21820,binding / calmodulin binding protein [Source:NCBI gene (formerly Entrezgene);Acc:828270],protein_coding,lasso;random_forest;xgboost,3,1,Chr4_11579380.0,0,True,1.39746349786e-11
+AT4G22940,AT4G22940,Protein kinase superfamily protein [Source:NCBI gene (formerly Entrezgene);Acc:828393],protein_coding,random_forest;svm;xgboost,3,1,Chr4_12022668.0,0,True,7.67920575652006e-11
+AT4G26370,AT4G26370,antitermination NusB domain-containing protein [Source:NCBI gene (formerly Entrezgene);Acc:828743],protein_coding,lasso;random_forest;rrblup;xgboost,4,1,Chr4_13334372.0,0,True,4.58816227252077e-11
+AT4G26970,ACO2,aconitase 2 [Source:NCBI gene (formerly Entrezgene);Acc:828805],protein_coding,elastic_net;lasso;random_forest;rrblup;xgboost,5,1,Chr4_13548011.0,0,True,4.49801915961971e-13
+AT4G27120,AT4G27120,DDRGK domain protein [Source:NCBI gene (formerly Entrezgene);Acc:828820],protein_coding,elastic_net;lasso;random_forest;rrblup;xgboost,5,1,Chr4_13604172.0,0,True,4.2148530580128e-13
+AT4G32000,AT4G32000,Protein kinase superfamily protein [Source:NCBI gene (formerly Entrezgene);Acc:829331],protein_coding,elastic_net;lasso;random_forest;rrblup;xgboost,5,1,Chr4_15475531.0,0,True,3.93274595925788e-13
+AT4G32200,ASY2,DNA-binding HORMA family protein [Source:NCBI gene (formerly Entrezgene);Acc:829353],protein_coding,elastic_net;lasso;random_forest;rrblup;xgboost,5,1,Chr4_15550499.0,0,True,4.28807552725196e-13
+AT4G33440,AT4G33440,Pectin lyase-like superfamily protein [Source:NCBI gene (formerly Entrezgene);Acc:829481],protein_coding,elastic_net;lasso;random_forest;rrblup;xgboost,5,1,Chr4_16094322.0,0,True,4.2148530580128e-13
+AT4G33640,AT4G33640,costars family protein [Source:NCBI gene (formerly Entrezgene);Acc:829505],protein_coding,elastic_net;lasso;random_forest;rrblup;xgboost,5,1,Chr4_16160071.0,0,True,3.79538474047664e-13
+AT4G36020,CSDP1,cold shock domain protein 1 [Source:NCBI gene (formerly Entrezgene);Acc:829758],protein_coding,random_forest;svm;xgboost,3,1,Chr4_17044530.0,0,True,7.50944441333383e-11
+AT5G18870,NSH5,Inosine-uridine preferring nucleoside hydrolase family protein [Source:NCBI gene (formerly Entrezgene);Acc:832005],protein_coding,elastic_net;lasso;random_forest;rrblup;xgboost,5,1,Chr5_6298386.0,0,True,4.71500919016147e-13
+AT5G22770,alpha-ADR,alpha-adaptin [Source:NCBI gene (formerly Entrezgene);Acc:832340],protein_coding,xgboost,1,1,Chr5_7585926.0,0,True,2.76991052570458e-09
+AT5G23150,HUA2,Tudor/PWWP/MBT domain-containing protein [Source:NCBI gene (formerly Entrezgene);Acc:832379],protein_coding,elastic_net;lasso;random_forest;rrblup;xgboost,5,1,Chr5_7790403.0,0,True,7.90309996461778e-13
+AT5G57610,AT5G57610,kinase superfamily with octicosapeptide/Phox/Bem1p domain-containing protein [Source:NCBI gene (formerly Entrezgene);Acc:835865],protein_coding,xgboost,1,1,Chr5_23327513.0,0,True,2.00874710744876e-08

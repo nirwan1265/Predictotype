@@ -1,0 +1,109 @@
+{
+  "scores": "/Users/nirwantandukar/Documents/Research/data/Arabidopsis/1001_Genomes_Data/atpoly-cl-ld-gwas-comparison/atpoly-cl-genomewide-ld-external-models-1549837fca68a/cauline-leaf-number-predicted-score-gwas-154982cd1b3b",
+  "paired": "/Users/nirwantandukar/Documents/Research/data/Arabidopsis/1001_Genomes_Data/atpoly-cl-ld-gwas-comparison/model-comparison-154986a715abe/cl-exploratory-gwas-1549854e2fee7/paired_measured_targets",
+  "gff": "/Users/nirwantandukar/Documents/Research/data/GFF3/Arabidopsis_thaliana.TAIR10.62.gff3",
+  "window_bp": 10000,
+  "review_scope": "Five illustrative literature-supported candidates; not exhaustive or an enrichment test",
+  "files": [
+    {
+      "path": "/Users/nirwantandukar/Documents/Research/data/Arabidopsis/1001_Genomes_Data/atpoly-cl-ld-gwas-comparison/atpoly-cl-genomewide-ld-external-models-1549837fca68a/cauline-leaf-number-predicted-score-gwas-154982cd1b3b/rrblup_associations.csv",
+      "sha256": "c057b1207b02023688d93253a2140e828cc3b7b62dcf86547b1d42c750b15f28"
+    },
+    {
+      "path": "/Users/nirwantandukar/Documents/Research/data/Arabidopsis/1001_Genomes_Data/atpoly-cl-ld-gwas-comparison/atpoly-cl-genomewide-ld-external-models-1549837fca68a/cauline-leaf-number-predicted-score-gwas-154982cd1b3b/lasso_associations.csv",
+      "sha256": "e62f09994952275911f5103d493821833b34ac2676516fe3119bf79cc66328b7"
+    },
+    {
+      "path": "/Users/nirwantandukar/Documents/Research/data/Arabidopsis/1001_Genomes_Data/atpoly-cl-ld-gwas-comparison/atpoly-cl-genomewide-ld-external-models-1549837fca68a/cauline-leaf-number-predicted-score-gwas-154982cd1b3b/elastic_net_associations.csv",
+      "sha256": "27335be8ab7320c5406f623a1c168562519d5c9c554ec9d483dab5cd95c249e7"
+    },
+    {
+      "path": "/Users/nirwantandukar/Documents/Research/data/Arabidopsis/1001_Genomes_Data/atpoly-cl-ld-gwas-comparison/atpoly-cl-genomewide-ld-external-models-1549837fca68a/cauline-leaf-number-predicted-score-gwas-154982cd1b3b/random_forest_associations.csv",
+      "sha256": "737968d0d070da59e8bb9c338c1473a3668201f53ccbf8a0cbdab59757970cf8"
+    },
+    {
+      "path": "/Users/nirwantandukar/Documents/Research/data/Arabidopsis/1001_Genomes_Data/atpoly-cl-ld-gwas-comparison/atpoly-cl-genomewide-ld-external-models-1549837fca68a/cauline-leaf-number-predicted-score-gwas-154982cd1b3b/xgboost_associations.csv",
+      "sha256": "6b49f0c6135594e5ee279a2c04591c7f16cd1fc8030770cdb0fcda41a78ef96e"
+    },
+    {
+      "path": "/Users/nirwantandukar/Documents/Research/data/Arabidopsis/1001_Genomes_Data/atpoly-cl-ld-gwas-comparison/atpoly-cl-genomewide-ld-external-models-1549837fca68a/cauline-leaf-number-predicted-score-gwas-154982cd1b3b/svm_associations.csv",
+      "sha256": "8f6381cca2d223857d77bf2f7acd2a8fbf39b96a9338ca3a2a0a08a78a21f397"
+    },
+    {
+      "path": "/Users/nirwantandukar/Documents/Research/data/Arabidopsis/1001_Genomes_Data/atpoly-cl-ld-gwas-comparison/atpoly-cl-genomewide-ld-external-models-1549837fca68a/cauline-leaf-number-predicted-score-gwas-154982cd1b3b/dnn_associations.csv",
+      "sha256": "2d73c962896202ee090062eca213b11617eb408f2f99b99549db3ac6e7d1f199"
+    },
+    {
+      "path": "/Users/nirwantandukar/Documents/Research/data/Arabidopsis/1001_Genomes_Data/atpoly-cl-ld-gwas-comparison/atpoly-cl-genomewide-ld-external-models-1549837fca68a/cauline-leaf-number-predicted-score-gwas-154982cd1b3b/cnn_associations.csv",
+      "sha256": "cadd0746069f3b998d6ce1950c5fa5812fbc8ef7ad3e2218a9fc1ef9aa7e084c"
+    },
+    {
+      "path": "/Users/nirwantandukar/Documents/Research/data/Arabidopsis/1001_Genomes_Data/atpoly-cl-ld-gwas-comparison/atpoly-cl-genomewide-ld-external-models-1549837fca68a/cauline-leaf-number-predicted-score-gwas-154982cd1b3b/rnn_associations.csv",
+      "sha256": "71cd8b0100cbf13a869c7a7df6f5cb842cd3f8389e188c9bd602ef00a782855a"
+    },
+    {
+      "path": "/Users/nirwantandukar/Documents/Research/data/Arabidopsis/1001_Genomes_Data/atpoly-cl-ld-gwas-comparison/atpoly-cl-genomewide-ld-external-models-1549837fca68a/cauline-leaf-number-predicted-score-gwas-154982cd1b3b/gene_annotation/README.md",
+      "sha256": "88a8510b6133b6c04b7e4bf36c94f6e8a680361ea7353ed00431ff10ad663b45"
+    },
+    {
+      "path": "/Users/nirwantandukar/Documents/Research/data/Arabidopsis/1001_Genomes_Data/atpoly-cl-ld-gwas-comparison/atpoly-cl-genomewide-ld-external-models-1549837fca68a/cauline-leaf-number-predicted-score-gwas-154982cd1b3b/gene_annotation/all_models_candidate_genes.csv",
+      "sha256": "98c83649ed3a0916b21b41132cc981bb36b658da198efc6a3c5e9f198f0f783e"
+    },
+    {
+      "path": "/Users/nirwantandukar/Documents/Research/data/Arabidopsis/1001_Genomes_Data/atpoly-cl-ld-gwas-comparison/atpoly-cl-genomewide-ld-external-models-1549837fca68a/cauline-leaf-number-predicted-score-gwas-154982cd1b3b/gene_annotation/all_models_overlapping_genes.csv",
+      "sha256": "8b230fa0577fd0c55f6182bb30d7ef15a3c164e6a5c6741ad4366db0b15d6c7b"
+    },
+    {
+      "path": "/Users/nirwantandukar/Documents/Research/data/Arabidopsis/1001_Genomes_Data/atpoly-cl-ld-gwas-comparison/atpoly-cl-genomewide-ld-external-models-1549837fca68a/cauline-leaf-number-predicted-score-gwas-154982cd1b3b/gene_annotation/all_models_significant_snp_genes.csv",
+      "sha256": "1ca0e7428f094f72feb8a8ff063f484e3929c28510d00b73106945121f129acb"
+    },
+    {
+      "path": "/Users/nirwantandukar/Documents/Research/data/Arabidopsis/1001_Genomes_Data/atpoly-cl-ld-gwas-comparison/atpoly-cl-genomewide-ld-external-models-1549837fca68a/cauline-leaf-number-predicted-score-gwas-154982cd1b3b/gene_annotation/all_models_significant_snps.csv",
+      "sha256": "bbd01a55d9cc0968ac225412ba90684dc7fe17c06f4ed5f5539bdf4d298953d8"
+    },
+    {
+      "path": "/Users/nirwantandukar/Documents/Research/data/Arabidopsis/1001_Genomes_Data/atpoly-cl-ld-gwas-comparison/atpoly-cl-genomewide-ld-external-models-1549837fca68a/cauline-leaf-number-predicted-score-gwas-154982cd1b3b/gene_annotation/gwas_summary.csv",
+      "sha256": "90c9fbf03d5ac0baab0b18b8aae77123ee9137525a60bfb15b43169bf54cca4f"
+    },
+    {
+      "path": "/Users/nirwantandukar/Documents/Research/data/Arabidopsis/1001_Genomes_Data/atpoly-cl-ld-gwas-comparison/atpoly-cl-genomewide-ld-external-models-1549837fca68a/cauline-leaf-number-predicted-score-gwas-154982cd1b3b/gene_annotation/model_shared_snps.csv",
+      "sha256": "8db3986c90d9d10c1020b8e041a91dd5bcd7ed0c471d22db18fb9c00273d6da9"
+    },
+    {
+      "path": "/Users/nirwantandukar/Documents/Research/data/Arabidopsis/1001_Genomes_Data/atpoly-cl-ld-gwas-comparison/atpoly-cl-genomewide-ld-external-models-1549837fca68a/cauline-leaf-number-predicted-score-gwas-154982cd1b3b/gene_annotation/per_model_significant_snp_genes.csv",
+      "sha256": "291f2be1590eacc06810e2c5bd555b5a9f060f646ca4c1612e50822f3d4152ae"
+    },
+    {
+      "path": "/Users/nirwantandukar/Documents/Research/data/Arabidopsis/1001_Genomes_Data/atpoly-cl-ld-gwas-comparison/atpoly-cl-genomewide-ld-external-models-1549837fca68a/cauline-leaf-number-predicted-score-gwas-154982cd1b3b/gene_annotation/provenance.json",
+      "sha256": "d9132c5697cae77244a52a989cd576fc17bf560bbdf9f9e4ed746d38038e4111"
+    },
+    {
+      "path": "/Users/nirwantandukar/Documents/Research/data/Arabidopsis/1001_Genomes_Data/atpoly-cl-ld-gwas-comparison/atpoly-cl-genomewide-ld-external-models-1549837fca68a/cauline-leaf-number-predicted-score-gwas-154982cd1b3b/summary.csv",
+      "sha256": "bb0a8af395d959a2b345a605b8e746e79541f2cdb3f8de1b4dfbddfe86589680"
+    },
+    {
+      "path": "/Users/nirwantandukar/Documents/Research/data/Arabidopsis/1001_Genomes_Data/atpoly-cl-ld-gwas-comparison/atpoly-cl-genomewide-ld-external-models-1549837fca68a/cauline-leaf-number-predicted-score-gwas-154982cd1b3b/design.json",
+      "sha256": "53f784b4951668fa2520850e16e13aa60f54d68def92c74a0c8a730a4df017c2"
+    },
+    {
+      "path": "/Users/nirwantandukar/Documents/Research/data/Arabidopsis/1001_Genomes_Data/atpoly-cl-ld-gwas-comparison/model-comparison-154986a715abe/cl-exploratory-gwas-1549854e2fee7/paired_measured_targets/comparison_summary.csv",
+      "sha256": "b750a3b2a1dcb8eecfdcdf0f05e0b9d85b193370636c670b3606f1e6604ef312"
+    },
+    {
+      "path": "/Users/nirwantandukar/Documents/Research/data/Arabidopsis/1001_Genomes_Data/atpoly-cl-ld-gwas-comparison/model-comparison-154986a715abe/cl-exploratory-gwas-1549854e2fee7/paired_measured_targets/outcomes.csv",
+      "sha256": "7ceb5f34fd07a5ec9f2369e13ffd533f9573fd5a2c18fb4dc9b8509db870ba88"
+    },
+    {
+      "path": "/Users/nirwantandukar/Documents/Research/data/Arabidopsis/1001_Genomes_Data/atpoly-cl-ld-gwas-comparison/model-comparison-154986a715abe/cl-exploratory-gwas-1549854e2fee7/paired_measured_targets/paired_associations.csv",
+      "sha256": "bd1c90e9bab5074de76df5b0a6e30a48fe37ff364793dbb4590fe7cacd1009b4"
+    },
+    {
+      "path": "/Users/nirwantandukar/Documents/Research/data/GFF3/Arabidopsis_thaliana.TAIR10.62.gff3",
+      "sha256": "dd1e304a0b3fccb95f5f95ac990b4746ca751ab95e90960f4b40d1d029c96440"
+    },
+    {
+      "path": "/Users/nirwantandukar/Documents/Github/Phentype-Prediction-using-ML-DL/scripts/review_cl_gwas_results.py",
+      "sha256": "c65cae08a7cca28e67676632de99376dcb58a9d43e6f7372988fcf7c2e1134a0"
+    }
+  ]
+}
