@@ -1,0 +1,8 @@
+{
+  "trait": "DTA",
+  "genome_build": "AGPv4",
+  "n": 206,
+  "markers": 85798,
+  "design": "Goodman observed DTA and nine exploratory predicted scores; P3D, genomic kinship and three PCs; same 206 lines",
+  "predicted_scans": 9
+}

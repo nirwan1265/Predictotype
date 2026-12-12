@@ -1,0 +1,2 @@
+gene_id,chromosome,gene_start,gene_end,description,models,markers,min_p_value,min_distance_bp
+Zm00001d004931,2,149353232,149355845,Zm00001d004931,observed,2:149353663:C:T,1.14538208719563e-07,0

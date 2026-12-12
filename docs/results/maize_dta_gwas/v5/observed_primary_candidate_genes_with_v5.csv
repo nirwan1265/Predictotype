@@ -1,0 +1,2 @@
+gene_id,gene_id_v5,v5_mapping_status,v5_match_count,coordinate_build,chromosome,gene_start,gene_end,description,models,markers,min_p_value,min_distance_bp
+Zm00001d004931,Zm00001eb092880,single_match,1,AGPv4,2,149353232,149355845,Zm00001d004931,observed,2:149353663:C:T,1.14538208719563e-07,0

@@ -1,0 +1,30 @@
+{
+  "markers": 85891,
+  "accuracy": {
+    "masked_sites": 9647,
+    "evaluable": 8685241,
+    "called": 8685241,
+    "defined_r2": 9502,
+    "mean_site_r2": 0.5889821661556112,
+    "mean_site_carrier_concordance": 0.6848779941438072,
+    "concordance": 0.9308853951202966,
+    "dosage_rmse": 0.44705512991438145
+  },
+  "layout": "little-endian float32, marker-major, 1942 Ames then 207 Goodman, NaN missing",
+  "estimated_DR2": {
+    "anchor": {
+      "total": 97679,
+      "defined": 97679,
+      "median": 1.0,
+      "mean": 0.9981879421369998,
+      "ge_08": 97502
+    },
+    "untyped": {
+      "total": 4861726,
+      "defined": 4861726,
+      "median": 0.45,
+      "mean": 0.4499343463617653,
+      "ge_08": 866295
+    }
+  }
+}

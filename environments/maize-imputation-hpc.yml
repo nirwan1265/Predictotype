@@ -1,0 +1,10 @@
+name: maize-impute
+channels:
+  - conda-forge
+  - bioconda
+dependencies:
+  - python=3.11
+  - numpy
+  - bcftools=1.22
+  - zstd
+  - openjdk=17

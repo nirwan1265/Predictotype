@@ -76,8 +76,8 @@ def run(root, gff, window):
     if window < 0:
         raise ValueError('Negative annotation window')
     design = json.loads((root / 'design.json').read_text())
-    if design['trait'] != 'PH' or design['genome_build'] != 'AGPv4':
-        raise ValueError('Expected maize AGPv4 plant-height GWAS')
+    if design['trait'] not in ('PH', 'DTA') or design['genome_build'] != 'AGPv4':
+        raise ValueError('Expected maize AGPv4 PH or DTA GWAS')
     annotation, header = genes(gff)
     out = root / 'gene_annotation'
     out.mkdir(exist_ok=True)
@@ -149,7 +149,7 @@ def run(root, gff, window):
         'Each set includes SNPs, expanded SNP–gene rows and unique candidate genes. Empty tables mean '
         'no hits at that threshold. Inspect ../summary.csv for failed/skipped scans.\n\n'
         'Predicted-score associations are exploratory and circular; they do not independently validate '
-        'plant-height biology. Descriptions are copied from the GFF3, often only gene IDs. '
+        'trait biology. Descriptions are copied from the GFF3, often only gene IDs. '
         'No functional consequences or literature roles are inferred.\n')
     print(json.dumps(dict(output_dir=str(out), counts=counts), indent=2))
 

@@ -1,0 +1,2 @@
+model,marker,chromosome,position,ref,alt,p_value,p_primary,p_bonferroni_model,q_bh_model,gene_id,gene_id_v5,v5_mapping_status,v5_match_count,coordinate_build,gene_start,gene_end,strand,description,distance_bp,relation
+observed,2:149353663:C:T,2,149353663,C,T,1.14538208719563e-07,0.00982714923172109,0.00982714923172109,0.00982714923172109,Zm00001d004931,Zm00001eb092880,single_match,1,AGPv4,149353232,149355845,-,Zm00001d004931,0,overlap

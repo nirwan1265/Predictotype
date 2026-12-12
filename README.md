@@ -604,6 +604,38 @@ that circularity. The gene review is targeted, not an enrichment analysis.
 [Workflow](docs/ARABIDOPSIS_RAFFINOSE_32C.md) ·
 [Plotting code](scripts/plot_raffinose_results.R)
 
+## Maize transfer learning: flowering time from Ames to Goodman
+
+**Can a model trained on Ames lines predict when Goodman lines flower?** We trained nine models on 1,942 Ames lines using 85,891 LD-pruned SNPs across all ten chromosomes. We predicted days to anthesis (DTA) for 207 Goodman lines and evaluated the 206 with recorded DTA. Goodman genotypes served as the reference for imputing Ames genotypes, so this was a transductive comparison. Goodman flowering times were withheld during training.
+
+**rrBLUP ranked first** by correlation (*r* = 0.898), RMSE (4.70 days) and MAE (4.10 days). The Ames-mean baseline had an RMSE of 9.79 days. All nine models predicted earlier flowering on average than recorded in Goodman. The RNN had the smallest mean bias (−1.28 days).
+
+![Nine models ranked by Goodman flowering-time correlation, from rrBLUP at 0.898 to support vector regression at 0.815](docs/figures/maize_dta_prediction.png)
+
+*Figure 1. Pearson correlations on one fixed Goodman cohort. Blue denotes statistical and machine-learning models (ML), and orange denotes deep learning (DL).*
+
+### Three models share a lead SNP near *ZCN8*
+
+We tested 85,798 SNPs that passed Goodman quality filters in the same 206 lines. Each mixed model included genomic kinship and three principal components. The recorded DTA scan identified one genome-wide significant SNP, inside **Zm00001d004931** on chromosome 2 (*P* = 1.15 × 10⁻⁷). LASSO, elastic net and XGBoost each ranked **8:126885347:A:C** first, 3,104 bp upstream of *ZCN8* (Zm00001d010752, B73 v5 **Zm00001eb353250**).
+
+![Manhattan plots for recorded flowering time and nine model predictions, highlighting the shared chromosome 8 marker near ZCN8](docs/figures/maize_dta_manhattan.png)
+
+*Figure 2. Each orange diamond marks the same SNP near ZCN8. Dashed lines show Bonferroni thresholds for recorded DTA (P = 5.83 × 10⁻⁷) and the nine predicted scores considered together (P = 6.48 × 10⁻⁸). Other markers above threshold are enlarged in navy. Positions use B73 AGPv4.*
+
+| Outcome at the focal SNP | Days per additional C allele | Raw *P* | Bonferroni-adjusted *P* |
+|---|---:|---:|---:|
+| Recorded DTA | −1.154 | 0.00226 | 1.000 |
+| XGBoost | −1.428 | 1.35 × 10⁻¹² | 1.04 × 10⁻⁶ |
+| LASSO | −2.010 | 2.68 × 10⁻¹¹ | 2.07 × 10⁻⁵ |
+| Elastic net | −1.981 | 4.09 × 10⁻¹¹ | 3.16 × 10⁻⁵ |
+| rrBLUP | −1.502 | 1.48 × 10⁻⁷ | 0.114 |
+
+The C allele was associated with earlier flowering in recorded DTA and all nine predictions. [Meng et al. (2011)](https://doi.org/10.1105/tpc.110.081406) established *ZCN8* as a maize floral activator. [Li et al. (2016)](https://doi.org/10.1111/tpj.13174) reported an Ames flowering-time association 3.2 kb **downstream** of *ZCN8*. Our marker is **upstream**. The studies implicate the same region, but marker equivalence has not been established.
+
+**Interpretation.** The most accurate predictor and the strongest signal near *ZCN8* came from different models. The predicted-score scans reuse genotypes that generated the predictions, so they describe the models' genetic signals and cannot independently validate the locus. The recorded DTA association at this SNP did not survive genome-wide correction.
+
+[Manuscript and methods](docs/MAIZE_DTA_ZCN8.md) · [Prediction metrics](docs/results/maize_dta_gwas/metrics.csv) · [All ten SNP estimates](docs/results/maize_dta_gwas/zcn8_associations.csv) · [GWAS summary](docs/results/maize_dta_gwas/summary.csv) · [Observed genes](docs/results/maize_dta_gwas/v5/observed_primary_candidate_genes_with_v5.csv) · [Predicted-score genes](docs/results/maize_dta_gwas/v5/predicted_primary_candidate_genes_with_v5.csv) · [Plotting code](scripts/plot_maize_dta.R) · [Plot data](docs/results/maize_dta_gwas/scan_pvalues.csv.gz)
+
 ## Maize transfer learning: train on Ames, predict Goodman plant height
 
 **Train on 1,942 Ames accessions → predict plant height for 207 Goodman/282 accessions.**
