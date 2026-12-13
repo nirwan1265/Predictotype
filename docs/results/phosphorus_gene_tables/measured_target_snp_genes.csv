@@ -1,0 +1,1 @@
+marker,chromosome,position,counted_allele,beta,se,p_value,p_bonferroni,q_bh,gene_id,gene_name,gene_start,gene_end,strand,biotype,description,distance_to_gene_bp,gene_relation,is_nearest,within_window,position_relative_to_gene,overlapping_features

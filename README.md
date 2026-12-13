@@ -85,6 +85,39 @@ fixed-setting experiments. Version 0.1.0 is distributed through GitHub.
 For neural models, see the [Conda/reticulate setup guide](docs/PYTHON_SETUP.md).
 It provides an environment recipe and fresh-session backend selection.
 
+## Constrained stacking
+
+Use `ensemble = TRUE` to add one consensus prediction per test sample.
+The default is off. Each outer training set supplies its own five-fold
+out-of-fold predictions. Weights are nonnegative and sum to one.
+The test phenotypes are used only for evaluation. The example needs the
+BGLR, rrBLUP, glmnet and e1071 R packages.
+
+```r
+library(predictotype)
+fit <- gp_wheat(environment = 1L, models = c("rrblup", "elastic_net", "svm"),
+                seeds = 123L, ensemble = TRUE, ensemble_folds = 5L)
+fit$summary
+fit$ensembles[[1]]$weights
+subset(fit$predictions, model == "constrained")
+```
+
+For transfer to an unphenotyped population, use
+`gp_constrained_stack(oof, y, target)`. Supply a matrix of out-of-fold
+source predictions, named source outcomes and a target prediction matrix.
+Both matrices require sample IDs as row names and matching model names as
+columns. The function returns `weights` and `predictions`. Use two to nine
+base models. Keep source and target sample IDs disjoint.
+
+The maize grain phosphorus workflow uses
+`bash scripts/slurm/submit_phosphorus_consensus.sh` from the HPC project root
+with the prepared maize panel and saved source-to-target predictions.
+The array fits nine models on five source folds. After successful fits,
+one dependent job combines predictions, scans the consensus scores for the
+same 168 Goodman lines as the original analysis and annotates hits within
+25 kb using AGPv4 coordinates and v5 gene cross-references. Associations with
+genotype-derived scores are exploratory and cannot independently validate loci.
+
 ## Maize: flowering time
 
 The TASSEL maize panel contains 281 genotyped lines; 276 have aligned, observed

@@ -1,0 +1,82 @@
+{
+  "window_bp": 25000,
+  "gff_header": [
+    "##gff-version\t3",
+    "#!genome-build\twareLab\tAGPv4",
+    "#!genome-version\tAGPv4",
+    "#!genome-date\t2015-12",
+    "#!genebuild-last-updated\t2015-12"
+  ],
+  "counts": {
+    "observed_primary": {
+      "model_snp_hits": 0,
+      "unique_genes": 0
+    },
+    "predicted_primary": {
+      "model_snp_hits": 0,
+      "unique_genes": 0
+    },
+    "within_scan_bonferroni": {
+      "model_snp_hits": 3,
+      "unique_genes": 5
+    },
+    "within_scan_fdr": {
+      "model_snp_hits": 54,
+      "unique_genes": 102
+    }
+  },
+  "files": [
+    {
+      "path": "/gpfs_common/share01/maize/ntanduk/imputation/maize-phosphorus-417/gwas-2746183/design.json",
+      "sha256": "8b3b8cd85b3a37c7ce2d031955e11009b6df9e2a2ba85ddb1e2a935b41c25cfd"
+    },
+    {
+      "path": "/gpfs_common/share01/maize/ntanduk/imputation/maize-phosphorus-417/gwas-2746183/summary.csv",
+      "sha256": "5da6f103969088b8d26d13795cdb4cf55562aeaa9cfd4962e40555a815651eff"
+    },
+    {
+      "path": "/gpfs_common/share01/maize/ntanduk/imputation/annotation/Zm-B73-REFERENCE-GRAMENE-4.0_Zm00001d.1.gff3.gz",
+      "sha256": "efb3d6df870870eaa765a2f992d39c24ad32e97480e973f2fa446605594bcd82"
+    },
+    {
+      "path": "/gpfs_common/share01/maize/ntanduk/imputation/maize-phosphorus-417/gwas-2746183/observed_associations.csv",
+      "sha256": "64a4b508388b39e10a9de3d3108609ede6536f406d8f7bf559d84d13027230f7"
+    },
+    {
+      "path": "/gpfs_common/share01/maize/ntanduk/imputation/maize-phosphorus-417/gwas-2746183/rrblup_associations.csv",
+      "sha256": "1d65787a0028457fedd6e0b5323d7c5b8181a35dbc75a234d93a8fe2462ee501"
+    },
+    {
+      "path": "/gpfs_common/share01/maize/ntanduk/imputation/maize-phosphorus-417/gwas-2746183/lasso_associations.csv",
+      "sha256": "b234279d52fbff8586a755f005a5e075cf9e1531044210a840f1d9440a8bba6c"
+    },
+    {
+      "path": "/gpfs_common/share01/maize/ntanduk/imputation/maize-phosphorus-417/gwas-2746183/elastic_net_associations.csv",
+      "sha256": "c5f07a105904a233e04883c249e4bec20f8b31af44f641490de081eea8776aa8"
+    },
+    {
+      "path": "/gpfs_common/share01/maize/ntanduk/imputation/maize-phosphorus-417/gwas-2746183/random_forest_associations.csv",
+      "sha256": "c404246dd8484bce8cf2e9dd124b013b32c713c59a9fe3d9726b194b9f06f2a0"
+    },
+    {
+      "path": "/gpfs_common/share01/maize/ntanduk/imputation/maize-phosphorus-417/gwas-2746183/xgboost_associations.csv",
+      "sha256": "01e48c8257c9cb354ab3b8b10819ebe8bbe2661f1d6dab0a38ff5923c1c78892"
+    },
+    {
+      "path": "/gpfs_common/share01/maize/ntanduk/imputation/maize-phosphorus-417/gwas-2746183/svm_associations.csv",
+      "sha256": "08b0307c342e859f114477131bd098026ff7c23337786c142317e21d394f7b9a"
+    },
+    {
+      "path": "/gpfs_common/share01/maize/ntanduk/imputation/maize-phosphorus-417/gwas-2746183/dnn_associations.csv",
+      "sha256": "9f1fd4272ba04b8ccf43343c1a5f411169e83bc21696888a8de40f5f739a051b"
+    },
+    {
+      "path": "/gpfs_common/share01/maize/ntanduk/imputation/maize-phosphorus-417/gwas-2746183/cnn_associations.csv",
+      "sha256": "ff1e839b4dbe72285d7338c04308b1f6e9880ce9867ac1b86855aed59ac36a65"
+    },
+    {
+      "path": "/gpfs_common/share01/maize/ntanduk/imputation/maize-phosphorus-417/gwas-2746183/rnn_associations.csv",
+      "sha256": "bc410dbfeaef12d024ef82dba5aed812513d44a288dc53eb06b8d9801f2d5671"
+    }
+  ]
+}

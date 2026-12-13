@@ -1,0 +1,98 @@
+{
+  "gwas_dir": "/Users/nirwantandukar/Documents/Research/data/Arabidopsis/1001_Genomes_Data/atpoly-p31-ld-gwas-comparison/atpoly-p31-genomewide-ld-external-models-154981da86d19/phosphorus-predicted-score-gwas-1549867b6bfec",
+  "gff": "/Users/nirwantandukar/Documents/Research/data/GFF3/Arabidopsis_thaliana.TAIR10.62.gff3",
+  "gff_header": [
+    "#!genome-build The Arabidopsis Information Resource TAIR10",
+    "#!genome-version TAIR10",
+    "#!genome-date 2008-04",
+    "#!genome-build-accession GCA_000001735.1",
+    "#!genebuild-last-updated 2010-09"
+  ],
+  "window_bp": 10000,
+  "coordinate_system": "1-based inclusive; assumes source marker positions are TAIR10; no liftover or genomic REF allele verification",
+  "landadapt_method": "scripts/gwas_v2/01_snp_gene_orthogroup.R; Arabidopsis +/-10 kb gene-body window; all genes preserved here including ncRNA_gene",
+  "all_models_model_snp_hits": 768,
+  "all_models_unique_snps": 363,
+  "all_models_snps_inside_genes": 112,
+  "all_models_unique_overlapping_genes": 115,
+  "all_models_snps_without_gene_in_window": 23,
+  "all_models_candidate_genes_in_window": 1916,
+  "per_model_model_snp_hits": 959,
+  "interpretation": "Positional candidates from genotype-predicted phosphorus scores, not independently validated trait loci or causal genes. Feature labels are unions across annotated transcripts, not amino-acid consequences.",
+  "files": [
+    {
+      "path": "/Users/nirwantandukar/Documents/Research/data/Arabidopsis/1001_Genomes_Data/atpoly-p31-ld-gwas-comparison/atpoly-p31-genomewide-ld-external-models-154981da86d19/phosphorus-predicted-score-gwas-1549867b6bfec/summary.csv",
+      "sha256": "9bca61654867a9c341e926ffeba5a61c75a33f76f3281266ef6d41d21c657ca3"
+    },
+    {
+      "path": "/Users/nirwantandukar/Documents/Research/data/Arabidopsis/1001_Genomes_Data/atpoly-p31-ld-gwas-comparison/atpoly-p31-genomewide-ld-external-models-154981da86d19/phosphorus-predicted-score-gwas-1549867b6bfec/random_forest_associations.csv",
+      "sha256": "96cd605de9c01f633ecc8c229488d7e47ea4a7536d6d3b9361716b803ba1e1c2"
+    },
+    {
+      "path": "/Users/nirwantandukar/Documents/Research/data/Arabidopsis/1001_Genomes_Data/atpoly-p31-ld-gwas-comparison/atpoly-p31-genomewide-ld-external-models-154981da86d19/phosphorus-predicted-score-gwas-1549867b6bfec/xgboost_associations.csv",
+      "sha256": "536643923b8eb36e136694d5ec6ad98131324fa9632e5c9afbb95c23e4b5f4d1"
+    },
+    {
+      "path": "/Users/nirwantandukar/Documents/Research/data/Arabidopsis/1001_Genomes_Data/atpoly-p31-ld-gwas-comparison/atpoly-p31-genomewide-ld-external-models-154981da86d19/phosphorus-predicted-score-gwas-1549867b6bfec/svm_associations.csv",
+      "sha256": "4a99f93474de7c74e905b40d75a8a7f16ee081b058b230f8663a264cfa0e150d"
+    },
+    {
+      "path": "/Users/nirwantandukar/Documents/Research/data/Arabidopsis/1001_Genomes_Data/atpoly-p31-ld-gwas-comparison/atpoly-p31-genomewide-ld-external-models-154981da86d19/phosphorus-predicted-score-gwas-1549867b6bfec/dnn_associations.csv",
+      "sha256": "331cbdeefc2b59edd51d2299c04a2af61fe5153cd866c4412a19ee70610a2dff"
+    },
+    {
+      "path": "/Users/nirwantandukar/Documents/Research/data/Arabidopsis/1001_Genomes_Data/atpoly-p31-ld-gwas-comparison/atpoly-p31-genomewide-ld-external-models-154981da86d19/phosphorus-predicted-score-gwas-1549867b6bfec/cnn_associations.csv",
+      "sha256": "2f05e19bda7bbc5f2f623058fab6d7c542fdc2938e9b6b4ee6462ea0093fa53b"
+    },
+    {
+      "path": "/Users/nirwantandukar/Documents/Research/data/Arabidopsis/1001_Genomes_Data/atpoly-p31-ld-gwas-comparison/atpoly-p31-genomewide-ld-external-models-154981da86d19/phosphorus-predicted-score-gwas-1549867b6bfec/rnn_associations.csv",
+      "sha256": "e973f9316786cc26a8f6e2a6a25018d2150e76b0996e56dec1f8cbf4b821c908"
+    },
+    {
+      "path": "/Users/nirwantandukar/Documents/Research/data/GFF3/Arabidopsis_thaliana.TAIR10.62.gff3",
+      "sha256": "dd1e304a0b3fccb95f5f95ac990b4746ca751ab95e90960f4b40d1d029c96440"
+    },
+    {
+      "path": "/Users/nirwantandukar/Documents/Github/Phentype-Prediction-using-ML-DL/scripts/annotate_d13c_gwas.py",
+      "sha256": "28e0d0ca2d35228d8ee69d1b74032d97d99546a2c35b7c57e1bc79fcff2cbf83"
+    },
+    {
+      "path": "/Users/nirwantandukar/Documents/Research/data/Arabidopsis/1001_Genomes_Data/atpoly-p31-ld-gwas-comparison/atpoly-p31-genomewide-ld-external-models-154981da86d19/phosphorus-predicted-score-gwas-1549867b6bfec/design.json",
+      "sha256": "f7950a0f83c2deede2731ae2dc1386892d1b75d799294398ce23be88200672cd"
+    },
+    {
+      "path": "/Users/nirwantandukar/Documents/Github/Phentype-Prediction-using-ML-DL/scripts/annotate_phosphorus_gwas.py",
+      "sha256": "59f251db569affeec61c23baace059aa459c51ed36a030e7ffb50382215caf95"
+    },
+    {
+      "path": "/Users/nirwantandukar/Documents/Research/data/Arabidopsis/1001_Genomes_Data/atpoly-p31-ld-gwas-comparison/atpoly-p31-genomewide-ld-external-models-154981da86d19/phosphorus-predicted-score-gwas-1549867b6bfec/paired_measured_targets/observed_associations.csv",
+      "sha256": "aa5cd3fb072a86560210f155611d5e931f158c332a6c0e374903ab2dc8191bc2"
+    },
+    {
+      "path": "/Users/nirwantandukar/Documents/Research/data/Arabidopsis/1001_Genomes_Data/atpoly-p31-ld-gwas-comparison/atpoly-p31-genomewide-ld-external-models-154981da86d19/phosphorus-predicted-score-gwas-1549867b6bfec/paired_measured_targets/comparison_summary.csv",
+      "sha256": "d91f917e757c3962d5a36b98d51bf5d13b505050cc77fda0aaa0850dd6739d7e"
+    },
+    {
+      "path": "/Users/nirwantandukar/Documents/Research/data/Arabidopsis/1001_Genomes_Data/atpoly-p31-ld-gwas-comparison/atpoly-p31-genomewide-ld-external-models-154981da86d19/phosphorus-predicted-score-gwas-1549867b6bfec/paired_measured_targets/scan_status.csv",
+      "sha256": "75e2efdaa82a6fb1bd3e1e1e92c877eff9a7373b18cb134aeaba8cc2a49aae4d"
+    }
+  ],
+  "trait": "P31",
+  "units": "original concentration units; physical unit unverified",
+  "measured_target_significant_snps": 0,
+  "measured_target_annotation_note": "Measured P31 scan; within-scan Bonferroni. Kept separate from nine-model score correction and annotations.",
+  "paired_scan_status": [
+    {
+      "outcome": "observed",
+      "status": "ok",
+      "error": "",
+      "associations_csv": "/Users/nirwantandukar/Documents/Research/data/Arabidopsis/1001_Genomes_Data/atpoly-p31-ld-gwas-comparison/atpoly-p31-genomewide-ld-external-models-154981da86d19/phosphorus-predicted-score-gwas-1549867b6bfec/paired_measured_targets/observed_associations.csv"
+    },
+    {
+      "outcome": "predicted",
+      "status": "failed",
+      "error": "Degenerate phenotype residual variance",
+      "associations_csv": "NA"
+    }
+  ]
+}

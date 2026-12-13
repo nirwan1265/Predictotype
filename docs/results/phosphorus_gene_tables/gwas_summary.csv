@@ -1,0 +1,10 @@
+model,n,n_snps,n_testable,bonferroni_model_hits,bonferroni_all_models_hits,status,error
+rrblup,93,62187,NA,NA,NA,failed,Degenerate phenotype residual variance
+lasso,93,62187,NA,NA,NA,not_testable,Constant prediction score cannot be mapped
+elastic_net,93,62187,NA,NA,NA,not_testable,Constant prediction score cannot be mapped
+random_forest,93,62187,62187,292,201,ok,
+xgboost,93,62187,62187,0,0,ok,
+svm,93,62187,62187,341,295,ok,
+dnn,93,62187,62187,326,272,ok,
+cnn,93,62187,62187,0,0,ok,
+rnn,93,62187,62187,0,0,ok,

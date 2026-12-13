@@ -1,0 +1,64 @@
+{
+  "mapping_file": "/gpfs_common/share01/maize/ntanduk/imputation/annotation/B73v4_to_B73v5.tsv",
+  "mapping_sha256": "7bd5ed2692235b1eec100022c35fdab17075db58515393c6d32ee53824924cee",
+  "mapping_source_url": "https://download.maizegdb.org/Pan-genes/B73_gene_xref/B73v4_to_B73v5.tsv",
+  "original_annotation_directory": "/gpfs_common/share01/maize/ntanduk/imputation/maize-phosphorus-417/gwas-2746183/gene_annotation",
+  "tables": {
+    "observed_primary_candidate_genes.csv": {
+      "rows": 0,
+      "statuses": {},
+      "source_sha256": "aa73a751cd93133137c2e3930bdbe6cf392a3e99b11ec79aca5e7e02b7bcd376"
+    },
+    "predicted_primary_candidate_genes.csv": {
+      "rows": 0,
+      "statuses": {},
+      "source_sha256": "aa73a751cd93133137c2e3930bdbe6cf392a3e99b11ec79aca5e7e02b7bcd376"
+    },
+    "within_scan_bonferroni_candidate_genes.csv": {
+      "rows": 5,
+      "statuses": {
+        "single_match": 5
+      },
+      "source_sha256": "56574a3a3aa3f847021da1dc90d1c7e8d6381ba777e1380a26540ffec7560e9a"
+    },
+    "within_scan_fdr_candidate_genes.csv": {
+      "rows": 102,
+      "statuses": {
+        "single_match": 83,
+        "no_v5_counterpart": 9,
+        "multiple_matches": 9,
+        "not_in_mapping": 1
+      },
+      "source_sha256": "934e79054680221bce57d2ecfe7f0f4e0d904e5a33e4424c5e9e205fc0cd60ec"
+    },
+    "observed_primary_snp_genes.csv": {
+      "rows": 0,
+      "statuses": {},
+      "source_sha256": "dede8392eafd0af190d3e157ce5f396e2facfb8d0dbd1915a798c85fe7691ede"
+    },
+    "predicted_primary_snp_genes.csv": {
+      "rows": 0,
+      "statuses": {},
+      "source_sha256": "dede8392eafd0af190d3e157ce5f396e2facfb8d0dbd1915a798c85fe7691ede"
+    },
+    "within_scan_bonferroni_snp_genes.csv": {
+      "rows": 5,
+      "statuses": {
+        "single_match": 5
+      },
+      "source_sha256": "626e3d68d938014e2b18d7c29f18399afdc940db140208539c98bbc11dc23690"
+    },
+    "within_scan_fdr_snp_genes.csv": {
+      "rows": 112,
+      "statuses": {
+        "no_candidate_gene": 10,
+        "single_match": 83,
+        "multiple_matches": 9,
+        "no_v5_counterpart": 9,
+        "not_in_mapping": 1
+      },
+      "source_sha256": "6b6b73af19e8a1c95ca2590a7e83a7863f0efc80d148f73d1fe2d30c8bd67709"
+    }
+  },
+  "note": "Gene cross-references only, not coordinate liftover. Multiple matches retained. Original fields unchanged."
+}

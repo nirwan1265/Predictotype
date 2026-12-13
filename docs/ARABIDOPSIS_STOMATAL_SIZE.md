@@ -25,7 +25,19 @@ The [saved metadata audit](results/stomatal_size_cohort_audit.json) includes the
 checked AtPoly header, phenotype checksum, ranges and cohort counts. Source and
 target IDs do not overlap. Aliases/close relatives remain a limitation. This
 trait uses the same growth study as density and is not independent environmental
-replication. No performance or hit count has yet been measured for size.
+replication. Prediction fitting has now completed; score GWAS remains to be run.
+
+## Completed prediction results
+
+All nine models completed using 85,815 SNPs. XGBoost had the highest correlation
+(0.298) and lowest RMSE (6.502 µm²) on the 44 measured targets, compared with
+source-mean RMSE 6.706 µm². RNN RMSE was 7.198 and DNN RMSE 8.383 µm², both
+worse than the source-mean baseline. These are modest transfer predictions;
+candidate genes from their scores will not establish independent trait discovery.
+
+[Full ten-row summary CSV](results/stomatal_size_transfer/prediction_summary.csv)
+and [source/checksum](results/stomatal_size_transfer/provenance.json) preserve
+the completed results without rounding.
 
 ## Fixed workflow
 
@@ -34,7 +46,7 @@ r² = 0.2). There is **no GWAS selection or marker cap**. Imputed target markers
 must pass the existing quality eligibility rule (observed anchors or estimated
 DR2 ≥0.8). Marker means and additional usability checks use source training
 genotypes. QC/LD is recomputed for this frozen cohort; no density GWAS hits are
-used. The retained marker count will be reported after selection/export.
+used. The completed prediction panel retained 85,815 markers.
 
 Compare rrBLUP, LASSO, elastic net, random forest, XGBoost, SVM, DNN, CNN and
 one-step LSTM/RNN against a source-mean baseline. Seed 123; neural controls remain
@@ -97,3 +109,61 @@ Metadata preparation and these checks passed. QC/LD, genotype export, model
 training and GWAS were **not run** while preparing this experiment. Interpret
 future candidate genes using the
 [prediction-versus-candidate evidence note](results/transfer_candidate_review/README.md).
+
+## Next: all-model score GWAS and gene annotation
+
+Use the completed prediction run; do not rerun model training. In R from the
+repository root:
+
+```r
+source("scripts/arabidopsis_stomatal_size_gwas.R")
+stomatal_size_gwas <- run_stomatal_size_gwas(stomatal_size_models$output_dir)
+stomatal_size_gwas$summary
+
+stomatal_size_annotation <- annotate_stomatal_size_hits(
+  stomatal_size_gwas$output_dir
+)
+stomatal_size_annotation
+```
+
+If the prediction object is no longer in memory, pass the saved path:
+
+```r
+stomatal_size_gwas <- run_stomatal_size_gwas(
+  "~/Documents/Research/data/Arabidopsis/1001_Genomes_Data/atpoly-stomatal-size-ld/atpoly-stomatal-size-genomewide-ld-external-models-1549821438320"
+)
+```
+
+The scan uses every model's predictions for all **194 targets**. The 44 measured
+outcomes are not substituted into these scans. The constant source-mean baseline
+is excluded. Target MAF ≥0.01 and nonzero-variance QC may reduce the 85,815-marker
+prediction panel; the actual tested count is saved in the scan summary.
+
+The association model is the same as for density and δ¹³C: target kinship,
+three genotype PCs, a separate rrBLUP null fit per predicted outcome, and
+P3D-style blockwise GLS F tests. Outputs include every model's associations,
+within-model Bonferroni/BH and Bonferroni over all requested models × markers,
+settings, score vectors and provenance. Failed scans stay visible.
+
+Annotation uses the same local `Arabidopsis_thaliana.TAIR10.62.gff3`, ±10 kb
+gene-body windows, all direct overlaps and separately labelled nearest genes.
+The strict across-model threshold is primary; broader per-model results are
+also saved. Empty hit sets produce empty tables. Entirely failed scans are
+rejected by annotation. CSVs and a method note go into `gene_annotation/` inside
+the specific GWAS output directory. Gene-function literature review is a later
+manual step using the actual resulting candidates.
+
+The annotation can alternatively be run in Terminal:
+
+```bash
+python3 scripts/annotate_stomatal_size_gwas.py --gwas-dir "/path/printed/by/stomatal_size_gwas"
+```
+
+Only R packages `rrBLUP`, `data.table`, `jsonlite` and Python 3's standard library
+are needed for these steps; no additional installation is expected. If R cannot
+find Python, pass `python="/opt/anaconda3/envs/predictotype/bin/python"` to
+`annotate_stomatal_size_hits()`.
+
+The new scan wrapper passed synthetic tests with mocked association statistics;
+annotation passed tiny GFF/association checks for strict, broader-only and empty
+hit sets. No real size GWAS was run while preparing these scripts.

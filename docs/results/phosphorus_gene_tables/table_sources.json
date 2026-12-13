@@ -1,0 +1,37 @@
+[
+  {
+    "source": "/Users/nirwantandukar/Documents/Research/data/Arabidopsis/1001_Genomes_Data/atpoly-p31-ld-gwas-comparison/atpoly-p31-genomewide-ld-external-models-154981da86d19/phosphorus-predicted-score-gwas-1549867b6bfec/gene_annotation/all_models_candidate_genes.csv",
+    "file": "all_models_candidate_genes.csv",
+    "sha256": "aeffff492b68158bc66361869841e5441e20e35584d272616d3d2fe187d4db73"
+  },
+  {
+    "source": "/Users/nirwantandukar/Documents/Research/data/Arabidopsis/1001_Genomes_Data/atpoly-p31-ld-gwas-comparison/atpoly-p31-genomewide-ld-external-models-154981da86d19/phosphorus-predicted-score-gwas-1549867b6bfec/gene_annotation/all_models_overlapping_genes.csv",
+    "file": "all_models_overlapping_genes.csv",
+    "sha256": "089dff19d04d4ee96fb99d2ae949811131beed4b624cc975b6c56c398e9dc2a4"
+  },
+  {
+    "source": "/Users/nirwantandukar/Documents/Research/data/Arabidopsis/1001_Genomes_Data/atpoly-p31-ld-gwas-comparison/atpoly-p31-genomewide-ld-external-models-154981da86d19/phosphorus-predicted-score-gwas-1549867b6bfec/gene_annotation/all_models_significant_snp_genes.csv",
+    "file": "all_models_significant_snp_genes.csv",
+    "sha256": "604af4a6fdd4d13b743881ab1f3e7ec0360129ff55c833f1da9e90a8c11be779"
+  },
+  {
+    "source": "/Users/nirwantandukar/Documents/Research/data/Arabidopsis/1001_Genomes_Data/atpoly-p31-ld-gwas-comparison/atpoly-p31-genomewide-ld-external-models-154981da86d19/phosphorus-predicted-score-gwas-1549867b6bfec/gene_annotation/measured_target_significant_snps.csv",
+    "file": "measured_target_significant_snps.csv",
+    "sha256": "d2dbe211fbbef9f12125c385f46a3930fed8c2c4191aa38d7b4c962b1c300467"
+  },
+  {
+    "source": "/Users/nirwantandukar/Documents/Research/data/Arabidopsis/1001_Genomes_Data/atpoly-p31-ld-gwas-comparison/atpoly-p31-genomewide-ld-external-models-154981da86d19/phosphorus-predicted-score-gwas-1549867b6bfec/gene_annotation/measured_target_snp_genes.csv",
+    "file": "measured_target_snp_genes.csv",
+    "sha256": "3c66822f3e86a555df86665cf9b0148aa6c62d3ad820423ed28db171b875c22b"
+  },
+  {
+    "source": "/Users/nirwantandukar/Documents/Research/data/Arabidopsis/1001_Genomes_Data/atpoly-p31-ld-gwas-comparison/atpoly-p31-genomewide-ld-external-models-154981da86d19/phosphorus-predicted-score-gwas-1549867b6bfec/gene_annotation/gwas_summary.csv",
+    "file": "gwas_summary.csv",
+    "sha256": "b1139480f97ac2fc456dfe24ea109a3b4e4e7527ac483dc9d1d51f9f17b8b095"
+  },
+  {
+    "source": "/Users/nirwantandukar/Documents/Research/data/Arabidopsis/1001_Genomes_Data/atpoly-p31-ld-gwas-comparison/atpoly-p31-genomewide-ld-external-models-154981da86d19/phosphorus-predicted-score-gwas-1549867b6bfec/gene_annotation/provenance.json",
+    "file": "provenance.json",
+    "sha256": "7dabd22220d28e6cbe36f6b1d65a7fb0d0994d6319bfce3fc116623ec23c8480"
+  }
+]

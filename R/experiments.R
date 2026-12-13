@@ -100,7 +100,14 @@ gp_benchmark <- function(X, y, map = NULL, encoding = "dosage012",
     models = c("rrblup", "elastic_net", "random_forest", "xgboost", "svm"),
     seeds = 123:127, train_fraction = 0.8, selection = c("all", "gwas"),
     preprocessing = list(), controls = list(), tune = FALSE, grids = list(),
-    folds = 3L, groups = NULL, output_dir = NULL) {
+    folds = 3L, groups = NULL, output_dir = NULL,
+    ensemble = FALSE, ensemble_folds = 5L) {
+  if(!is.logical(ensemble) || length(ensemble)!=1L || is.na(ensemble)) stop("Invalid ensemble flag.")
+  if(ensemble && (length(models)<2 || length(models)>9 || length(ensemble_folds)!=1L ||
+      !is.numeric(ensemble_folds) || !is.finite(ensemble_folds) || ensemble_folds<2 ||
+      ensemble_folds!=floor(ensemble_folds))) stop("Use 2-9 models and at least two integer stacking folds.")
+  stacks <- list()
+  methods <- c(models,if(ensemble) "constrained")
   selection <- match.arg(selection)
   if (!length(models) || anyDuplicated(models) || !length(seeds) || anyDuplicated(seeds) ||
       any(!is.finite(seeds)) || any(seeds != as.integer(seeds))) stop("Supply unique models and integer seeds.")
@@ -119,9 +126,23 @@ gp_benchmark <- function(X, y, map = NULL, encoding = "dosage012",
     p <- .gp_prepare_ids(raw, outcomes, s$train_ids, s$test_ids, map, encoding,
       selection, preprocessing, seeds[i])
     splits[[i]] <- p$split
-    for (model in models) {
+    for (model in methods) {
       key <- paste(i, model, sep = "_")
       attempt <- tryCatch({
+        if(model=="constrained") {
+          target <- matrix(NA_real_,length(s$test_ids),length(models),dimnames=list(s$test_ids,models))
+          for(m in models) {
+            pr <- predictions[[paste(i,m,sep="_")]]
+            if(is.null(pr)) stop("Missing base predictions for ",m)
+            target[,m] <- pr$predicted[match(s$test_ids,pr$sample)]
+          }
+          stacks[[key]] <- .gp_stack_split(s,target,models,map,encoding,selection,
+            preprocessing,controls,seeds[i],groups,ensemble_folds,tune,grids,folds)
+          z <- stacks[[key]]$predictions[s$test_ids]
+          obs <- s$y_test[s$test_ids]
+          f <- list(predictions=data.frame(sample=s$test_ids,observed=obs,predicted=z),
+                    metrics=gp_metrics(obs,z))
+        } else {
         cfg <- controls[[model]] %||% list()
         if (tune) {
           tuning[[key]] <- gp_tune(s$X_train, s$y_train, model,
@@ -133,6 +154,7 @@ gp_benchmark <- function(X, y, map = NULL, encoding = "dosage012",
           .gp_require("keras3"); keras3::clear_session()
         }
         f <- gp_fit(p, model, seeds[i], cfg)
+        }
         predictions[[key]] <- cbind(split = i, seed = seeds[i], model = model, f$predictions)
         cbind(split = i, seed = seeds[i], model = model, n_markers = length(p$markers),
           f$metrics, status = "ok", error = "")
@@ -148,7 +170,7 @@ gp_benchmark <- function(X, y, map = NULL, encoding = "dosage012",
     }
   }
   per_split <- do.call(rbind, rows)
-  summary <- do.call(rbind, lapply(models, function(m) {
+  summary <- do.call(rbind, lapply(methods, function(m) {
     d <- per_split[per_split$model == m, ]; good <- d$status == "ok"
     r <- data.frame(model = m, successful_splits = sum(good), failed_splits = sum(!good))
     for (metric in c("correlation", "rmse", "mae")) {
@@ -160,7 +182,7 @@ gp_benchmark <- function(X, y, map = NULL, encoding = "dosage012",
     r
   }))
   result <- list(summary = summary, per_split = per_split, predictions = do.call(rbind, predictions),
-    splits = splits, tuning = tuning, settings = list(models = models, seeds = seeds,
+    splits = splits, tuning = tuning, ensembles = stacks, settings = list(ensemble=ensemble, ensemble_folds=ensemble_folds, models = models, seeds = seeds,
       selection = selection, encoding = encoding, preprocessing = preprocessing, controls = controls,
       tune = tune, grids = grids, folds = folds, train_fraction = train_fraction), session = utils::sessionInfo())
   if (!is.null(output_dir)) {

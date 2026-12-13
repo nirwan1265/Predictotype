@@ -1,0 +1,54 @@
+{
+  "measured_rows": 2166,
+  "cohort_counts": {
+    "source_train": {
+      "matched_provisional": 1455,
+      "unmatched": 487
+    },
+    "target_test": {
+      "matched_provisional": 168,
+      "unmatched": 39
+    }
+  },
+  "correlations": [
+    {
+      "panel": "source_train",
+      "trait": "PH",
+      "n": 1455,
+      "pearson": -0.06405910096886848,
+      "spearman": -0.05464514206504809
+    },
+    {
+      "panel": "source_train",
+      "trait": "DTA",
+      "n": 1455,
+      "pearson": -0.0852742557253281,
+      "spearman": -0.09083557335222188
+    },
+    {
+      "panel": "target_test",
+      "trait": "PH",
+      "n": 168,
+      "pearson": -0.02231134440630846,
+      "spearman": -0.023790150624573774
+    },
+    {
+      "panel": "target_test",
+      "trait": "DTA",
+      "n": 167,
+      "pearson": -0.0031470896048053677,
+      "spearman": -0.002530226805717488
+    }
+  ],
+  "source_url": "https://doi.org/10.25387/g3.13644098",
+  "phenotype_sha256": "3bea97eb6ef9a6a35c3570c41708507be7e690dcbe7709c22d75905fafe0a971",
+  "phenotype": "Untransformed BLUP of grain phosphorus concentration",
+  "units": "micrograms per gram, per paper",
+  "limitations": [
+    "Name normalization removes punctuation and case; matches remain provisional, no fuzzy aliases accepted.",
+    "Subset of the existing PH identity-screened cohort; not all eligible phosphorus accessions.",
+    "Both cohorts use phenotypes from the same study and BLUP analysis; not independent environments or independently estimated BLUPs.",
+    "No genotype duplicate/kinship re-audit performed; previous identity limitations remain.",
+    "Target genotypes are imputation reference: transductive design."
+  ]
+}

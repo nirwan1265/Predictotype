@@ -34,3 +34,13 @@
 /arabidopsis-ft10-ml-five-splits-*/
 
 __pycache__/
+
+# Local HPC transfer logs
+transfer-logs/
+
+/rice-stacking-v1/
+/wheat-stacking-v1/
+
+/raffinose-consensus-v1/
+/maize-consensus-v1/
+/phosphorus-consensus-v1/

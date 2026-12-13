@@ -76,8 +76,8 @@ def run(root, gff, window):
     if window < 0:
         raise ValueError('Negative annotation window')
     design = json.loads((root / 'design.json').read_text())
-    if design['trait'] not in ('PH', 'DTA') or design['genome_build'] != 'AGPv4':
-        raise ValueError('Expected maize AGPv4 PH or DTA GWAS')
+    if design['trait'] not in ('PH', 'DTA', 'grain_P') or design['genome_build'] != 'AGPv4':
+        raise ValueError('Expected maize AGPv4 PH, DTA or grain_P GWAS')
     annotation, header = genes(gff)
     out = root / 'gene_annotation'
     out.mkdir(exist_ok=True)
@@ -139,12 +139,12 @@ def run(root, gff, window):
     (out / 'provenance.json').write_text(json.dumps(dict(window_bp=window, gff_header=header,
         counts=counts, files=[dict(path=str(p.resolve()), sha256=sha(p)) for p in inputs]), indent=2) + '\n')
     (out / 'README.md').write_text(
-        '# Regional maize positional annotation\n\n'
+        '# Maize positional annotation\n\n'
         f'AGPv4, 1-based inclusive gene bodies; distance <= {window:,} bp from either boundary. '
         'Overlap has distance zero. Nearby genes are not established regulatory targets. '
         'No genes outside the requested window are included.\n\n'
         'Observed primary hits use within-scan Bonferroni <0.05. Predicted primary hits use '
-        'Bonferroni over all nine models and scanned SNPs. Broader within-scan Bonferroni and BH '
+        'Bonferroni over the requested predicted scans and markers. Broader within-scan Bonferroni and BH '
         'tables are separate; these combine model labels, not evidence of independent replication. '
         'Each set includes SNPs, expanded SNP–gene rows and unique candidate genes. Empty tables mean '
         'no hits at that threshold. Inspect ../summary.csv for failed/skipped scans.\n\n'

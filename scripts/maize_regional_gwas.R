@@ -5,39 +5,53 @@ run_maize_regional_gwas <- function(model_dir,
     fingerprint_dir=path.expand("~/Documents/Research/data/Maize/Ames_Goodman/concordance-20261211-094936"),
     python=path.expand("/opt/anaconda3/envs/predictotype/bin/python"),
     gff=path.expand("~/Documents/Research/data/Maize/Zm-B73-REFERENCE-GRAMENE-4.0_Zm00001d.1.gff3.gz"),
-    annotate=TRUE, window_bp=25000L) {
+    annotate=TRUE, window_bp=25000L, trait="PH") {
   for(pkg in c("data.table","jsonlite","rrBLUP"))
     if(!requireNamespace(pkg,quietly=TRUE)) stop("Install R package: ",pkg)
   stopifnot(length(window_bp)==1L,is.finite(window_bp),window_bp>=0,window_bp==as.integer(window_bp))
   if(!file.exists(python)) stop("Python executable missing: ",python)
   if(annotate && !file.exists(gff)) stop("GFF3 missing: ",gff)
   model_dir <- normalizePath(model_dir,mustWork=TRUE)
-  manifest <- jsonlite::fromJSON(file.path(model_dir,"inputs","export_complete.json"))
-  stopifnot(manifest$design=="regional_transductive_Ames_to_Goodman",manifest$trait=="PH",
+  if(!trait %in% c("PH","DTA")) stop("Supported traits: PH or DTA")
+  if(trait=="DTA") {
+    manifest_path <- file.path(model_dir,"design.json")
+    manifest <- jsonlite::fromJSON(manifest_path)
+    stopifnot(identical(manifest$trait,"DTA"),!is.null(manifest$previous_prediction_run))
+    inputs <- file.path(normalizePath(manifest$previous_prediction_run,mustWork=TRUE),"inputs")
+    phenotype_path <- file.path(model_dir,"phenotypes.csv")
+    original <- jsonlite::fromJSON(file.path(inputs,"export_complete.json"))
+    stopifnot(original$trait=="PH",identical(original$region,manifest$region))
+  } else {
+    inputs <- file.path(model_dir,"inputs")
+    manifest_path <- file.path(inputs,"export_complete.json")
+    manifest <- jsonlite::fromJSON(manifest_path)
+    phenotype_path <- file.path(inputs,"phenotypes.csv")
+  }
+  stopifnot(manifest$design=="regional_transductive_Ames_to_Goodman",manifest$trait==trait,
             as.character(manifest$region$chromosome)=="1")
   prep <- readRDS(file.path(model_dir,"preprocessing.rds"))
   ids <- prep$split$test_ids
   stopifnot(!anyDuplicated(ids),!length(intersect(ids,prep$split$train_ids)))
-  ph <- read.csv(file.path(model_dir,"inputs","phenotypes.csv"))
+  ph <- read.csv(phenotype_path)
   stopifnot(!anyDuplicated(ph$sample),all(ids %in% ph$sample))
   ph <- ph[match(ids,ph$sample),]
-  stopifnot(all(ph$role=="target_test"),all(is.finite(ph$PH)))
+  stopifnot(all(ph$role=="target_test"),all(is.finite(ph[[trait]])))
   models <- c("rrblup","lasso","elastic_net","random_forest","xgboost","svm","dnn","cnn","rnn")
   predictions <- read.csv(file.path(model_dir,"target_predictions.csv"))
   outcomes <- .d13c_prediction_outcomes(predictions,read.csv(file.path(model_dir,"summary.csv")),ids,models)
-  outcomes <- data.frame(observed=ph$PH,outcomes,check.names=FALSE)
+  outcomes <- data.frame(observed=ph[[trait]],outcomes,check.names=FALSE)
   rownames(outcomes) <- ids
-  d <- data.table::fread(file.path(model_dir,"inputs","genotypes.tsv"),check.names=FALSE,na.strings="NA")
+  d <- data.table::fread(file.path(inputs,"genotypes.tsv"),check.names=FALSE,na.strings="NA")
   stopifnot(!anyDuplicated(d[[1]]),all(ids %in% d[[1]]),!anyDuplicated(prep$markers),
             all(prep$markers %in% names(d)))
   G <- as.matrix(d[match(ids,d[[1]]),prep$markers,with=FALSE]);rm(d)
   rownames(G) <- ids
-  map <- read.csv(file.path(model_dir,"inputs","map.csv"),colClasses=c(marker="character",chromosome="character"))
+  map <- read.csv(file.path(inputs,"map.csv"),colClasses=c(marker="character",chromosome="character"))
   stopifnot(!anyDuplicated(map$marker),all(colnames(G) %in% map$marker))
   map <- map[match(colnames(G),map$marker),]
   stopifnot(all(map$chromosome=="1"),all(map$position>=manifest$region$start),
             all(map$position<=manifest$region$end))
-  out <- tempfile("maize-regional-gwas-",tmpdir=model_dir)
+  out <- tempfile(paste0("maize-",tolower(trait),"-regional-gwas-"),tmpdir=model_dir)
   stopifnot(dir.create(out))
   message("Results directory: ",out)
   on.exit(writeLines(capture.output(sessionInfo()),file.path(out,"sessionInfo.txt")),add=TRUE)
@@ -67,7 +81,7 @@ run_maize_regional_gwas <- function(model_dir,
   X <- cbind(intercept=1,eig$vectors[,1:3,drop=FALSE])
   saveRDS(list(K=K,X=X,ids=ids,kinship_markers=colnames(H),scan_markers=colnames(G)),file.path(out,"shared_design.rds"))
   write.csv(data.frame(sample=ids,outcomes),file.path(out,"outcomes.csv"),row.names=FALSE)
-  design <- list(trait="PH",genome_build="AGPv4",region=manifest$region,models=models,
+  design <- list(trait=trait,genome_build="AGPv4",region=manifest$region,models=models,
     source_prediction_run=model_dir,n=length(ids),n_snps=ncol(G),window_bp=window_bp,
     method="rrBLUP REML null per outcome; P3D GLS F tests; 3 PCs and kinship from chromosomes 2-10 fingerprints",
     marker_scope="Source-retained regional prediction panel, then target MAF >= 0.01, missingness <= 0.05 and variance QC. Not all variants in the region.",
@@ -79,12 +93,13 @@ run_maize_regional_gwas <- function(model_dir,
       "Genome build/identity and regional imputation limitations persist; uncertainty is not propagated.",
       "Positional annotation does not establish causal genes or functional effects."))
   jsonlite::write_json(design,file.path(out,"design.json"),pretty=TRUE,auto_unbox=TRUE)
-  input_files <- c(file.path(model_dir,c("target_predictions.csv","preprocessing.rds","inputs/map.csv","inputs/genotypes.tsv","inputs/phenotypes.csv")),
+  input_files <- c(file.path(model_dir,c("target_predictions.csv","preprocessing.rds")),
+                   file.path(inputs,c("map.csv","genotypes.tsv")),phenotype_path,manifest_path,
                    file.path(fingerprint_dir,c("source_fingerprint.npz","target_fingerprint.npz")))
   write.csv(data.frame(file=input_files,md5=unname(tools::md5sum(input_files))),file.path(out,"input_checksums.csv"),row.names=FALSE)
   reports <- list();nulls <- list()
   for(model in names(outcomes)) {
-    message(if(model=="observed") "Observed-height GWAS" else paste("Exploratory predicted-score GWAS:",model),
+    message(if(model=="observed") paste("Observed",trait,"GWAS") else paste("Exploratory predicted-score GWAS:",model),
             "; ",nrow(G)," targets / ",ncol(G)," SNPs")
     reports[[model]] <- tryCatch({
       y <- outcomes[[model]]
