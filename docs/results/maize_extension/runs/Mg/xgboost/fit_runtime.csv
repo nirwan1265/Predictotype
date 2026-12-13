@@ -1,0 +1,2 @@
+"model","trait","elapsed_seconds","user_seconds","system_seconds","n_train","n_snps"
+"xgboost","Mg",360.558,361.427,3.784,1454,82290

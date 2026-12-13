@@ -1,0 +1,246 @@
+\documentclass[pdflatex,sn-nature]{sn-jnl}
+\usepackage{graphicx}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\raggedbottom
+\begin{document}
+\title[Predictotype]{Predictotype, an R framework for comparative genomic prediction and cross-population phenotype transfer in plants}
+\author*{\fnm{Nirwan} \sur{Tandukar}}\email{tandukar.nirwan@gmail.com}
+\maketitle
+
+\section{Methods}
+
+\subsection{Software implementation and experimental design}
+Predictotype provides a common R interface for genotype preprocessing, phenotype alignment, model fitting, prediction and evaluation. The present study compared nine regression methods comprising ridge-regression best linear unbiased prediction (rrBLUP), least absolute shrinkage and selection operator (LASSO), elastic net, random forest, extreme gradient boosting (XGBoost), radial support vector regression (SVR), a fully connected deep neural network (DNN), a convolutional neural network (CNN) and an architecture containing a long short-term memory (LSTM) layer, referred to here as RNN. The methods were evaluated using repeated within-panel holdouts and transfer between populations. Different species were analysed separately. Cross-population transfer applied source-trained models to a target panel without target-phenotype fine-tuning.
+
+The implementation records sample partitions, preprocessing decisions, model settings, predictions and evaluation statistics. Backend packages include rrBLUP, glmnet, ranger, xgboost, e1071 and keras3. Neural models use TensorFlow through reticulate. Model families share a prepared training and evaluation matrix within each experiment. The benchmark settings reported here are fixed comparisons, rather than exhaustive architecture searches. Nested training-only tuning is supported by the package, but was not used for the fixed-setting results below.
+
+\subsection{Within-panel datasets and evaluation partitions}
+Four initial within-panel experiments used maize flowering time, wheat grain yield, rice plant height and Arabidopsis flowering time. The maize experiment used the maize diversity panel HapMap file and days to pollination, with 276 phenotype-genotype matched lines. Each repeated holdout contained 220 training and 56 evaluation lines. Training filtering retained approximately 2,524 markers on average. The wheat experiment used the BGLR wheat resource, with 599 lines, 1,279 previously imputed binary DArT markers and standardized grain yield in environment 1. Its holdouts contained 479 training and 120 evaluation lines. DArT markers were treated as binary presence/absence markers.
+
+The C7AIR rice workbook contained 7,098 SNPs for 544 accessions, of which 189 had plant-height measurements. Height was measured in Beaumont, Texas, in 2017 and averaged over two replications\cite{morales2020}. Holdouts contained 151 training and 38 evaluation accessions. The Arabidopsis within-panel experiment used 194 AtPolyDB accessions with flowering time at 10\,$^\circ$C (FT10), derived from the RegMap resource\cite{horton2012}. A phenotype-independent subset of 10,000 markers was selected by evenly spaced indices after ordering by chromosome and position, followed by training-based marker filtering. Holdouts contained 155 training and 39 evaluation accessions.
+
+The same five 80/20 partitions, defined by seeds 123--127, were used across algorithms within an experiment. These were repeated random holdouts, and their evaluation samples could overlap across repetitions. Reported means and standard deviations describe variation across these holdouts. Standard deviations were not treated as confidence intervals or as independent biological replication. LASSO was absent from the initial five-holdout rice and wheat comparisons, and those entries are left missing in the corresponding summary.
+
+\subsection{Genotype coding and preprocessing}
+Sample IDs were matched explicitly between genotypes and phenotypes, with checks for duplicates and ordering. Documented missing-value sentinels, including $-9$ where applicable, were converted to missing values. Missing genotypes were not assigned the reference homozygote. HapMap import checked declared alleles against genotype calls and excluded incompatible markers with recorded reasons. Dosages were represented on a 0--2 scale, while the wheat DArT resource retained its documented 0/1 encoding.
+
+Within each holdout, missingness, minor allele frequency (MAF) and marker variance were calculated using training individuals. Unusable markers, including constant markers and markers without sufficient observations, were excluded. Missing genotypes in both partitions were filled with the corresponding observed training mean. The maize and rice initial benchmarks used MAF $\geq0.05$. Rice and wheat used maximum training missingness of 0.20, and wheat did not apply a diploid MAF threshold. Per-run settings retain the dataset-specific thresholds. Already-imputed public data were identified as such because their original imputation could not be reconstructed within the holdouts.
+
+For methods requiring scaling, marker means and standard deviations were estimated in the training partition and applied to the evaluation partition. rrBLUP centred marker values without variance standardization. CNN inputs with genomic maps were sorted by chromosome and position. The wheat dataset lacked a physical map, so its exploratory CNN used the supplied column order.
+
+\subsection{Statistical and machine-learning models}
+rrBLUP\cite{endelman2011} estimated an intercept, marker effects and variance components using \texttt{mixed.solve}. LASSO used glmnet with $\alpha=1$, and elastic net used $\alpha=0.5$. The penalty parameter was selected as \texttt{lambda.min} by five-fold cross-validation within the available training set. Random forest used ranger regression with 500 trees and a single fitting thread. Radial SVR used e1071 epsilon regression with cost 1 and epsilon 0.1. Inputs were standardized by the shared training transformation. XGBoost used squared-error regression with depth 3, learning rate 0.01 and 500 rounds in the initial within-panel comparisons.
+
+The completed genome-wide maize transfer runs used the shared adapter defaults for classical models. These included 500 XGBoost rounds at depth 3 and learning rate 0.01. All effective controls, rather than only requested overrides, were saved with each fitted run. Internal penalty selection and early stopping operated within training data. Their internal scores were not used as estimates of final evaluation accuracy.
+
+\subsection{Deep-learning architectures and training}
+The DNN received the complete marker vector and applied fully connected layers containing 256, 128, 64 and 32 rectified linear units. Dropout of 0.1 followed the first hidden layer. An L2 penalty of 0.001 was applied to the first two hidden-layer kernels. A single linear output predicted the quantitative phenotype.
+
+The CNN received marker dosages as a one-dimensional sequence. For mapped data, each chromosome formed a separate branch so that kernels did not span chromosome boundaries. Three convolutional layers used 32, 16 and 8 filters, kernel widths of 14, 10 and 8, and strides of 4, 3 and 2, respectively. All convolutional layers used rectified linear activation and same padding. Dropout of 0.2 followed the first convolution. Each chromosome branch ended with global average pooling. Branch outputs were concatenated and passed through dense layers containing 64 and 32 units, with batch normalization after the first dense layer, before a linear output.
+
+The RNN reshaped the entire marker vector into one timestep, applied an LSTM layer with 64 units, and then a 32-unit rectified linear dense layer and a linear output. This representation provides a gated nonlinear transformation of marker features. It does not represent successive markers as successive timesteps, so the experiments do not test long-range recurrence along chromosomes.
+
+The fixed neural comparisons used a maximum of 100 epochs, batch size 32 and Adam learning rate 0.001. Twenty percent of the training partition was reserved for validation. Phenotype centring and scaling used the neural fitting subset. Training monitored validation mean squared error, with early-stopping patience of 15 epochs and restoration of the best weights. Learning-rate reduction used a factor of 0.5 and patience of five epochs. Consequently, 100 epochs was a maximum, rather than the number completed by every model. Neural models were not subsequently refitted on all training individuals in these comparisons.
+
+\subsection{Arabidopsis cross-population harmonization}
+Transfer experiments used the 1001 Genomes resource as the source and AtPolyDB accessions as targets\cite{genomes2016,horton2012}. The target set comprised 194 accessions from the FT10 archive, with availability of measured traits varying by phenotype. Source phenotype records were obtained from AraPheno\cite{arapheno2017}. Exact target IDs were excluded from source training and from the imputation reference. ID matching alone cannot exclude unresolved aliases or genetically near-identical accessions.
+
+Cross-platform alignment used chromosome positions and compatible nucleotide alleles. Ambiguous strand combinations were excluded unless additional concordance evidence was available. A filtered set of 76,066 genome-wide anchor candidates was accepted from the preceding cross-platform concordance audit. Beagle imputed the target panel using the retained 1001 Genomes reference. The workflow used a uniform genetic-map approximation of 1\,cM/Mb and effective population size parameter 10,000. The software release and commands were retained in run records.
+
+An initial feasibility assessment held out 100 dense-reference accessions, used 900 reference accessions, and masked sites to mimic target-marker coverage. The filtered-anchor experiment evaluated the same 15,687 hidden sites in the central megabase of a chromosome 1 region. This regional pseudo-truth analysis evaluated imputation feasibility and anchor density. It did not directly measure accuracy at untyped sites in actual AtPoly accessions.
+
+Prediction panels retained observed anchors and quality-eligible imputed variants, followed by source-derived QC and LD pruning. The LD procedure used a 50-kb window, step size one and $r^2=0.2$. Source MAF and missingness thresholds were 0.01 and 0.05. Target outcomes were withheld from model fitting. Predicted values were retained for every target, while prediction metrics used only targets with measurements.
+
+\subsection{Maize genome-wide harmonization and transfer}
+Maize transfer used Ames GBS genotypes and dense Goodman HapMap3.21 genotypes represented on AGPv4 coordinates. Previously audited accession matching, conflicting-library resolution and coordinate/allele checks defined 1,942 Ames and 207 Goodman lines. These checks reduce identifiable mismatches, while reference-build and unresolved identity limitations remain documented.
+
+Ames imputation used Goodman genotypes as the dense reference. This is a transductive genotype-processing design because evaluation genotypes contributed to imputation of source genotypes, although target phenotypes were not used to fit prediction models. It does not establish performance when the target genotypes are unavailable during reference construction. The Beagle workflow used an effective population size parameter of 100,000 and a uniform 1\,cM/Mb approximation. Chromosomal cores were processed with buffered regions. Failed cores were retried with larger windows, including 20-Mb windows, and nine unresolved cores were excluded.
+
+Quality assessment masked observed Ames anchors and compared inferred dosages against the recorded calls. Summaries included hard-call concordance, dosage RMSE, per-site dosage $r^2$ and minor-allele-carrier concordance. These measurements evaluate masked observed anchors, while Beagle DR2 provides estimated quality for untyped variants. The two measures were reported separately. The final merged panel retained anchors and imputed variants passing the quality criteria, followed by source MAF $\geq0.01$, missingness $\leq0.05$, variance filtering and source-based LD pruning at $r^2=0.2$ in 50-kb windows. The common genome-wide panel contained 85,891 markers.
+
+Days to anthesis (DTA) and plant height were taken from the Peiffer phenotype resource\cite{peiffer2014}. Grain element measurements were obtained from the published ionomics workbook\cite{wu2021}. Phenotypes were joined by audited accession or normalized line name, excluding ambiguous reuse and identified source--target overlap. DTA training used all 1,942 Ames lines, and 206 Goodman lines had DTA measurements. Phosphorus training used 1,455 Ames lines, with 168 measured Goodman targets. Additional ionome traits used 1,454 source lines for Zn, Mg and Mn, and 1,453 for Fe, each with 168 measured targets. Genome-wide plant height used 1,942 source and 207 measured target lines. Trait-specific MAF and variance filtering was re-estimated for each training subset. Rechecking MAF and variance within the phosphorus training subset retained 82,289 markers. The phenotype resources contained previously estimated BLUPs, so panel transfer did not establish independence of the original field environments or BLUP estimation.
+
+\subsection{Prediction evaluation}
+Predictions were evaluated using Pearson correlation, root mean squared error (RMSE), mean absolute error (MAE) and signed bias, defined as prediction minus observation. A constant predictor equal to the source training mean provided a baseline. Constant predictions have undefined Pearson correlation and were reported accordingly. All algorithms within a trait were evaluated on the same measured target subset. Prediction correlations assess relative ranking, while RMSE, MAE and bias also reflect calibration and scale differences.
+
+\subsection{Association analysis of observed traits and predicted scores}
+Each algorithm supplied a separate predicted-score outcome for association analysis. Where available, a measured-phenotype scan was performed on the same individuals and markers. Target marker filtering excluded low-MAF, insufficiently observed and constant sites. The maize DTA scans used 206 lines and 85,798 markers, while phosphorus scans used 168 lines and 76,075 markers. Arabidopsis predicted-score scans used the full 194-target set even when fewer targets had measured outcomes.
+
+A mixed model included an intercept and three genotype-derived principal components as fixed covariates, plus a random polygenic effect with covariance proportional to the genomic relationship matrix. For centred marker matrix $Z$ and allele frequencies $p_j$, the relationship matrix was
+\[
+K = \frac{ZZ^{\mathsf T}}{\sum_j2p_j(1-p_j)}.
+\]
+Missing genotypes were mean-imputed for relationship construction. rrBLUP estimated null variance components once per outcome, and generalized least-squares F tests evaluated marker effects in blocks of 2,048 variants. This P3D strategy avoided re-estimating variance components for every marker. Kinship was calculated using the scanned panel, so proximal contamination could affect sensitivity.
+
+Per-scan Bonferroni and Benjamini--Hochberg adjustments were recorded. The primary family for nine predicted outcomes comprised all nine scans times the number of retained markers. Observed-trait scans were corrected separately. The earlier raffinose analysis tested six selected models, excluding CNN, LASSO and elastic net after prediction inspection, and used a six-scan family. This exception was retained explicitly as an exploratory analysis. Untestable retained markers remained in the correction denominator.
+
+Association with a phenotype generated from the tested genotypes is dependent on the prediction procedure. Genomic kinship, PCs and conventional multiplicity correction do not remove that dependence or propagate prediction uncertainty. The scans therefore characterize marker-association profiles of predicted scores. They do not independently establish causal genes or demonstrate replication of measured-trait associations.
+
+\subsection{Gene annotation and biological interpretation}
+Arabidopsis hits were annotated using the TAIR10 GFF3 with 1-based inclusive gene coordinates and a 10-kb gene-body window. Maize used the AGPv4 GFF3 and a 25-kb window. Direct overlaps, nearby genes and nearest genes outside a window were distinguished. All applicable overlaps and mapping ambiguities were retained. Maize v4 gene IDs were cross-referenced to v5 IDs using the MaizeGDB conversion table, while SNP positions remained on AGPv4. Gene cross-referencing was not coordinate liftover.
+
+Literature checks classified established trait evidence, related pathway evidence and annotation-only plausibility separately. Candidate proximity or a related functional annotation was not counted as functional validation. The completed analyses below contain retrospective biological examples. Formal enrichment against independent, coverage-matched reference loci and retraining-based permutation controls have not yet been completed.
+
+\subsection{Computational resource recording}
+The additional genome-wide plant-height and Zn, Fe, Mg and Mn experiments recorded elapsed, user CPU and system CPU time for each model fit. GNU time recorded wall time and maximum resident set size for the entire R process, including data loading and preprocessing. Slurm recorded allocated CPUs, node identity, elapsed time and peak memory where available. Model tasks requested four CPUs and 48\,GB memory and use the same software environments. The resource comparison was descriptive because shared-node scheduling, backend threading and data-loading costs can affect comparisons. The resource table includes all 45 completed model tasks.
+
+\section{Results}
+
+\subsection{Algorithm rankings differed among the initial four-species benchmarks}
+The leading algorithm differed among the four completed within-panel experiments (Table~\ref{tab:within}). rrBLUP achieved the highest mean correlation for maize flowering time ($r=0.738$), SVR for wheat grain yield ($r=0.571$), elastic net for rice height ($r=0.673$) and RNN for AtPoly FT10 ($r=0.730$). In maize, RNN was the strongest neural model ($r=0.679$), followed by DNN ($r=0.648$) and CNN ($r=0.531$). In wheat, the neural correlations ranged from 0.362 for CNN to 0.484 for RNN. For rice, RNN again led the neural models ($r=0.613$), while elastic net had higher correlation and lower RMSE.
+
+The AtPoly FT10 experiment provided a contrasting ranking. RNN achieved mean RMSE of 10.82 days, compared with 11.21 for rrBLUP, despite the restricted marker subset and small training sets. These descriptive comparisons support dataset-dependent rankings under the evaluated settings. They do not establish that a model family is universally preferable or that increasing marker count necessarily favours neural models.
+
+\begin{table}[ht]
+\caption{Mean Pearson correlation across five shared within-panel holdouts. Missing entries indicate that LASSO was absent from the initial comparison.}\label{tab:within}
+\centering
+\begin{tabular}{lrrrr}
+\toprule Model & Arabidopsis & Maize & Rice & Wheat\\\midrule
+% BEGIN GENERATED within_panel_compact
+rrblup & 0.712 & 0.738 & 0.655 & 0.494 \\
+lasso & 0.635 & 0.654 & -- & -- \\
+elastic\_net & 0.652 & 0.663 & 0.673 & 0.431 \\
+random\_forest & 0.722 & 0.702 & 0.649 & 0.542 \\
+xgboost & 0.616 & 0.669 & 0.639 & 0.524 \\
+svm & 0.664 & 0.666 & 0.587 & 0.571 \\
+dnn & 0.599 & 0.648 & 0.605 & 0.473 \\
+cnn & 0.615 & 0.531 & 0.576 & 0.362 \\
+rnn & 0.730 & 0.679 & 0.613 & 0.484 \\
+% END GENERATED within_panel_compact
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Arabidopsis transfer retained ranking accuracy with trait-dependent calibration}
+For FT10, the source-LD panel comprised 141,491 markers and 868 source training accessions. rrBLUP achieved $r=0.819$ among 194 measured targets, with RMSE 19.98 days and bias $+17.15$ days. Elastic net achieved $r=0.782$, XGBoost $r=0.779$ and RNN $r=0.769$. Thus, substantial agreement in accession ranking coexisted with systematic overprediction of flowering time.
+
+Transfer performance varied across additional phenotypes. Cauline leaf number used 818 source accessions and 141,292 markers, with 86 measured targets. rrBLUP achieved $r=0.736$ and RMSE 4.11 leaves. For carbon isotope composition, SVR achieved the highest correlation ($r=0.477$) among 40 measured targets using 270 source accessions and 83,032 markers. XGBoost led stomatal density ($r=0.399$) and stomatal size ($r=0.298$), each evaluated on 44 measured targets following training on 286 source accessions.
+
+Raffinose at 32\,$^\circ$C used 207 source accessions, 82,882 markers and 43 measured targets. RNN achieved the highest correlation ($r=0.467$) and lowest RMSE (72.44), whereas rrBLUP had slightly lower MAE (58.05 versus 59.43). LASSO and elastic net returned constant predictions equal to the source mean, giving undefined correlations. The small target subsets and differing phenotype scales limit comparisons of absolute accuracy across these traits.
+
+\subsection{Genome-wide maize imputation produced a common prediction panel}
+The completed maize workflow retained 417 of 426 cores, representing approximately 97.86\% of the targeted physical span. Across 9,647 masked sites and 8,685,241 evaluable genotype comparisons, hard-call concordance was 0.931 and dosage RMSE was 0.447. Mean per-site dosage $r^2$ was 0.589 among 9,502 sites with defined correlations, and mean site-level minor-allele-carrier concordance was 0.685. These values show that overall concordance exceeded accuracy for less common genotypes.
+
+The merged output contained 97,679 anchor variants and 4,861,726 untyped variants. Median estimated DR2 among untyped variants was 0.45, and 866,295 untyped variants reached DR2 $\geq0.8$. Subsequent quality filtering and LD pruning produced the 85,891-marker common panel. The retained prediction panel therefore represents a quality-filtered subset of the imputed genome, rather than all imputed variants.
+
+\subsection{Ames-trained models predicted Goodman flowering time}
+All nine models improved on the source-mean DTA baseline, whose RMSE was 9.79 days. rrBLUP achieved the highest correlation ($r=0.898$), lowest RMSE (4.70 days) and lowest MAE (4.10 days) among the individual models (Table~\ref{tab:maize}). DNN ranked second by correlation ($r=0.869$) but had RMSE 5.95 days. RNN achieved $r=0.847$ and RMSE 5.01 days, with the smallest absolute bias among the nine models ($-1.28$ days). Every model underestimated Goodman DTA on average. Ranking and error-based criteria consequently provided different views of model performance.
+
+\begin{table}[ht]
+\caption{Completed Ames-to-Goodman transfer results. DTA errors are in days and grain phosphorus errors are in $\mu$g/g. Evaluation used 206 lines for DTA and 168 for phosphorus.}\label{tab:maize}
+\centering
+\begin{tabular}{llrrrrr}
+\toprule Trait & Model & $n$ & $r$ & RMSE & MAE & Bias\\\midrule
+% BEGIN GENERATED maize_transfer
+DTA & rrblup & 206 & 0.898 & 4.70 & 4.10 & -2.90 \\
+DTA & dnn & 206 & 0.869 & 5.95 & 5.02 & -4.29 \\
+DTA & elastic\_net & 206 & 0.866 & 5.29 & 4.58 & -2.92 \\
+DTA & lasso & 206 & 0.865 & 5.32 & 4.60 & -2.96 \\
+DTA & rnn & 206 & 0.847 & 5.01 & 4.11 & -1.28 \\
+DTA & random\_forest & 206 & 0.844 & 6.08 & 5.29 & -4.53 \\
+DTA & xgboost & 206 & 0.840 & 5.37 & 4.43 & -3.67 \\
+DTA & cnn & 206 & 0.819 & 5.83 & 4.92 & -3.37 \\
+DTA & svm & 206 & 0.815 & 6.64 & 5.77 & -4.67 \\
+Grain P & rrblup & 168 & 0.436 & 268.61 & 211.37 & 24.82 \\
+Grain P & xgboost & 168 & 0.426 & 272.63 & 217.13 & 35.74 \\
+Grain P & random\_forest & 168 & 0.421 & 279.93 & 221.67 & 64.55 \\
+Grain P & elastic\_net & 168 & 0.418 & 274.76 & 218.92 & 50.61 \\
+Grain P & lasso & 168 & 0.415 & 275.37 & 219.72 & 51.72 \\
+Grain P & cnn & 168 & 0.409 & 276.60 & 217.32 & 20.23 \\
+Grain P & svm & 168 & 0.346 & 298.39 & 238.83 & 37.26 \\
+Grain P & rnn & 168 & 0.342 & 284.23 & 229.08 & 33.75 \\
+Grain P & dnn & 168 & 0.295 & 310.15 & 243.38 & -0.10 \\
+% END GENERATED maize_transfer
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Predicted DTA scans retained an association near ZCN8}
+The predicted DTA scans differed in their strongest marker associations. LASSO, elastic net and XGBoost shared chromosome 8 marker 126,885,347 as their lead signal, with respective unadjusted $P$ values of $2.68\times10^{-11}$, $4.09\times10^{-11}$ and $1.35\times10^{-12}$. All three passed correction across the nine predicted scans. The marker was 3,104 bp upstream of the AGPv4 gene Zm00001d010752, cross-referenced to Zm00001eb353250 (\textit{ZCN8}) in v5.
+
+\textit{ZCN8} has experimentally established roles in floral activation\cite{meng2011}, providing independent biological context for this positional result. The measured-DTA association at the same marker was nominal ($P=0.00226$) and did not pass genome-wide correction. The measured-trait lead signal instead occurred on chromosome 2. The shared predicted-score signal therefore illustrates retention of a known flowering-related region without constituting independent replication. In particular, rrBLUP's superior prediction correlation did not coincide with the strongest predicted-score association at this marker.
+
+\subsection{Phosphorus prediction and association profiles differed from flowering time}
+For grain phosphorus, rrBLUP again led the individual models with $r=0.436$, RMSE 268.61\,$\mu$g/g and MAE 211.37\,$\mu$g/g. XGBoost and random forest achieved correlations of 0.426 and 0.421, respectively. The source-mean RMSE was 301.30\,$\mu$g/g. DNN had the lowest correlation ($r=0.295$) and RMSE 310.15\,$\mu$g/g, exceeding the baseline error. This contrasts with the stronger DTA prediction obtained from the same broad source and target resources.
+
+No phosphorus scan passed Bonferroni correction across all nine predicted outcomes. Within individual scans, SVR had two Bonferroni-significant SNPs and DNN had one. At 5\% within-scan FDR, the SVR candidate windows included Zm00001eb350800, Zm00001eb173160 and Zm00001eb103990, annotated as a phospholipase A1 family gene, GPAT9 and a phospholipase D gene, respectively. Their associated marker-level FDR values were 0.0467, 0.0373 and 0.0392. These lipid-related annotations provide hypotheses for follow-up, but direct effects on maize grain phosphorus were not established. The absence of significance across the full predicted-scan family and the genotype-derived nature of the outcomes limit biological claims.
+
+\subsection{Arabidopsis score scans produced overlapping and model-specific candidate regions}
+The completed raffinose score analysis tested six model outputs across 79,919 markers in 194 targets. Correction over those six scans identified 101 distinct significant SNPs, 30 directly overlapped genes and 538 genes within the 10-kb windows. Earlier literature review highlighted nearby HSFB1, HSP1 and ERD2 as candidates with sugar-related or broader stress-response context. These are positional candidates and were not counted as verified raffinose biosynthesis genes.
+
+Together with the maize analyses, the observed variation in association profiles motivates a separate assessment of predictive accuracy and locus prioritization. The current results establish model-dependent profiles and selected biological case studies. They do not yet establish a quantitative advantage in recovery of independently validated loci. The additional genome-wide maize experiments extended this comparison across four further elements and plant height.
+
+
+\subsection{Additional maize traits showed metric-dependent model rankings}
+The five additional experiments completed all nine individual predictors and ten association scans per trait, including the observed phenotype. rrBLUP had the highest correlation for zinc ($r=0.508$), iron ($r=0.500$), manganese ($r=0.573$) and genome-wide plant height ($r=0.607$; Table~\ref{tab:extension}). The retained prediction panels contained 82,274--82,290 markers for the elements and 85,891 for plant height. These plant-height results used the genome-wide panel and superseded the earlier chromosome 1 regional example for the main analysis.
+
+Magnesium gave a different ranking. RNN achieved the highest correlation ($r=0.430$), followed by XGBoost ($r=0.394$), rrBLUP ($r=0.381$) and CNN ($r=0.377$). CNN had the lowest RMSE (110.55\,$\mu$g/g), while rrBLUP had the lowest MAE (83.68\,$\mu$g/g). RNN had larger RMSE (112.14\,$\mu$g/g) and bias ($+30.14$\,$\mu$g/g). For plant height, rrBLUP had the lowest RMSE (18.75\,cm), whereas LASSO had the lowest MAE (15.21\,cm). These comparisons show that the algorithm maximizing correlation can differ from the one minimizing absolute or squared prediction errors.
+
+\begin{table}[ht]
+\caption{Leading individual predictor by correlation for the five additional maize transfer experiments. RMSE is for the listed predictor, in $\mu$g/g for elements and cm for plant height.}\label{tab:extension}
+\centering
+\begin{tabular}{lrrrlrr}
+\toprule Trait & Train & Test & SNPs & Model & $r$ & RMSE\\\midrule
+% BEGIN GENERATED additional_maize_best
+Zn & 1454 & 168 & 82290 & rrblup & 0.508 & 3.620 \\
+Fe & 1453 & 168 & 82274 & rrblup & 0.500 & 2.943 \\
+Mg & 1454 & 168 & 82290 & rnn & 0.430 & 112.138 \\
+Mn & 1454 & 168 & 82277 & rrblup & 0.573 & 1.284 \\
+PH & 1942 & 207 & 85891 & rrblup & 0.607 & 18.748 \\
+% END GENERATED additional_maize_best
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Additional predicted-score associations varied among algorithms}
+The additional scans tested 76,077 markers for zinc and magnesium, 76,061 for iron, 76,064 for manganese and 85,891 for plant height. After Bonferroni correction over the nine predicted scans within each trait, the number of significant marker tests varied across algorithms (Table~\ref{tab:extensiongwas}). CNN produced seven significant zinc marker associations despite its low prediction correlation ($r=0.262$). SVR produced 25 iron and 25 plant-height associations, and random forest produced 84 manganese associations. RNN, despite leading magnesium prediction by correlation, had no marker passing this correction for magnesium.
+
+The counts represent associated marker tests, not independent loci, and are not a measure of biological validity. LD can produce several significant markers from the same region, and the genotype-derived outcomes remain dependent on model fitting. These findings motivate the planned comparison with independent trait loci and measured-phenotype scans. They do not establish that models generating more hits recover more true genes.
+
+\begin{table}[ht]
+\caption{Significant SNP counts in the five additional maize studies. Predicted-score entries use Bonferroni correction over nine models and all retained markers within a trait. The observed row uses a separate single-scan correction. Counts have not been collapsed into independent loci.}\label{tab:extensiongwas}
+\centering
+\begin{tabular}{lrrrrr}
+\toprule Model & Zn & Fe & Mg & Mn & PH\\\midrule
+% BEGIN GENERATED additional_maize_gwas
+observed & 0 & 1 & 0 & 0 & 1 \\
+rrblup & 1 & 2 & 2 & 6 & 1 \\
+lasso & 1 & 0 & 0 & 13 & 0 \\
+elastic\_net & 0 & 0 & 0 & 14 & 0 \\
+random\_forest & 0 & 11 & 7 & 84 & 0 \\
+xgboost & 1 & 2 & 1 & 7 & 3 \\
+svm & 1 & 25 & 0 & 35 & 25 \\
+dnn & 2 & 4 & 0 & 25 & 0 \\
+cnn & 7 & 1 & 0 & 0 & 0 \\
+rnn & 0 & 0 & 0 & 0 & 0 \\
+% END GENERATED additional_maize_gwas
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Computational resource measurements}
+Across the 45 additional individual-model fits, fitting times ranged from 15.4 seconds to 45.5 minutes, and peak process memory ranged from 6.1 to 19.2\,GiB. The peak-memory measurement includes data loading and preprocessing. Each task requested four CPUs and 48\,GB RAM, although effective backend threading differed. The per-fit and process measurements, node allocations and Slurm accounting are archived with the numerical results. Supplementary Table~\ref{tab:resources} summarizes the observed ranges across the five traits for each model.
+
+\begin{table}[ht]
+\caption{Supplementary resource comparison across five maize traits. Times describe only the call to the fitting adapter. Memory is the maximum resident set of the full R process, including data preparation. Ranges summarize five runs per algorithm and are descriptive.}\label{tab:resources}
+\centering
+\begin{tabular}{lrrrr}
+\toprule Model & Min time (min) & Max time (min) & Min RAM (GiB) & Max RAM (GiB)\\\midrule
+% BEGIN GENERATED resources
+rrblup & 0.26 & 0.41 & 6.06 & 8.37 \\
+lasso & 1.12 & 1.49 & 6.63 & 6.67 \\
+elastic\_net & 1.09 & 1.79 & 6.63 & 6.68 \\
+random\_forest & 1.48 & 2.25 & 7.02 & 8.61 \\
+xgboost & 6.01 & 11.42 & 7.89 & 9.39 \\
+svm & 22.60 & 45.53 & 13.57 & 19.20 \\
+dnn & 2.80 & 6.45 & 6.24 & 8.30 \\
+cnn & 2.98 & 8.12 & 6.08 & 8.90 \\
+rnn & 1.31 & 2.76 & 6.35 & 8.56 \\
+% END GENERATED resources
+\bottomrule
+\end{tabular}
+\end{table}
+
+\bibliography{predictotype-references}
+\end{document}

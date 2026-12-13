@@ -1,0 +1,2 @@
+"model","trait","elapsed_seconds","user_seconds","system_seconds","n_train","n_snps"
+"xgboost","Zn",509.613,508.616,5.083,1454,82290

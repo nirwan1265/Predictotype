@@ -1,0 +1,2 @@
+model,marker,chromosome,position,ref,alt,p_value,p_primary,p_bonferroni_model,q_bh_model
+observed,3:220488579:C:A,3,220488579,C,A,4.77107011462693e-07,0.0362892363988639,0.0362892363988639,0.0362892363988639

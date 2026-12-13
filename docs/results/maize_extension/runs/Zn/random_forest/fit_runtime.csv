@@ -1,0 +1,2 @@
+"model","trait","elapsed_seconds","user_seconds","system_seconds","n_train","n_snps"
+"random_forest","Zn",110.664,105.071,4.86,1454,82290

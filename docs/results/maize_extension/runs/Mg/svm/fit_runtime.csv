@@ -1,0 +1,2 @@
+"model","trait","elapsed_seconds","user_seconds","system_seconds","n_train","n_snps"
+"svm","Mg",1482.551,1459.208,18.84,1454,82290

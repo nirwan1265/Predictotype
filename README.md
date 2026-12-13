@@ -820,3 +820,23 @@ arm. Completed GWAS comparisons remain available in the results archives.
 - [glmnet](https://cran.r-project.org/package=glmnet), [ranger](https://cran.r-project.org/package=ranger), [XGBoost](https://cran.r-project.org/package=xgboost), [e1071](https://cran.r-project.org/package=e1071)
 - [Keras 3 for R](https://keras3.posit.co/)
 - [GWAS-based feature selection and independent evaluation](https://pmc.ncbi.nlm.nih.gov/articles/PMC4476450/)
+
+
+## Manuscript and additional genome-wide maize experiments
+
+The Methods and Results draft uses the supplied Springer Nature LaTeX template.
+See [the manuscript source](manuscript/predictotype.tex),
+[compiled PDF](manuscript/predictotype.pdf) and
+[drafting notes](manuscript/README.md). Introduction and Discussion are not drafted.
+
+All nine models completed Ames-to-Goodman prediction for Zn, Fe, Mg, Mn and
+genome-wide plant height. Each trait also has nine predicted-score scans and an
+observed-phenotype scan, with positional annotation and v5 gene cross-references.
+The [archived results](docs/results/maize_extension/README.md) include predictions,
+metrics, gene tables, fit time, process peak memory and Slurm accounting.
+[Input preparation](scripts/prepare_maize_extension.R),
+[model fitting](scripts/maize_extension_models.R),
+[association scans](scripts/maize_extension_gwas.R) and
+[Slurm submission](scripts/slurm/submit_maize_extension.sh) are retained.
+The [validation note](docs/VALIDATION_AND_RESOURCES.md) distinguishes existing MLM
+controls from proposed prediction and candidate-recovery validation.

@@ -1,0 +1,2 @@
+"model","trait","elapsed_seconds","user_seconds","system_seconds","n_train","n_snps"
+"cnn","Mg",307.705,500.636,13.122,1454,82290

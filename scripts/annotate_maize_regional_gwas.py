@@ -76,7 +76,7 @@ def run(root, gff, window):
     if window < 0:
         raise ValueError('Negative annotation window')
     design = json.loads((root / 'design.json').read_text())
-    if design['trait'] not in ('PH', 'DTA', 'grain_P') or design['genome_build'] != 'AGPv4':
+    if design['trait'] not in ('PH', 'DTA', 'grain_P', 'Zn', 'Fe', 'Mg', 'Mn') or design['genome_build'] != 'AGPv4':
         raise ValueError('Expected maize AGPv4 PH, DTA or grain_P GWAS')
     annotation, header = genes(gff)
     out = root / 'gene_annotation'
