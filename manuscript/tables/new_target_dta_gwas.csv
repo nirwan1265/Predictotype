@@ -1,0 +1,10 @@
+model,nam_snps,landrace_snps,published_ids
+rrblup,11,0,0
+lasso,85,29,2
+elastic_net,82,27,2
+random_forest,166,46,3
+xgboost,134,19,3
+svm,3,0,0
+dnn,6,4,0
+cnn,0,0,0
+rnn,2,0,0

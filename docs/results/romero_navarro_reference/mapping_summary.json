@@ -1,0 +1,24 @@
+{
+  "distinct_reference_ids": 1005,
+  "table2_unique": 810,
+  "table3_unique": 806,
+  "shared_ids": 611,
+  "mapped_v4": 782,
+  "mapped_v5": 753,
+  "multiple_v4": 61,
+  "multiple_v5": 83,
+  "mapping_files": [
+    {
+      "file": "docs/results/romero_navarro_reference/crossrefs/B73v3_to_B73v4.tsv",
+      "sha256": "c23305f0860e25f63c60bb4417507d6c9000f8a97c81fc0d3ca14d44607869ca"
+    },
+    {
+      "file": "docs/results/romero_navarro_reference/crossrefs/B73v3_to_B73v5.tsv",
+      "sha256": "2fda51a441e5cf6bf97b124ec37121bf397d48f566847330023640b0d5a9ca08"
+    }
+  ],
+  "note": "Gene ID correspondence only. Source interval coordinates are not lifted to v4 or v5. Multiple mappings retained.",
+  "study": "https://doi.org/10.1038/ng.3784",
+  "crossrefs": "https://download.maizegdb.org/Pan-genes/B73_gene_xref/",
+  "interpretation": "Published candidate list, not a causal truth set or individual-level phenotype measurements."
+}

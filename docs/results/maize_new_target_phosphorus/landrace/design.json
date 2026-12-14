@@ -1,0 +1,12 @@
+{
+  "trait": "grain_P",
+  "target": "landrace",
+  "units": "micrograms per gram",
+  "n_train": 1455,
+  "n_predicted": 3539,
+  "markers": 32182,
+  "source": "Ames matched phosphorus BLUPs; no target phenotypes read",
+  "target_quality": "DR2 >=0.8 and missingness <=0.05 on frozen source-LD candidate panel",
+  "source_qc": "MAF >=0.01 and nonconstant re-estimated in the 1455 source lines",
+  "interpretation": "Blind predictions; target phosphorus measurements are unavailable"
+}

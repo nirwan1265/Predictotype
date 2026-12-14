@@ -61,6 +61,15 @@ Quality assessment masked observed Ames anchors and compared inferred dosages ag
 
 Days to anthesis (DTA) and plant height were taken from the Peiffer phenotype resource\cite{peiffer2014}. Grain element measurements were obtained from the published ionomics workbook\cite{wu2021}. Phenotypes were joined by audited accession or normalized line name, excluding ambiguous reuse and identified source--target overlap. DTA training used all 1,942 Ames lines, and 206 Goodman lines had DTA measurements. Phosphorus training used 1,455 Ames lines, with 168 measured Goodman targets. Additional ionome traits used 1,454 source lines for Zn, Mg and Mn, and 1,453 for Fe, each with 168 measured targets. Genome-wide plant height used 1,942 source and 207 measured target lines. Trait-specific MAF and variance filtering was re-estimated for each training subset. Rechecking MAF and variance within the phosphorus training subset retained 82,289 markers. The phenotype resources contained previously estimated BLUPs, so panel transfer did not establish independence of the original field environments or BLUP estimation.
 
+\subsection{Additional maize target populations}
+The Ames DTA models were extended to the maize nested association mapping (NAM) panel and the Romero Navarro landrace panel\cite{peiffer2014,romeronavarro2017}. NAM identifiers were matched to the GBS library metadata using DNA sample and library-preparation identifiers. Only unambiguous single-library records present in the AGPv4 GBS input were retained. The initial prediction set contained 3,848 lines. One line labelled IBM in the phenotype metadata was excluded from NAM evaluation and association analysis, leaving 3,847 NAM lines across 25 recorded families. The frozen predictions for the remaining lines were retained without refitting.
+
+The supplied landrace subset defined 3,539 target identities. Its converted coordinates exceeded AGPv4 chromosome boundaries and were not treated as AGPv4. Instead, unique original GBS marker identifiers from the original chromosome archives were joined to the validated AGPv4 GBS resource. Chromosome and nucleotide alleles were checked, and strand-ambiguous or nonunique correspondences were excluded. This was marker-specific remapping, rather than a general coordinate liftover. Genotypes were read from the original archives, which contained previously Beagle-imputed calls.
+
+Regional masked-anchor pilots used up to 300 randomly selected targets per population with seed 123, a chromosome 1 interval spanning 1--6 Mb and masking of 10\% of compatible anchors within 1--5 Mb. The phased Goodman reference, effective population size parameter and uniform-map approximation were reused. These pilots assessed reconstruction of observed anchor calls and did not establish accuracy at previously untyped sites. Whole-genome imputation then reused the phased reference for the 417 retained cores. Selection was restricted to the frozen 85,891 source-LD candidate markers, requiring target estimated DR2 $\geq0.8$ and missingness $\leq0.05$. The retained panels contained 62,544 markers for NAM and 34,074 for landraces. The nine models were fitted again using the 1,942 Ames DTA labels on each target-compatible subset with the fixed settings described above. Missing target dosages were filled with Ames marker means. No NAM or landrace DTA measurements were read during fitting. NAM measurements were joined only after predictions were frozen. Individual measured landrace flowering values were unavailable in the supplied files.
+
+This design applies source-trained predictors to new target genotypes after harmonization. It does not establish transfer without genetic relatives or unresolved aliases between panels. The Goodman reference remained part of genotype processing, and the target-compatible feature sets differed between populations.
+
 \subsection{Prediction evaluation}
 Predictions were evaluated using Pearson correlation, root mean squared error (RMSE), mean absolute error (MAE) and signed bias, defined as prediction minus observation. A constant predictor equal to the source training mean provided a baseline. Constant predictions have undefined Pearson correlation and were reported accordingly. All algorithms within a trait were evaluated on the same measured target subset. Prediction correlations assess relative ranking, while RMSE, MAE and bias also reflect calibration and scale differences.
 
@@ -71,7 +80,9 @@ A mixed model included an intercept and three genotype-derived principal compone
 \[
 K = \frac{ZZ^{\mathsf T}}{\sum_j2p_j(1-p_j)}.
 \]
-Missing genotypes were mean-imputed for relationship construction. rrBLUP estimated null variance components once per outcome, and generalized least-squares F tests evaluated marker effects in blocks of 2,048 variants. This P3D strategy avoided re-estimating variance components for every marker. Kinship was calculated using the scanned panel, so proximal contamination could affect sensitivity.
+Missing genotypes were mean-imputed for relationship construction. rrBLUP estimated null variance components once per outcome, and generalized least-squares F tests evaluated marker effects in blocks of 2,048 variants for the earlier experiments and 1,024 for NAM and landraces. This P3D strategy avoided re-estimating variance components for every marker. Kinship was calculated using the scanned panel, so proximal contamination could affect sensitivity.
+
+NAM DTA scans retained 59,713 markers after target MAF $\geq0.01$, missingness $\leq0.05$ and variance filtering. They included family intercepts for the 25 recorded families in addition to three PCs and kinship, with redundant fixed-effect columns removed. This controls family means without modelling family-specific marker effects. The measured-DTA comparator used the same 3,847 lines, markers and covariates. Landrace scans retained 30,774 markers under the same marker thresholds and used three PCs and kinship, without NAM family effects. Only the nine frozen predicted outcomes were scanned in landraces.
 
 Per-scan Bonferroni and Benjamini--Hochberg adjustments were recorded. The primary family for nine predicted outcomes comprised all nine scans times the number of retained markers. Observed-trait scans were corrected separately. The earlier raffinose analysis tested six selected models, excluding CNN, LASSO and elastic net after prediction inspection, and used a six-scan family. This exception was retained explicitly as an exploratory analysis. Untestable retained markers remained in the correction denominator.
 
@@ -81,6 +92,8 @@ Association with a phenotype generated from the tested genotypes is dependent on
 Arabidopsis hits were annotated using the TAIR10 GFF3 with 1-based inclusive gene coordinates and a 10-kb gene-body window. Maize used the AGPv4 GFF3 and a 25-kb window. Direct overlaps, nearby genes and nearest genes outside a window were distinguished. All applicable overlaps and mapping ambiguities were retained. Maize v4 gene IDs were cross-referenced to v5 IDs using the MaizeGDB conversion table, while SNP positions remained on AGPv4. Gene cross-referencing was not coordinate liftover.
 
 Literature checks classified established trait evidence, related pathway evidence and annotation-only plausibility separately. Candidate proximity or a related functional annotation was not counted as functional validation. The completed analyses below contain retrospective biological examples. Formal enrichment against independent, coverage-matched reference loci and retraining-based permutation controls have not yet been completed.
+
+For the landrace flowering comparison, the union of candidate gene identifiers in Supplementary Tables 2 and 3 of Romero Navarro et al.\cite{romeronavarro2017} was frozen before overlap analysis. The tables describe female and male flowering associations in the published testcross study and are not individual-level target phenotypes. Official legacy-to-v4 and legacy-to-v5 cross-references were used, retaining one-to-many mappings. Published coordinates were not interpreted as AGPv4 coordinates. Reference coverage required at least one retained scan marker within 25 kb of a mapped gene body, allowing explicit v5 aliases. We reported distinct published IDs with candidate-window matches and separated direct gene-body overlap from proximity-only matches. These were descriptive overlaps with a published candidate list, rather than an enrichment test or a causal truth set.
 
 \subsection{Computational resource recording}
 The additional genome-wide plant-height and Zn, Fe, Mg and Mn experiments recorded elapsed, user CPU and system CPU time for each model fit. GNU time recorded wall time and maximum resident set size for the entire R process, including data loading and preprocessing. Slurm recorded allocated CPUs, node identity, elapsed time and peak memory where available. Model tasks requested four CPUs and 48\,GB memory and use the same software environments. The resource comparison was descriptive because shared-node scheduling, backend threading and data-loading costs can affect comparisons. The resource table includes all 45 completed model tasks.
@@ -215,6 +228,77 @@ dnn & 2 & 4 & 0 & 25 & 0 \\
 cnn & 7 & 1 & 0 & 0 & 0 \\
 rnn & 0 & 0 & 0 & 0 & 0 \\
 % END GENERATED additional_maize_gwas
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Ames DTA prediction extended to NAM with population-dependent calibration}
+The regional target-imputation pilots differed substantially. NAM hard-call concordance was 0.971 across 4,605 evaluable genotypes at 41 masked sites, compared with a reference-major-genotype baseline of 0.862. Minor-allele-carrier concordance was 0.835, dosage RMSE was 0.278 and mean per-site dosage $r^2$ was 0.827 among 33 sites with defined correlations. For landraces, concordance was 0.775 across 11,700 genotypes at 39 masked sites, only modestly above the baseline of 0.762. Carrier concordance was 0.426, dosage RMSE was 0.583 and mean site $r^2$ was 0.248 among 38 sites. These regional measurements indicate substantially weaker landrace reconstruction, despite subsequent target-DR2 filtering. They do not quantify genome-wide untyped-site accuracy.
+
+Using the target-compatible 62,544-marker panel, random forest achieved the highest correlation with measured NAM DTA ($r=0.753$), followed closely by SVR ($r=0.752$) and XGBoost ($r=0.742$). SVR had the lowest RMSE and MAE at 4.51 and 3.87 days, respectively (Table~\ref{tab:namtransfer}). rrBLUP achieved $r=0.727$ and RMSE 4.60 days. All nine models underestimated NAM DTA on average, with biases from $-5.34$ to $-1.56$ days. The random-forest result illustrates that stronger rank correlation can accompany larger absolute error. Correlations ranged from 0.509 for CNN to 0.753 for random forest. No corresponding individual-level landrace accuracy was calculated because measured target DTA values were unavailable.
+
+\begin{table}[ht]
+\caption{Ames-to-NAM DTA evaluation on 3,847 NAM lines. Training used 1,942 Ames lines and 62,544 target-compatible markers. Rows are ordered by correlation. Errors and bias are in days. One IBM-labelled line from the original 3,848 predictions was excluded from evaluation.}\label{tab:namtransfer}
+\centering
+\begin{tabular}{lrrrrr}
+\toprule Model & $n$ & $r$ & RMSE & MAE & Bias\\\midrule
+% BEGIN GENERATED nam_dta_transfer
+random\_forest & 3847 & 0.753 & 5.86 & 5.35 & -5.34 \\
+svm & 3847 & 0.752 & 4.51 & 3.87 & -3.79 \\
+xgboost & 3847 & 0.742 & 5.18 & 4.57 & -4.42 \\
+rrblup & 3847 & 0.727 & 4.60 & 3.90 & -3.38 \\
+dnn & 3847 & 0.695 & 4.91 & 4.27 & -4.10 \\
+elastic\_net & 3847 & 0.672 & 4.58 & 3.91 & -2.39 \\
+lasso & 3847 & 0.668 & 4.61 & 3.94 & -2.41 \\
+rnn & 3847 & 0.632 & 5.80 & 5.06 & -1.56 \\
+cnn & 3847 & 0.509 & 4.84 & 3.96 & -2.29 \\
+% END GENERATED nam_dta_transfer
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{NAM and landrace DTA scores retained model-dependent flowering associations}
+Family-adjusted NAM scans produced between zero and 166 significant predicted-score marker tests per algorithm after correction across the nine scans and 59,713 markers (Table~\ref{tab:newtargetgwas}). The separately corrected measured-DTA scan yielded ten significant markers. At chromosome 8 marker 126,885,347, situated 3,104 bp upstream of \textit{ZCN8}, five predicted-score scans passed the nine-scan correction. These were rrBLUP, LASSO, elastic net, random forest and XGBoost. Their unadjusted $P$ values ranged from $7.99\times10^{-106}$ for XGBoost to $2.91\times10^{-8}$ for rrBLUP. The measured-DTA test at this marker was nominal ($P=2.89\times10^{-4}$) and did not pass its separate genome-wide correction. Thus, a predicted-score peak near an established flowering gene did not imply a significant measured-trait result on the same panel.
+
+The landrace scans produced significant markers for LASSO, elastic net, random forest, XGBoost and DNN, with counts from four to 46 per model. Other models had no marker passing the primary correction. The frozen published reference contained 1,005 distinct flowering-associated gene IDs. Of these, 825 had a v4 or v5 cross-reference and 523 had marker coverage within the annotation window. Five distinct published IDs matched primary corrected predicted-score candidate windows across LASSO, elastic net, random forest and XGBoost (Table~\ref{tab:landracegenes}). The broader within-scan FDR set matched seven published IDs. No enrichment probability was estimated.
+
+The shared \textit{ZCN8} marker passed primary correction for landrace LASSO, elastic net and XGBoost, with unadjusted $P$ values of $1.38\times10^{-14}$, $5.80\times10^{-14}$ and $3.22\times10^{-30}$, respectively. The reference match was GRMZM2G179264, cross-referenced to Zm00001d010752 and Zm00001eb353250. Among the other four matched reference IDs, one had a direct gene-body overlap and three were proximity-only candidates. Two of the five IDs had one-to-many cross-references, which remain unresolved rather than being assigned to a single gene. These overlaps supply biological context for the score-association profiles, while the weak landrace imputation pilot, differing testcross phenotypes, missing individual target outcomes and dependence of scores on genotypes limit validation claims.
+
+\begin{table}[ht]
+\caption{Primary corrected DTA SNP counts in new target populations. Counts use nine-scan Bonferroni correction within each population and have not been collapsed into independent loci. NAM and landrace scans used 59,713 and 30,774 markers, respectively. Published matches count distinct reference IDs within landrace candidate windows and are not measures of enrichment or prediction accuracy.}\label{tab:newtargetgwas}
+\centering
+\begin{tabular}{lrrr}
+\toprule Model & NAM SNPs & Landrace SNPs & Published IDs\\\midrule
+% BEGIN GENERATED new_target_dta_gwas
+rrblup & 11 & 0 & 0 \\
+lasso & 85 & 29 & 2 \\
+elastic\_net & 82 & 27 & 2 \\
+random\_forest & 166 & 46 & 3 \\
+xgboost & 134 & 19 & 3 \\
+svm & 3 & 0 & 0 \\
+dnn & 6 & 4 & 0 \\
+cnn & 0 & 0 & 0 \\
+rnn & 2 & 0 & 0 \\
+% END GENERATED new_target_dta_gwas
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[ht]
+\caption{Published flowering candidate IDs matching primary landrace DTA score associations. Distances are the minimum SNP-to-gene-body distance in bp, with zero indicating overlap. Multiple IDs retain ambiguous official cross-references. EN denotes elastic net, RF random forest and XGB XGBoost. The legacy ID GRMZM2G179264 corresponds to \textit{ZCN8}.}\label{tab:landracegenes}
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.4}
+\begin{tabular}{@{}llllr@{}}
+\toprule Published ID & AGPv4 ID & v5 ID & Models & Distance\\\midrule
+% BEGIN GENERATED landrace_dta_published_genes
+GRMZM2G028046 & Zm00001d053006 & Zm00001eb200840 & \shortstack[l]{EN\\LASSO} & 5534 \\
+GRMZM2G133308 & Zm00001d015495 & \shortstack[l]{Zm00001eb233960\\Zm00001eb233980} & RF & 1857 \\
+GRMZM2G179264 & Zm00001d010752 & Zm00001eb353250 & \shortstack[l]{EN\\LASSO\\XGB} & 3104 \\
+GRMZM2G323936 & \shortstack[l]{Zm00001d041714\\Zm00001d041715} & \shortstack[l]{Zm00001eb137860\\Zm00001eb137870} & \shortstack[l]{RF\\XGB} & 8836 \\
+GRMZM5G896883 & Zm00001d049823 & Zm00001eb175180 & \shortstack[l]{RF\\XGB} & 0 \\
+% END GENERATED landrace_dta_published_genes
 \bottomrule
 \end{tabular}
 \end{table}

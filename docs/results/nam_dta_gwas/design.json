@@ -1,0 +1,12 @@
+{
+  "trait": "DTA",
+  "genome_build": "AGPv4",
+  "n": 3847,
+  "markers": 59713,
+  "n_families": 25,
+  "fixed_effects": ["(Intercept)", "factor(ph$family)10", "factor(ph$family)11", "factor(ph$family)12", "factor(ph$family)13", "factor(ph$family)14", "factor(ph$family)15", "factor(ph$family)16", "factor(ph$family)18", "factor(ph$family)19", "factor(ph$family)2", "factor(ph$family)20", "factor(ph$family)21", "factor(ph$family)22", "factor(ph$family)23", "factor(ph$family)24", "factor(ph$family)25", "factor(ph$family)26", "factor(ph$family)3", "factor(ph$family)4", "factor(ph$family)5", "factor(ph$family)6", "factor(ph$family)7", "factor(ph$family)8", "factor(ph$family)9", "PC1", "PC2", "PC3"],
+  "predicted_scans": 9,
+  "design": "NAM observed DTA and nine predicted scores; family fixed effects, 3 PCs and genomic kinship; P3D GLS F tests",
+  "interpretation": "Genotype-derived score mapping is exploratory. Correction does not establish independent validation.",
+  "family_correction": "Separate observed-scan Bonferroni; primary predicted family is nine times retained markers."
+}

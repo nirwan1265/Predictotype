@@ -9,6 +9,13 @@ has been written. The title and sole author are provisional.
 The narrative uses checked completed results. It excludes stacking and superseded regional maize experiments.
 The five additional maize traits have completed, and their checked results and
 resource measurements are included.
+Completed Ames-to-NAM flowering prediction and NAM/landrace predicted-score
+associations are included with reproducible numerical tables. NAM evaluation
+excludes one IBM-labelled line, leaving 3,847 NAM lines. Landrace published-gene
+overlap is descriptive and does not substitute for unavailable measured target DTA.
+The weak regional landrace imputation results are reported explicitly.
+The NAM and landrace phosphorus pipelines are running and are not reported as
+completed results in the manuscript.
 The original four-species benchmark is still one trait per species.
 A four-species, three-trait comparison has not yet been completed.
 
@@ -29,6 +36,8 @@ latexmk -pdf -interaction=nonstopmode predictotype.tex
 - No formal known-locus enrichment or complete retraining permutation test has run.
 - No population-separated prediction sensitivity analysis has run.
 - Three PCs and genomic kinship are already used in the score GWAS.
+- NAM scans additionally use recorded family intercepts.
+- Landrace gene cross-references retain one-to-many mappings. No enrichment test has run.
 - Candidate hits are retrospective and include within-scan-only significance.
 - The GWAS of genotype-derived scores is exploratory and dependent on model fitting.
 - Source and target may retain relatives or aliases after ID exclusion.

@@ -1,0 +1,130 @@
+{
+  "nam_phenotype_matched_unique_line_candidates": 4684,
+  "nam_unambiguous_single_library_present": 3848,
+  "nam_multiple_library_lines": 836,
+  "landrace_target_samples": 3539,
+  "source_coordinate_file": "/share/maize/ntanduk/imputation/Ames_Goodman/maize-genomewide-imputation/indexed/ames.bcf",
+  "reference_id_duplicates_excluded": 0,
+  "reference_qc": {
+    "unsupported": 253223
+  },
+  "chromosomes": [
+    {
+      "chromosome": 1,
+      "converted_samples": 3539,
+      "converted_last_position": 308382285,
+      "exceeds_v4_length": true,
+      "original_markers": 147304,
+      "exact_nucleotide_candidates": 73593,
+      "no_unambiguous_v4_id_match": 39628,
+      "strand_ambiguous_excluded": 22661,
+      "allele_or_chromosome_mismatch": 11422
+    },
+    {
+      "chromosome": 2,
+      "converted_samples": 3539,
+      "converted_last_position": 243278895,
+      "exceeds_v4_length": false,
+      "original_markers": 114141,
+      "exact_nucleotide_candidates": 57000,
+      "no_unambiguous_v4_id_match": 30959,
+      "strand_ambiguous_excluded": 17580,
+      "allele_or_chromosome_mismatch": 8602
+    },
+    {
+      "chromosome": 3,
+      "converted_samples": 3539,
+      "converted_last_position": 237435090,
+      "exceeds_v4_length": true,
+      "original_markers": 107223,
+      "no_unambiguous_v4_id_match": 28958,
+      "strand_ambiguous_excluded": 16714,
+      "exact_nucleotide_candidates": 53230,
+      "allele_or_chromosome_mismatch": 8321
+    },
+    {
+      "chromosome": 4,
+      "converted_samples": 3539,
+      "converted_last_position": 250220570,
+      "exceeds_v4_length": true,
+      "original_markers": 93840,
+      "exact_nucleotide_candidates": 46733,
+      "allele_or_chromosome_mismatch": 7391,
+      "no_unambiguous_v4_id_match": 25772,
+      "strand_ambiguous_excluded": 13944
+    },
+    {
+      "chromosome": 5,
+      "converted_samples": 3539,
+      "converted_last_position": 267504503,
+      "exceeds_v4_length": true,
+      "original_markers": 109324,
+      "no_unambiguous_v4_id_match": 29021,
+      "strand_ambiguous_excluded": 16817,
+      "exact_nucleotide_candidates": 54630,
+      "allele_or_chromosome_mismatch": 8856
+    },
+    {
+      "chromosome": 6,
+      "converted_samples": 3539,
+      "converted_last_position": 180695534,
+      "exceeds_v4_length": true,
+      "original_markers": 75710,
+      "no_unambiguous_v4_id_match": 20690,
+      "exact_nucleotide_candidates": 37155,
+      "strand_ambiguous_excluded": 11560,
+      "allele_or_chromosome_mismatch": 6305
+    },
+    {
+      "chromosome": 7,
+      "converted_samples": 3539,
+      "converted_last_position": 185792975,
+      "exceeds_v4_length": true,
+      "original_markers": 79717,
+      "allele_or_chromosome_mismatch": 9148,
+      "exact_nucleotide_candidates": 36721,
+      "no_unambiguous_v4_id_match": 21545,
+      "strand_ambiguous_excluded": 12303
+    },
+    {
+      "chromosome": 8,
+      "converted_samples": 3539,
+      "converted_last_position": 182263567,
+      "exceeds_v4_length": true,
+      "original_markers": 80633,
+      "exact_nucleotide_candidates": 40319,
+      "no_unambiguous_v4_id_match": 21531,
+      "strand_ambiguous_excluded": 12715,
+      "allele_or_chromosome_mismatch": 6068
+    },
+    {
+      "chromosome": 9,
+      "converted_samples": 3539,
+      "converted_last_position": 162893857,
+      "exceeds_v4_length": true,
+      "original_markers": 71675,
+      "no_unambiguous_v4_id_match": 20007,
+      "exact_nucleotide_candidates": 33137,
+      "strand_ambiguous_excluded": 10945,
+      "allele_or_chromosome_mismatch": 7586
+    },
+    {
+      "chromosome": 10,
+      "converted_samples": 3539,
+      "converted_last_position": 152301331,
+      "exceeds_v4_length": true,
+      "original_markers": 66505,
+      "no_unambiguous_v4_id_match": 18295,
+      "allele_or_chromosome_mismatch": 5619,
+      "exact_nucleotide_candidates": 32535,
+      "strand_ambiguous_excluded": 10056
+    }
+  ],
+  "limitations": [
+    "Coordinate correspondence uses unique GBS marker IDs and exact nucleotide compatibility.",
+    "Exceeding v4 length rejects v4 compatibility but alone does not prove v5 provenance.",
+    "Genotype-duplicate and cross-population identity checks remain necessary.",
+    "Original landrace genotypes were previously imputed using Beagle4, not raw truth.",
+    "No imputation or phenotype models run by this audit."
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "published_unique_ids": 1005,
+  "mapped_ids": 825,
+  "reference_ids_with_marker_coverage": 523,
+  "candidate_window_bp": 25000,
+  "reference_sha256": "6067892a048e90efeaef8672020da19d7ae5d8afc6c2692389ac6e90053a40c7",
+  "gff_sha256": "efb3d6df870870eaa765a2f992d39c24ad32e97480e973f2fa446605594bcd82",
+  "mapping_sha256": "7bd5ed2692235b1eec100022c35fdab17075db58515393c6d32ee53824924cee",
+  "note": "Descriptive overlap only. No enrichment p-value or individual phenotype accuracy is computed. Gene aliases and one-to-many cross-references are retained. Published coordinates are not used as v4 coordinates."
+}

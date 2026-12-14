@@ -68,11 +68,39 @@ for m in dict.fromkeys(r['model'] for r in resources):
     peak_max=f"{max(get('process_peak_rss_mib'))/1024:.2f}"))
 save('resources',summary,['model','fit_min','fit_max','peak_min','peak_max'])
 
+# Completed blind DTA transfer to NAM and the Romero Navarro landrace panel.
+rows=[]
+for r in read('docs/results/maize_new_target_predictions/predictions/nam/evaluation_metrics.csv'):
+ rows.append(dict(model=r['model'],n=r['n'],r=f"{float(r['correlation']):.3f}",
+   rmse=f"{float(r['rmse']):.2f}",mae=f"{float(r['mae']):.2f}",bias=f"{float(r['bias']):.2f}"))
+save('nam_dta_transfer',rows,['model','n','r','rmse','mae','bias'])
+nam={r['model']:r for r in read('docs/results/nam_dta_gwas/summary.csv')}
+land={r['model']:r for r in read('docs/results/landrace_dta_gwas/summary.csv')}
+matches={r['model']:r for r in read('docs/results/landrace_dta_gwas/published_comparison/overlap_summary.csv')
+         if r['threshold']=='predicted_primary'}
+rows=[dict(model=m,nam_snps=nam[m]['primary_hits'],landrace_snps=land[m]['primary_hits'],
+           published_ids=matches[m]['matched_published_ids']) for m in land]
+save('new_target_dta_gwas',rows,['model','nam_snps','landrace_snps','published_ids'])
+rows=read('docs/results/landrace_dta_gwas/published_comparison/primary_matched_genes.csv')
+cols=list(rows[0])
+with (out/'landrace_dta_published_genes.csv').open('w') as f:
+ w=csv.DictWriter(f,fieldnames=cols,lineterminator='\n');w.writeheader();w.writerows(rows)
+labels={'elastic_net':'EN','lasso':'LASSO','random_forest':'RF','xgboost':'XGB'}
+def stack(x):
+ parts=x.split(';')
+ return r'\shortstack[l]{'+r'\\'.join(esc(p) for p in parts)+'}' if len(parts)>1 else esc(x)
+with (out/'landrace_dta_published_genes.tex').open('w') as f:
+ for r in rows:
+  cells=[r['published_gene_id'],r['gene_ids_v4'],r['gene_ids_v5'],
+         ';'.join(labels[m] for m in r['models'].split(';')),r['closest_distance_bp']]
+  f.write(' & '.join(stack(c) for c in cells)+r' \\'+'\n')
+
 # Update numerical blocks in the single-file article, preserving the prose.
 import re
 article=root/'manuscript/predictotype.tex'
 text=article.read_text()
-for table in ['within_panel_compact','maize_transfer','additional_maize_best','additional_maize_gwas','resources']:
+for table in ['within_panel_compact','maize_transfer','additional_maize_best','additional_maize_gwas','resources',
+              'nam_dta_transfer','new_target_dta_gwas','landrace_dta_published_genes']:
  start='% BEGIN GENERATED '+table
  end='% END GENERATED '+table
  body=(out/(table+'.tex')).read_text().strip()

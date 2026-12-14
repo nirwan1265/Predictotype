@@ -1,0 +1,3 @@
+# Comparison with published Romero Navarro gene candidates
+
+Primary significance is Bonferroni across nine predicted scans and retained markers. Within-scan Bonferroni and BH-FDR sets are reported separately. Matches are by v4 or v5 gene-ID cross-reference. Direct gene overlap and nearby candidates within 25 kb are distinguished. A match is not an independently validated causal association. No measured landrace FT data are used. Unmapped and uncovered reference IDs remain flagged in the coverage table. The published study used its original testcross design and environments. No chance-adjusted enrichment or retraining permutation test is performed here.
