@@ -1,0 +1,2 @@
+"trait","target","model","n_train","n_predicted","n_snps","fit_seconds"
+"SY","nam","svm",179,3847,57042,115.605

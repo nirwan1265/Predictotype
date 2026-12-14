@@ -1,0 +1,2 @@
+"trait","target","model","n_train","n_predicted","n_snps","fit_seconds"
+"SACC","nam","lasso",178,3847,57043,17.579

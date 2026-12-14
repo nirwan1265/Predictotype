@@ -1,0 +1,13 @@
+{
+  "trait": "Mg",
+  "genome_build": "AGPv4",
+  "target": "landrace",
+  "n": 3539,
+  "markers": 29185,
+  "predicted_scans": 9,
+  "fixed_effects": ["intercept", "PC1", "PC2", "PC3"],
+  "kinship": "Target genotype VanRaden relationship matrix",
+  "method": "rrBLUP null covariance once per outcome, blockwise GLS F, block size 1024",
+  "primary_family": "Nine models times retained markers within trait and target",
+  "interpretation": "Exploratory genotype-derived score associations; no independent phenotype validation"
+}

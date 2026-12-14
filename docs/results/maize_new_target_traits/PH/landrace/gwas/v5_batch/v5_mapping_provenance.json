@@ -1,0 +1,82 @@
+{
+  "mapping_file": "/gpfs_common/share01/maize/ntanduk/imputation/annotation/B73v4_to_B73v5.tsv",
+  "mapping_sha256": "7bd5ed2692235b1eec100022c35fdab17075db58515393c6d32ee53824924cee",
+  "mapping_source_url": "https://download.maizegdb.org/Pan-genes/B73_gene_xref/B73v4_to_B73v5.tsv",
+  "original_annotation_directory": "/gpfs_common/share01/maize/ntanduk/imputation/Predictotype-new-targets-v1/trait_batch_v1/PH/landrace/gwas/gene_annotation_batch",
+  "tables": {
+    "observed_primary_candidate_genes.csv": {
+      "rows": 0,
+      "statuses": {},
+      "source_sha256": "aa73a751cd93133137c2e3930bdbe6cf392a3e99b11ec79aca5e7e02b7bcd376"
+    },
+    "predicted_primary_candidate_genes.csv": {
+      "rows": 83,
+      "statuses": {
+        "single_match": 52,
+        "multiple_matches": 19,
+        "not_in_mapping": 2,
+        "no_v5_counterpart": 10
+      },
+      "source_sha256": "db7efb95a92d5c19449f02f2a31cc04bb7c6e47db7826a5d03ba762f1683b077"
+    },
+    "within_scan_bonferroni_candidate_genes.csv": {
+      "rows": 157,
+      "statuses": {
+        "single_match": 109,
+        "multiple_matches": 25,
+        "not_in_mapping": 2,
+        "no_v5_counterpart": 21
+      },
+      "source_sha256": "b6fc402cc3f1f53e19f067ae5b75cae5f5f12c949b10a4312f794305dbb8bcfe"
+    },
+    "within_scan_fdr_candidate_genes.csv": {
+      "rows": 305,
+      "statuses": {
+        "single_match": 221,
+        "multiple_matches": 47,
+        "not_in_mapping": 6,
+        "no_v5_counterpart": 31
+      },
+      "source_sha256": "3de137216a4bd8f5ab7ead01ded67b442792c9edcdedd3bc1c5a82a9de04d3b0"
+    },
+    "observed_primary_snp_genes.csv": {
+      "rows": 0,
+      "statuses": {},
+      "source_sha256": "db159ddce7d000c8b82af599f47c8d7a1285b3f595fb4a4959d1cef932544f59"
+    },
+    "predicted_primary_snp_genes.csv": {
+      "rows": 164,
+      "statuses": {
+        "multiple_matches": 33,
+        "no_v5_counterpart": 16,
+        "single_match": 89,
+        "not_in_mapping": 4,
+        "no_candidate_gene": 22
+      },
+      "source_sha256": "2dbe40fb99f246a5b39f58d21950b303acb8053e846c6bd0d1777a7f8a777add"
+    },
+    "within_scan_bonferroni_snp_genes.csv": {
+      "rows": 315,
+      "statuses": {
+        "multiple_matches": 49,
+        "no_v5_counterpart": 39,
+        "single_match": 190,
+        "no_candidate_gene": 33,
+        "not_in_mapping": 4
+      },
+      "source_sha256": "c12b54d653c8252210b8047ebdfc1b0534c3d8d82095735b9922d577b0c84675"
+    },
+    "within_scan_fdr_snp_genes.csv": {
+      "rows": 573,
+      "statuses": {
+        "multiple_matches": 84,
+        "no_v5_counterpart": 57,
+        "single_match": 376,
+        "no_candidate_gene": 46,
+        "not_in_mapping": 10
+      },
+      "source_sha256": "dd51a94f8171da6f364041aba8c4cd3f305731eabdcc0bce049e4c601e556d76"
+    }
+  },
+  "note": "Gene cross-references only, not coordinate liftover. Multiple matches retained. Original fields unchanged."
+}

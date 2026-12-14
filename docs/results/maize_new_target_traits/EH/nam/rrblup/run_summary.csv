@@ -1,0 +1,2 @@
+"trait","target","model","n_train","n_predicted","n_snps","fit_seconds"
+"EH","nam","rrblup",1932,3847,62467,42.416

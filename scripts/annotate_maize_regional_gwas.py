@@ -72,17 +72,21 @@ def sha(path):
     return h.hexdigest()
 
 
-def run(root, gff, window):
+def run(root, gff, window, output=None, primary_column='p_primary'):
     if window < 0:
         raise ValueError('Negative annotation window')
     design = json.loads((root / 'design.json').read_text())
-    if design['trait'] not in ('PH', 'DTA', 'grain_P', 'Zn', 'Fe', 'Mg', 'Mn') or design['genome_build'] != 'AGPv4':
-        raise ValueError('Expected maize AGPv4 PH, DTA or grain_P GWAS')
+    if not isinstance(design.get('trait'), str) or not design['trait'].strip() or design.get('genome_build') != 'AGPv4':
+        raise ValueError('Expected a named maize trait on AGPv4 coordinates')
+    if primary_column not in ('p_primary', 'p_batch'):
+        raise ValueError('Unsupported primary significance column')
     annotation, header = genes(gff)
-    out = root / 'gene_annotation'
-    out.mkdir(exist_ok=True)
+    out = output if output is not None else root / 'gene_annotation'
+    out.mkdir(exist_ok=True, parents=True)
     columns = ['model', 'marker', 'chromosome', 'position', 'ref', 'alt', 'p_value',
                'p_primary', 'p_bonferroni_model', 'q_bh_model']
+    if primary_column == 'p_batch':
+        columns.append('p_batch')
     gene_columns = ['gene_id', 'gene_start', 'gene_end', 'strand', 'description', 'distance_bp', 'relation']
     hit_sets = {name: [] for name in ('observed_primary', 'predicted_primary', 'within_scan_bonferroni', 'within_scan_fdr')}
     inputs = [root / 'design.json', root / 'summary.csv', gff]
@@ -101,7 +105,7 @@ def run(root, gff, window):
                     return float(row[key]) < .05
                 except ValueError:
                     return False
-            if significant('p_primary'):
+            if significant(primary_column):
                 hit_sets['observed_primary' if scan['model'] == 'observed' else 'predicted_primary'].append(hit)
             if significant('p_bonferroni_model'):
                 hit_sets['within_scan_bonferroni'].append(hit)
@@ -136,14 +140,15 @@ def run(root, gff, window):
         write(out / f'{name}_candidate_genes.csv', rows,
               ['gene_id', 'chromosome', 'gene_start', 'gene_end', 'description', 'models', 'markers', 'min_p_value', 'min_distance_bp'])
         counts[name] = dict(model_snp_hits=len(hits), unique_genes=len(rows))
-    (out / 'provenance.json').write_text(json.dumps(dict(window_bp=window, gff_header=header,
+    (out / 'provenance.json').write_text(json.dumps(dict(window_bp=window, primary_column=primary_column, gff_header=header,
         counts=counts, files=[dict(path=str(p.resolve()), sha256=sha(p)) for p in inputs]), indent=2) + '\n')
     (out / 'README.md').write_text(
         '# Maize positional annotation\n\n'
         f'AGPv4, 1-based inclusive gene bodies; distance <= {window:,} bp from either boundary. '
         'Overlap has distance zero. Nearby genes are not established regulatory targets. '
         'No genes outside the requested window are included.\n\n'
-        'Observed primary hits use within-scan Bonferroni <0.05. Predicted primary hits use '
+        f'Primary significance reads the {primary_column} column. '
+        'Observed primary hits normally use within-scan Bonferroni <0.05. Predicted primary hits use '
         'Bonferroni over the requested predicted scans and markers. Broader within-scan Bonferroni and BH '
         'tables are separate; these combine model labels, not evidence of independent replication. '
         'Each set includes SNPs, expanded SNP–gene rows and unique candidate genes. Empty tables mean '
@@ -159,5 +164,8 @@ if __name__ == '__main__':
     p.add_argument('--gwas-dir', type=Path, required=True)
     p.add_argument('--gff', type=Path, default=Path.home() / 'Documents/Research/data/Maize/Zm-B73-REFERENCE-GRAMENE-4.0_Zm00001d.1.gff3.gz')
     p.add_argument('--window-bp', type=int, default=25000)
+    p.add_argument('--output', type=Path)
+    p.add_argument('--primary-column', choices=('p_primary', 'p_batch'), default='p_primary')
     args = p.parse_args()
-    run(args.gwas_dir.expanduser(), args.gff.expanduser(), args.window_bp)
+    run(args.gwas_dir.expanduser(), args.gff.expanduser(), args.window_bp,
+        args.output.expanduser() if args.output else None, args.primary_column)

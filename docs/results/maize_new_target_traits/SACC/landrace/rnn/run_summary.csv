@@ -1,0 +1,2 @@
+"trait","target","model","n_train","n_predicted","n_snps","fit_seconds"
+"SACC","landrace","rnn",178,3539,29861,23.936

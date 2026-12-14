@@ -1,0 +1,2 @@
+"trait","target","model","n_train","n_predicted","n_snps","fit_seconds"
+"ASI","nam","rrblup",1908,3847,62378,26.495

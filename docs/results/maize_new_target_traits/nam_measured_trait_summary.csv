@@ -1,0 +1,5 @@
+trait,label,n,highest_correlation_model,correlation,correlation_winner_rmse,correlation_winner_bias,lowest_rmse_model,lowest_rmse,units
+PH,Plant height,3847,rrblup,0.261829926879652,20.3465898232709,-9.10531875501609,dnn,19.8903427177349,cm
+EH,Ear height,3847,rrblup,0.483319326067414,15.4815820952296,-7.73186217395866,rrblup,15.4815820952296,cm
+DTS,Days to silking,3847,random_forest,0.712914372316793,3.79629378158614,-2.53650285975652,svm,3.342949697116,days
+ASI,Anthesis-silking interval,3847,rrblup,0.14670515744172,1.07303860642775,0.25012432705764,cnn,0.976764181145525,days

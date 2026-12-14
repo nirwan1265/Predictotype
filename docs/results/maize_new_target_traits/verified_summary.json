@@ -1,0 +1,14 @@
+{
+  "slurm_tasks": 376,
+  "completed_fits": 306,
+  "successful_score_scans": 304,
+  "constant_outcome_skips": 2,
+  "annotated_experiments": 34,
+  "batch_marker_tests": 13295475,
+  "limitations": [
+    "Unknown target traits have no accuracy estimates",
+    "Gene-window overlaps are not independent loci or functional validation",
+    "Full-batch correction supplements per-trait correction",
+    "Weak landrace imputation and original phenotype estimation remain limitations"
+  ]
+}

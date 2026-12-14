@@ -1,0 +1,215 @@
+{
+  "state": "submitted",
+  "experiments": 34,
+  "model_workers": 306,
+  "prepare": "2777653",
+  "freeze": "2777654",
+  "workers": "2777655",
+  "finalize": [
+    {
+      "experiment": "1",
+      "trait": "GY",
+      "target": "nam",
+      "job": "2777656"
+    },
+    {
+      "experiment": "2",
+      "trait": "GY",
+      "target": "landrace",
+      "job": "2777657"
+    },
+    {
+      "experiment": "3",
+      "trait": "SY",
+      "target": "nam",
+      "job": "2777658"
+    },
+    {
+      "experiment": "4",
+      "trait": "SY",
+      "target": "landrace",
+      "job": "2777659"
+    },
+    {
+      "experiment": "5",
+      "trait": "SACC",
+      "target": "nam",
+      "job": "2777660"
+    },
+    {
+      "experiment": "6",
+      "trait": "SACC",
+      "target": "landrace",
+      "job": "2777661"
+    },
+    {
+      "experiment": "7",
+      "trait": "Zn",
+      "target": "nam",
+      "job": "2777662"
+    },
+    {
+      "experiment": "8",
+      "trait": "Zn",
+      "target": "landrace",
+      "job": "2777663"
+    },
+    {
+      "experiment": "9",
+      "trait": "Fe",
+      "target": "nam",
+      "job": "2777664"
+    },
+    {
+      "experiment": "10",
+      "trait": "Fe",
+      "target": "landrace",
+      "job": "2777665"
+    },
+    {
+      "experiment": "11",
+      "trait": "Mg",
+      "target": "nam",
+      "job": "2777666"
+    },
+    {
+      "experiment": "12",
+      "trait": "Mg",
+      "target": "landrace",
+      "job": "2777667"
+    },
+    {
+      "experiment": "13",
+      "trait": "Mn",
+      "target": "nam",
+      "job": "2777668"
+    },
+    {
+      "experiment": "14",
+      "trait": "Mn",
+      "target": "landrace",
+      "job": "2777669"
+    },
+    {
+      "experiment": "15",
+      "trait": "Ca",
+      "target": "nam",
+      "job": "2777670"
+    },
+    {
+      "experiment": "16",
+      "trait": "Ca",
+      "target": "landrace",
+      "job": "2777671"
+    },
+    {
+      "experiment": "17",
+      "trait": "K",
+      "target": "nam",
+      "job": "2777672"
+    },
+    {
+      "experiment": "18",
+      "trait": "K",
+      "target": "landrace",
+      "job": "2777673"
+    },
+    {
+      "experiment": "19",
+      "trait": "Cu",
+      "target": "nam",
+      "job": "2777674"
+    },
+    {
+      "experiment": "20",
+      "trait": "Cu",
+      "target": "landrace",
+      "job": "2777675"
+    },
+    {
+      "experiment": "21",
+      "trait": "B",
+      "target": "nam",
+      "job": "2777676"
+    },
+    {
+      "experiment": "22",
+      "trait": "B",
+      "target": "landrace",
+      "job": "2777677"
+    },
+    {
+      "experiment": "23",
+      "trait": "Mo",
+      "target": "nam",
+      "job": "2777678"
+    },
+    {
+      "experiment": "24",
+      "trait": "Mo",
+      "target": "landrace",
+      "job": "2777679"
+    },
+    {
+      "experiment": "25",
+      "trait": "Ni",
+      "target": "nam",
+      "job": "2777680"
+    },
+    {
+      "experiment": "26",
+      "trait": "Ni",
+      "target": "landrace",
+      "job": "2777681"
+    },
+    {
+      "experiment": "27",
+      "trait": "PH",
+      "target": "nam",
+      "job": "2777682"
+    },
+    {
+      "experiment": "28",
+      "trait": "PH",
+      "target": "landrace",
+      "job": "2777683"
+    },
+    {
+      "experiment": "29",
+      "trait": "EH",
+      "target": "nam",
+      "job": "2777684"
+    },
+    {
+      "experiment": "30",
+      "trait": "EH",
+      "target": "landrace",
+      "job": "2777685"
+    },
+    {
+      "experiment": "31",
+      "trait": "DTS",
+      "target": "nam",
+      "job": "2777686"
+    },
+    {
+      "experiment": "32",
+      "trait": "DTS",
+      "target": "landrace",
+      "job": "2777687"
+    },
+    {
+      "experiment": "33",
+      "trait": "ASI",
+      "target": "nam",
+      "job": "2777688"
+    },
+    {
+      "experiment": "34",
+      "trait": "ASI",
+      "target": "landrace",
+      "job": "2777689"
+    }
+  ],
+  "report": "2777690"
+}

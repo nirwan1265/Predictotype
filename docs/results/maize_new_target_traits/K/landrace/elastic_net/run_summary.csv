@@ -1,0 +1,2 @@
+"trait","target","model","n_train","n_predicted","n_snps","fit_seconds"
+"K","landrace","elastic_net",1454,3539,32182,35.345

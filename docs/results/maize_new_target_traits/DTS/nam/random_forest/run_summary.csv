@@ -1,0 +1,2 @@
+"trait","target","model","n_train","n_predicted","n_snps","fit_seconds"
+"DTS","nam","random_forest",1908,3847,62378,166.071

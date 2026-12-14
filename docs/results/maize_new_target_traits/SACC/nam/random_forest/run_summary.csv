@@ -1,0 +1,2 @@
+"trait","target","model","n_train","n_predicted","n_snps","fit_seconds"
+"SACC","nam","random_forest",178,3847,57043,29.309

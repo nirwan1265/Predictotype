@@ -1,0 +1,37 @@
+\subsection{Shared score-association candidates across maize traits and populations}
+The completed multi-trait batch comprised 17 traits, two target populations and nine models, yielding 306 fitted prediction models and 304 evaluable predicted-score scans. Landrace saccharification predictions from LASSO and elastic net were constant and were recorded as untestable rather than significant. The present biological review focused on grain yield, stover yield, saccharification, grain zinc and grain iron. No measured target phenotypes were available for these five traits, so predictive accuracy was not estimated for either population.
+
+Under the stricter batch-wide correction, the five traits yielded 1,588 population-specific candidate-gene rows and 151 shared trait--gene entries, representing 138 distinct shared AGPv4 genes (Table~\ref{tab:sharedmaizecounts}). The ten complete candidate tables, one per trait and population, are provided as machine-readable supplementary CSV files under \texttt{tables/maize\_candidates}. Each preserves the models, significant-marker lists, minimum raw association probability, minimum marker-to-gene distance, v5 mapping ambiguity and available PANTHER annotations. Shared genes can be nominated by different models or different nearby markers in the two populations; they do not necessarily represent shared causal variants.
+
+\begin{table}[ht]
+\caption{Candidate genes near predicted-score associations passing correction over all 13,295,475 requested marker tests. Shared counts use exact AGPv4 gene-ID intersections. Adjacent genes can represent the same association signal.}\label{tab:sharedmaizecounts}
+\centering
+\input{tables/maize_candidates/counts.tex}
+\end{table}
+
+For stover yield, both populations nominated Zm00001d027877, corresponding to the legacy identifier GRMZM2G178852 and \textit{BIG GRAIN1 homolog 1}. Simmons et al.\cite{simmons2020} tested overexpression of this exact maize gene and reported increased grain yield across field trials, accompanied by modest increases in plant and ear height. Our shared marker was 15,476 bp from the v4 gene; NAM nominations came from LASSO and elastic net, and landrace nominations additionally included XGBoost. This is relevant evidence for productivity and architecture, but it does not establish an effect of natural alleles on stover yield. The same gene occurred among shared grain-iron candidates, for which the published grain-yield experiment supplies no direct validation. The frozen cross-reference lacked a v5 assignment; the separate NCBI suggestion Zm00001eb005730 is retained as an external annotation rather than substituted into the original mapping.
+
+The shared zinc candidate Zm00001d038916, mapped to Zm00001eb294920, corresponds to \textit{ZmBTS/BRUTUS} (GRMZM2G320399). Both populations nominated it through LASSO and elastic net, with a marker 9,075 bp away. Xu et al.\cite{xu2022iron} placed this exact maize gene in iron-efficiency QTL intervals and measured its expression response to iron deficiency. These observations support a metal-homeostasis hypothesis, but concern iron-deficiency responses rather than grain-zinc accumulation.
+
+For saccharification, Zm00001d026023 was a shared candidate 4,358 bp from the nearest associated marker. Kozlova et al.\cite{kozlova2020} list the exact v4 gene as XXT2a in the GT34 xyloglucan-xylosyltransferase group and report maize-root transcript data. PANTHER annotated one of its two possible v5 matches, Zm00001eb428150, as xyloglucan 6-xylosyltransferase 2, whereas Zm00001eb428140 remained uncharacterized. NAM nominations involved LASSO, elastic net and XGBoost; landrace nominations came from XGBoost. Experimental modification of xyloglucan has altered cellulose saccharification in poplar\cite{kaida2009}, providing pathway-level motivation for this candidate without demonstrating a maize saccharification-allele effect or resolving the v5 model split.
+
+The shared zinc and iron intervals also contained Zm00001eb331430 (v4 Zm00001d022567), annotated as pectin methylesterase, while Zm00001eb148660 (v4 Zm00001d042946), annotated as pectate lyase, occurred in the shared iron set. Tomato experiments connect pectin methylesterification with root iron retention and reutilization\cite{zhu2024pectin}; they do not test either maize candidate or grain mineral content. Several neighboring genes remained alternative explanations for each score-association signal.
+
+Among shared grain-yield candidates, Zm00001eb406450 (v4 Zm00001d023379) was annotated as pyruvate kinase, providing a carbon-metabolism hypothesis. The neighboring trichome-birefringence-like candidate Zm00001eb406440 and the separate CYP98-family candidate Zm00001eb291460 provided possible cell-wall or phenylpropanoid connections. Functional work on Arabidopsis CYP98A3 supports phenylpropanoid and growth roles\cite{abdulrazzak2006}, but does not establish a grain-yield effect for the maize candidate. These annotations are weaker evidence than an exact-gene, trait-matched functional experiment (Table~\ref{tab:maizecandidateevidence}).
+
+\begin{table}[ht]
+\caption{Selected candidates shared by NAM and landraces. Full per-population tables preserve all alternatives, model labels, distances and references. Evidence concerns the indicated gene or pathway; none establishes a causal effect in the current target populations.}\label{tab:maizecandidateevidence}
+\centering\small
+\begin{tabular}{p{0.16\textwidth}p{0.32\textwidth}p{0.42\textwidth}}
+\toprule Predicted trait & Candidate & Independent evidence and scope\\\midrule
+Stover yield & Zm00001d027877 (BG1H1) & Exact maize overexpression: grain yield and architecture; not natural-allele stover yield.\\
+Grain Zn & Zm00001eb294920 (BTS) & Exact maize iron-efficiency QTL and expression; not grain Zn.\\
+Sacchari-\newline fication & Zm00001d026023 (XXT2a) & Exact maize cell-wall annotation/expression; no demonstrated saccharification effect.\\
+Grain Zn/Fe & Zm00001eb331430 (PME11) & Pectin pathway evidence from other genes/species.\\
+Grain Fe & Zm00001eb148660 & Putative pectate-lyase annotation; trait effect unverified.\\
+Grain yield & Zm00001eb291460 & CYP98/phenylpropanoid hypothesis; cross-species functional context.\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The PANTHER export contained 1,326 records covering 1,327 of 1,333 requested v5 IDs because one record grouped two submitted IDs. Six IDs were absent. Unmapped v4 candidates were retained separately. Annotation of iron or zinc binding alone was not interpreted as control of grain mineral concentration; such terms can describe enzyme cofactors or structural domains. No per-term evidence codes were supplied, and no GO enrichment test was performed. These findings describe retrospective biological plausibility of genotype-derived score associations. Common source training labels and dependence of predicted outcomes on target genotypes preclude interpreting cross-population overlap as independent phenotypic replication or a measure of algorithmic biological superiority.

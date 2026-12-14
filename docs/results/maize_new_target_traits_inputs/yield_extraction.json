@@ -1,0 +1,18 @@
+{
+  "source_url": "https://doi.org/10.3390/agronomy13051352",
+  "download_url": "https://mdpi-res.com/d_attachment/agronomy/agronomy-13-01352/article_deploy/agronomy-13-01352-s001.zip",
+  "sha256": "e64bbf300ae4b3642c9bb1085ea1b2092a208316de081bc6123210f2401edf59",
+  "rows": 245,
+  "observed": {
+    "GY": 237,
+    "SY": 245,
+    "SACC": 244
+  },
+  "extraction": "PDF word coordinates grouped by row and four fixed column regions; empty cells retained",
+  "units": {
+    "GY": "g per plant, adjusted to 14% grain moisture",
+    "SY": "g dry stover per plant",
+    "SACC": "nmol glucose per mg material per hour"
+  },
+  "inspection": "All six phenotype-table pages rendered and checked. Five explicit cell checks passed."
+}

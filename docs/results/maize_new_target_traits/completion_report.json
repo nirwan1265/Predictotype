@@ -1,0 +1,9 @@
+{
+  "experiments": 34,
+  "requested_models": 306,
+  "completed_workers": 306,
+  "annotated_experiments": 34,
+  "fully_annotated_experiments": 34,
+  "interpretation": "No target accuracy for unmeasured traits. NAM measured PH/EH/DTS/ASI scored only after prediction.",
+  "multiplicity": "Primary per trait/population plus stricter Bonferroni across all requested traits/models/populations."
+}

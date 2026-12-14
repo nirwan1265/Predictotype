@@ -1,0 +1,7 @@
+{
+  "traits": 17,
+  "populations": 2,
+  "requested_scans": 306,
+  "total_requested_marker_tests": 13295475,
+  "definition": "Bonferroni over every requested model, trait and target-population marker test; retained untestable markers and skipped models remain in denominator"
+}

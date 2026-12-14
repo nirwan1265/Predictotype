@@ -1,0 +1,2 @@
+"trait","target","model","n_train","n_predicted","n_snps","fit_seconds"
+"Ni","nam","xgboost",1453,3847,60293,391.243

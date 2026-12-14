@@ -1,0 +1,26 @@
+{
+  "source_filename": "pantherGeneList (5).txt",
+  "source_sha256": "2ba75351afe26305ed471bd36e7a56f47377a78b823bb5720a10745e72b76490",
+  "annotation_rows": 1326,
+  "missing_v5": [
+    "Zm00001eb033460",
+    "Zm00001eb081290",
+    "Zm00001eb091900",
+    "Zm00001eb140730",
+    "Zm00001eb206920",
+    "Zm00001eb405250"
+  ],
+  "grouped_display_rows": [
+    {
+      "query_gene": "Zm00001eb366930",
+      "display_gene": "Zm00001eb366930,Zm00001eb366990",
+      "description": "G10 family protein;100282560;PTN002714623;orthologs",
+      "panther_family": "PROTEIN BUD31 HOMOLOG 1 (PTHR19411:SF7)",
+      "protein_class": "RNA splicing factor(PC00148)",
+      "molecular_function": "",
+      "biological_process": "mRNA splicing, via spliceosome(GO:0000398)",
+      "cellular_component": "nucleus(GO:0005634);spliceosomal complex(GO:0005681)"
+    }
+  ],
+  "note": "Export supplies no per-term evidence codes; functions may be inferred. Flags are manual-screening aids, not enrichment or validation."
+}

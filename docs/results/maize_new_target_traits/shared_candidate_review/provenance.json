@@ -1,0 +1,22 @@
+{
+  "review_date": "2026-12-14",
+  "traits": [
+    "GY",
+    "SY",
+    "SACC",
+    "Zn",
+    "Fe"
+  ],
+  "selection": "Exact v4-gene intersection of NAM and landrace v5_batch tables",
+  "threshold": "p_batch < 0.05 / 13295475 requested tests",
+  "annotation_window_bp": 25000,
+  "symbol_source_url": "https://www.bio.fsu.edu/bass/maizenucleosome/data/GRMZM/genes_all_NewB73v5_eb_GRMZMONYMs_Feb2021.htm",
+  "symbol_snapshot_note": "Selected exact-v4 matches only; historical names, not an exhaustive functional annotation. Original full table not redistributed.",
+  "symbol_source_sha256": "f756a9ba63d8e89666969ac3c2e8ee4cdad800b811b7d28f22180576e942d008",
+  "limitations": [
+    "Focused literature review, not an exhaustive systematic search or GO enrichment.",
+    "Shared candidate genes can reflect different nearby markers and different models.",
+    "Predicted-score associations are not independent phenotype validation.",
+    "Frozen v5 cross-references retained; additional NCBI suggestions are labeled separately."
+  ]
+}

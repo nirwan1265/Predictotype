@@ -1,0 +1,2 @@
+"trait","target","model","n_train","n_predicted","n_snps","fit_seconds"
+"Fe","nam","cnn",1453,3847,60288,272.299

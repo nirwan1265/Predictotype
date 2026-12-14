@@ -1,0 +1,10 @@
+"model","complete","failure_record"
+"rrblup",TRUE,FALSE
+"lasso",TRUE,FALSE
+"elastic_net",TRUE,FALSE
+"random_forest",TRUE,FALSE
+"xgboost",TRUE,FALSE
+"svm",TRUE,FALSE
+"dnn",TRUE,FALSE
+"cnn",TRUE,FALSE
+"rnn",TRUE,FALSE

@@ -1,0 +1,12 @@
+{
+  "traits": 17,
+  "omitted": [],
+  "nitrogen": {
+    "present": false,
+    "checked_sources": ["Wu2021 grain ionome", "Gesteiro2023 Table S1", "Peiffer2014 BLUPs"],
+    "note": "None of these phenotype sources measures nitrogen. No proxy or conversion was substituted."
+  },
+  "source_identity": "Frozen 1942-line Ames genotype cohort; ambiguous/reused phenotype rows excluded",
+  "target_identity": "NAM excludes one IBM-labelled line; existing 3539 landraces retained",
+  "limitations": ["Exact normalized aliases remain provisional; unresolved genetic relatives/aliases remain possible", "Ames genotype harmonization used Goodman as imputation reference", "Yield source is a selected, adapted Ames subset evaluated in Pontevedra in 2018 and 2019", "Target measurements absent except separate post-prediction NAM PH/EH/DTS/ASI evaluation", "Many traits and models create multiple-testing and retrospective interpretation risks"]
+}

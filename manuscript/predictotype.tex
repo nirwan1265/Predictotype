@@ -29,6 +29,11 @@ Within each holdout, missingness, minor allele frequency (MAF) and marker varian
 
 For methods requiring scaling, marker means and standard deviations were estimated in the training partition and applied to the evaluation partition. rrBLUP centred marker values without variance standardization. CNN inputs with genomic maps were sorted by chromosome and position. The wheat dataset lacked a physical map, so its exploratory CNN used the supplied column order.
 
+\subsection{Multi-trait maize candidate review}
+An additional frozen batch applied the same nine fixed-setting models to 17 Ames traits in NAM and Romero landraces. The present candidate review covered grain yield, stover yield and saccharification labels from the adapted Ames subset of Gesteiro et al.\cite{gesteiro2023}, with 172, 179 and 178 genotype-matched training lines, respectively, and grain Zn and Fe from Wu et al.\cite{wu2021}, with 1,454 and 1,453 training lines. Grain yield was moisture-adjusted to 14\% and expressed in g/plant, stover yield in dry g/plant, saccharification in nmol glucose/mg material/hour and elements in $\mu$g/g. All models predicted 3,847 NAM and 3,539 landrace lines. Existing target-compatible imputed genotypes were reused; source marker MAF $\geq0.01$ and nonzero variance were rechecked within each trait's training subset. Source means supplied missing target genotypes. No target phenotype was used for fitting or selection.
+
+The previously described P3D mixed-model procedure used target MAF $\geq0.01$, missingness $\leq0.05$, nonconstant markers, kinship and three PCs; NAM additionally included family intercepts. The complete 17-trait batch contained 13,295,475 requested marker tests, including skipped constant-score outcomes. This review used raw $P<0.05/13{,}295{,}475$, preserving the broader within-trait results separately. Candidates were genes within 25 kb of significant markers, and shared sets were exact AGPv4 gene-ID intersections. Ambiguous v5 mappings were retained. A user-supplied PANTHER export was joined by submitted gene ID or an explicitly grouped display ID, preserving protein descriptions, family assignments and GO terms. Focused literature checks distinguished exact-gene experiments from related-trait, cross-species and annotation-only evidence. No enrichment test was performed. Full inputs, source matching audits, scan manifests and review provenance are archived with the supplementary candidate tables.
+
 \subsection{Statistical and machine-learning models}
 rrBLUP\cite{endelman2011} estimated an intercept, marker effects and variance components using \texttt{mixed.solve}. LASSO used glmnet with $\alpha=1$, and elastic net used $\alpha=0.5$. The penalty parameter was selected as \texttt{lambda.min} by five-fold cross-validation within the available training set. Random forest used ranger regression with 500 trees and a single fitting thread. Radial SVR used e1071 epsilon regression with cost 1 and epsilon 0.1. Inputs were standardized by the shared training transformation. XGBoost used squared-error regression with depth 3, learning rate 0.01 and 500 rounds in the initial within-panel comparisons.
 
@@ -302,6 +307,8 @@ GRMZM5G896883 & Zm00001d049823 & Zm00001eb175180 & \shortstack[l]{RF\\XGB} & 0 \
 \bottomrule
 \end{tabular}
 \end{table}
+
+\input{maize-candidate-review}
 
 \subsection{Computational resource measurements}
 Across the 45 additional individual-model fits, fitting times ranged from 15.4 seconds to 45.5 minutes, and peak process memory ranged from 6.1 to 19.2\,GiB. The peak-memory measurement includes data loading and preprocessing. Each task requested four CPUs and 48\,GB RAM, although effective backend threading differed. The per-fit and process measurements, node allocations and Slurm accounting are archived with the numerical results. Supplementary Table~\ref{tab:resources} summarizes the observed ranges across the five traits for each model.

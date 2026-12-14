@@ -14,13 +14,20 @@ associations are included with reproducible numerical tables. NAM evaluation
 excludes one IBM-labelled line, leaving 3,847 NAM lines. Landrace published-gene
 overlap is descriptive and does not substitute for unavailable measured target DTA.
 The weak regional landrace imputation results are reported explicitly.
-The NAM and landrace phosphorus pipelines are running and are not reported as
-completed results in the manuscript.
+The NAM and landrace phosphorus pipelines have completed and are archived
+separately, pending incorporation into the manuscript. A further 17-trait
+NAM/landrace batch has completed. The Methods and Results now incorporate the
+focused GY/SY/SACC/Zn/Fe candidate review and its PANTHER follow-up, with paper
+references, candidate-count and evidence tables. Ten complete per-population
+candidate CSV tables are indexed in `tables/maize_candidates/README.md`.
+The other traits in the batch remain archived for subsequent biological review.
 The original four-species benchmark is still one trait per species.
 A four-species, three-trait comparison has not yet been completed.
 
 Regenerate the numerical source tables from the repository root with
 python3 scripts/export_manuscript_tables.py.
+Regenerate the candidate supplement with
+`python3 scripts/export_maize_candidate_tables.py`.
 The full within-panel CSV records variability and missing initial LASSO runs.
 Tables are rounded for presentation. New trait results must be reviewed before
 adding them to the manuscript.

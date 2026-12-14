@@ -1,0 +1,35 @@
+trait,label,target,n_train,n_targets,scan_markers,successful_scans,skipped_scans,primary_model_snp_tests,primary_distinct_snps,batch_model_snp_tests,primary_candidate_genes,batch_candidate_genes
+GY,Grain yield,nam,172,3847,54846,9,0,241,150,165,242,183
+GY,Grain yield,landrace,172,3539,27106,9,0,104,58,87,106,93
+SY,Stover yield,nam,179,3847,54888,9,0,174,117,124,250,168
+SY,Stover yield,landrace,179,3539,27152,9,0,98,56,85,102,85
+SACC,Saccharification efficiency,nam,178,3847,54888,9,0,349,245,261,401,313
+SACC,Saccharification efficiency,landrace,178,3539,27148,7,2,47,35,35,45,33
+Zn,Grain Zn,nam,1454,3847,57813,9,0,302,231,191,348,241
+Zn,Grain Zn,landrace,1454,3539,29185,9,0,124,81,93,187,138
+Fe,Grain Fe,nam,1453,3847,57804,9,0,278,171,198,320,232
+Fe,Grain Fe,landrace,1453,3539,29173,9,0,118,69,92,129,102
+Mg,Grain Mg,nam,1454,3847,57814,9,0,213,132,136,269,169
+Mg,Grain Mg,landrace,1454,3539,29185,9,0,95,57,71,115,80
+Mn,Grain Mn,nam,1454,3847,57810,9,0,406,330,297,495,363
+Mn,Grain Mn,landrace,1454,3539,29180,9,0,93,53,69,116,82
+Ca,Grain Ca,nam,1454,3847,57813,9,0,222,152,140,263,158
+Ca,Grain Ca,landrace,1454,3539,29185,9,0,98,57,76,116,89
+K,Grain K,nam,1454,3847,57813,9,0,602,438,392,713,459
+K,Grain K,landrace,1454,3539,29185,9,0,137,92,87,205,135
+Cu,Grain Cu,nam,1454,3847,57813,9,0,310,208,185,401,280
+Cu,Grain Cu,landrace,1454,3539,29185,9,0,79,41,64,100,84
+B,Grain B,nam,1454,3847,57811,9,0,285,194,196,295,206
+B,Grain B,landrace,1454,3539,29181,9,0,103,55,85,113,93
+Mo,Grain Mo,nam,1454,3847,57805,9,0,328,201,249,304,225
+Mo,Grain Mo,landrace,1454,3539,29180,9,0,92,50,64,107,72
+Ni,Grain Ni,nam,1453,3847,57807,9,0,283,161,187,269,173
+Ni,Grain Ni,landrace,1453,3539,29180,9,0,89,56,62,140,100
+PH,Plant height,nam,1942,3847,59713,9,0,431,331,291,432,309
+PH,Plant height,landrace,1942,3539,30774,9,0,134,87,98,118,83
+EH,Ear height,nam,1932,3847,59649,9,0,452,317,319,450,319
+EH,Ear height,landrace,1932,3539,30717,9,0,114,76,84,113,70
+DTS,Days to silking,nam,1908,3847,59580,9,0,432,283,307,416,318
+DTS,Days to silking,landrace,1908,3539,30656,9,0,144,93,92,137,79
+ASI,Anthesis-silking interval,nam,1908,3847,59580,9,0,364,256,244,405,266
+ASI,Anthesis-silking interval,landrace,1908,3539,30656,9,0,80,48,59,83,55
