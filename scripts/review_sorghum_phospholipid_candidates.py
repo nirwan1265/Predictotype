@@ -31,7 +31,7 @@ def main():
     fields = list(source[0]) + ['GeneName', 'Famliy_SubFamily', 'GO_MF', 'GO_BP', 'GO_CC', 'review_note']
     for name, accepted in [('candidate_trait_model_support.csv', True), ('constant_component_ratio_support.csv', False)]:
         with (OUT / name).open('w', newline='') as f:
-            writer = csv.DictWriter(f, fieldnames=fields)
+            writer = csv.DictWriter(f, fieldnames=fields, lineterminator='\n')
             writer.writeheader()
             for r in source:
                 valid = r['kind'] == 'sum' or r['both_components_variable'] == 'True'
