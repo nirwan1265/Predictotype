@@ -1,0 +1,11 @@
+{
+  "complete": true,
+  "outcomes": 44,
+  "evaluated_tests": 258,
+  "skipped_outcomes": 1,
+  "nominal": 74,
+  "fdr05": 55,
+  "output_sha256": "49e4475ee48e9c0e2df6fb9d15713d3f05df1d42aee96c41f5a71f00d52988db",
+  "method": "Ordinary Berg\u2013Coop Qx and ordinary covariance-adjusted climate associations; MAF-matched empirical SNP null",
+  "exact_original_matching": false
+}

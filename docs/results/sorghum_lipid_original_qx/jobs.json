@@ -1,0 +1,15 @@
+{
+  "root": "/share/maize/ntanduk/imputation/Predictotype-sorghum-lipids-v1/lipid-original-qx-v1",
+  "test": 2815237,
+  "freeze": 2815238,
+  "run": 2815239,
+  "report": 2815240,
+  "replicates": 9999,
+  "outcomes": 44,
+  "planned_tests": 264,
+  "source_conditioning": false,
+  "exact_original_matching": false,
+  "test_status": "COMPLETED 0:0",
+  "analysis_status": "completed; 44 checkpoints and report checked directly",
+  "review": "review/verification.json"
+}

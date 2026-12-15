@@ -1,5 +1,10 @@
 # Exploratory lipid–climate associations for discussion
 
+**Archived source-conditioned sensitivity analysis.** The current ordinary Qx
+results are presented in the [separate results note](../../sorghum_lipid_original_qx/review/README.md).
+The values below belong to the earlier method and must not be mixed with the
+ordinary-Qx tables.
+
 Twelve lipid-score–climate associations had nominal empirical P < 0.05 and passed the null-calibration screen. They involve seven lipid sums across CTL and LIN. **None survives 5% FDR correction** across the 264 planned primary tests; none of the moisture associations survives the secondary 132-test moisture correction either. No eligible ratio primary test had P < 0.05. These are exploratory associations of additive genetic scores with collection-site climate, not measured Lasky lipid concentrations or demonstrated adaptation.
 
 | SAP trial | Lipid sum | Climate variable | Conditional GLS r | Empirical P | Comprehensive FDR q |
@@ -43,6 +48,14 @@ TG = triacylglycerol; MG = monoacylglycerol; Cer = ceramide; PA = phosphatidic a
 
 Qx-type differentiation tests ask whether score differences among geographic groups exceed the fitted drift expectation; they do not themselves identify temperature or moisture as the cause. Our source-conditioned Qx extension is a pilot, not an exact reproduction of Berg and Coop or a validated Qpc implementation.
 
+## Original Qx and reporting unadjusted P values
+
+The original Qx test asks whether among-population differences in a trait's additive genetic scores exceed the expectation from genetic drift and shared ancestry. It does not identify the environmental driver. Berg and Coop obtained empirical significance using matched random SNP sets; environmental correlations were separate tests.
+
+Berg and Coop (2014) explicitly did not impose a multiple-testing penalty in their exploratory application to a relatively small set of traits and environmental variables. They also stated that multiplicity correction or FDR may be needed for larger screens. We therefore report unadjusted empirical P values alongside FDR q values, retaining the distinction between nominal evidence and results surviving correction. [Original paper, Application to Human Data](https://doi.org/10.1371/journal.pgen.1004412).
+
+Our current primary table uses source conditioning and pipeline-simulated neutral P values. Ordinary Qx was also calculated, but matched-SNP reference results are unavailable for some outcomes. These outputs must not be described as a completed exact reproduction of the original method. An original-method analysis should be reported separately, with matching feasibility and ascertainment documented; the declared extension results and correction families remain preserved.
+
 ## Scope and reporting
 
 - Additive scores were retained for 1,435 Lasky accessions; geographic tests use 1,271 accessions in 18 country strata with equal-site weighting. Country strata are provisional geographic groups.
@@ -56,3 +69,5 @@ Qx-type differentiation tests ask whether score differences among geographic gro
 ## Draft message to professor
 
 Hi Professor, I completed the sorghum lipid-score adaptation pilot using SAP-derived additive effects in the Lasky landraces, accounting for population covariance and source structure. There are 12 nominal lipid–climate associations (empirical P < 0.05), but none survives FDR correction. The clearest pattern is CTL TG: positive association with annual mean temperature (r = 0.441, P = 0.003) and negative association with aridity index (r = −0.428, P = 0.008). LIN ceramide also has a nominal negative association with coldest-month minimum temperature (r = −0.497, P = 0.015). Two source-conditioned Qx differentiation tests are nominal for CTL TG and PS; no tested lipid ratio has a nominal primary association. I have kept these as exploratory signals rather than evidence of adaptation. Could we discuss whether to prioritize validation of these patterns? The full table, correction values and limitations are available in the repository results note.
+
+[Separate ordinary Qx matched-SNP reanalysis: methods and submitted jobs](../../../SORGHUM_LIPID_ORIGINAL_QX.md).

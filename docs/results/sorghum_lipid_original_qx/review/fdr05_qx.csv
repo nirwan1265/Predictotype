@@ -1,0 +1,26 @@
+condition,trait,test,status,n_source,groups,n_selected,statistic,ordinary_gls_r,matched_snp_empirical_p,replicates,matching,missing_matching_factors,source_conditioning,q_bh_planned_264
+CTL,Sum_Cer,ordinary_qx,ok,389,18,27,37.31360151548634,,0.0053,9999,"source minor allele frequency, 0.02 bins",imputation status; background-selection B value,False,0.027435294117647058
+CTL,Sum_FA,ordinary_qx,ok,389,18,53,96.316636618086,,0.0001,9999,"source minor allele frequency, 0.02 bins",imputation status; background-selection B value,False,0.0007764705882352942
+CTL,Sum_LPC,ordinary_qx,ok,389,18,32,52.29580611718011,,0.0002,9999,"source minor allele frequency, 0.02 bins",imputation status; background-selection B value,False,0.0013538461538461538
+CTL,Sum_LPE,ordinary_qx,ok,389,18,28,42.600169337062205,,0.0014,9999,"source minor allele frequency, 0.02 bins",imputation status; background-selection B value,False,0.008034782608695652
+CTL,Sum_MG,ordinary_qx,ok,389,18,36,64.5124834322275,,0.0001,9999,"source minor allele frequency, 0.02 bins",imputation status; background-selection B value,False,0.0007764705882352942
+CTL,Sum_PA,ordinary_qx,ok,389,18,47,64.08299035321383,,0.0001,9999,"source minor allele frequency, 0.02 bins",imputation status; background-selection B value,False,0.0007764705882352942
+CTL,Sum_PC,ordinary_qx,ok,389,18,29,49.19752566404664,,0.0001,9999,"source minor allele frequency, 0.02 bins",imputation status; background-selection B value,False,0.0007764705882352942
+CTL,Sum_PG,ordinary_qx,ok,389,18,25,35.96754877838553,,0.0081,9999,"source minor allele frequency, 0.02 bins",imputation status; background-selection B value,False,0.039599999999999996
+CTL,Sum_PS,ordinary_qx,ok,389,18,33,76.37895940381333,,0.0001,9999,"source minor allele frequency, 0.02 bins",imputation status; background-selection B value,False,0.0007764705882352942
+CTL,Sum_SQDG,ordinary_qx,ok,389,18,29,52.49978872115608,,0.0001,9999,"source minor allele frequency, 0.02 bins",imputation status; background-selection B value,False,0.0007764705882352942
+CTL,Sum_TG,ordinary_qx,ok,389,18,49,97.05900442711173,,0.0001,9999,"source minor allele frequency, 0.02 bins",imputation status; background-selection B value,False,0.0007764705882352942
+LIN,Sum_AEG,ordinary_qx,ok,357,18,92,460.3007876059479,,0.0001,9999,"source minor allele frequency, 0.02 bins",imputation status; background-selection B value,False,0.0007764705882352942
+LIN,Sum_Cer,ordinary_qx,ok,357,18,57,127.45029236905657,,0.0001,9999,"source minor allele frequency, 0.02 bins",imputation status; background-selection B value,False,0.0007764705882352942
+LIN,Sum_DGDG,ordinary_qx,ok,357,18,45,105.35090072817349,,0.0001,9999,"source minor allele frequency, 0.02 bins",imputation status; background-selection B value,False,0.0007764705882352942
+LIN,Sum_LPC,ordinary_qx,ok,357,18,108,480.1746538074355,,0.0001,9999,"source minor allele frequency, 0.02 bins",imputation status; background-selection B value,False,0.0007764705882352942
+LIN,Sum_LPE,ordinary_qx,ok,357,18,52,34.30868762328098,,0.0099,9999,"source minor allele frequency, 0.02 bins",imputation status; background-selection B value,False,0.04752000000000001
+LIN,Sum_MG,ordinary_qx,ok,357,18,40,47.46679856349721,,0.0003,9999,"source minor allele frequency, 0.02 bins",imputation status; background-selection B value,False,0.0019317073170731706
+LIN,Sum_PC,ordinary_qx,ok,357,18,80,182.42173914655908,,0.0001,9999,"source minor allele frequency, 0.02 bins",imputation status; background-selection B value,False,0.0007764705882352942
+LIN,Sum_PG,ordinary_qx,ok,357,18,72,152.3241490570972,,0.0001,9999,"source minor allele frequency, 0.02 bins",imputation status; background-selection B value,False,0.0007764705882352942
+LIN,Sum_PS,ordinary_qx,ok,357,18,41,67.8279396559445,,0.0001,9999,"source minor allele frequency, 0.02 bins",imputation status; background-selection B value,False,0.0007764705882352942
+CTL,Ratio_LPC__PC,ordinary_qx,ok,389,18,52,65.90678468342367,,0.0001,9999,"source minor allele frequency, 0.02 bins",imputation status; background-selection B value,False,0.0007764705882352942
+CTL,Ratio_PA__PC,ordinary_qx,ok,389,18,42,45.88262876931953,,0.0007,9999,"source minor allele frequency, 0.02 bins",imputation status; background-selection B value,False,0.004297674418604651
+CTL,Ratio_DG__PC,ordinary_qx,ok,389,18,35,42.68602908825551,,0.0008,9999,"source minor allele frequency, 0.02 bins",imputation status; background-selection B value,False,0.0048
+LIN,Ratio_LPC__PC,ordinary_qx,ok,357,18,38,36.98867570187136,,0.0046,9999,"source minor allele frequency, 0.02 bins",imputation status; background-selection B value,False,0.024783673469387753
+LIN,Ratio_PA__PC,ordinary_qx,ok,357,18,19,40.76197544193659,,0.0019,9999,"source minor allele frequency, 0.02 bins",imputation status; background-selection B value,False,0.010672340425531916

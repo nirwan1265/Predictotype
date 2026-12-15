@@ -1,0 +1,22 @@
+{
+  "verified": true,
+  "outcomes": 44,
+  "eligible_outcomes": 43,
+  "skipped_tasks": [
+    35
+  ],
+  "checked_outcome_files": 129,
+  "evaluated_tests": 258,
+  "planned_tests": 264,
+  "nominal_tests": 74,
+  "nominal_only_tests": 19,
+  "fdr05_tests": 55,
+  "fdr05_qx": 25,
+  "fdr05_climate": 30,
+  "fdr05_ratio_qx": 5,
+  "fdr05_ratio_climate": 0,
+  "replicates": 9999,
+  "exact_original_matching": false,
+  "verification_scope": "Outcome checksums, matching availability, positive covariance, saved observed/null statistics, empirical P values and 264-test BH correction; no independent genotype-level recomputation",
+  "interpretation": "Signals under an ordinary MAF-matched null; not robust confirmation given disagreement with source-conditioned pipeline null and unverified matching factors"
+}

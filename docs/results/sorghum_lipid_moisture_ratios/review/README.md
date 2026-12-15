@@ -1,5 +1,10 @@
 # Verified moisture and lipid-ratio pilot results
 
+**Archived source-conditioned sensitivity analysis.** The current ordinary Qx
+results are presented in the [separate results note](../../sorghum_lipid_original_qx/review/README.md).
+The values below belong to the earlier method and must not be mixed with the
+ordinary-Qx tables.
+
 All 44 outcome tasks and the combined report completed. Direct HPC completion files were checked; 616 output checksums, additive-score identities, site weighting, observed Qx/GLS statistics, empirical P values, calibration flags and both correction families were independently verified locally. All 34 original sum outcomes retained their previous source effects and original test results.
 
 **No result survives 5% FDR correction.** The smallest comprehensive q is 0.660 across 264 planned tests; the smallest secondary moisture-only q is 0.616 across 132 planned tests. Skipped outcomes remain in the planned denominators. Ordinary Qx is diagnostic and is not counted as another primary test.
