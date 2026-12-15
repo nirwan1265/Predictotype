@@ -1,0 +1,13 @@
+outcome,CTL_successful_scans,CTL_skipped_scans,CTL_models_with_primary_hits,CTL_primary_marker_scan_associations,CTL_models,CTL_primary_models_both_components_variable,CTL_both_variable_models,CTL_scans_with_constant_component,LIN_successful_scans,LIN_skipped_scans,LIN_models_with_primary_hits,LIN_primary_marker_scan_associations,LIN_models,LIN_primary_models_both_components_variable,LIN_both_variable_models,LIN_scans_with_constant_component,CTL_unique_primary_markers,CTL_candidate_genes,LIN_unique_primary_markers,LIN_candidate_genes
+DG/TG,9,0,7,2095,rrblup;lasso;elastic_net;random_forest;xgboost;svm;cnn,5,rrblup;random_forest;xgboost;svm;cnn,2,9,0,5,283,rrblup;lasso;elastic_net;xgboost;svm,5,rrblup;lasso;elastic_net;xgboost;svm,0,1531,318,174,211
+DGDG/PC,9,0,6,425,rrblup;lasso;elastic_net;xgboost;svm;cnn,4,rrblup;xgboost;svm;cnn,2,9,0,5,488,rrblup;lasso;elastic_net;xgboost;svm,5,rrblup;lasso;elastic_net;xgboost;svm,0,351,206,393,206
+DGDG/PE,9,0,6,1988,rrblup;lasso;elastic_net;xgboost;svm;cnn,4,rrblup;xgboost;svm;cnn,2,9,0,5,264,rrblup;lasso;elastic_net;xgboost;svm,5,rrblup;lasso;elastic_net;xgboost;svm,0,1711,466,225,130
+MGDG/DGDG,9,0,6,969,rrblup;lasso;elastic_net;xgboost;svm;cnn,4,rrblup;xgboost;svm;cnn,2,9,0,5,416,rrblup;lasso;elastic_net;xgboost;svm,5,rrblup;lasso;elastic_net;xgboost;svm,0,890,304,383,298
+PA/DG,9,0,7,2263,rrblup;lasso;elastic_net;random_forest;xgboost;svm;cnn,5,rrblup;random_forest;xgboost;svm;cnn,2,9,0,6,497,rrblup;lasso;elastic_net;xgboost;svm;cnn,4,rrblup;xgboost;svm;cnn,2,877,291,412,191
+PC/DG,7,2,4,334,rrblup;xgboost;svm;cnn,4,rrblup;xgboost;svm;cnn,2,9,0,5,479,rrblup;lasso;elastic_net;xgboost;svm,5,rrblup;lasso;elastic_net;xgboost;svm,0,334,151,369,219
+PC/LPC,7,2,3,289,rrblup;xgboost;cnn,3,rrblup;xgboost;cnn,2,9,0,7,964,rrblup;lasso;elastic_net;random_forest;xgboost;svm;cnn,5,rrblup;random_forest;xgboost;svm;cnn,2,289,76,854,274
+PC/PA,9,0,7,2223,rrblup;lasso;elastic_net;random_forest;xgboost;svm;cnn,5,rrblup;random_forest;xgboost;svm;cnn,2,9,0,5,594,rrblup;lasso;elastic_net;xgboost;svm,3,rrblup;xgboost;svm,2,859,300,485,194
+PC/PE,7,2,4,1174,rrblup;xgboost;svm;cnn,4,rrblup;xgboost;svm;cnn,2,9,0,3,143,rrblup;lasso;elastic_net,3,rrblup;lasso;elastic_net,0,792,183,107,143
+PE/LPE,7,2,2,91,rrblup;xgboost,2,rrblup;xgboost,2,9,0,6,291,rrblup;lasso;elastic_net;xgboost;svm;cnn,4,rrblup;xgboost;svm;cnn,2,91,31,250,157
+PS/PE,7,2,1,303,rrblup,1,rrblup,2,9,0,5,352,rrblup;lasso;elastic_net;xgboost;svm,5,rrblup;lasso;elastic_net;xgboost;svm,0,303,54,312,213
+SQDG/PG,7,2,3,62,rrblup;xgboost;svm,3,rrblup;xgboost;svm,2,9,0,6,269,rrblup;lasso;elastic_net;xgboost;svm;cnn,6,rrblup;lasso;elastic_net;xgboost;svm;cnn,0,62,42,202,166

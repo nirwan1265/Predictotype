@@ -1,0 +1,439 @@
+{
+  "n": 1435,
+  "classes": [
+    "AEG",
+    "Cer",
+    "DG",
+    "DGDG",
+    "FA",
+    "GalCer",
+    "LPC",
+    "LPE",
+    "MG",
+    "MGDG",
+    "PA",
+    "PC",
+    "PE",
+    "PG",
+    "PS",
+    "SQDG",
+    "TG"
+  ],
+  "outcomes": 153,
+  "ratios": 136,
+  "requested_scans": 2754,
+  "batches": 162,
+  "phenotypes": [
+    {
+      "condition": "CTL",
+      "model": "rrblup",
+      "file": "CTL_rrblup.f64",
+      "sha256": "49d3c50875a6b24a89abfe8408bb52599b5ff9babe8c8afedd0bd34271e8b629"
+    },
+    {
+      "condition": "CTL",
+      "model": "lasso",
+      "file": "CTL_lasso.f64",
+      "sha256": "c8174598242a53f6a18e8b625eaf74ba2cadcbdf6aeca418a5c1657beffd80c1"
+    },
+    {
+      "condition": "CTL",
+      "model": "elastic_net",
+      "file": "CTL_elastic_net.f64",
+      "sha256": "6a3044f9d4abf229f59773ec33f7020483e4dfc2590a25a105b22582637a34cf"
+    },
+    {
+      "condition": "CTL",
+      "model": "random_forest",
+      "file": "CTL_random_forest.f64",
+      "sha256": "656b63df11399adec19eaf3838321490121f0179a85aba7b58d23f46e0bae2ea"
+    },
+    {
+      "condition": "CTL",
+      "model": "xgboost",
+      "file": "CTL_xgboost.f64",
+      "sha256": "45afcdbd5fe5a396de34db2d37335ecaf6201d605fb7e3fad8d8f2c17dc9ab03"
+    },
+    {
+      "condition": "CTL",
+      "model": "svm",
+      "file": "CTL_svm.f64",
+      "sha256": "e2fe6cb70bffe1f67f599de42e013abd534bed32c6d5dd0706916422718532b4"
+    },
+    {
+      "condition": "CTL",
+      "model": "dnn",
+      "file": "CTL_dnn.f64",
+      "sha256": "705ee2fdf6dc5b9d997f03fc88b93b00173d15a3c095441c973edda579e38d6f"
+    },
+    {
+      "condition": "CTL",
+      "model": "cnn",
+      "file": "CTL_cnn.f64",
+      "sha256": "e67c7e0d884da16d2338829ec796f41b3de4dde414be4ff12fd553ef0988d4af"
+    },
+    {
+      "condition": "CTL",
+      "model": "rnn",
+      "file": "CTL_rnn.f64",
+      "sha256": "b43b677c0da9b052c6106091021bf4a1607f255825ed5291e0183b38a49e5228"
+    },
+    {
+      "condition": "LIN",
+      "model": "rrblup",
+      "file": "LIN_rrblup.f64",
+      "sha256": "f972e550195204ddfe5546da90a78a0ccf6a2c1b0152f1fff5fb9ee585ecb51d"
+    },
+    {
+      "condition": "LIN",
+      "model": "lasso",
+      "file": "LIN_lasso.f64",
+      "sha256": "edd4297f2c16c0c7ab5a7f69d65f93cd5b75984fcaea813b4729ed352439f1e9"
+    },
+    {
+      "condition": "LIN",
+      "model": "elastic_net",
+      "file": "LIN_elastic_net.f64",
+      "sha256": "cddee11a1547d36105aeddcdfb8eaeb57e7e0ea028a6458b556b4234915da8e6"
+    },
+    {
+      "condition": "LIN",
+      "model": "random_forest",
+      "file": "LIN_random_forest.f64",
+      "sha256": "e54b7b352cc0a361f8a46e6f80319d67844d2b7bf2f29a28acef0286024b100d"
+    },
+    {
+      "condition": "LIN",
+      "model": "xgboost",
+      "file": "LIN_xgboost.f64",
+      "sha256": "f07aacbb4f4af9f4197efe90eb1ba84f8012196fd7a45a1ecd091cce337e4bcf"
+    },
+    {
+      "condition": "LIN",
+      "model": "svm",
+      "file": "LIN_svm.f64",
+      "sha256": "1bef23f57ecbe3d35de2f53103699f1b82b9be33851072d670c1d5151116cd0f"
+    },
+    {
+      "condition": "LIN",
+      "model": "dnn",
+      "file": "LIN_dnn.f64",
+      "sha256": "0d415bbaa9ecb64de74ad76f55f3f687d795aa9d03d50bf764c05b2b82e1adeb"
+    },
+    {
+      "condition": "LIN",
+      "model": "cnn",
+      "file": "LIN_cnn.f64",
+      "sha256": "9013b5f5176052973da0297cca7c51e5026dcd430232a280b5d47a5b9521cb38"
+    },
+    {
+      "condition": "LIN",
+      "model": "rnn",
+      "file": "LIN_rnn.f64",
+      "sha256": "22f60d2132d69ca5345fb1967fde08abb630caa1039e7b5551231180f46fb883"
+    }
+  ],
+  "panels": [
+    {
+      "condition": "CTL",
+      "chromosome": 1,
+      "genotypes": {
+        "path": "/gpfs_common/share01/maize/ntanduk/imputation/Predictotype-sorghum-lipids-v1/lipid-prediction-v1/panels/CTL/Chr01/target.f32",
+        "bytes": 161793380,
+        "mtime_ns": 1797282988968592987
+      },
+      "markers": {
+        "path": "/gpfs_common/share01/maize/ntanduk/imputation/Predictotype-sorghum-lipids-v1/lipid-prediction-v1/panels/CTL/Chr01/markers.csv",
+        "bytes": 1063159,
+        "mtime_ns": 1797282954568358066
+      }
+    },
+    {
+      "condition": "CTL",
+      "chromosome": 2,
+      "genotypes": {
+        "path": "/gpfs_common/share01/maize/ntanduk/imputation/Predictotype-sorghum-lipids-v1/lipid-prediction-v1/panels/CTL/Chr02/target.f32",
+        "bytes": 137427080,
+        "mtime_ns": 1797282962646798329
+      },
+      "markers": {
+        "path": "/gpfs_common/share01/maize/ntanduk/imputation/Predictotype-sorghum-lipids-v1/lipid-prediction-v1/panels/CTL/Chr02/markers.csv",
+        "bytes": 895715,
+        "mtime_ns": 1797282932556563754
+      }
+    },
+    {
+      "condition": "CTL",
+      "chromosome": 3,
+      "genotypes": {
+        "path": "/gpfs_common/share01/maize/ntanduk/imputation/Predictotype-sorghum-lipids-v1/lipid-prediction-v1/panels/CTL/Chr03/target.f32",
+        "bytes": 138087180,
+        "mtime_ns": 1797282756655091136
+      },
+      "markers": {
+        "path": "/gpfs_common/share01/maize/ntanduk/imputation/Predictotype-sorghum-lipids-v1/lipid-prediction-v1/panels/CTL/Chr03/markers.csv",
+        "bytes": 902267,
+        "mtime_ns": 1797282728134841090
+      }
+    },
+    {
+      "condition": "CTL",
+      "chromosome": 4,
+      "genotypes": {
+        "path": "/gpfs_common/share01/maize/ntanduk/imputation/Predictotype-sorghum-lipids-v1/lipid-prediction-v1/panels/CTL/Chr04/target.f32",
+        "bytes": 132691580,
+        "mtime_ns": 1797283013349969981
+      },
+      "markers": {
+        "path": "/gpfs_common/share01/maize/ntanduk/imputation/Predictotype-sorghum-lipids-v1/lipid-prediction-v1/panels/CTL/Chr04/markers.csv",
+        "bytes": 865653,
+        "mtime_ns": 1797282983466544362
+      }
+    },
+    {
+      "condition": "CTL",
+      "chromosome": 5,
+      "genotypes": {
+        "path": "/gpfs_common/share01/maize/ntanduk/imputation/Predictotype-sorghum-lipids-v1/lipid-prediction-v1/panels/CTL/Chr05/target.f32",
+        "bytes": 99015000,
+        "mtime_ns": 1797282726593301069
+      },
+      "markers": {
+        "path": "/gpfs_common/share01/maize/ntanduk/imputation/Predictotype-sorghum-lipids-v1/lipid-prediction-v1/panels/CTL/Chr05/markers.csv",
+        "bytes": 643617,
+        "mtime_ns": 1797282707546258843
+      }
+    },
+    {
+      "condition": "CTL",
+      "chromosome": 6,
+      "genotypes": {
+        "path": "/gpfs_common/share01/maize/ntanduk/imputation/Predictotype-sorghum-lipids-v1/lipid-prediction-v1/panels/CTL/Chr06/target.f32",
+        "bytes": 83918800,
+        "mtime_ns": 1797282661220162528
+      },
+      "markers": {
+        "path": "/gpfs_common/share01/maize/ntanduk/imputation/Predictotype-sorghum-lipids-v1/lipid-prediction-v1/panels/CTL/Chr06/markers.csv",
+        "bytes": 551493,
+        "mtime_ns": 1797282645323106973
+      }
+    },
+    {
+      "condition": "CTL",
+      "chromosome": 7,
+      "genotypes": {
+        "path": "/gpfs_common/share01/maize/ntanduk/imputation/Predictotype-sorghum-lipids-v1/lipid-prediction-v1/panels/CTL/Chr07/target.f32",
+        "bytes": 77863100,
+        "mtime_ns": 1797282440477968916
+      },
+      "markers": {
+        "path": "/gpfs_common/share01/maize/ntanduk/imputation/Predictotype-sorghum-lipids-v1/lipid-prediction-v1/panels/CTL/Chr07/markers.csv",
+        "bytes": 504419,
+        "mtime_ns": 1797282426692096000
+      }
+    },
+    {
+      "condition": "CTL",
+      "chromosome": 8,
+      "genotypes": {
+        "path": "/gpfs_common/share01/maize/ntanduk/imputation/Predictotype-sorghum-lipids-v1/lipid-prediction-v1/panels/CTL/Chr08/target.f32",
+        "bytes": 96650120,
+        "mtime_ns": 1797282682689848998
+      },
+      "markers": {
+        "path": "/gpfs_common/share01/maize/ntanduk/imputation/Predictotype-sorghum-lipids-v1/lipid-prediction-v1/panels/CTL/Chr08/markers.csv",
+        "bytes": 629805,
+        "mtime_ns": 1797282663249334622
+      }
+    },
+    {
+      "condition": "CTL",
+      "chromosome": 9,
+      "genotypes": {
+        "path": "/gpfs_common/share01/maize/ntanduk/imputation/Predictotype-sorghum-lipids-v1/lipid-prediction-v1/panels/CTL/Chr09/target.f32",
+        "bytes": 103216680,
+        "mtime_ns": 1797282663680978039
+      },
+      "markers": {
+        "path": "/gpfs_common/share01/maize/ntanduk/imputation/Predictotype-sorghum-lipids-v1/lipid-prediction-v1/panels/CTL/Chr09/markers.csv",
+        "bytes": 670605,
+        "mtime_ns": 1797282643931666392
+      }
+    },
+    {
+      "condition": "CTL",
+      "chromosome": 10,
+      "genotypes": {
+        "path": "/gpfs_common/share01/maize/ntanduk/imputation/Predictotype-sorghum-lipids-v1/lipid-prediction-v1/panels/CTL/Chr10/target.f32",
+        "bytes": 107487240,
+        "mtime_ns": 1797282854520201749
+      },
+      "markers": {
+        "path": "/gpfs_common/share01/maize/ntanduk/imputation/Predictotype-sorghum-lipids-v1/lipid-prediction-v1/panels/CTL/Chr10/markers.csv",
+        "bytes": 699601,
+        "mtime_ns": 1797282833595182798
+      }
+    },
+    {
+      "condition": "LIN",
+      "chromosome": 1,
+      "genotypes": {
+        "path": "/gpfs_common/share01/maize/ntanduk/imputation/Predictotype-sorghum-lipids-v1/lipid-prediction-v1/panels/LIN/Chr01/target.f32",
+        "bytes": 163102100,
+        "mtime_ns": 1797282950160587526
+      },
+      "markers": {
+        "path": "/gpfs_common/share01/maize/ntanduk/imputation/Predictotype-sorghum-lipids-v1/lipid-prediction-v1/panels/LIN/Chr01/markers.csv",
+        "bytes": 1071767,
+        "mtime_ns": 1797282919904421167
+      }
+    },
+    {
+      "condition": "LIN",
+      "chromosome": 2,
+      "genotypes": {
+        "path": "/gpfs_common/share01/maize/ntanduk/imputation/Predictotype-sorghum-lipids-v1/lipid-prediction-v1/panels/LIN/Chr02/target.f32",
+        "bytes": 138787460,
+        "mtime_ns": 1797283351528557750
+      },
+      "markers": {
+        "path": "/gpfs_common/share01/maize/ntanduk/imputation/Predictotype-sorghum-lipids-v1/lipid-prediction-v1/panels/LIN/Chr02/markers.csv",
+        "bytes": 904699,
+        "mtime_ns": 1797283320608532503
+      }
+    },
+    {
+      "condition": "LIN",
+      "chromosome": 3,
+      "genotypes": {
+        "path": "/gpfs_common/share01/maize/ntanduk/imputation/Predictotype-sorghum-lipids-v1/lipid-prediction-v1/panels/LIN/Chr03/target.f32",
+        "bytes": 139344240,
+        "mtime_ns": 1797283453507132342
+      },
+      "markers": {
+        "path": "/gpfs_common/share01/maize/ntanduk/imputation/Predictotype-sorghum-lipids-v1/lipid-prediction-v1/panels/LIN/Chr03/markers.csv",
+        "bytes": 910433,
+        "mtime_ns": 1797283423509843656
+      }
+    },
+    {
+      "condition": "LIN",
+      "chromosome": 4,
+      "genotypes": {
+        "path": "/gpfs_common/share01/maize/ntanduk/imputation/Predictotype-sorghum-lipids-v1/lipid-prediction-v1/panels/LIN/Chr04/target.f32",
+        "bytes": 133851060,
+        "mtime_ns": 1797283760561296099
+      },
+      "markers": {
+        "path": "/gpfs_common/share01/maize/ntanduk/imputation/Predictotype-sorghum-lipids-v1/lipid-prediction-v1/panels/LIN/Chr04/markers.csv",
+        "bytes": 873151,
+        "mtime_ns": 1797283729478763268
+      }
+    },
+    {
+      "condition": "LIN",
+      "chromosome": 5,
+      "genotypes": {
+        "path": "/gpfs_common/share01/maize/ntanduk/imputation/Predictotype-sorghum-lipids-v1/lipid-prediction-v1/panels/LIN/Chr05/target.f32",
+        "bytes": 99445500,
+        "mtime_ns": 1797283422303566940
+      },
+      "markers": {
+        "path": "/gpfs_common/share01/maize/ntanduk/imputation/Predictotype-sorghum-lipids-v1/lipid-prediction-v1/panels/LIN/Chr05/markers.csv",
+        "bytes": 646513,
+        "mtime_ns": 1797283400593829197
+      }
+    },
+    {
+      "condition": "LIN",
+      "chromosome": 6,
+      "genotypes": {
+        "path": "/gpfs_common/share01/maize/ntanduk/imputation/Predictotype-sorghum-lipids-v1/lipid-prediction-v1/panels/LIN/Chr06/target.f32",
+        "bytes": 84848680,
+        "mtime_ns": 1797283729924848210
+      },
+      "markers": {
+        "path": "/gpfs_common/share01/maize/ntanduk/imputation/Predictotype-sorghum-lipids-v1/lipid-prediction-v1/panels/LIN/Chr06/markers.csv",
+        "bytes": 557619,
+        "mtime_ns": 1797283711251429481
+      }
+    },
+    {
+      "condition": "LIN",
+      "chromosome": 7,
+      "genotypes": {
+        "path": "/gpfs_common/share01/maize/ntanduk/imputation/Predictotype-sorghum-lipids-v1/lipid-prediction-v1/panels/LIN/Chr07/target.f32",
+        "bytes": 78706880,
+        "mtime_ns": 1797283462958320575
+      },
+      "markers": {
+        "path": "/gpfs_common/share01/maize/ntanduk/imputation/Predictotype-sorghum-lipids-v1/lipid-prediction-v1/panels/LIN/Chr07/markers.csv",
+        "bytes": 509957,
+        "mtime_ns": 1797283447195278000
+      }
+    },
+    {
+      "condition": "LIN",
+      "chromosome": 8,
+      "genotypes": {
+        "path": "/gpfs_common/share01/maize/ntanduk/imputation/Predictotype-sorghum-lipids-v1/lipid-prediction-v1/panels/LIN/Chr08/target.f32",
+        "bytes": 96908420,
+        "mtime_ns": 1797283687518785953
+      },
+      "markers": {
+        "path": "/gpfs_common/share01/maize/ntanduk/imputation/Predictotype-sorghum-lipids-v1/lipid-prediction-v1/panels/LIN/Chr08/markers.csv",
+        "bytes": 631455,
+        "mtime_ns": 1797283667965369612
+      }
+    },
+    {
+      "condition": "LIN",
+      "chromosome": 9,
+      "genotypes": {
+        "path": "/gpfs_common/share01/maize/ntanduk/imputation/Predictotype-sorghum-lipids-v1/lipid-prediction-v1/panels/LIN/Chr09/target.f32",
+        "bytes": 103807900,
+        "mtime_ns": 1797283676591134611
+      },
+      "markers": {
+        "path": "/gpfs_common/share01/maize/ntanduk/imputation/Predictotype-sorghum-lipids-v1/lipid-prediction-v1/panels/LIN/Chr09/markers.csv",
+        "bytes": 674479,
+        "mtime_ns": 1797283656776227107
+      }
+    },
+    {
+      "condition": "LIN",
+      "chromosome": 10,
+      "genotypes": {
+        "path": "/gpfs_common/share01/maize/ntanduk/imputation/Predictotype-sorghum-lipids-v1/lipid-prediction-v1/panels/LIN/Chr10/target.f32",
+        "bytes": 108514700,
+        "mtime_ns": 1797283860427295718
+      },
+      "markers": {
+        "path": "/gpfs_common/share01/maize/ntanduk/imputation/Predictotype-sorghum-lipids-v1/lipid-prediction-v1/panels/LIN/Chr10/markers.csv",
+        "bytes": 706361,
+        "mtime_ns": 1797283839097531777
+      }
+    }
+  ],
+  "controls": {
+    "maf": 0.01,
+    "max_missing": 0.05,
+    "n_pcs": 3,
+    "block_size": 1024,
+    "min_sd_relative": 1e-10
+  },
+  "genotype_design": "Union of CTL/LIN source-LD markers; target QC once; same panel/kinship/PCs for every scan",
+  "outcome_design": "Sums retain predicted log10(I+1); each unordered class pair gives log10(I_A/I_B), stable exact inverse pseudocount transform",
+  "primary_correction": "Bonferroni over retained markers times all 2754 requested scans, including skipped outcomes",
+  "secondary_correction": "Within-scan BH FDR and within-scan Bonferroni, explicitly exploratory",
+  "interpretation": "Exploratory genotype-derived-score GWAS; not independent measured-phenotype validation",
+  "frozen_files": {
+    "outcomes.csv": "54527fe4bc374c628b0f017a824c1802b76f1e74c410a70ec86fba30a931387d",
+    "sample_ids.json": "3196ad69b3561686aef0fc9523caddbc99b8a8192bd22ebc762dd777639052cd",
+    "tasks.csv": "e75cc61af92d32ae83e256cd7b69374b2f113baaf482a6c187115d3f2d8cfd61",
+    "prediction_sources.csv": "a160537fb6a3164e6f796eee399e3aa253295dca780fe68529ca09d89f4eb3d8",
+    "code/sorghum_lipid_gwas.R": "3ed9ee0b5a7312d4335beefd2f9e91489a86c518e3fb70ee530748838cff0537",
+    "code/sorghum_lipid_gwas.py": "aea8fcf1b7fed670cc18d187f27f37c0382b9c084e2f63501515c2b983624907",
+    "code/sorghum_lipid_gwas.sbatch": "2b351cdd7fe9651b9fb049c731039dc4054123eb8465e278cc1bac9fa97693a6"
+  }
+}

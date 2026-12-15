@@ -44,3 +44,7 @@ transfer-logs/
 /raffinose-consensus-v1/
 /maize-consensus-v1/
 /phosphorus-consensus-v1/
+
+# Private, user-owned sorghum lipid measurements and remote audit outputs
+/sorghum-lipids-inputs/
+/sorghum-lipids-work/

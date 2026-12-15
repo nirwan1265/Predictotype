@@ -777,6 +777,34 @@ See the [literature review](docs/results/maize_new_target_traits/shared_candidat
 Regenerate joins and tables with the scripts documented in those links; no model
 fitting is needed.
 
+## Sorghum transfer: SAP lipid profiles to Lasky landraces
+
+Nine models trained on SAP lipid class sums produce CTL-like and LIN-like
+predictions for **1,435 Lasky landraces**. The target lipid values are unmeasured;
+these outputs are genotype-derived scores, not a measured-target accuracy test.
+The GWAS screen uses **217,316 SNPs**, kinship and three genotype PCs, covering
+17 sums and 136 unique log-ratios for each trial/model combination: **2,754
+planned scans**, with 2,560 successful and 194 constant-score skips.
+
+The [sorghum results folder](result/sorghum_lipid_gwas/) contains the actual data
+tables, score inputs, significant-SNP archives, candidate genes and provenance.
+Start with [all scan results](result/sorghum_lipid_gwas/gwas/gwas_summary.csv),
+[full gene tables by phenotype](result/sorghum_lipid_gwas/phenotypes/README.md),
+or the [class-sum and pathway-ratio review](result/sorghum_lipid_gwas/README.md).
+The focused review retains all 17 sums and 12 biologically selected ratios and
+flags constant-component ratios that can inherit their numerator's association.
+The significant-SNP archive covers **all 136 ratios**, preserving the original
+multiple-testing correction. Gene tables use overlap or distance ≤25 kb on the
+matching sorghum NCBIv3 annotation; they contain positional candidates.
+
+The full all-SNP association files total **23.4 GiB** and remain on the HPC
+server, indexed by file path and checksum with a retrieval script. Their public
+permanent data deposit remains outstanding; they are not represented as already
+available in GitHub. The [archive instructions](result/sorghum_lipid_gwas/gwas/README.md)
+distinguish these files from the summaries and significant-hit data committed
+here. Genotype-derived-score GWAS and projected annotations provide exploratory
+follow-up candidates, not independent validation of lipid biology.
+
 ## Saved results and figure code
 
 - [Combined summary CSV](docs/results/benchmark_summary.csv): 36 dataset/selection/model combinations, including all three rice neural networks.

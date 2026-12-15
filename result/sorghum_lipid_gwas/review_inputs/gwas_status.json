@@ -1,0 +1,11 @@
+{
+  "planned_scans": 2754,
+  "recorded_scans": 2754,
+  "missing_batches": 0,
+  "statuses": {
+    "ok": 2560,
+    "skipped_constant": 194
+  },
+  "complete": true,
+  "interpretation": "Exploratory genotype-derived-score GWAS; not independent measured-phenotype validation"
+}

@@ -1,0 +1,128 @@
+{
+  "condition": "LIN",
+  "model": "xgboost",
+  "batch": 9,
+  "outcomes": 17,
+  "null_components": [
+    {
+      "delta": 0.2867,
+      "sse": 675.8239,
+      "Vu": 0.4723,
+      "Ve": 0.1354,
+      "objective": -572.1121
+    },
+    {
+      "delta": 0.2903,
+      "sse": 670.3829,
+      "Vu": 0.4685,
+      "Ve": 0.136,
+      "objective": -574.6348
+    },
+    {
+      "delta": 0.3653,
+      "sse": 791.3931,
+      "Vu": 0.553,
+      "Ve": 0.202,
+      "objective": -392.648
+    },
+    {
+      "delta": 0.3818,
+      "sse": 732.9918,
+      "Vu": 0.5122,
+      "Ve": 0.1956,
+      "objective": -434.4562
+    },
+    {
+      "delta": 0.1313,
+      "sse": 623.287,
+      "Vu": 0.4356,
+      "Ve": 0.0572,
+      "objective": -790.2945
+    },
+    {
+      "delta": 0.3039,
+      "sse": 658.8688,
+      "Vu": 0.4604,
+      "Ve": 0.1399,
+      "objective": -575.1036
+    },
+    {
+      "delta": 0.2379,
+      "sse": 702.3257,
+      "Vu": 0.4908,
+      "Ve": 0.1168,
+      "objective": -590.1005
+    },
+    {
+      "delta": 0.3364,
+      "sse": 595.4009,
+      "Vu": 0.4161,
+      "Ve": 0.14,
+      "objective": -619.85
+    },
+    {
+      "delta": 0.1223,
+      "sse": 588.1516,
+      "Vu": 0.411,
+      "Ve": 0.0503,
+      "objective": -842.7574
+    },
+    {
+      "delta": 0.2084,
+      "sse": 648.6203,
+      "Vu": 0.4533,
+      "Ve": 0.0945,
+      "objective": -676.4148
+    },
+    {
+      "delta": 0.1568,
+      "sse": 555.1262,
+      "Vu": 0.3879,
+      "Ve": 0.0608,
+      "objective": -843.3953
+    },
+    {
+      "delta": 0.0984,
+      "sse": 390.0818,
+      "Vu": 0.2726,
+      "Ve": 0.0268,
+      "objective": -1166.8422
+    },
+    {
+      "delta": 0.4137,
+      "sse": 736.7333,
+      "Vu": 0.5148,
+      "Ve": 0.213,
+      "objective": -406.4079
+    },
+    {
+      "delta": 0.1985,
+      "sse": 564.7142,
+      "Vu": 0.3946,
+      "Ve": 0.0783,
+      "objective": -785.7943
+    },
+    {
+      "delta": 0.1711,
+      "sse": 364.6428,
+      "Vu": 0.2548,
+      "Ve": 0.0436,
+      "objective": -1128.1421
+    },
+    {
+      "delta": 0.1356,
+      "sse": 456.965,
+      "Vu": 0.3193,
+      "Ve": 0.0433,
+      "objective": -1007.2784
+    },
+    {
+      "delta": 0.2828,
+      "sse": 470.992,
+      "Vu": 0.3291,
+      "Ve": 0.0931,
+      "objective": -834.0191
+    }
+  ],
+  "session": ["R version 4.4.3 (2025-02-28)", "Platform: x86_64-conda-linux-gnu", "Running under: Red Hat Enterprise Linux 9.7 (Plow)", "", "Matrix products: default", "BLAS/LAPACK: /usr/local/usrapps/maize/ntanduk/maize-dta/lib/libopenblasp-r0.3.34.so;  LAPACK version 3.12.0", "", "locale:", " [1] LC_CTYPE=en_US.UTF-8       LC_NUMERIC=C              ", " [3] LC_TIME=en_US.UTF-8        LC_COLLATE=en_US.UTF-8    ", " [5] LC_MONETARY=en_US.UTF-8    LC_MESSAGES=en_US.UTF-8   ", " [7] LC_PAPER=en_US.UTF-8       LC_NAME=C                 ", " [9] LC_ADDRESS=C               LC_TELEPHONE=C            ", "[11] LC_MEASUREMENT=en_US.UTF-8 LC_IDENTIFICATION=C       ", "", "time zone: America/New_York", "tzcode source: system (glibc)", "", "attached base packages:", "[1] stats     graphics  grDevices utils     datasets  methods   base     ", "", "loaded via a namespace (and not attached):", "[1] compiler_4.4.3      tools_4.4.3         data.table_1.18.6.1", "[4] jsonlite_2.0.0     "]
+}

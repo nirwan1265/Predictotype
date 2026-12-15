@@ -1,0 +1,9 @@
+{
+  "remote_root": "/gpfs_common/share01/maize/ntanduk/imputation/Predictotype-sorghum-lipids-v1/lipid-gwas-v1",
+  "planned_scans": 2754,
+  "source_manifest_sha256": "57cd0ec37269b7b650cc2d39529fc985e1f57b16280e92c66f74dc902d10cc04",
+  "full_association_files": 2754,
+  "full_association_bytes": 25078866323,
+  "full_checksums_origin": "Original batch inventories validated by completed GWAS report; full files are not copied by this export",
+  "score_inputs": "Genotype-derived landrace predictions only; no measured SAP lipid phenotypes"
+}

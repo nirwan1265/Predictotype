@@ -1,0 +1,18 @@
+{
+  "n": 1435,
+  "q": 4,
+  "rank": 1431,
+  "markers": 217316,
+  "requested_scans": 2754,
+  "total_planned_tests": 598488264,
+  "method": "REML P3D mixed model, shared residual eigensystem; F(1,n-q-1) marker tests",
+  "covariates": [
+    "intercept",
+    "PC1",
+    "PC2",
+    "PC3"
+  ],
+  "basis_sha256": "e6def60d1e176f593af583148993974b314fdb186fb56ca2ddca9b867a68dbbd",
+  "eigenvalues_sha256": "198ee69f1ee684927751cc742958a52ee2012bc9086ddf1cc44fa1523654edd6",
+  "markers_sha256": "fcc232a1a8003eb731723a44270b0c8e7de3db39b95d66536367607108ec2807"
+}

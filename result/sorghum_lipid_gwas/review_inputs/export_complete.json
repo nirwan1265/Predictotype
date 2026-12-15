@@ -1,0 +1,18 @@
+{
+  "complete": true,
+  "selected_scans": 522,
+  "primary_marker_scan_associations": 40205,
+  "ratio_subset": "Pathway-based review after full-screen completion, not a preregistered confirmatory subset",
+  "significance": "Original Bonferroni over 217316 markers * 2754 planned scans retained unchanged",
+  "checks": "Batch signatures, summary/inventory hashes, selected primary-file MD5s and row counts verified",
+  "source_summary_sha256": "b7e1796b5051603b9e82f8f00887a8dbc0d5863c52964e3e1ee608435e27c531",
+  "source_manifest_sha256": "57cd0ec37269b7b650cc2d39529fc985e1f57b16280e92c66f74dc902d10cc04",
+  "outputs": {
+    "design.json": "18719d747c000c10bc088a1972106f6217fa0bb9dcd2311c63f215cefa1a9f4c",
+    "gwas_status.json": "f3ea8a56564ce42bbcbdc33a7f3c93954012590d29e1659572a3e9a754ae0311",
+    "selected_scan_summary.csv": "05676cf3567193e396dfb5cd8a49e6fe0c42cfbc247bd96c04dabf7669d09278",
+    "source_hit_inventory.csv": "0e8e13dfb93868b5e0c7e0c89de0034fc27bfe3b513e429a6e031ab2e67cf47d",
+    "selected_primary_hits.tsv.gz": "a1aff6214f09429f3cd2123976c01bc3ba57db8077790c3132bff3ba7e60d44d",
+    "biological_ratios.csv": "fb8f9454820cc3d58f87695df1ca2333382b3bfb8a7b2bf9e1c26757b56e21a8"
+  }
+}
