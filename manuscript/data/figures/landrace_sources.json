@@ -1,0 +1,117 @@
+{
+  "original_sources": [
+    {
+      "crop": "maize",
+      "model": "rrblup",
+      "original_file": "sorghum-lipids-work/figure-associations/maize/rrblup_associations.csv",
+      "sha256": "05266f4dcbdb592da3eb9734c04df28e283f37b0a07d52ad9fd47a58e9d8ae25"
+    },
+    {
+      "crop": "maize",
+      "model": "lasso",
+      "original_file": "sorghum-lipids-work/figure-associations/maize/lasso_associations.csv",
+      "sha256": "f39064e1841e64fcc167eab97ee9b0868c6600f53bbc1068c663d1ba551dafd3"
+    },
+    {
+      "crop": "maize",
+      "model": "elastic_net",
+      "original_file": "sorghum-lipids-work/figure-associations/maize/elastic_net_associations.csv",
+      "sha256": "528a55ec1c6a7e2977fa14cd96f32b5411e5147b3637360de8ceb319f47dbea6"
+    },
+    {
+      "crop": "maize",
+      "model": "random_forest",
+      "original_file": "sorghum-lipids-work/figure-associations/maize/random_forest_associations.csv",
+      "sha256": "dea677dbae1106a9261d8e13a187706aead60f292fe92ba829e85e160658489a"
+    },
+    {
+      "crop": "maize",
+      "model": "xgboost",
+      "original_file": "sorghum-lipids-work/figure-associations/maize/xgboost_associations.csv",
+      "sha256": "ff8ba127e2cd2cbe189e3150b2e851325ced53af6a0cb0fba8d5258c985e607c"
+    },
+    {
+      "crop": "maize",
+      "model": "svm",
+      "original_file": "sorghum-lipids-work/figure-associations/maize/svm_associations.csv",
+      "sha256": "54b52c8e0f6a07716d7d37378856bb13da254fcbfd7acc31cd9472e578f61e7a"
+    },
+    {
+      "crop": "maize",
+      "model": "dnn",
+      "original_file": "sorghum-lipids-work/figure-associations/maize/dnn_associations.csv",
+      "sha256": "3c1e0cc93ca3385a8c9c161b9d7dd27f42040b6a4b371d8ff061c2a03116fd63"
+    },
+    {
+      "crop": "maize",
+      "model": "cnn",
+      "original_file": "sorghum-lipids-work/figure-associations/maize/cnn_associations.csv",
+      "sha256": "a576903a12b7f0ea1013ca1c3dde567cf8792250d09af25ba954a6e2508d793d"
+    },
+    {
+      "crop": "maize",
+      "model": "rnn",
+      "original_file": "sorghum-lipids-work/figure-associations/maize/rnn_associations.csv",
+      "sha256": "3fbd071c2724cb3ec37a22703e541197b401012ec43bd485fa093a89e65cc32a"
+    },
+    {
+      "crop": "sorghum",
+      "model": "rrblup",
+      "original_file": "sorghum-lipids-work/figure-associations/sorghum/batches/82/sum_PC/associations.tsv.gz",
+      "sha256": "2a99c9201607ee6a4a3d0ab7d6d48667f48d070808db515d6911d6640fbd3154"
+    },
+    {
+      "crop": "sorghum",
+      "model": "lasso",
+      "original_file": "sorghum-lipids-work/figure-associations/sorghum/batches/91/sum_PC/associations.tsv.gz",
+      "sha256": "b52c862d9ce5269f5c1046f6cdb45f7521923f9d14f8e70df4958875d6ba6197"
+    },
+    {
+      "crop": "sorghum",
+      "model": "elastic_net",
+      "original_file": "sorghum-lipids-work/figure-associations/sorghum/batches/100/sum_PC/associations.tsv.gz",
+      "sha256": "a140cec9fc5c7d8ccdb80a89d118a6f26fa5b9f4519da61adc05358aecad728a"
+    },
+    {
+      "crop": "sorghum",
+      "model": "random_forest",
+      "original_file": "sorghum-lipids-work/figure-associations/sorghum/batches/109/sum_PC/associations.tsv.gz",
+      "sha256": "64c303e65a6f214bfc0fbfa5ff08e03c00fbf2e138fb6f5edf5e8086f9fefd2d"
+    },
+    {
+      "crop": "sorghum",
+      "model": "xgboost",
+      "original_file": "sorghum-lipids-work/figure-associations/sorghum/batches/118/sum_PC/associations.tsv.gz",
+      "sha256": "6e09e633bc1910b38ad689d3f6d85a5c8dd2203b6e95a75c466972ec0862c825"
+    },
+    {
+      "crop": "sorghum",
+      "model": "svm",
+      "original_file": "sorghum-lipids-work/figure-associations/sorghum/batches/127/sum_PC/associations.tsv.gz",
+      "sha256": "82e4b9102a636867a213eb3e40813f1654644f87d2bda9c26422e3feed815888"
+    },
+    {
+      "crop": "sorghum",
+      "model": "dnn",
+      "original_file": "sorghum-lipids-work/figure-associations/sorghum/batches/136/sum_PC/associations.tsv.gz",
+      "sha256": "6de4e86135568a6152310fc60eea2744e0bbf29327297f79a36c5f254d45add4"
+    },
+    {
+      "crop": "sorghum",
+      "model": "cnn",
+      "original_file": "sorghum-lipids-work/figure-associations/sorghum/batches/145/sum_PC/associations.tsv.gz",
+      "sha256": "e094fc8c565867be10afba1c1e13490b45ef2f968d96d133f621613476c9fc4a"
+    },
+    {
+      "crop": "sorghum",
+      "model": "rnn",
+      "original_file": "sorghum-lipids-work/figure-associations/sorghum/batches/154/sum_PC/associations.tsv.gz",
+      "sha256": "3d26d666892ef4387a1ae256154a8a6c79a29db1d37923925d5963097cc93a2b"
+    }
+  ],
+  "rows": {
+    "maize_landrace_ft_manhattan": 276966,
+    "sorghum_landrace_pc_manhattan": 1955844
+  },
+  "note": "All original markers retained; no GWAS rerun. Sorghum logp above 50 is visibly capped with triangles; original p-values retained."
+}

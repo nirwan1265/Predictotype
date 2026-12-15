@@ -1,0 +1,343 @@
+{
+  "verified": true,
+  "models_or_gwas_fitted": false,
+  "correlation_figures": 13,
+  "measured_relationship_figures": 1,
+  "manhattan_figures": 10,
+  "numerical_checks": "All source hashes, original Bonferroni thresholds and significant-point counts match archived scan summaries",
+  "visual_checks": "Monochrome ranking, shared genomic axis, full legend, grey background, algorithm colors and explicit sorghum display cap inspected",
+  "files": {
+    "manuscript/scripts/check_figures.py": {
+      "bytes": 1587,
+      "sha256": "55b20310b513682cafb5cf74371a9939954dfa5bbbd77a30c4c4c2c12589137d"
+    },
+    "manuscript/scripts/prepare_figure_data.py": {
+      "bytes": 4592,
+      "sha256": "b48175c803fd2f964eca3dbdb14f4067a6ccb8675b4eebee7a38ee99351d41b8"
+    },
+    "manuscript/scripts/prepare_landrace_plot_data.py": {
+      "bytes": 2715,
+      "sha256": "c2704f697ee63c5f89c2d0f32fc738abcc8b63b55912e24462a8d4213be3a2fd"
+    },
+    "manuscript/scripts/figure_theme.R": {
+      "bytes": 984,
+      "sha256": "1a445efa29c0ed7887ad62539f169cfa415510c6e45b1524c8975231866a7293"
+    },
+    "manuscript/scripts/plot_measured_traits.R": {
+      "bytes": 4354,
+      "sha256": "c84740b3b340844deba9c54f462d873bd313cffd5c5be346cced5a7276f22978"
+    },
+    "manuscript/scripts/plot_results.R": {
+      "bytes": 5365,
+      "sha256": "0724ed90670489fa11b2971ba7d054d3289550517ae05465e498d2307b4e289e"
+    },
+    "manuscript/data/figures/cl_paired_manhattan_counts.csv": {
+      "bytes": 146,
+      "sha256": "7066ac274b09024c89a0abba25a69fa960c708879c7073bea82e2f45814d7f12"
+    },
+    "manuscript/data/figures/cl_score_manhattan_counts.csv": {
+      "bytes": 420,
+      "sha256": "911826038344064fe1641a28f17365fefb12a386bcfc099bc6b582afd843befd"
+    },
+    "manuscript/data/figures/maize_dta_manhattan_counts.csv": {
+      "bytes": 405,
+      "sha256": "afa7da2176740bcdac3599ec59284b7c5479044d4898da2fb9dbaf9bcf5530a1"
+    },
+    "manuscript/data/figures/rice_benchmark.csv": {
+      "bytes": 386,
+      "sha256": "6ef81723888246948a6153619f14e679590a89dad815077d556ae8e16b42f7f9"
+    },
+    "manuscript/data/figures/maize_transfer_regional.csv": {
+      "bytes": 255,
+      "sha256": "ad944a46caf95e7a2f1829ee2b92f80f826fe010a7350f0daf133b7edfcdc74a"
+    },
+    "manuscript/data/figures/arabidopsis_benchmark.csv": {
+      "bytes": 433,
+      "sha256": "2cfcbbd8d2f33ae35f9c7d06474f8785c8042b91dd70281aa5bc88dd9a6aac26"
+    },
+    "manuscript/data/figures/maize_dta_observed_manhattan_counts.csv": {
+      "bytes": 101,
+      "sha256": "4f067e773901a7b3be79fc6ab60460be88b0d5f303f5d970c10945e89cac0d40"
+    },
+    "manuscript/data/figures/stomatal_size_score_manhattan_counts.csv": {
+      "bytes": 409,
+      "sha256": "9e6d0bc0c92cbd0f3b52bb055b3df9ac4361986029e996e4ea62056204d618df"
+    },
+    "manuscript/data/figures/maize_landrace_ft_manhattan_counts.csv": {
+      "bytes": 409,
+      "sha256": "4bf6b2752b363e1e60d2dcdd7c5c38da255f40610b777265d84a2a27300a53a4"
+    },
+    "manuscript/data/figures/stomatal_size_transfer_prediction.csv": {
+      "bytes": 254,
+      "sha256": "2c3f4c54b1c57e03f47cad92a8d1505bd002bc9fc3c4cbf557e8129ae1447bce"
+    },
+    "manuscript/data/figures/model_colors.csv": {
+      "bytes": 365,
+      "sha256": "b2c8d631d8131063214fc3a5a968a4cab3af3d0218b6d785b6d7acaee644edde"
+    },
+    "manuscript/data/figures/maize_benchmark.csv": {
+      "bytes": 431,
+      "sha256": "a517f957a24fa5bba15a63aa3aa581645145372760fd5546b6d6c636fbde278a"
+    },
+    "manuscript/data/figures/ft10_transfer_gwas.csv": {
+      "bytes": 255,
+      "sha256": "71fb829a83bedd49f1c4aad2fed3257ea8e1c174f6d1ab60021f36ee428f66c1"
+    },
+    "manuscript/data/figures/ft10_transfer_ld.csv": {
+      "bytes": 254,
+      "sha256": "78f9fc95591402e3c1afe4fd228276102d45e77dfe1899eef607b2f51e0ca93d"
+    },
+    "manuscript/data/figures/stomatal_density_transfer_prediction.csv": {
+      "bytes": 254,
+      "sha256": "8e5b18a885a5bf262bb11d338107a747826c4de40e3103efa1df21b40e4a9c5f"
+    },
+    "manuscript/data/figures/maize_dta_prediction.csv": {
+      "bytes": 255,
+      "sha256": "d2820d5c5ae3bd46085bbe5e164ca35b388864fe56acfb167b863be75b893143"
+    },
+    "manuscript/data/figures/cl_transfer_ld.csv": {
+      "bytes": 253,
+      "sha256": "e5e27d21028e2882f8cbfaf484a88bd663bbe2076f07951cdddcea71746b216d"
+    },
+    "manuscript/data/figures/wheat_benchmark.csv": {
+      "bytes": 389,
+      "sha256": "cfed590511ddb43a43d3bda447631489dc168c560baf4178e8e123418f53d0c8"
+    },
+    "manuscript/data/figures/raffinose_32c_score_manhattan_counts.csv": {
+      "bytes": 293,
+      "sha256": "2e851197666f4df9c6b240c90019f0e585a33d93036d62329d4598a391f909f6"
+    },
+    "manuscript/data/figures/sorghum_landrace_pc_manhattan.csv.gz": {
+      "bytes": 24782755,
+      "sha256": "ddb4893057ea777576c92bbef0c14b4a49bac6eaae46886b2071efa58fdf60ad"
+    },
+    "manuscript/data/figures/sorghum_landrace_pc_manhattan_counts.csv": {
+      "bytes": 420,
+      "sha256": "d23d35890e1666c567f4b7b3d2dfb5f1c1fd01b44ef7f06b9431630856b8ffbc"
+    },
+    "manuscript/data/figures/stomatal_density_score_manhattan_counts.csv": {
+      "bytes": 408,
+      "sha256": "8a38a2e6f82a963b3591f9d74f42b69294b47dda56100cc95314e694f86038fb"
+    },
+    "manuscript/data/figures/manifest.json": {
+      "bytes": 8661,
+      "sha256": "96aabd0ec911136408a298ee5ef8e8b3f0c4e1cb7228b33203f3c77857f965a7"
+    },
+    "manuscript/data/figures/landrace_sources.json": {
+      "bytes": 4768,
+      "sha256": "a6e5c3ca74f52cf4aad912410cc03e90eb04bd447a382a9df71dc89276b5a4b4"
+    },
+    "manuscript/data/figures/d13c_score_manhattan_counts.csv": {
+      "bytes": 407,
+      "sha256": "7fd3f1d1a00ff2446d4f2c8bf9e1af7ea80a5da3c7bcf1af79a27037de2b24ab"
+    },
+    "manuscript/data/figures/d13c_transfer_prediction.csv": {
+      "bytes": 253,
+      "sha256": "792b50bb12a06826ef48f0a535af62f9b2ded852ca3a895f65119a56e8e7f60b"
+    },
+    "manuscript/data/figures/maize_landrace_ft_manhattan.csv.gz": {
+      "bytes": 3644197,
+      "sha256": "7bc43ade3356d0cc101ac0bf3a3a79190deca17e212f327d8d045120945ceb28"
+    },
+    "manuscript/data/figures/raffinose_32c_transfer_prediction.csv": {
+      "bytes": 226,
+      "sha256": "34ae05a2b0df222209e7731f54d52c8cbe1522e71929461e900bffd516ac935a"
+    },
+    "manuscript/data/figures/landrace_gwas.json": {
+      "bytes": 722,
+      "sha256": "ce6e378475d2c0a7f81f614438cff752fd4cd7e99c4eaf9b7b70c43f45887c8f"
+    },
+    "manuscript/results/figures/d13c_score_manhattan.png": {
+      "bytes": 706921,
+      "sha256": "697cf427bf74ec71c486f43ccf4fca79b5508064a488c190700824eb386f2f9c"
+    },
+    "manuscript/results/figures/d13c_score_manhattan.pdf": {
+      "bytes": 641443,
+      "sha256": "18bac67cd8e9a754a233b225ba8b4bd5afb8d2ce63fa11f4704bb618f8a60b4a"
+    },
+    "manuscript/results/figures/cl_paired_manhattan.pdf": {
+      "bytes": 835358,
+      "sha256": "360a21a485e6a25446383a4d4da4c537ae47f7e27e2c9bbf74eb0d9d6ff01442"
+    },
+    "manuscript/results/figures/sorghum_landrace_pc_manhattan.png": {
+      "bytes": 559049,
+      "sha256": "a1fcbc51d37c0ba02338ceee6b58f6cdc6d1501e3c48788400c5a12e3f3c05b8"
+    },
+    "manuscript/results/figures/raffinose_32c_transfer_prediction.png": {
+      "bytes": 139201,
+      "sha256": "fbd6f346dafb3ef51dcb3bcd0e7f8845dc6aceccf22cde6e18bb429557ce9ba3"
+    },
+    "manuscript/results/figures/d13c_transfer_prediction.pdf": {
+      "bytes": 5529,
+      "sha256": "b9164672324bc33a8076e53ea023bc7e7dcd3e277ab1ec38473f4f1ec787c323"
+    },
+    "manuscript/results/figures/raffinose_32c_transfer_prediction.pdf": {
+      "bytes": 5433,
+      "sha256": "a3132a38c3aaba987b6e027789a5298cdf30e12ca3a0f3245652cfa17f33c10d"
+    },
+    "manuscript/results/figures/d13c_transfer_prediction.png": {
+      "bytes": 131943,
+      "sha256": "61b25f2b2bd419bf91b6ba4ffd2aa8b286adf3924afb1c047507ba85d5bdfcdc"
+    },
+    "manuscript/results/figures/cl_paired_manhattan.png": {
+      "bytes": 930461,
+      "sha256": "d11966d57b1b7e57d222228ba1e9532fad1ce3c3709976db5326058f2a5ae989"
+    },
+    "manuscript/results/figures/sorghum_landrace_pc_manhattan.pdf": {
+      "bytes": 556980,
+      "sha256": "137a4aae36c946fb1d00df43c7de5c4a4a3e900778fb4e37f90ee36bd9f8c023"
+    },
+    "manuscript/results/figures/stomatal_measured_correlations.pdf": {
+      "bytes": 61131,
+      "sha256": "c5293ac2e2d84fea958a2c3886a2ece3e3c8e4a6cafca083b7d6e7d0c207d44d"
+    },
+    "manuscript/results/figures/stomatal_density_transfer_prediction.pdf": {
+      "bytes": 5524,
+      "sha256": "8b905d4630bc19abb23a888a5cd229f3f6caa997546c7c4b6e6652cef52773f0"
+    },
+    "manuscript/results/figures/maize_dta_prediction.pdf": {
+      "bytes": 5516,
+      "sha256": "e08c5e621040d809c6b5d295b27073471b954548b3a12953106fca8cffd669ef"
+    },
+    "manuscript/results/figures/cl_transfer_ld.png": {
+      "bytes": 135865,
+      "sha256": "3d59e5c8669f26b3d672e9eedde01b0ea4d596ec6bb56fac925cfb91a5ab3110"
+    },
+    "manuscript/results/figures/wheat_benchmark.png": {
+      "bytes": 125206,
+      "sha256": "a96e1995cd1096c8b2364fc49ac148bc3dabc3dc53afff51ecae89d2955a9138"
+    },
+    "manuscript/results/figures/raffinose_32c_score_manhattan.png": {
+      "bytes": 611270,
+      "sha256": "4ec4b4241f3ced2bd115f87551f9a61c9dc44c77d3b1dfdce62663b5a1172a87"
+    },
+    "manuscript/results/figures/maize_dta_manhattan.png": {
+      "bytes": 957989,
+      "sha256": "d3e2edf8708162301997b0978826556ce7030cc17378f2ddfbcc534eac7dbe47"
+    },
+    "manuscript/results/figures/maize_dta_prediction.png": {
+      "bytes": 136597,
+      "sha256": "394d09fee8d87bf4375560ced1bbe9cf06d902ed6b9df1ad872e614f92c4b6b9"
+    },
+    "manuscript/results/figures/cl_transfer_ld.pdf": {
+      "bytes": 5527,
+      "sha256": "f7109d3230b623c90fe50383fade2b8ed2cd45645b0c81f2e29b33fdb42fa814"
+    },
+    "manuscript/results/figures/wheat_benchmark.pdf": {
+      "bytes": 5539,
+      "sha256": "eafc070e32dbd0573b0fdbb9c6244a52c418e1c8250bc8a77a9f75c30b887993"
+    },
+    "manuscript/results/figures/raffinose_32c_score_manhattan.pdf": {
+      "bytes": 557183,
+      "sha256": "dff9698be4e1b84b8d7dd5d2bd123e3984e534cbf4dbd981311cb1bdf342d021"
+    },
+    "manuscript/results/figures/maize_dta_manhattan.pdf": {
+      "bytes": 889554,
+      "sha256": "67bcfd975b1918a088930ce6930712ef4db5728be843d3b66f1c610b57398b7b"
+    },
+    "manuscript/results/figures/stomatal_measured_correlations.png": {
+      "bytes": 858533,
+      "sha256": "9ad2ea9c09a7ed8fc10cffcdd3194a5a7138bf2a20535495f8bf93f3e4fe7312"
+    },
+    "manuscript/results/figures/stomatal_density_transfer_prediction.png": {
+      "bytes": 132741,
+      "sha256": "5b528fcadab3876875cc7ac31f3affb2eca263946dc433a09fd0b0d9e28fb834"
+    },
+    "manuscript/results/figures/maize_dta_observed_manhattan.png": {
+      "bytes": 986799,
+      "sha256": "872177ed7296738b897a8450fb08fbf5535f6c64e0d4cf03a818d068d4ec01cc"
+    },
+    "manuscript/results/figures/stomatal_size_score_manhattan.pdf": {
+      "bytes": 755050,
+      "sha256": "1b960ac34a6e4eb49b996ed706ba1f4e3ec113be0f7d3b5b999fdf62a3d30729"
+    },
+    "manuscript/results/figures/stomatal_size_score_manhattan.png": {
+      "bytes": 848472,
+      "sha256": "53dc475c69ce642faa36f22e0a750ab7c62178c7c83dc21bfa6c261b8aa4ff7b"
+    },
+    "manuscript/results/figures/maize_dta_observed_manhattan.pdf": {
+      "bytes": 893218,
+      "sha256": "5c797ccd4d203075dc6eadaff5a115a80ed396a7a5a8a560a47e1a0c5c8a13d5"
+    },
+    "manuscript/results/figures/maize_landrace_ft_manhattan.pdf": {
+      "bytes": 336908,
+      "sha256": "44a6117c4d15d86f8da4dd9b359c1ce834466fcb2607acfbb5218fe342caf557"
+    },
+    "manuscript/results/figures/stomatal_size_transfer_prediction.png": {
+      "bytes": 133389,
+      "sha256": "37054b1958460b2da0d2837e2f7c762301d7d89718150455c5980a22116353ca"
+    },
+    "manuscript/results/figures/stomatal_size_transfer_prediction.pdf": {
+      "bytes": 5539,
+      "sha256": "5fd65499b60bfd0189aa1fc875384022929365761c5a1a1dd89846a99edfd355"
+    },
+    "manuscript/results/figures/maize_landrace_ft_manhattan.png": {
+      "bytes": 306540,
+      "sha256": "322d0c8f19b329431037c378b135ebd81d462b0dfdb897b9c26607faf98e961c"
+    },
+    "manuscript/results/figures/maize_benchmark.pdf": {
+      "bytes": 5654,
+      "sha256": "31b727b042b32a222bd79995ed6c4cb3cfa79b0e602509252580b74130731a80"
+    },
+    "manuscript/results/figures/ft10_transfer_gwas.pdf": {
+      "bytes": 5534,
+      "sha256": "ce2596de213b15880311b157bbf47989cff544713213f92ea24f4cfd7877b3a7"
+    },
+    "manuscript/results/figures/ft10_transfer_ld.png": {
+      "bytes": 134339,
+      "sha256": "95aafc79ed2e0772988ce35e6d62853715ffb1c0e1699c33b111405939414846"
+    },
+    "manuscript/results/figures/maize_benchmark.png": {
+      "bytes": 137290,
+      "sha256": "3a4af7daccae191791db90e46243abeb02b4768531529acf8b17e73d3e7626f0"
+    },
+    "manuscript/results/figures/ft10_transfer_gwas.png": {
+      "bytes": 130857,
+      "sha256": "cef1b7e512c62c91e72c6dbbb709f266a478b3eadd6e4493773bf4f2fadc57f8"
+    },
+    "manuscript/results/figures/ft10_transfer_ld.pdf": {
+      "bytes": 5522,
+      "sha256": "74cf59776a6c64c322132580f01e4b95540a0f24a80e8895925f69cc3517c37e"
+    },
+    "manuscript/results/figures/rice_benchmark.png": {
+      "bytes": 129517,
+      "sha256": "e4e8f1b943e1fbea2eea39a7d2883af3c997e77c3930f592628f3b3ce8836779"
+    },
+    "manuscript/results/figures/rice_benchmark.pdf": {
+      "bytes": 5538,
+      "sha256": "f6ab029950c572624037d56a94c2ffcd2cf371f1d2ec5bc356f6b39ae2201aac"
+    },
+    "manuscript/results/figures/cl_score_manhattan.pdf": {
+      "bytes": 941413,
+      "sha256": "367bb355cffc83467c25df847eb2e905e85bacc935b9cd197d7feb5af44e1eba"
+    },
+    "manuscript/results/figures/maize_transfer_regional.pdf": {
+      "bytes": 5519,
+      "sha256": "11b52fda681c7dcdae3ffef43cd53b4dce6f08e1bf7b57229dddbce8ff520cdf"
+    },
+    "manuscript/results/figures/stomatal_density_score_manhattan.png": {
+      "bytes": 820935,
+      "sha256": "b7aedbb3e16d146a5655ab5306206a23396d82690bdbeb20dd91b2118b152975"
+    },
+    "manuscript/results/figures/arabidopsis_benchmark.pdf": {
+      "bytes": 5659,
+      "sha256": "fe08406febfb0797db788c9a2f74fa441a0c3cde2e081958d5207f5d5b2f37cc"
+    },
+    "manuscript/results/figures/stomatal_density_score_manhattan.pdf": {
+      "bytes": 732852,
+      "sha256": "0bced55baf550077dc5c211a206860eda73ca900324c7620f8e983b7943e98e8"
+    },
+    "manuscript/results/figures/arabidopsis_benchmark.png": {
+      "bytes": 135212,
+      "sha256": "77fe809648d8e978a412db68cfdbe8167ea7457c9fb4b366bf78c6f1ddae3608"
+    },
+    "manuscript/results/figures/cl_score_manhattan.png": {
+      "bytes": 1067528,
+      "sha256": "a56e0b67b2578af8b2193164fecbfce729ec482bd35f3561c6cbd7c8208dd907"
+    },
+    "manuscript/results/figures/maize_transfer_regional.png": {
+      "bytes": 131702,
+      "sha256": "bded212b28d025b477892af65fa175c81fc67e4febf0ee9bd7812000026e9b78"
+    }
+  }
+}

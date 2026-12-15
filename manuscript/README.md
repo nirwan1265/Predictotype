@@ -1,5 +1,9 @@
 # Predictotype manuscript draft
 
+The [figure workspace](FIGURES.md) contains `scripts/`, `data/figures/` and
+`results/figures/` for the updated monochrome prediction plots and combined
+Manhattan figures. These are rendered from archived numerical results only.
+
 Open predictotype.tex in Overleaf with this entire manuscript directory.
 It uses the supplied sn-jnl class and sn-nature bibliography style.
 The original sn-article.tex remains the untouched example template.

@@ -1,0 +1,206 @@
+{
+  "correlations": [
+    {
+      "name": "maize_benchmark",
+      "repeated": true
+    },
+    {
+      "name": "wheat_benchmark",
+      "repeated": true
+    },
+    {
+      "name": "rice_benchmark",
+      "repeated": true
+    },
+    {
+      "name": "arabidopsis_benchmark",
+      "repeated": true
+    },
+    {
+      "name": "ft10_transfer_ld",
+      "repeated": false
+    },
+    {
+      "name": "ft10_transfer_gwas",
+      "repeated": false
+    },
+    {
+      "name": "cl_transfer_ld",
+      "repeated": false
+    },
+    {
+      "name": "d13c_transfer_prediction",
+      "repeated": false
+    },
+    {
+      "name": "stomatal_density_transfer_prediction",
+      "repeated": false
+    },
+    {
+      "name": "stomatal_size_transfer_prediction",
+      "repeated": false
+    },
+    {
+      "name": "raffinose_32c_transfer_prediction",
+      "repeated": false
+    },
+    {
+      "name": "maize_dta_prediction",
+      "repeated": false
+    },
+    {
+      "name": "maize_transfer_regional",
+      "repeated": false
+    }
+  ],
+  "gwas": [
+    {
+      "name": "cl_score_manhattan",
+      "association": "docs/results/cl_score_review/score_associations.csv.gz",
+      "summary": "docs/results/cl_score_review/scores_summary.csv",
+      "chromosomes": "docs/results/cl_score_review/chromosomes.csv",
+      "trait": "",
+      "tests": 1186857,
+      "wide": false,
+      "observed": false,
+      "paired": false
+    },
+    {
+      "name": "cl_paired_manhattan",
+      "association": "docs/results/cl_score_review/paired_associations.csv.gz",
+      "summary": "docs/results/cl_score_review/paired_comparison_summary.csv",
+      "chromosomes": "docs/results/cl_score_review/chromosomes.csv",
+      "trait": "",
+      "tests": 125997,
+      "wide": false,
+      "observed": false,
+      "paired": true
+    },
+    {
+      "name": "d13c_score_manhattan",
+      "association": "docs/results/stomatal_transfer/d13c_associations.csv.gz",
+      "summary": "docs/results/stomatal_transfer/gwas_summary.csv",
+      "chromosomes": "docs/results/stomatal_transfer/chromosomes.csv",
+      "trait": "d13c",
+      "tests": 716814,
+      "wide": false,
+      "observed": false,
+      "paired": false
+    },
+    {
+      "name": "stomatal_density_score_manhattan",
+      "association": "docs/results/stomatal_transfer/stomatal_density_associations.csv.gz",
+      "summary": "docs/results/stomatal_transfer/gwas_summary.csv",
+      "chromosomes": "docs/results/stomatal_transfer/chromosomes.csv",
+      "trait": "stomatal_density",
+      "tests": 739701,
+      "wide": false,
+      "observed": false,
+      "paired": false
+    },
+    {
+      "name": "stomatal_size_score_manhattan",
+      "association": "docs/results/stomatal_transfer/stomatal_size_associations.csv.gz",
+      "summary": "docs/results/stomatal_transfer/gwas_summary.csv",
+      "chromosomes": "docs/results/stomatal_transfer/chromosomes.csv",
+      "trait": "stomatal_size",
+      "tests": 739701,
+      "wide": false,
+      "observed": false,
+      "paired": false
+    },
+    {
+      "name": "raffinose_32c_score_manhattan",
+      "association": "docs/results/raffinose_32c/score_associations.csv.gz",
+      "summary": "docs/results/raffinose_32c/gwas_summary.csv",
+      "chromosomes": "docs/results/raffinose_32c/chromosomes.csv",
+      "trait": "",
+      "tests": 479514,
+      "wide": false,
+      "observed": false,
+      "paired": false
+    },
+    {
+      "name": "maize_dta_manhattan",
+      "association": "docs/results/maize_dta_gwas/scan_pvalues.csv.gz",
+      "summary": "docs/results/maize_dta_gwas/summary.csv",
+      "chromosomes": "",
+      "trait": "",
+      "tests": 772182,
+      "wide": true,
+      "observed": false,
+      "paired": false
+    },
+    {
+      "name": "maize_dta_observed_manhattan",
+      "association": "docs/results/maize_dta_gwas/scan_pvalues.csv.gz",
+      "summary": "docs/results/maize_dta_gwas/summary.csv",
+      "chromosomes": "",
+      "trait": "",
+      "tests": 85798,
+      "wide": true,
+      "observed": true,
+      "paired": false
+    },
+    {
+      "name": "maize_landrace_ft_manhattan",
+      "association": "manuscript/data/figures/maize_landrace_ft_manhattan.csv.gz",
+      "summary": "docs/results/landrace_dta_gwas/summary.csv",
+      "chromosomes": "",
+      "trait": "",
+      "tests": 276966,
+      "wide": false,
+      "observed": false,
+      "paired": false,
+      "crop": "maize",
+      "cap": 0
+    },
+    {
+      "name": "sorghum_landrace_pc_manhattan",
+      "association": "manuscript/data/figures/sorghum_landrace_pc_manhattan.csv.gz",
+      "summary": "result/sorghum_lipid_gwas/gwas/gwas_summary.csv",
+      "chromosomes": "",
+      "trait": "",
+      "tests": 598488264,
+      "wide": false,
+      "observed": false,
+      "paired": false,
+      "crop": "sorghum",
+      "cap": 50
+    }
+  ],
+  "sources_sha256": {
+    "docs/results/benchmark_summary.csv": "7335186319e3a8a50d4d23008cffd0b44aef9d7f188662f2c499ec084ca83d49",
+    "docs/results/ft10_transfer/summary.csv": "97cfe4a1d0bff798430a1c5083b8deb7c3a39e859cb973fcebb4d13fc074c516",
+    "docs/results/cl_ld/summary.csv": "17221b79b0d5c24bd375a02c27fe6e33d33cd29031041646cab9a6ad30a22f4a",
+    "docs/results/stomatal_transfer/prediction_summary.csv": "99c0c35bba0de6a3d7e172ff7893fb6b218207f5aa953123051737bb61fdce79",
+    "docs/results/raffinose_32c/prediction_summary.csv": "46b358b6bf19dbe2769ba75ac99ce9bf1ce9dbefeaeee29f80d6027440ffded5",
+    "docs/results/maize_dta_gwas/metrics.csv": "ab3b559a0b9671ebc21d4ad949ce70b22fb0ed68f700ff391be2a8278eedb53c",
+    "docs/results/maize_transfer/prediction_summary.csv": "83fe20117ddf03e6d03444ddad43d24124c5b65abf5c9439a1577b7124cffe96",
+    "docs/results/cl_score_review/scores_summary.csv": "bb0a8af395d959a2b345a605b8e746e79541f2cdb3f8de1b4dfbddfe86589680",
+    "docs/results/cl_score_review/score_associations.csv.gz": "c1b842b8009cf8ca05e0b09c7240f2f49a7528166018e7cc1c21b914c0e257a9",
+    "docs/results/cl_score_review/chromosomes.csv": "c778fa7a8c30c358e16202245c2255cb948c6844e6625ad7a5466a2fd00e888f",
+    "docs/results/cl_score_review/paired_comparison_summary.csv": "b750a3b2a1dcb8eecfdcdf0f05e0b9d85b193370636c670b3606f1e6604ef312",
+    "docs/results/cl_score_review/paired_associations.csv.gz": "e4fa53de2c1deb143dc05ac6a3f7560699441c14e877ab51d7b8205717e295c0",
+    "docs/results/stomatal_transfer/gwas_summary.csv": "3f0f7bdfdda6ff0c4c6cad942f59e503de613a5d7eb43c7152ff6fb4b4ac6fbc",
+    "docs/results/stomatal_transfer/d13c_associations.csv.gz": "e1373935ec6aeab389cddf70ceb2397a88f050d2eaf88ca3e6d124f2acba9c09",
+    "docs/results/stomatal_transfer/chromosomes.csv": "c778fa7a8c30c358e16202245c2255cb948c6844e6625ad7a5466a2fd00e888f",
+    "docs/results/stomatal_transfer/stomatal_density_associations.csv.gz": "38194182f22d69098f87c64437455743d3fa4ac80cd85a265bfca8d4bbd70383",
+    "docs/results/stomatal_transfer/stomatal_size_associations.csv.gz": "dbb170120151d885fc6addfdd9f7126b2b7425b810aa2f5ce54b42f07ecc2b7e",
+    "docs/results/raffinose_32c/gwas_summary.csv": "53b4c485357cf58f0869af7734432ad2e28799346fe7d4e605c58e6416594982",
+    "docs/results/raffinose_32c/score_associations.csv.gz": "037ca258b4305a1e9decd7eaa10a2e8a79526c8531d6f8e6e5e6e81c45fee38d",
+    "docs/results/raffinose_32c/chromosomes.csv": "c778fa7a8c30c358e16202245c2255cb948c6844e6625ad7a5466a2fd00e888f",
+    "docs/results/maize_dta_gwas/summary.csv": "aa2b2bba4d633ff1bf7ac80b022d45273647b75eefca39e50c86043964693343",
+    "docs/results/maize_dta_gwas/scan_pvalues.csv.gz": "93d87bf1ae19a320c8873f4b4270fbafbe5ef2b36e5e93a4ad213464ebba5cba",
+    "docs/results/stomatal_transfer/measured_phenotypes.csv": "b8267a411606072c42009182c09bbd964559d91de99b918fd2559ed40772cbbe",
+    "docs/results/stomatal_transfer/measured_correlations.csv": "677923a61ebe47fadbab64504836ea201263017dafb0f42cc203758e7869363b",
+    "manuscript/data/figures/maize_landrace_ft_manhattan.csv.gz": "7bc43ade3356d0cc101ac0bf3a3a79190deca17e212f327d8d045120945ceb28",
+    "docs/results/landrace_dta_gwas/summary.csv": "f06a525fd37e7b54abccf94d2fc98ad484436894683c5a4501ea9d6339782290",
+    "manuscript/data/figures/sorghum_landrace_pc_manhattan.csv.gz": "ddb4893057ea777576c92bbef0c14b4a49bac6eaae46886b2071efa58fdf60ad",
+    "result/sorghum_lipid_gwas/gwas/gwas_summary.csv": "b7e1796b5051603b9e82f8f00887a8dbc0d5863c52964e3e1ee608435e27c531"
+  },
+  "background": "All saved points, no thinning; grey below original Bonferroni threshold; models colored above",
+  "uncertainty": "Five-split SD only for repeated holdouts; none invented for external cohorts",
+  "full_association_location": "Canonical repository CSV.gz files are referenced, not duplicated",
+  "models_fitted": false
+}

@@ -1,0 +1,28 @@
+[
+  {
+    "name": "maize_landrace_ft_manhattan",
+    "association": "manuscript/data/figures/maize_landrace_ft_manhattan.csv.gz",
+    "summary": "docs/results/landrace_dta_gwas/summary.csv",
+    "chromosomes": "",
+    "trait": "",
+    "tests": 276966,
+    "wide": false,
+    "observed": false,
+    "paired": false,
+    "crop": "maize",
+    "cap": 0
+  },
+  {
+    "name": "sorghum_landrace_pc_manhattan",
+    "association": "manuscript/data/figures/sorghum_landrace_pc_manhattan.csv.gz",
+    "summary": "result/sorghum_lipid_gwas/gwas/gwas_summary.csv",
+    "chromosomes": "",
+    "trait": "",
+    "tests": 598488264,
+    "wide": false,
+    "observed": false,
+    "paired": false,
+    "crop": "sorghum",
+    "cap": 50
+  }
+]
