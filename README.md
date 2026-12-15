@@ -1,6 +1,6 @@
 # Predictotype — Genomic phenotype prediction
 
-**predictotype** is an installable R package with functions and reproducible comparisons for predicting plant phenotypes from
+_Predictotype_ is an installable R package with functions and reproducible comparisons for predicting plant phenotypes from
 genetic markers. Completed benchmarks cover maize flowering time, wheat grain
 yield, rice plant height, and Arabidopsis flowering time and cauline leaf number,
 including prediction from 1001 Genomes into AtPolyDB.
