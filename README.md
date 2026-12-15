@@ -890,6 +890,65 @@ management and sampling effects and do not isolate a nutrient treatment.
 [Selected maize and sorghum examples as CSV](result/landrace_transfer_highlights.csv) ·
 [Detailed maize and sorghum records](docs/LANDRACE_TRANSFER_DETAILS.md)
 
+### D.3 Sorghum lipid genetic scores and collection-site climate
+
+We used additive SNP effects estimated from measured SAP lipid sums to score
+Lasky landraces, then tested whether geographic score differences and climate
+associations exceeded a fitted genetic-drift expectation. This is a separate
+adaptation pilot; the nine prediction models above do not enter these Qx tests.
+Scores were retained for 1,435 accessions, with geographic tests on 1,271
+accessions in 18 country strata. We evaluated 17 lipid sums and five selected
+ratios separately for CTL and LIN, giving 44 outcomes.
+
+**Twelve climate associations had nominal empirical P < 0.05, but none survived
+5% FDR correction.** These are exploratory patterns, not established evidence
+of lipid-mediated adaptation. No eligible lipid-ratio primary test had P < 0.05.
+
+| SAP trial | Lipid sum | Climate variable | Conditional GLS r | Empirical P | Comprehensive FDR q |
+|---|---|---|---:|---:|---:|
+| CTL | TG | Annual mean temperature | +0.441 | 0.003 | 0.660 |
+| CTL | TG | Aridity index (P/ET0) | -0.428 | 0.008 | 0.660 |
+| CTL | TG | Driest-quarter precipitation | -0.366 | 0.010 | 0.660 |
+| CTL | TG | Annual precipitation | -0.387 | 0.014 | 0.660 |
+| LIN | Cer | Coldest-month minimum temperature | -0.497 | 0.015 | 0.660 |
+| LIN | PA | Annual mean temperature | +0.539 | 0.022 | 0.759 |
+| CTL | PE | Driest-quarter precipitation | +0.540 | 0.030 | 0.829 |
+| CTL | PS | Driest-quarter precipitation | +0.331 | 0.032 | 0.829 |
+| CTL | MG | Annual mean temperature | -0.387 | 0.040 | 0.829 |
+| CTL | MG | Aridity index (P/ET0) | +0.381 | 0.042 | 0.829 |
+| LIN | DGDG | Annual precipitation | +0.613 | 0.043 | 0.829 |
+| CTL | MG | Annual precipitation | +0.380 | 0.047 | 0.829 |
+
+**Reading the table:** conditional r describes the association between climate
+and source-conditioned lipid genetic scores across geographic group contrasts,
+weighted by their modeled drift covariance. It accounts for modeled ancestry
+and source-panel relationships; it is not prediction accuracy against measured
+Lasky lipids. Positive values mean higher environmental values align with higher
+scores; negative values mean they align with lower scores. For example, TG
+scores align positively with annual temperature and negatively with aridity
+index. Because smaller aridity values mean drier conditions, the latter points
+toward higher scores at drier origins. Ceramide's negative association with
+coldest-month minimum temperature points toward higher scores at colder origins.
+These signs describe associations, not causal effects or beneficial alleles.
+
+TG = triacylglycerol; MG = monoacylglycerol; Cer = ceramide;
+PA = phosphatidic acid; PE = phosphatidylethanolamine;
+PS = phosphatidylserine; DGDG = digalactosyldiacylglycerol.
+CTL/LIN label the source trials, not experimental treatments of the landraces.
+
+The empirical P compares each statistic with neutral simulations; the FDR q
+additionally accounts for 264 planned primary tests. Aridity and annual rainfall
+are strongly correlated, so their associations are not independent confirmation.
+The source-conditioned Qx extension also gave nominal differentiation signals
+for CTL TG (P = 0.013) and PS (P = 0.023), neither significant after correction.
+Country grouping, weak source predictability, imputation uncertainty and
+confounding among source trial conditions limit interpretation.
+
+[Full interpretation, conditional r definition and discussion note](docs/results/sorghum_lipid_moisture_ratios/review/NOMINAL_ASSOCIATIONS.md) ·
+[Nominal results CSV](docs/results/sorghum_lipid_moisture_ratios/review/nominal_associations_for_professor.csv) ·
+[All tests and correction values](docs/results/sorghum_lipid_moisture_ratios/review/all_tests.csv) ·
+[Methods and scripts](docs/SORGHUM_LIPID_MOISTURE_RATIOS.md)
+
 <a id="section-e"></a>
 ## E. Data, methods and manuscript
 

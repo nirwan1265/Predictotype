@@ -1,0 +1,20 @@
+{
+  "verified": true,
+  "complete": true,
+  "completed_outcomes": 44,
+  "expected_outcomes": 44,
+  "verified_files": 616,
+  "primary_tests": 258,
+  "planned_primary_tests": 264,
+  "calibration_pass_primary": 257,
+  "nominal_primary_signals": 14,
+  "fdr_05_primary_signals": 0,
+  "min_primary_fdr": 0.66,
+  "input_manifest_sha256": "1cb14cedefa1d3df7805a6473a20e46746391cdab3ed5dead811e97408ffb380",
+  "scope": "Checksums, score identities, site weighting, Qx/GLS quadratic forms, neutral empirical p-values, calibration flags and planned multiplicity independently verified",
+  "assumptions": "Conditional Qx extension and geographic strata remain pilot modeling assumptions; calibration is finite and model-specific",
+  "moisture_tests": 129,
+  "planned_moisture_tests": 132,
+  "min_moisture_fdr": 0.616,
+  "fdr_05_moisture_signals": 0
+}

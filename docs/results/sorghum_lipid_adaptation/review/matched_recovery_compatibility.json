@@ -1,0 +1,29 @@
+{
+  "18": {
+    "same_selected_markers": true,
+    "max_absolute_differences": {
+      "beta": 0.0,
+      "se": 0.0,
+      "p_value": 0.0
+    },
+    "original_attempt_preserved": true
+  },
+  "24": {
+    "same_selected_markers": true,
+    "max_absolute_differences": {
+      "beta": 2.537041993155853e-09,
+      "se": 4.672983944242759e-10,
+      "p_value": 4.162534905649551e-08
+    },
+    "original_attempt_preserved": true
+  },
+  "29": {
+    "same_selected_markers": true,
+    "max_absolute_differences": {
+      "beta": 0.0,
+      "se": 0.0,
+      "p_value": 0.0
+    },
+    "original_attempt_preserved": true
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "root": "/gpfs_common/share01/maize/ntanduk/imputation/Predictotype-sorghum-lipids-v1/lipid-moisture-ratios-v1",
+  "outcomes": 44,
+  "ratios": [
+    "DGDG/MGDG",
+    "LPC/PC",
+    "PA/PC",
+    "DG/PC",
+    "PC/PE"
+  ],
+  "moisture": [
+    "aridity_index",
+    "BIO17",
+    "BIO12"
+  ],
+  "all_climate": [
+    "BIO01",
+    "BIO06",
+    "aridity_index",
+    "BIO17",
+    "BIO12"
+  ],
+  "planned_comprehensive_tests": 264,
+  "planned_moisture_tests": 132,
+  "multispecies_status": "paused",
+  "test": 2814203,
+  "freeze": 2814204,
+  "score": 2814205,
+  "report": 2814206
+}

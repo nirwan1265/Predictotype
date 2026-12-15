@@ -1,0 +1,13 @@
+{
+  "scripts/sorghum_lipid_moisture_ratios.py": "5d795708a58df1bd007a7697a79278050f4d048d3654c9f6b867c69b11592c19",
+  "scripts/sorghum_lipid_adaptation.py": "0878432a8fe15a27a08b9bb86d7bc7830f8ddeed5f1419396f0d34f08c2591ee",
+  "scripts/sorghum_lipid_adaptation.R": "a7e0181c31c4f8d9c4fe551d19d7dbae08ff613f33034e31c2e8ef41b3d450aa",
+  "scripts/sorghum_lipid_gwas.R": "3ed9ee0b5a7312d4335beefd2f9e91489a86c518e3fb70ee530748838cff0537",
+  "scripts/slurm/sorghum_lipid_moisture_ratios.sbatch": "71f892c568747b355de0849c8139123ac07278758fa5f3a69da7924c0c4922b1",
+  "scripts/slurm/submit_sorghum_lipid_moisture_ratios.py": "b72827306172e6a4858e6515b73e2397b1d9b75907b0f29de5aa0b55565b80c6",
+  "tests/check_sorghum_lipid_moisture_ratios.py": "b13a37735d1df22865b9c68c8695172acb4549763074e9fd419652892d50d343",
+  "tests/check_sorghum_lipid_adaptation.py": "da5cf59a77528c303ce73474188cb3f6c216fda134bbf8b8ca0153ef62c27615",
+  "tests/check_sorghum_lipid_adaptation.R": "f8dc06ff2c098639f3c939973bf9daed5bef0c6e13055e30d616603103e30eb9",
+  "moisture-ratio-inputs/environment.csv": "e72603a7d40bd7585c882dc9adff5134fc02955639e22847db72d2a150199843",
+  "moisture-ratio-inputs/audit.json": "cfa26eeeabddc56ee53af692d37df4823c99b2a72f02a7561e4f2330713e9f60"
+}

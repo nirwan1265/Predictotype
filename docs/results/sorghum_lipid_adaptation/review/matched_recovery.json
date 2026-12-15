@@ -1,0 +1,17 @@
+{
+  "failed_tasks": [
+    18,
+    24,
+    29
+  ],
+  "patch_sha256": {
+    "report.py": "fc9b18a5d82542a3914724d98c4ebbd5b6c7ca9392f97d9caa5cdb525cdd1396",
+    "worker.sbatch": "fadb027642a6d71cd172964fa854d43f088502efd88e42af4bff3d0736ff23ed",
+    "worker.R": "886c234caaacfa2fd4358a24c37e3e5746c7ad04b3393d503d4a7d2e5e2319f3"
+  },
+  "original_manifest_sha256": "e58d02db770b642028e002b501ad9b9aea8a8dd5595c7479f6bf46b6f7a627aa",
+  "policy": "Matched null unavailable if exact bins lack controls; retain primary tests; no replacement or wider bins; original 31 successful outcomes untouched",
+  "test": 2813228,
+  "worker": 2813229,
+  "report": 2813230
+}

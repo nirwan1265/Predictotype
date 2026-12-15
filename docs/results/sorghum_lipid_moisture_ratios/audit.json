@@ -1,0 +1,50 @@
+{
+  "targets": 1435,
+  "coordinate_mismatches": 0,
+  "missing_exposures": 0,
+  "environments": [
+    "BIO01",
+    "BIO06",
+    "aridity_index",
+    "BIO17",
+    "BIO12"
+  ],
+  "units": [
+    "degree_C",
+    "degree_C",
+    "dimensionless_P_over_ET0",
+    "mm",
+    "mm"
+  ],
+  "aridity_scaling": "stored raw / 10000; zero invalid, not used as a true zero",
+  "exposure_ranges": {
+    "BIO01": [
+      11.0956878662109,
+      30.101957321167
+    ],
+    "BIO06": [
+      -3.30075001716614,
+      22.7657489776611
+    ],
+    "aridity_index": [
+      0.0026,
+      2.2247
+    ],
+    "BIO17": [
+      0.0,
+      282.0
+    ],
+    "BIO12": [
+      11.0,
+      3326.0
+    ]
+  },
+  "files": {
+    "result/sorghum_lipid_gwas/gwas/sample_ids.json": "3196ad69b3561686aef0fc9523caddbc99b8a8192bd22ebc762dd777639052cd",
+    "sorghum-lipids-work/temperature-audit-v1/matched_environment.csv": "69498691905404e47daf6b46b455001fbc01cc1cea59f5689f996bf553f2ee27",
+    "/Users/nirwantandukar/Documents/Github/Landadapt/data/Aridity/sorghum_aridity_values.csv": "2bd8d6c679306d607244deba16e0355acb690a2b133a9e4d0198e86541611232",
+    "/Users/nirwantandukar/Documents/Github/Landadapt/data/WorldClim/worldclim_sorghum_BIO_PCA.csv": "907f783735b7740e8cbe6dab9ee28de5d856f9172bafadaa48b752c8f067aeac"
+  },
+  "environment_sha256": "e72603a7d40bd7585c882dc9adff5134fc02955639e22847db72d2a150199843",
+  "lipid_associations_tested": false
+}

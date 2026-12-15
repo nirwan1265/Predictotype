@@ -1,0 +1,14 @@
+{
+  "complete": true,
+  "outcomes": 34,
+  "test_rows": 136,
+  "planned_primary_tests": 102,
+  "successful_primary_tests": 102,
+  "primary_tests_passing_null_calibration": 101,
+  "output_sha256": {
+    "all_tests.csv": "7d1eaaee55de902a2f9052e60b6acb4d2c49f9d74dd562b691b220c5e9225189",
+    "score_summary.csv": "54297a30558f56048b5d6229ee9c83bab7ce34ab244ce61a4622cbc4f552ce06"
+  },
+  "no_landrace_measured_lipids": true,
+  "no_predicted_score_gwas_run": true
+}
