@@ -46,13 +46,16 @@ def run(a):
     S=np.asarray(source[:,[allids.index(s) for s in ids]],dtype=float)
     mu=np.nanmean(S,axis=1);freq=mu/2
     S=np.where(np.isfinite(S),S,mu[:,None]);T=np.where(np.isfinite(target),target,mu[:,None])
-    W=np.load(g/'group_weights.npy');P=(T@W.T).T/2
+    W=np.load(frozen.get('group_weights_file',str(g/'group_weights.npy')));P=(T@W.T).T/2
     # Orient both observed effects and controls to the source minor allele.
     flip=freq>.5;P[:,flip]=1-P[:,flip];maf=np.minimum(freq,1-freq)
     center=P.mean(axis=0);h=center*(1-center)
     valid=(maf>=.01)&np.isfinite(h)&(h>1e-10)&(np.var(S,axis=1)>1e-12)
     selected=rows(previous/'score_loci.csv');idx=np.array([lookup[x['marker']] for x in selected],dtype=int)
     beta=np.array([float(x['beta']) for x in selected]);beta=np.where(flip[idx],-beta,beta)
+    original_selected=len(idx)
+    if frozen.get('drop_target_monomorphic_score_loci',False):
+        keep=valid[idx];idx=idx[keep];beta=beta[keep]
     if len(idx)<5:
         atomic(out/'complete.json',dict(complete=True,status='insufficient_loci',n_selected=len(idx)));return
     if not valid[idx].all():raise ValueError('Observed score contains unusable matching sites')
@@ -73,7 +76,7 @@ def run(a):
     eig=np.linalg.eigvalsh(F)
     if eig.min()<=eig.max()*1e-10:raise ValueError('Rank-deficient matched drift covariance')
     inverse=np.linalg.inv(F)
-    m=read(parent/'manifest.json');names=m['environment_names'];group=rows(parent/'climate_groups.csv')
+    m=read(parent/'manifest.json');names=frozen.get('environment_names',m['environment_names']);group=rows(frozen.get('environment_file',str(parent/'climate_groups.csv')))
     climate=C@np.array([[float(r[n]) for n in names] for r in group])
     observed,corr=statistics(D[:,idx]@beta,float(np.sum(4*h[idx]*beta**2)),inverse,climate)
     rng=np.random.default_rng(8123+a.task);draws=[]
@@ -97,6 +100,7 @@ def run(a):
     np.savez_compressed(out/'null_statistics.npz',statistics=null,covariance=F,observed=observed)
     table(out/'matching_audit.csv',[dict(maf_bin=b,n_selected=int(np.count_nonzero(bins[idx]==b)),n_controls=len(pool)) for b,pool in pools.items()])
     atomic(out/'complete.json',dict(complete=True,status='ok',parent_score_loci_sha256=sha(previous/'score_loci.csv'),
+        original_selected_loci=original_selected,dropped_unusable_target_loci=original_selected-len(idx),
         files={p.name:sha(p) for p in out.iterdir() if p.is_file()}))
 
 

@@ -1,0 +1,16 @@
+{
+  "verified": true,
+  "eligible_outcomes": 43,
+  "skipped_tasks": [
+    35
+  ],
+  "outcome_files_verified": 129,
+  "dropped_target_monomorphic_loci_across_outcomes": 0,
+  "nominal_N": 13,
+  "both_fdr05": 9,
+  "nominal_only": 4,
+  "groups": 16,
+  "accessions": 1121,
+  "verification": "Outcome/input hashes, saved observed/null statistics, empirical P, 44/308-test BH, complete-case membership and equal-site weights; no independent genotype-level statistic reconstruction",
+  "interpretation": "Ordinary MAF-matched score association; soil N strongly covaries with moisture; not proof of N-mediated adaptation"
+}

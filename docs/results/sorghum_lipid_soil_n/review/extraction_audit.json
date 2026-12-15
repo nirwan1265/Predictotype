@@ -1,0 +1,34 @@
+{
+  "layer": "total nitrogen",
+  "depth_cm": [
+    0,
+    5
+  ],
+  "resolution_m": [
+    1000,
+    1000
+  ],
+  "source": "/Users/nirwantandukar/Documents/Research/data/P_prediction/predictors/nitrogen_0-5cm_mean_1000.tif",
+  "stored_units": "cg/kg",
+  "analysis_units": "g/kg",
+  "conversion_divisor": 100,
+  "terra_scale_offset": [
+    1,
+    0
+  ],
+  "extraction": "Transform WGS84 points to native Homolosine CRS; nearest containing-cell value; no interpolation or gap filling",
+  "target_accessions": 1435,
+  "unique_sites": 1092,
+  "finite_accessions": 1301,
+  "missing_accessions": 134,
+  "minimum_g_kg": 0.32,
+  "maximum_g_kg": 5.16,
+  "unit_evidence": [
+    "Landadapt/scripts/geno_env/08_extract_env_all_species.R labels nitrogen as cg/kg",
+    "https://docs.isric.org/globaldata/soilgrids/SoilGrids_faqs_01.html"
+  ],
+  "caveats": [
+    "Predicted total N, not measured available N, fertilizer application or historical trial nutrient exposure",
+    "1km aggregation, modern mapped conditions and collection-coordinate uncertainty retained"
+  ]
+}

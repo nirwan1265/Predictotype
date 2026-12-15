@@ -923,7 +923,19 @@ modeled SAP source trials; they are not treatments imposed on Lasky landraces.
 We tested 17 sums and five selected ratios per source trial: 44 planned
 outcomes. CTL DGDG/MGDG had only three qualifying source loci and was skipped
 under the fixed five-locus minimum. The ordinary Qx and climate analyses use
-9,999 MAF-matched SNP resamples and a 264-test BH correction family.
+9,999 MAF-matched SNP resamples. Adding the 44 declared soil-N tests expands
+the correction family from 264 to **308 planned tests** (301 evaluated).
+The combined tables below consistently use this expanded correction:
+**25 Qx differentiation tests and 39 environmental associations pass FDR**;
+another 23 tests are nominal-only. Original 264-test results remain archived.
+
+Soil N is SoilGrids modeled **total nitrogen at 0–5 cm depth, 1 km resolution**,
+converted from cg/kg to g/kg. After excluding missing soil values and applying
+the existing country sample/site thresholds, this test uses **1,121 accessions
+in 16 groups**, rather than the 1,271 accessions in 18 groups used for climate.
+Group weights and genetic covariance were rebuilt for that complete-case subset.
+The environmental tables show each row's cohort explicitly.
+[SoilGrids property and units documentation](https://docs.isric.org/globaldata/soilgrids/SoilGrids_faqs_01.html).
 
 #### D.3.1 Qx: geographic differentiation
 
@@ -966,38 +978,38 @@ to PC and PE; it does not demonstrate direct conversion of PC to PE, and it
 does not meet the FDR threshold. The table below keeps these outcomes separate
 from the FDR-significant findings.
 
-| Source trial | Lipid outcome | Qx | Empirical P | FDR q |
+| Source trial | Lipid outcome | Qx | Empirical P | Expanded FDR q (308 tests) |
 |---|---|---:|---:|---:|
-| CTL | Cer | 37.31 | 0.0053 | 0.02744 |
-| CTL | FA | 96.32 | 0.0001 | 0.00078 |
-| CTL | LPC | 52.30 | 0.0002 | 0.00135 |
-| CTL | LPE | 42.60 | 0.0014 | 0.00803 |
-| CTL | MG | 64.51 | 0.0001 | 0.00078 |
-| CTL | PA | 64.08 | 0.0001 | 0.00078 |
-| CTL | PC | 49.20 | 0.0001 | 0.00078 |
-| CTL | PG | 35.97 | 0.0081 | 0.03960 |
-| CTL | PS | 76.38 | 0.0001 | 0.00078 |
-| CTL | SQDG | 52.50 | 0.0001 | 0.00078 |
-| CTL | TG | 97.06 | 0.0001 | 0.00078 |
-| LIN | AEG | 460.30 | 0.0001 | 0.00078 |
-| LIN | Cer | 127.45 | 0.0001 | 0.00078 |
-| LIN | DGDG | 105.35 | 0.0001 | 0.00078 |
-| LIN | LPC | 480.17 | 0.0001 | 0.00078 |
-| LIN | LPE | 34.31 | 0.0099 | 0.04752 |
-| LIN | MG | 47.47 | 0.0003 | 0.00193 |
-| LIN | PC | 182.42 | 0.0001 | 0.00078 |
-| LIN | PG | 152.32 | 0.0001 | 0.00078 |
-| LIN | PS | 67.83 | 0.0001 | 0.00078 |
+| CTL | Cer | 37.31 | 0.0053 | 0.02814 |
+| CTL | FA | 96.32 | 0.0001 | 0.00077 |
+| CTL | LPC | 52.30 | 0.0002 | 0.00137 |
+| CTL | LPE | 42.60 | 0.0014 | 0.00829 |
+| CTL | MG | 64.51 | 0.0001 | 0.00077 |
+| CTL | PA | 64.08 | 0.0001 | 0.00077 |
+| CTL | PC | 49.20 | 0.0001 | 0.00077 |
+| CTL | PG | 35.97 | 0.0081 | 0.04024 |
+| CTL | PS | 76.38 | 0.0001 | 0.00077 |
+| CTL | SQDG | 52.50 | 0.0001 | 0.00077 |
+| CTL | TG | 97.06 | 0.0001 | 0.00077 |
+| LIN | AEG | 460.30 | 0.0001 | 0.00077 |
+| LIN | Cer | 127.45 | 0.0001 | 0.00077 |
+| LIN | DGDG | 105.35 | 0.0001 | 0.00077 |
+| LIN | LPC | 480.17 | 0.0001 | 0.00077 |
+| LIN | LPE | 34.31 | 0.0099 | 0.04764 |
+| LIN | MG | 47.47 | 0.0003 | 0.00197 |
+| LIN | PC | 182.42 | 0.0001 | 0.00077 |
+| LIN | PG | 152.32 | 0.0001 | 0.00077 |
+| LIN | PS | 67.83 | 0.0001 | 0.00077 |
 
 ##### Lipid-ratio Qx differentiation: FDR < 0.05
 
-| Source trial | Lipid outcome | Qx | Empirical P | FDR q |
+| Source trial | Lipid outcome | Qx | Empirical P | Expanded FDR q (308 tests) |
 |---|---|---:|---:|---:|
-| CTL | LPC/PC | 65.91 | 0.0001 | 0.00078 |
-| CTL | PA/PC | 45.88 | 0.0007 | 0.00430 |
-| CTL | DG/PC | 42.69 | 0.0008 | 0.00480 |
-| LIN | LPC/PC | 36.99 | 0.0046 | 0.02478 |
-| LIN | PA/PC | 40.76 | 0.0019 | 0.01067 |
+| CTL | LPC/PC | 65.91 | 0.0001 | 0.00077 |
+| CTL | PA/PC | 45.88 | 0.0007 | 0.00440 |
+| CTL | DG/PC | 42.69 | 0.0008 | 0.00493 |
+| LIN | LPC/PC | 36.99 | 0.0046 | 0.02576 |
+| LIN | PA/PC | 40.76 | 0.0019 | 0.01104 |
 
 LPC/PC and PA/PC show Qx differentiation with effects estimated from both
 source trials; DG/PC does so with CTL effects. The overlapping trial findings
@@ -1019,30 +1031,30 @@ rebuilding a ratio from separately fitted component predictions.
 
 ##### Nominal-only Qx differentiation: empirical P < 0.05, FDR q ≥ 0.05
 
-| Source trial | Lipid outcome | Qx | Empirical P | FDR q |
+| Source trial | Lipid outcome | Qx | Empirical P | Expanded FDR q (308 tests) |
 |---|---|---:|---:|---:|
-| CTL | DG | 32.66 | 0.0169 | 0.07562 |
+| CTL | DG | 32.66 | 0.0169 | 0.07544 |
 | LIN | PE | 33.70 | 0.0173 | 0.07612 |
-| CTL | PC/PE | 34.50 | 0.0200 | 0.08250 |
-| LIN | DGDG/MGDG | 30.42 | 0.0309 | 0.11654 |
+| CTL | PC/PE | 34.50 | 0.0200 | 0.08324 |
+| LIN | DGDG/MGDG | 30.42 | 0.0309 | 0.11606 |
 
-#### D.3.2 Environmental associations: do lipid scores track climate?
+#### D.3.2 Environmental associations: do lipid scores track climate and soil N?
 
 **Question: are geographic lipid-score differences associated with a particular
 climate variable more strongly than expected under the matched-SNP null?**
 This is a separate environmental association test accompanying Qx, rather
 than a new version of Qx with climate added. Qx asks whether groups differ
 unusually; the climate test asks whether the score differences track annual
-temperature, cold-month temperature or moisture.
+temperature, cold-month temperature, moisture or topsoil total N.
 
 **GLS means generalized least squares.** It uses the fitted covariance of
 the geographic groups so genetically related groups are not treated as fully
 independent observations. **GLS r is the signed, covariance-adjusted correlation
-between the lipid-score contrasts and climate contrasts. It ranges from
+between the lipid-score contrasts and environmental contrasts. It ranges from
 −1 to +1**, not from minus infinity to plus infinity.
 
-- **r > 0:** higher climate values tend to align with higher lipid genetic scores.
-- **r < 0:** higher climate values tend to align with lower scores.
+- **r > 0:** higher environmental values tend to align with higher lipid genetic scores.
+- **r < 0:** higher environmental values tend to align with lower scores.
 - **r near 0:** little linear alignment in this adjusted comparison.
 - **r near −1 or +1:** strong negative or positive linear alignment. This does
   not establish cause or imply accurate prediction of an individual's lipids.
@@ -1054,46 +1066,55 @@ says which direction the genetic-score association goes, not whether an allele
 is beneficial. The P value tests extremeness relative to the matched null;
 r's size alone does not determine significance.
 
-##### Climate associations: FDR < 0.05
+##### Climate and soil-N associations: FDR < 0.05
 
-| Source trial | Lipid outcome | Test / climate variable | GLS r | Empirical P | FDR q |
-|---|---|---|---:|---:|---:|
-| CTL | FA | Annual mean temperature | -0.360 | 0.0007 | 0.00430 |
-| CTL | FA | Aridity index (P/ET0) | +0.426 | 0.0001 | 0.00078 |
-| CTL | FA | Driest-quarter precipitation | +0.489 | 0.0001 | 0.00078 |
-| CTL | FA | Annual precipitation | +0.408 | 0.0001 | 0.00078 |
-| CTL | LPC | Driest-quarter precipitation | -0.383 | 0.0052 | 0.02744 |
-| CTL | TG | Annual mean temperature | +0.509 | 0.0001 | 0.00078 |
-| CTL | TG | Driest-quarter precipitation | -0.452 | 0.0001 | 0.00078 |
-| LIN | AEG | Annual mean temperature | -0.293 | 0.0001 | 0.00078 |
-| LIN | AEG | Aridity index (P/ET0) | +0.322 | 0.0001 | 0.00078 |
-| LIN | AEG | Driest-quarter precipitation | +0.406 | 0.0001 | 0.00078 |
-| LIN | AEG | Annual precipitation | +0.299 | 0.0001 | 0.00078 |
-| LIN | Cer | Aridity index (P/ET0) | +0.246 | 0.0081 | 0.03960 |
-| LIN | Cer | Driest-quarter precipitation | +0.369 | 0.0001 | 0.00078 |
-| LIN | Cer | Annual precipitation | +0.279 | 0.0028 | 0.01540 |
-| LIN | DGDG | Annual mean temperature | -0.362 | 0.0002 | 0.00135 |
-| LIN | DGDG | Aridity index (P/ET0) | +0.387 | 0.0001 | 0.00078 |
-| LIN | DGDG | Driest-quarter precipitation | +0.366 | 0.0003 | 0.00193 |
-| LIN | DGDG | Annual precipitation | +0.372 | 0.0001 | 0.00078 |
-| LIN | LPC | Annual mean temperature | -0.285 | 0.0001 | 0.00078 |
-| LIN | LPC | Aridity index (P/ET0) | +0.329 | 0.0001 | 0.00078 |
-| LIN | LPC | Driest-quarter precipitation | +0.356 | 0.0001 | 0.00078 |
-| LIN | LPC | Annual precipitation | +0.301 | 0.0001 | 0.00078 |
-| LIN | PC | Annual mean temperature | -0.319 | 0.0002 | 0.00135 |
-| LIN | PC | Aridity index (P/ET0) | +0.254 | 0.0009 | 0.00528 |
-| LIN | PC | Driest-quarter precipitation | +0.427 | 0.0001 | 0.00078 |
-| LIN | PC | Annual precipitation | +0.206 | 0.0064 | 0.03249 |
-| LIN | PG | Annual mean temperature | -0.348 | 0.0002 | 0.00135 |
-| LIN | PG | Aridity index (P/ET0) | +0.342 | 0.0001 | 0.00078 |
-| LIN | PG | Driest-quarter precipitation | +0.395 | 0.0001 | 0.00078 |
-| LIN | PG | Annual precipitation | +0.318 | 0.0002 | 0.00135 |
+| Source trial | Lipid outcome | Test / environmental variable | Accessions / groups | GLS r | Empirical P | Expanded FDR q (308 tests) |
+|---|---|---|---|---:|---:|---:|
+| CTL | FA | Annual mean temperature | 1,271 / 18 | -0.360 | 0.0007 | 0.00440 |
+| CTL | FA | Aridity index (P/ET0) | 1,271 / 18 | +0.426 | 0.0001 | 0.00077 |
+| CTL | FA | Driest-quarter precipitation | 1,271 / 18 | +0.489 | 0.0001 | 0.00077 |
+| CTL | FA | Annual precipitation | 1,271 / 18 | +0.408 | 0.0001 | 0.00077 |
+| CTL | FA | Topsoil total nitrogen (0–5 cm) | 1,121 / 16 | +0.508 | 0.0001 | 0.00077 |
+| CTL | LPC | Driest-quarter precipitation | 1,271 / 18 | -0.383 | 0.0052 | 0.02810 |
+| CTL | LPC/PC | Topsoil total nitrogen (0–5 cm) | 1,121 / 16 | -0.368 | 0.0055 | 0.02871 |
+| CTL | TG | Annual mean temperature | 1,271 / 18 | +0.509 | 0.0001 | 0.00077 |
+| CTL | TG | Driest-quarter precipitation | 1,271 / 18 | -0.452 | 0.0001 | 0.00077 |
+| CTL | TG | Topsoil total nitrogen (0–5 cm) | 1,121 / 16 | -0.326 | 0.0048 | 0.02640 |
+| LIN | AEG | Annual mean temperature | 1,271 / 18 | -0.293 | 0.0001 | 0.00077 |
+| LIN | AEG | Aridity index (P/ET0) | 1,271 / 18 | +0.322 | 0.0001 | 0.00077 |
+| LIN | AEG | Driest-quarter precipitation | 1,271 / 18 | +0.406 | 0.0001 | 0.00077 |
+| LIN | AEG | Annual precipitation | 1,271 / 18 | +0.299 | 0.0001 | 0.00077 |
+| LIN | AEG | Topsoil total nitrogen (0–5 cm) | 1,121 / 16 | +0.508 | 0.0001 | 0.00077 |
+| LIN | Cer | Aridity index (P/ET0) | 1,271 / 18 | +0.246 | 0.0081 | 0.04024 |
+| LIN | Cer | Driest-quarter precipitation | 1,271 / 18 | +0.369 | 0.0001 | 0.00077 |
+| LIN | Cer | Annual precipitation | 1,271 / 18 | +0.279 | 0.0028 | 0.01597 |
+| LIN | DGDG | Annual mean temperature | 1,271 / 18 | -0.362 | 0.0002 | 0.00137 |
+| LIN | DGDG | Aridity index (P/ET0) | 1,271 / 18 | +0.387 | 0.0001 | 0.00077 |
+| LIN | DGDG | Driest-quarter precipitation | 1,271 / 18 | +0.366 | 0.0003 | 0.00197 |
+| LIN | DGDG | Annual precipitation | 1,271 / 18 | +0.372 | 0.0001 | 0.00077 |
+| LIN | DGDG | Topsoil total nitrogen (0–5 cm) | 1,121 / 16 | +0.509 | 0.0001 | 0.00077 |
+| LIN | LPC | Annual mean temperature | 1,271 / 18 | -0.285 | 0.0001 | 0.00077 |
+| LIN | LPC | Aridity index (P/ET0) | 1,271 / 18 | +0.329 | 0.0001 | 0.00077 |
+| LIN | LPC | Driest-quarter precipitation | 1,271 / 18 | +0.356 | 0.0001 | 0.00077 |
+| LIN | LPC | Annual precipitation | 1,271 / 18 | +0.301 | 0.0001 | 0.00077 |
+| LIN | LPC | Topsoil total nitrogen (0–5 cm) | 1,121 / 16 | +0.492 | 0.0001 | 0.00077 |
+| LIN | MG | Topsoil total nitrogen (0–5 cm) | 1,121 / 16 | +0.388 | 0.0097 | 0.04742 |
+| LIN | PC | Annual mean temperature | 1,271 / 18 | -0.319 | 0.0002 | 0.00137 |
+| LIN | PC | Aridity index (P/ET0) | 1,271 / 18 | +0.254 | 0.0009 | 0.00544 |
+| LIN | PC | Driest-quarter precipitation | 1,271 / 18 | +0.427 | 0.0001 | 0.00077 |
+| LIN | PC | Annual precipitation | 1,271 / 18 | +0.206 | 0.0064 | 0.03285 |
+| LIN | PC | Topsoil total nitrogen (0–5 cm) | 1,121 / 16 | +0.507 | 0.0001 | 0.00077 |
+| LIN | PG | Annual mean temperature | 1,271 / 18 | -0.348 | 0.0002 | 0.00137 |
+| LIN | PG | Aridity index (P/ET0) | 1,271 / 18 | +0.342 | 0.0001 | 0.00077 |
+| LIN | PG | Driest-quarter precipitation | 1,271 / 18 | +0.395 | 0.0001 | 0.00077 |
+| LIN | PG | Annual precipitation | 1,271 / 18 | +0.318 | 0.0002 | 0.00137 |
+| LIN | PG | Topsoil total nitrogen (0–5 cm) | 1,121 / 16 | +0.515 | 0.0001 | 0.00077 |
 
 **What the TG examples actually mean.** CTL TG has annual-temperature
-r = +0.509 (P = 0.0001, q = 0.00078). Across the ancestry-adjusted geographic
+r = +0.509 (P = 0.0001, q = 0.00077). Across the ancestry-adjusted geographic
 comparison, landraces from warmer origins tend to carry more of the alleles
 estimated in CTL SAP to increase TG, relative to alleles estimated to reduce
-it. TG also has driest-quarter-rainfall r = −0.452 (P = 0.0001, q = 0.00078):
+it. TG also has driest-quarter-rainfall r = −0.452 (P = 0.0001, q = 0.00077):
 origins with less rain during their driest quarter tend to have higher CTL-derived
 TG scores; wetter dry quarters tend to have lower scores. These are distinct
 univariate associations. They do not show that warming or withholding water
@@ -1119,16 +1140,46 @@ Direct sorghum experiments show that drought-related lipid remodeling depends
 on cultivar, which argues against assuming one universal response.
 [Sorghum water-deficit study](https://doi.org/10.1016/j.plaphy.2022.02.015).
 
-##### Nominal-only climate associations: empirical P < 0.05, FDR q ≥ 0.05
+**Topsoil nitrogen: nine associations pass both corrections.** Eight are class
+sums and one is **CTL LPC/PC**. The table uses the expanded 308-test q values;
+the separate soil-N report also retains the 44-test soil-only correction,
+which identifies the same nine associations.
 
-**However, none of the ratio–climate tests passes FDR.** Four ratio–climate
+CTL LPC/PC has r = −0.368, P = 0.0055 and expanded q = 0.02871. This means
+lower-total-N origins tend to carry higher CTL-derived genetic scores for
+LPC relative to PC. It does not establish whether LPC rose, PC fell or a
+particular enzyme changed. CTL TG also tends toward higher scores at
+lower-N origins (r = −0.326, q = 0.02640). Conversely, LIN PC, LPC, PG and
+DGDG scores associate positively with soil N (r approximately +0.49 to +0.52).
+LIN labels the source trial used to estimate effects; this does not mean
+LIN plants were experimentally grown in these collection-site soils.
+
+LIN LPC/PC points in the opposite direction from CTL (r = +0.406), but is
+nominal-only (P = 0.0211, expanded q = 0.08551). CTL LPC and PS and LIN Cer
+are also nominal-only for soil N. These four rows are included in the same
+nominal-only environmental table as the weaker climate results.
+
+Soil N closely covaries with aridity index (r = 0.838), dry-quarter rainfall
+(r = 0.839) and annual rainfall (r = 0.763) across the 16 retained groups.
+Thus the associations may overlap the existing moisture gradient: the test
+does not isolate an independent nitrogen effect. Total soil N also differs
+from plant-available N or fertilizer supply. These results nominate lipid
+balances for nutrient-environment follow-up, not a demonstrated response to
+withholding nitrogen, phospholipid replacement or nitrogen-mediated adaptation.
+The smaller soil cohort also means its correlations cannot be ranked against
+the climate correlations as if they came from identical observations.
+
+##### Nominal-only environmental associations: empirical P < 0.05, FDR q ≥ 0.05
+
+**No ratio–temperature/moisture association passes FDR; CTL LPC/PC–soil N
+does.** Four ratio–climate
 associations are nominally significant (empirical P < 0.05): CTL LPC/PC versus
 dry-quarter rainfall, LIN DGDG/MGDG versus annual temperature, and LIN LPC/PC
 versus aridity index and annual rainfall. They are candidates to discuss,
 not corrected discoveries. Their exact P and q values appear below.
 
 **LIN DGDG/MGDG versus annual temperature:** r = +0.419, P = 0.0204 and
-q = 0.08286. The LIN-derived genetic score for DGDG relative to MGDG tends
+q = 0.08378. The LIN-derived genetic score for DGDG relative to MGDG tends
 to be higher in landraces from warmer origins. DGDG favors bilayers whereas
 MGDG favors non-bilayer phases, making their balance relevant to membrane
 organization. This supports a membrane-organization hypothesis, not a claim
@@ -1145,7 +1196,7 @@ and source fertilizer treatment is not the collection-site climate variable.
 [Phosphate-remodeling review](https://pmc.ncbi.nlm.nih.gov/articles/PMC9460063/).
 
 **LPC/PC and moisture:** CTL LPC/PC has a nominal negative association with
-rainfall in the driest quarter (r = −0.304, P = 0.0131, q = 0.06176), pointing
+rainfall in the driest quarter (r = −0.304, P = 0.0131, q = 0.06113), pointing
 toward higher relative LPC scores at drier origins. LIN LPC/PC instead has
 nominal positive associations with aridity index (r = +0.415) and annual
 rainfall (r = +0.370), pointing toward higher relative LPC scores at wetter
@@ -1153,23 +1204,27 @@ origins. These opposite nominal directions do not support a single consistent
 moisture response across the source trials. Different source effects and
 trial confounding require investigation before a mechanistic interpretation.
 
-| Source trial | Lipid outcome | Test / climate variable | GLS r | Empirical P | FDR q |
-|---|---|---|---:|---:|---:|
-| CTL | DG | Coldest-month minimum temperature | -0.350 | 0.0472 | 0.16839 |
-| CTL | LPE | Annual mean temperature | +0.337 | 0.0230 | 0.09063 |
-| CTL | MG | Aridity index (P/ET0) | +0.264 | 0.0320 | 0.11899 |
-| CTL | MG | Annual precipitation | +0.257 | 0.0374 | 0.13525 |
-| CTL | PE | Driest-quarter precipitation | +0.447 | 0.0305 | 0.11654 |
-| CTL | TG | Coldest-month minimum temperature | +0.268 | 0.0179 | 0.07747 |
-| CTL | TG | Aridity index (P/ET0) | -0.270 | 0.0229 | 0.09063 |
-| LIN | LPC | Coldest-month minimum temperature | +0.115 | 0.0333 | 0.12210 |
-| LIN | LPE | Driest-quarter precipitation | +0.384 | 0.0200 | 0.08250 |
-| LIN | PE | Aridity index (P/ET0) | -0.406 | 0.0194 | 0.08250 |
-| LIN | PE | Annual precipitation | -0.426 | 0.0149 | 0.06782 |
-| CTL | LPC/PC | Driest-quarter precipitation | -0.304 | 0.0131 | 0.06176 |
-| LIN | DGDG/MGDG | Annual mean temperature | +0.419 | 0.0204 | 0.08286 |
-| LIN | LPC/PC | Aridity index (P/ET0) | +0.415 | 0.0142 | 0.06577 |
-| LIN | LPC/PC | Annual precipitation | +0.370 | 0.0302 | 0.11654 |
+| Source trial | Lipid outcome | Test / environmental variable | Accessions / groups | GLS r | Empirical P | Expanded FDR q (308 tests) |
+|---|---|---|---|---:|---:|---:|
+| CTL | DG | Coldest-month minimum temperature | 1,271 / 18 | -0.350 | 0.0472 | 0.16710 |
+| CTL | LPC | Topsoil total nitrogen (0–5 cm) | 1,121 / 16 | -0.368 | 0.0123 | 0.05828 |
+| CTL | LPC/PC | Driest-quarter precipitation | 1,271 / 18 | -0.304 | 0.0131 | 0.06113 |
+| CTL | LPE | Annual mean temperature | 1,271 / 18 | +0.337 | 0.0230 | 0.08967 |
+| CTL | MG | Aridity index (P/ET0) | 1,271 / 18 | +0.264 | 0.0320 | 0.11733 |
+| CTL | MG | Annual precipitation | 1,271 / 18 | +0.257 | 0.0374 | 0.13394 |
+| CTL | PE | Driest-quarter precipitation | 1,271 / 18 | +0.447 | 0.0305 | 0.11598 |
+| CTL | PS | Topsoil total nitrogen (0–5 cm) | 1,121 / 16 | -0.262 | 0.0224 | 0.08960 |
+| CTL | TG | Coldest-month minimum temperature | 1,271 / 18 | +0.268 | 0.0179 | 0.07765 |
+| CTL | TG | Aridity index (P/ET0) | 1,271 / 18 | -0.270 | 0.0229 | 0.08967 |
+| LIN | Cer | Topsoil total nitrogen (0–5 cm) | 1,121 / 16 | +0.200 | 0.0316 | 0.11726 |
+| LIN | DGDG/MGDG | Annual mean temperature | 1,271 / 18 | +0.419 | 0.0204 | 0.08378 |
+| LIN | LPC | Coldest-month minimum temperature | 1,271 / 18 | +0.115 | 0.0333 | 0.12066 |
+| LIN | LPC/PC | Aridity index (P/ET0) | 1,271 / 18 | +0.415 | 0.0142 | 0.06528 |
+| LIN | LPC/PC | Annual precipitation | 1,271 / 18 | +0.370 | 0.0302 | 0.11598 |
+| LIN | LPC/PC | Topsoil total nitrogen (0–5 cm) | 1,121 / 16 | +0.406 | 0.0211 | 0.08551 |
+| LIN | LPE | Driest-quarter precipitation | 1,271 / 18 | +0.384 | 0.0200 | 0.08324 |
+| LIN | PE | Aridity index (P/ET0) | 1,271 / 18 | -0.406 | 0.0194 | 0.08299 |
+| LIN | PE | Annual precipitation | 1,271 / 18 | -0.426 | 0.0149 | 0.06749 |
 
 **Separate evidence from the existing predicted-score GWAS.** The archived
 candidate table includes **SORBI_3009G014600, annotated phospholipase A1**, for
@@ -1184,7 +1239,7 @@ The records are retained as a separate follow-up link; they do not validate
 the climate associations or local adaptation.
 
 **Empirical P** asks how unusual a statistic is against the matched random
-SNP sets. **FDR q** additionally accounts for the 264 planned tests. The
+SNP sets. **FDR q** additionally accounts for the 308 planned tests. The
 smallest possible empirical P is 0.0001 with these 9,999 resamples; that value
 is a finite resolution floor, not P = 0. Nominal-only means P < 0.05 but
 q ≥ 0.05. A nominal result can motivate follow-up without being called a
@@ -1203,7 +1258,7 @@ results are therefore sensitive to method assumptions.
 
 **The final output is a set of candidate lipid traits and balances for
 validation.** There are 25 FDR-significant geographic-differentiation tests
-(20 sums and five ratios), 30 FDR-significant climate associations, and 19
+(20 sums and five ratios), 39 FDR-significant environmental associations, and 23
 additional nominal-only tests. They prioritize which lipid phenotypes to
 measure in landraces or controlled experiments and which group-score patterns
 to inspect. They do not establish selected genes, causal nutrient responses,
@@ -1215,7 +1270,7 @@ test, so it neither validates nor automatically disproves the Lasky score
 patterns. The disagreement and sensitivity to null assumptions must remain
 visible when these results are discussed in a manuscript.
 
-[Full results and interpretation](docs/results/sorghum_lipid_original_qx/review/README.md) · [All tests CSV](docs/results/sorghum_lipid_original_qx/review/all_tests.csv) · [Nominal-only CSV](docs/results/sorghum_lipid_original_qx/review/nominal_only_tests.csv) · [Separate ratio-GWAS records](docs/results/sorghum_lipid_original_qx/review/separate_ratio_gwas_context.csv) · [Methods](docs/SORGHUM_LIPID_ORIGINAL_QX.md)
+[Full results and interpretation](docs/results/sorghum_lipid_original_qx/review/README.md) · [Combined climate and soil-N CSV](docs/results/sorghum_lipid_soil_n/review/expanded_all_tests.csv) · [Combined nominal-only CSV](docs/results/sorghum_lipid_soil_n/review/combined_nominal_only.csv) · [Separate ratio-GWAS records](docs/results/sorghum_lipid_original_qx/review/separate_ratio_gwas_context.csv) · [Qx methods](docs/SORGHUM_LIPID_ORIGINAL_QX.md) · [Soil-N methods](docs/SORGHUM_LIPID_SOIL_N.md)
 
 <a id="section-e"></a>
 ## E. Data, methods and manuscript

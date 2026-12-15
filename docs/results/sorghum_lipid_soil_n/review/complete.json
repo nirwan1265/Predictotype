@@ -1,0 +1,38 @@
+{
+  "complete": true,
+  "outcomes": 44,
+  "evaluated_soil_tests": 43,
+  "skipped_outcomes": 1,
+  "nominal_N": 13,
+  "soil_only_fdr05": 9,
+  "expanded_fdr05_N": 9,
+  "cohort": {
+    "total_targets": 1435,
+    "finite_N_targets": 1301,
+    "included_groups": 16,
+    "analyzed_accessions": 1121,
+    "analyzed_sites": 852,
+    "unchanged_source_outcomes": 44,
+    "group_policy": "Existing country list, exact IDs, near-match exclusions and thresholds: >=20 finite-N accessions and >=10 sites; equal site weights",
+    "cohort_changed": true,
+    "missing_N_imputed": false,
+    "unit": "g/kg total soil N; topsoil 0-5 cm",
+    "matched_target_ids_sha256": "3196ad69b3561686aef0fc9523caddbc99b8a8192bd22ebc762dd777639052cd",
+    "raster_sha256": "a7c484c3da23032ed2657093ee728193e35484464e532a215692ef2be17d22de",
+    "extraction_code_sha256": "4e6e9972ed1f4dbf0500c68068b3a508834b14e9c16727bb10206fd7f8f4d2b4",
+    "files": {
+      "extraction_audit.json": "467a8c21ff1802d483984bdd604c48406b46d138067751a05ae4b8f4020528ce",
+      "exposure_correlations.csv": "37109ed78e24645a07b6f277567f9ee76ed1ee9e505d8f2dfb4b4ff626c2e4d8",
+      "soil_group_weights.npy": "611a057563f82a3edc863d417de1119f0f0637b7af621b37fe1493b6a9231da7",
+      "environment_soil_n.csv": "07fde5d71863653e5631bdcfd53ac887e0df2bfa18bfc2c563455744fc939498",
+      "soil_groups.csv": "8dc9fc451572934f96294dd19d087d3c9d042dd11c5f62e34a93d2dc459262b9",
+      "group_audit.csv": "1ad8d37c34af44ab7e89e7e20196cc74f6681873d94d6c1f99989a34085ed25f",
+      "site_extraction.csv": "137732806b4c53d301c12b8b7f324a37e43b76a836efa6d24bf0df5fd5170989"
+    }
+  },
+  "outputs": {
+    "expanded_all_tests.csv": "83bc223af8188429b2e2157552b1e52e8a42688584bd2f3fbffe51acc6e3f04b",
+    "skipped.csv": "971ee5ec6a5b22faa40973276aa6dd12ba787bfb43a08eda07a33e29a37d52c4",
+    "soil_N_tests.csv": "9cfa370c82d367845a700544903da5ea416fac164f9e2695b56f83e1ff1affb5"
+  }
+}
