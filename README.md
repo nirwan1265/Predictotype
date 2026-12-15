@@ -1,6 +1,6 @@
 # Predictotype — Genomic phenotype prediction
 
-**Predictotype** is an R package containing tools for genotype preprocessing,
+_Predictotype_ is an R package containing tools for genotype preprocessing,
 phenotype prediction, model tuning and benchmarking. Statistical and machine-learning predictors include rrBLUP,
 LASSO, elastic net, random forest, XGBoost and support vector regression, alongside
 our implementations of three neural-network architectures: **DNN, CNN and RNN**.
