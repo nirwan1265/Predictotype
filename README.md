@@ -839,15 +839,29 @@ association, not validation against measured landrace flowering times.*
 Nine models trained on SAP lipid measurements generate separate **CTL-like
 (2019)** and **LIN-like (2022)** scores. GWAS used 217,316 QC SNPs, kinship and
 three genotype PCs. The complete archive covers 2,754 planned scans across
-all sums and ratios. The four examples below retain the original primary
+all sums and ratios. The examples below retain the original primary
 correction across all planned tests and the same **25-kb annotation window**.
 
 | Predicted lipid phenotype | Selected sorghum candidate | Supporting models; closest marker | Biological context |
 |---|---|---|---|
-| LIN FA and TG sums | **SORBI_3006G214500 — projected LCAT-like 4 / phospholipase A** | LASSO, elastic net; **14,133 / 9,460 bp**, respectively | The projected Arabidopsis gene AT4G19860 encodes a characterized phospholipase A, providing a lipid-remodeling connection. [Functional study](https://doi.org/10.1016/j.febslet.2011.12.034) |
+| LIN FA and TG sums; FA/PC ratio | **SORBI_3006G214500 — projected LCAT-like 4 / phospholipase A** | FA and TG: LASSO, elastic net; **14,133 / 9,460 bp**, respectively. FA/PC: LASSO; **14,133 bp** | The projected Arabidopsis gene AT4G19860 encodes a characterized phospholipase A with **sn-2 preference**, providing a lipid-remodeling connection. This is not a PLA1 assignment. [Functional study](https://doi.org/10.1016/j.febslet.2011.12.034) |
 | LIN PC sum and PC/DG ratio | **SORBI_3007G194800 — projected TGL2/LIP2** | LASSO, elastic net; **594 / 4,085 bp**, respectively | Projected triacylglycerol-lipase annotation supports a lipid-turnover hypothesis. Both component predictions vary in the displayed ratio models. [Annotation](https://pubchem.ncbi.nlm.nih.gov/protein/Q67ZU1) |
 | LIN FA sum | **SORBI_3003G113300 — projected TGD4** | LASSO; **20,618 bp** | The projected Arabidopsis TGD4 function links this candidate to phosphatidic-acid binding and ER-to-chloroplast lipid trafficking. [Wang et al.](https://pmc.ncbi.nlm.nih.gov/articles/PMC3576081/) |
 | LIN TG sum | **SORBI_3008G077600 — projected DGK2** | CNN; **20,714 bp** | The projected Arabidopsis enzyme phosphorylates DG to PA, connecting the candidate to glycerolipid metabolism. [Curated reaction](https://www.uniprot.org/uniprotkb/Q9FFN7/entry) |
+| CTL PC and LPC/PC | **SORBI_3009G014600 — phospholipase A1** | XGBoost; **5,202 / 7,496 bp**, respectively | PLA enzymes release a fatty acid and a lysophospholipid from membrane phospholipids, consistent with PC–LPC remodeling. Sorghum substrate specificity remains untested. [Phospholipase reactions](https://pmc.ncbi.nlm.nih.gov/articles/PMC3121997/) |
+| LIN PC and DG/PC | **SORBI_3001G008600 — NPC4-related phospholipase C family** | LASSO, elastic net; **gene overlap** for both phenotypes | Plant nonspecific PLC enzymes hydrolyze phospholipids to DG and a phosphorylated headgroup. This supports a PC–DG remodeling hypothesis; the family assignment does not establish equivalent activity in sorghum. [NPC4 functional study](https://www.nature.com/articles/s41467-023-35915-4) |
+| LIN PC, PE and PC/PE | **SORBI_3003G269800 — CRAL-TRIO domain-containing protein** | PC and PE: LASSO, elastic net; PC/PE: elastic net. **1,997 bp / gene overlap / 7,706 bp**, respectively | Candidate for lipid binding or trafficking associated with both phospholipid pools and their balance. The domain does not establish PC/PE specificity or direct conversion. [Plant Sec14-domain study](https://pmc.ncbi.nlm.nih.gov/articles/PMC7183190/) |
+
+For **PC/PE**, SORBI_3003G269800 is a lipid-balance candidate, **not evidence of
+an enzyme converting PC directly to PE**. Relative pool sizes can change through
+synthesis, degradation or transport of either lipid. All ratios in this table
+have variable numerator and denominator predictions; the ratios measure relative
+predicted class intensities, not biochemical flux. These results concern class
+sums and ratios, rather than individual molecular lipid species such as PC(34:2).
+
+[Trait-specific candidate table and literature note](result/sorghum_lipid_gwas/trait_specific_review/README.md) ·
+[Gene, phenotype and model support as CSV](result/sorghum_lipid_gwas/trait_specific_review/candidate_trait_model_support.csv) ·
+[Recreate the candidate exports](scripts/review_sorghum_phospholipid_candidates.py)
 
 ![Combined sorghum landrace PC-score GWAS under LIN](manuscript/results/figures/sorghum_landrace_pc_manhattan.png)
 
@@ -863,8 +877,8 @@ Class sums cover the shared measured lipid species in the assay; the FA sum
 contains one such species, rather than the entire fatty-acid pool.
 
 These are **promising candidates for follow-up**, with functional support at
-different levels. Sorghum functions are projected from Arabidopsis and require
-validation in sorghum; repeated prediction models are not independent biological
+different levels. Functions are based on supplied family/domain annotations or
+projections from Arabidopsis and require validation in sorghum; repeated prediction models are not independent biological
 replication. Ratio support
 is flagged when one component is constant; such cases can simply inherit the
 other component's association. CTL/LIN differences also combine year,
