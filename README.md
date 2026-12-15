@@ -15,7 +15,11 @@ The [cauline leaf number experiment](#transfer-learning-cauline-leaf-number-from
 also predicts 194 targets: 86 with measured values for evaluation and 108 without
 measured values in the phenotype file.
 
-Each experiment below has its own figure, ordered **best to worst by test
+**Transfer learning to landraces:** Ames → Romero Navarro maize and SAP →
+Lasky sorghum extend the framework to target panels with unmeasured traits.
+[See selected landrace results and biological candidates](#transfer-learning-to-landraces).
+
+Prediction benchmark figures are ordered **best to worst by test
 Pearson correlation**. Blue denotes **ML** (including statistical baselines such
 as rrBLUP); orange denotes **DL**. For within-panel benchmarks, points are
 five-split means and lines are **±1 descriptive SD**, not confidence intervals.
@@ -726,84 +730,82 @@ analysis is needed to distinguish regional signals. No Manhattan figure is inclu
 [Archive](docs/results/maize_transfer/README.md) ·
 [GWAS workflow](docs/MAIZE_REGIONAL_GWAS.md)
 
-## Maize transfer: yield, saccharification and grain minerals
+## Transfer learning to landraces
 
-Nine Ames-trained models predicted **3,847 NAM lines** and **3,539 Romero
-landrace accessions** for these traits. Training cohorts contained 172 lines
-for grain yield, 179 for stover yield, 178 for saccharification, 1,454 for Zn and
-1,453 for Fe. Yield and saccharification measurements came from
-[Gesteiro et al. (2023)](https://doi.org/10.3390/agronomy13051352); grain elements
-came from [Wu et al. (2021)](https://doi.org/10.1093/g3journal/jkab059).
-No measured target outcomes were available for these five traits, so prediction
-accuracy is unknown. We examined associations of each model's predicted scores
-with target genotypes, using kinship and three PCs, plus family intercepts in NAM.
+Predictotype applies models trained in phenotyped panels to **different,
+genotyped landrace populations**. Genotype harmonization and reference-based
+imputation connect the marker panels; the transferred predictions then serve
+as inputs to exploratory association scans. Here, transfer learning means
+applying source-trained models across populations, without using target
+phenotype labels for fitting.
 
-The tables below use the stricter correction across **13,295,475 requested
-marker tests** in the full 17-trait, two-population, nine-model batch. Candidates
-are genes within 25 kb of significant SNPs; counts do not represent independent
-loci. Each CSV contains the complete list for that trait and population,
-including population-specific genes and ambiguous v5 mappings.
-
-| Trait | NAM candidate table | Landrace candidate table | Shared v4 genes |
-|---|---:|---:|---:|
-| Grain yield | [183 genes](manuscript/tables/maize_candidates/GY_nam_candidates.csv) | [93 genes](manuscript/tables/maize_candidates/GY_landrace_candidates.csv) | 43 |
-| Stover yield | [168 genes](manuscript/tables/maize_candidates/SY_nam_candidates.csv) | [85 genes](manuscript/tables/maize_candidates/SY_landrace_candidates.csv) | 32 |
-| Saccharification | [313 genes](manuscript/tables/maize_candidates/SACC_nam_candidates.csv) | [33 genes](manuscript/tables/maize_candidates/SACC_landrace_candidates.csv) | 9 |
-| Grain Zn | [241 genes](manuscript/tables/maize_candidates/Zn_nam_candidates.csv) | [138 genes](manuscript/tables/maize_candidates/Zn_landrace_candidates.csv) | 41 |
-| Grain Fe | [232 genes](manuscript/tables/maize_candidates/Fe_nam_candidates.csv) | [102 genes](manuscript/tables/maize_candidates/Fe_landrace_candidates.csv) | 26 |
-
-The focused literature review highlights the following **shared candidates**:
-
-| Predicted trait | Candidate | Published evidence and its limits |
+| Species | Training panel → landrace target | Predicted traits |
 |---|---|---|
-| Stover yield | **Zm00001d027877 — BIG GRAIN1 homolog 1** | Exact maize overexpression increased grain yield and modestly increased height. This supports a productivity/architecture connection, not a demonstrated natural-allele stover-yield effect. [Simmons et al.](https://doi.org/10.1111/pbi.13392) |
-| Grain Zn | **Zm00001eb294920 — ZmBTS/BRUTUS** | Exact maize gene has iron-efficiency QTL and Fe-responsive expression evidence; grain-Zn effects remain unverified. [Xu et al.](https://doi.org/10.3389/fpls.2022.855572) |
-| Saccharification | **Zm00001d026023 — predicted XXT2a** | Exact v4 gene is listed in a maize xyloglucan-synthesis study. PANTHER annotates v5 candidate **Zm00001eb428150** as xyloglucan xylosyltransferase; alternative eb428140 is uncharacterized. This is a cell-wall hypothesis, not a validated saccharification allele. [Kozlova et al.](https://www.nature.com/articles/s41598-020-67782-0) |
-| Grain Zn and Fe | **Zm00001eb331430 — PME11** | Pectin methylesterification affects root Fe retention in tomato, providing pathway-level support rather than validation of maize PME11. [Zhu et al.](https://doi.org/10.1093/plphys/kiae167) |
-| Grain Fe | **Zm00001eb148660 — putative pectate lyase** | Pectin-catabolism annotation suggests another cell-wall follow-up; no direct grain-Fe functional evidence was identified. [Gene record](https://www.ncbi.nlm.nih.gov/gene/103652411) |
-| Grain yield | **Zm00001eb291460 — CYP98-family candidate** | Phenylpropanoid/growth functions have experimental support in Arabidopsis; a maize grain-yield effect remains unverified. [Functional study](https://pubmed.ncbi.nlm.nih.gov/16377748/) |
+| Maize | Ames → **3,539 Romero Navarro landraces** | Flowering time, yield, saccharification and grain minerals |
+| Sorghum | SAP → **1,435 Lasky landraces** | 17 lipid class sums under separately modeled CTL-like and LIN-like trials; 136 derived log-ratios |
 
-The supplied PANTHER export covered 1,327 of 1,333 requested v5 IDs, with six
-absent and some returned genes uncharacterized. Complete tables retain missing
-annotations and mapping ambiguity. **Shared predicted-score associations are
-cross-population consistency, not independent phenotype replication**: both
-populations receive models trained on Ames labels, and scores derive from the
-same genotypes used for association testing. No GO enrichment test was performed.
+The highlighted landrace traits lack measured target values for evaluation, so
+**prediction accuracy is unknown**. The examples below show associations near
+biologically interpretable candidates. They do not establish causal genes or
+independently validate the predicted phenotypes.
 
-See the [literature review](docs/results/maize_new_target_traits/shared_candidate_review/README.md),
-[PANTHER follow-up](docs/results/maize_new_target_traits/shared_candidate_review/PANTHER_review.md),
-[table index](manuscript/tables/maize_candidates/README.md), and
-[manuscript Methods and Results](manuscript/predictotype.pdf).
-Regenerate joins and tables with the scripts documented in those links; no model
-fitting is needed.
+### Maize: Ames → Romero Navarro landraces
 
-## Sorghum transfer: SAP lipid profiles to Lasky landraces
+Nine source-trained models were applied to the landraces. Flowering-time GWAS
+used 30,774 QC SNPs with kinship and three genotype PCs. Five distinct published
+Romero Navarro candidate IDs matched primary corrected candidates, including
+**ZCN8**; these are descriptive overlaps, not enrichment-test results. Yield,
+saccharification and mineral analyses have separate trait-specific cohorts and
+retain their original batch-wide correction. All candidates below are from
+primary corrected associations, with gene overlap or distance ≤25 kb.
 
-Nine models trained on SAP lipid class sums produce CTL-like and LIN-like
-predictions for **1,435 Lasky landraces**. The target lipid values are unmeasured;
-these outputs are genotype-derived scores, not a measured-target accuracy test.
-The GWAS screen uses **217,316 SNPs**, kinship and three genotype PCs, covering
-17 sums and 136 unique log-ratios for each trial/model combination: **2,754
-planned scans**, with 2,560 successful and 194 constant-score skips.
+| Predicted trait | Selected landrace candidate | Supporting models; closest marker | Biological context |
+|---|---|---|---|
+| Flowering time | **ZCN8 — Zm00001eb353250** (v4 Zm00001d010752) | LASSO, elastic net, XGBoost; **3,104 bp** | Established maize floral activator; our nearby marker is also linked to a published Romero Navarro candidate. This is regional correspondence, not proof of a causal transferred allele. [Meng et al.](https://pmc.ncbi.nlm.nih.gov/articles/PMC3082274/) |
+| Stover yield | **BIG GRAIN1 homolog 1 — Zm00001d027877** | LASSO, elastic net, XGBoost; **15,476 bp** | Maize overexpression increased grain yield and modestly increased height, supporting a productivity/architecture connection. A stover-yield effect is unverified. [Simmons et al.](https://doi.org/10.1111/pbi.13392) |
+| Saccharification | **Predicted XXT2a — Zm00001d026023** | XGBoost; **4,358 bp** | Exact v4 gene is listed in a maize xyloglucan-synthesis study. Cell-wall biology supports follow-up; maize saccharification effects and its two alternative v5 mappings remain unresolved. [Kozlova et al.](https://www.nature.com/articles/s41598-020-67782-0) |
 
-The [sorghum results folder](result/sorghum_lipid_gwas/) contains the actual data
-tables, score inputs, significant-SNP archives, candidate genes and provenance.
-Start with [all scan results](result/sorghum_lipid_gwas/gwas/gwas_summary.csv),
-[full gene tables by phenotype](result/sorghum_lipid_gwas/phenotypes/README.md),
-or the [class-sum and pathway-ratio review](result/sorghum_lipid_gwas/README.md).
-The focused review retains all 17 sums and 12 biologically selected ratios and
-flags constant-component ratios that can inherit their numerator's association.
-The significant-SNP archive covers **all 136 ratios**, preserving the original
-multiple-testing correction. Gene tables use overlap or distance ≤25 kb on the
-matching sorghum NCBIv3 annotation; they contain positional candidates.
+SNP coordinates remain AGPv4; v5 gene IDs are cross-references, not coordinate
+liftover. The BIG GRAIN1 v5 suggestion and XXT2a mapping ambiguity are retained
+in the detailed tables. The separate NAM mapping population provides a
+comparison for several traits; it is not included in the landrace sample count.
 
-The full all-SNP association files total **23.4 GiB** and remain on the HPC
-server, indexed by file path and checksum with a retrieval script. Their public
-permanent data deposit remains outstanding; they are not represented as already
-available in GitHub. The [archive instructions](result/sorghum_lipid_gwas/gwas/README.md)
-distinguish these files from the summaries and significant-hit data committed
-here. Genotype-derived-score GWAS and projected annotations provide exploratory
-follow-up candidates, not independent validation of lipid biology.
+[Flowering-time results and published comparison](docs/results/landrace_dta_gwas/README.md) ·
+[Published flowering candidate matches](docs/results/landrace_dta_gwas/published_comparison/primary_matched_genes.csv) ·
+[All maize trait/population candidate tables](manuscript/tables/maize_candidates/README.md) ·
+[Full biological review](docs/results/maize_new_target_traits/shared_candidate_review/README.md)
+
+### Sorghum: SAP → Lasky landraces
+
+Nine models trained on SAP lipid measurements generate separate **CTL-like
+(2019)** and **LIN-like (2022)** scores. GWAS used 217,316 QC SNPs, kinship and
+three genotype PCs. The complete archive covers 2,754 planned scans across
+all sums and ratios. The four examples below retain the original primary
+correction across all planned tests and the same **25-kb annotation window**.
+
+| Predicted lipid phenotype | Selected sorghum candidate | Supporting models; closest marker | Biological context |
+|---|---|---|---|
+| LIN FA and TG sums | **SORBI_3006G214500 — projected LCAT-like 4 / phospholipase A** | LASSO, elastic net; **14,133 / 9,460 bp**, respectively | The projected Arabidopsis gene AT4G19860 encodes a characterized phospholipase A, providing a lipid-remodeling connection. [Functional study](https://doi.org/10.1016/j.febslet.2011.12.034) |
+| LIN PC sum and PC/DG ratio | **SORBI_3007G194800 — projected TGL2/LIP2** | LASSO, elastic net; **594 / 4,085 bp**, respectively | Projected triacylglycerol-lipase annotation supports a lipid-turnover hypothesis. Both component predictions vary in the displayed ratio models. [Annotation](https://pubchem.ncbi.nlm.nih.gov/protein/Q67ZU1) |
+| LIN FA sum | **SORBI_3003G113300 — projected TGD4** | LASSO; **20,618 bp** | The projected Arabidopsis TGD4 function links this candidate to phosphatidic-acid binding and ER-to-chloroplast lipid trafficking. [Wang et al.](https://pmc.ncbi.nlm.nih.gov/articles/PMC3576081/) |
+| LIN TG sum | **SORBI_3008G077600 — projected DGK2** | CNN; **20,714 bp** | The projected Arabidopsis enzyme phosphorylates DG to PA, connecting the candidate to glycerolipid metabolism. [Curated reaction](https://www.uniprot.org/uniprotkb/Q9FFN7/entry) |
+
+Class sums cover the shared measured lipid species in the assay; the FA sum
+contains one such species, rather than the entire fatty-acid pool.
+
+These are **promising candidates for follow-up**, with functional support at
+different levels. Sorghum functions are projected from Arabidopsis and require
+validation in sorghum; repeated prediction models are not independent biological
+replication. Ratio support
+is flagged when one component is constant; such cases can simply inherit the
+other component's association. CTL/LIN differences also combine year,
+management and sampling effects and do not isolate a nutrient treatment.
+
+[Full phenotype-specific gene tables](result/sorghum_lipid_gwas/phenotypes/README.md) ·
+[Selected lipid candidates and references](result/sorghum_lipid_gwas/annotated_lipid_shortlist.csv) ·
+[All GWAS summaries, significant SNPs and score inputs](result/sorghum_lipid_gwas/gwas/README.md) ·
+[Selected maize and sorghum examples as CSV](result/landrace_transfer_highlights.csv) ·
+[Detailed maize and sorghum records](docs/LANDRACE_TRANSFER_DETAILS.md)
 
 ## Saved results and figure code
 
