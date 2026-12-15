@@ -1,5 +1,10 @@
 # Predictotype — Genomic phenotype prediction
 
+**Contents:** [A. Overview](#section-a) · [B. Algorithms and benchmarks](#section-b) · [C. Transfer across populations](#section-c) · [D. Landraces](#section-d) · [E. Data and methods](#section-e) · [F. References](#references)
+
+<a id="section-a"></a>
+## A. Overview
+
 _Predictotype_ is an R package containing tools for genotype preprocessing,
 phenotype prediction, model tuning and benchmarking. Statistical and machine-learning predictors include rrBLUP,
 LASSO, elastic net, random forest, XGBoost and support vector regression, alongside
@@ -37,7 +42,41 @@ independent confirmation of measured-trait associations.
   - Target lipids are unmeasured; correlations with real lipid values cannot
     be calculated. [Selected lipid candidates](#sorghum-sap--lasky-landraces).
 
-## Algorithms benchmarked
+<a id="install-predictotype-from-github"></a>
+<a id="installation"></a>
+### Install predictotype from GitHub
+
+**Start here:** [installation, Conda, a one-fit trial, and your own data](docs/GETTING_STARTED.md).
+Includes exact CSV layouts, ID checks, genotype encodings and prediction examples.
+
+
+```r
+install.packages("remotes")
+remotes::install_github("nirwan1265/Predictotype")
+library(predictotype)
+
+# Install the backends needed for this example:
+install.packages(c("BGLR", "rrBLUP", "glmnet"))
+result <- gp_wheat(models = c("rrblup", "elastic_net"), tune = TRUE)
+result$summary
+```
+
+Use `gp_maize()`, `gp_wheat()` or `gp_rice()` for the three datasets, or
+`gp_benchmark(X, y)` for your own data. Each supports fixed `controls`, optional
+training-only `tune = TRUE`, custom `grids`, and output CSVs. `gp_fit()` retains
+individual fitted models; `gp_predict()` predicts new genotypes using their
+saved preprocessing. See the [package guide](docs/PACKAGE_GUIDE.md) for all three
+examples, neural settings, tuning grids, installation and limitations.
+
+These package tuning workflows are new; the figures below retain the original
+fixed-setting experiments. Version 0.1.0 is distributed through GitHub.
+
+For neural models, see the [Conda/reticulate setup guide](docs/PYTHON_SETUP.md).
+It provides an environment recipe and fresh-session backend selection.
+
+<a id="algorithms-benchmarked"></a>
+<a id="section-b"></a>
+## B. Algorithms and benchmarks
 
 | Method | R backend | Settings/design used |
 |---|---|---|
@@ -88,37 +127,9 @@ Package controls permit tuning; the figures retain the documented run settings.
 
 </details>
 
-## Install predictotype from GitHub
-
-**Start here:** [installation, Conda, a one-fit trial, and your own data](docs/GETTING_STARTED.md).
-Includes exact CSV layouts, ID checks, genotype encodings and prediction examples.
-
-
-```r
-install.packages("remotes")
-remotes::install_github("nirwan1265/Predictotype")
-library(predictotype)
-
-# Install the backends needed for this example:
-install.packages(c("BGLR", "rrBLUP", "glmnet"))
-result <- gp_wheat(models = c("rrblup", "elastic_net"), tune = TRUE)
-result$summary
-```
-
-Use `gp_maize()`, `gp_wheat()` or `gp_rice()` for the three datasets, or
-`gp_benchmark(X, y)` for your own data. Each supports fixed `controls`, optional
-training-only `tune = TRUE`, custom `grids`, and output CSVs. `gp_fit()` retains
-individual fitted models; `gp_predict()` predicts new genotypes using their
-saved preprocessing. See the [package guide](docs/PACKAGE_GUIDE.md) for all three
-examples, neural settings, tuning grids, installation and limitations.
-
-These package tuning workflows are new; the figures below retain the original
-fixed-setting experiments. Version 0.1.0 is distributed through GitHub.
-
-For neural models, see the [Conda/reticulate setup guide](docs/PYTHON_SETUP.md).
-It provides an environment recipe and fresh-session backend selection.
-
-## Benchmarking prediction algorithms
+<a id="benchmarking-prediction-algorithms"></a>
+<a id="benchmark-design"></a>
+### Benchmark design
 
 We compared the algorithms on matching train/test splits within each dataset,
 using measured phenotypes to calculate correlation, RMSE and MAE. The figures
@@ -134,7 +145,9 @@ do not establish statistical superiority of one method.
 The different rankings motivate comparing multiple models for each trait and
 population. All numerical results remain in the linked CSV tables.
 
-### Maize: flowering time
+<a id="maize-flowering-time"></a>
+<a id="benchmark-maize"></a>
+### B.1 Maize: flowering time
 
 The TASSEL maize panel contains 281 genotyped lines; 276 have aligned, observed
 **days to pollination (`dpoll`)**. Each split uses 220 training and 56 test lines.
@@ -147,22 +160,9 @@ RMSE in this experiment. [Dataset source](https://tassel.maizegenetics.net/user_
 *Maize flowering time: all QC-passing SNPs, mean ± SD across five repeated holdouts.*
 [PDF](manuscript/results/figures/maize_benchmark.pdf) · [Summary CSV](docs/results/maize_summary.csv) · [Split scores CSV](docs/results/maize_splits.csv)
 
-### Wheat: grain yield
-
-The BGLR wheat dataset contains 599 lines with **standardized grain yield in
-environment 1** and 1,279 pre-imputed DArT markers. Each split uses 479 training
-and 120 test lines, retaining usable training-variable markers. DArT values are
-0/1 presence/absence, not diploid SNP dosages. Radial SVR leads on mean
-correlation, RMSE and MAE. [Dataset documentation](https://cloud.r-project.org/web/packages/BGLR/refman/BGLR.html).
-
-![Wheat grain-yield models ranked by mean test correlation](manuscript/results/figures/wheat_benchmark.png)
-
-*Wheat grain yield: all usable DArT markers, mean ± SD across five repeated holdouts.
-CNN uses supplied column order because no genomic map is available. LASSO was
-not run across five wheat splits and is omitted.*
-[PDF](manuscript/results/figures/wheat_benchmark.pdf) · [Summary CSV](docs/results/wheat_summary.csv) · [Split scores CSV](docs/results/wheat_splits.csv)
-
-### Rice: plant height
+<a id="rice-plant-height"></a>
+<a id="benchmark-rice"></a>
+### B.2 Rice: plant height
 
 The C7AIR S4 workbook contains 7,098 SNPs across 544 accessions, with **plant height
 in centimetres for 189 accessions**. Heights were measured in Beaumont, Texas,
@@ -181,7 +181,26 @@ models under these settings.
 RMSE and MAE in the linked tables are in centimetres.*
 [PDF](manuscript/results/figures/rice_benchmark.pdf) · [Summary CSV](docs/results/rice_summary.csv) · [Split scores CSV](docs/results/rice_splits.csv)
 
-### Arabidopsis: flowering time (FT10)
+<a id="wheat-grain-yield"></a>
+<a id="benchmark-wheat"></a>
+### B.3 Wheat: grain yield
+
+The BGLR wheat dataset contains 599 lines with **standardized grain yield in
+environment 1** and 1,279 pre-imputed DArT markers. Each split uses 479 training
+and 120 test lines, retaining usable training-variable markers. DArT values are
+0/1 presence/absence, not diploid SNP dosages. Radial SVR leads on mean
+correlation, RMSE and MAE. [Dataset documentation](https://cloud.r-project.org/web/packages/BGLR/refman/BGLR.html).
+
+![Wheat grain-yield models ranked by mean test correlation](manuscript/results/figures/wheat_benchmark.png)
+
+*Wheat grain yield: all usable DArT markers, mean ± SD across five repeated holdouts.
+CNN uses supplied column order because no genomic map is available. LASSO was
+not run across five wheat splits and is omitted.*
+[PDF](manuscript/results/figures/wheat_benchmark.pdf) · [Summary CSV](docs/results/wheat_summary.csv) · [Split scores CSV](docs/results/wheat_splits.csv)
+
+<a id="arabidopsis-flowering-time-ft10"></a>
+<a id="benchmark-arabidopsis"></a>
+### B.4 Arabidopsis: flowering time (FT10)
 
 AtPolyDB (call method 75, Horton et al.) provides 214,051 SNPs for 1,307
 accessions, but only 194 have observed FT10 values in this archive. We selected
@@ -206,7 +225,9 @@ experiment must vary marker count within this same dataset and sample splits.
 real chromosome map; RNN is a single-timestep LSTM.*
 [PDF](manuscript/results/figures/arabidopsis_benchmark.pdf) · [Summary CSV](docs/results/arabidopsis_summary.csv) · [Split scores CSV](docs/results/arabidopsis_splits.csv)
 
-## Transfer learning across populations
+<a id="transfer-learning-across-populations"></a>
+<a id="section-c"></a>
+## C. Transfer learning across populations
 
 Source-trained models are applied to a target genotype panel after marker
 harmonization and reference-based imputation. Target phenotypes are withheld
@@ -227,7 +248,9 @@ algorithm. Corrections retain the original tested marker/model family. Measured
 phenotype scans are labeled separately, since predicted-score GWAS cannot
 independently validate the predictions that generated the scores.
 
-### Transfer learning: train on 1001 Genomes, predict AtPolyDB
+<a id="transfer-learning-train-on-1001-genomes-predict-atpolydb"></a>
+<a id="transfer-ft10"></a>
+### C.1 Arabidopsis: flowering time — 1001 Genomes → AtPolyDB
 
 **1001 Genomes genotypes + measured flowering time → trained prediction model →
 AtPolyDB genotypes → predicted AtPolyDB flowering time.**
@@ -304,7 +327,9 @@ or setting makes this panel development data; final claims need new evaluation.
 [All target predictions](docs/results/ft10_transfer/target_predictions.csv) ·
 [Original outputs and provenance](docs/results/ft10_transfer/README.md).
 
-### Transfer learning: cauline leaf number from 1001 Genomes to AtPolyDB
+<a id="transfer-learning-cauline-leaf-number-from-1001-genomes-to-atpolydb"></a>
+<a id="transfer-leaf-number"></a>
+### C.2 Arabidopsis: cauline leaf number
 
 **Train on 818 1001 Genomes accessions → predict cauline leaf number for 194
 AtPolyDB accessions → evaluate against the 86 available measured values.**
@@ -409,7 +434,9 @@ agreement across them is not independent replication.
 [Checks, complete tables and reproduction](docs/results/cl_score_review/README.md) ·
 [Plotting script](manuscript/scripts/plot_results.R)
 
-### Transfer learning: stomatal traits from 1001 Genomes to AtPolyDB
+<a id="transfer-learning-stomatal-traits-from-1001-genomes-to-atpolydb"></a>
+<a id="transfer-stomatal-traits"></a>
+### C.3 Arabidopsis: stomatal traits and carbon isotopes
 
 We trained source models to predict **leaf carbon isotope composition (δ¹³C,
 ‰ relative to VPDB), stomatal density (stomata/mm²), and stomatal size (µm²)**
@@ -588,7 +615,9 @@ and prediction accuracy must be reported separately.
 [Evidence limits and follow-up](docs/results/transfer_candidate_review/README.md) ·
 [Figure/data methods and reproduction](docs/results/stomatal_transfer/README.md)
 
-### Transfer learning: raffinose at 32°C from 1001 Genomes to AtPolyDB
+<a id="transfer-learning-raffinose-at-32c-from-1001-genomes-to-atpolydb"></a>
+<a id="transfer-raffinose"></a>
+### C.4 Arabidopsis: raffinose at 32°C
 
 **Train on 207 measured 1001 Genomes accessions → predict 194 AtPoly accessions**
 using 82,882 source-QC/LD-selected SNPs. The phenotype is raffinose concentration
@@ -651,7 +680,9 @@ that circularity. The gene review is targeted, not an enrichment analysis.
 [Workflow](docs/ARABIDOPSIS_RAFFINOSE_32C.md) ·
 [Plotting code](manuscript/scripts/plot_results.R)
 
-### Maize transfer learning: flowering time from Ames to Goodman
+<a id="maize-transfer-learning-flowering-time-from-ames-to-goodman"></a>
+<a id="transfer-maize-flowering"></a>
+### C.5 Maize: flowering time — Ames → Goodman
 
 **Can a model trained on Ames lines predict when Goodman lines flower?** We trained nine models on 1,942 Ames lines using 85,891 LD-pruned SNPs across all ten chromosomes. We predicted days to anthesis (DTA) for 207 Goodman lines and evaluated the 206 with recorded DTA. Goodman genotypes served as the reference for imputing Ames genotypes, so this was a transductive comparison. Goodman flowering times were withheld during training.
 
@@ -685,7 +716,9 @@ The C allele was associated with earlier flowering in recorded DTA and all nine 
 
 [Manuscript and methods](docs/MAIZE_DTA_ZCN8.md) · [Prediction metrics](docs/results/maize_dta_gwas/metrics.csv) · [All ten SNP estimates](docs/results/maize_dta_gwas/zcn8_associations.csv) · [GWAS summary](docs/results/maize_dta_gwas/summary.csv) · [Observed genes](docs/results/maize_dta_gwas/v5/observed_primary_candidate_genes_with_v5.csv) · [Predicted-score genes](docs/results/maize_dta_gwas/v5/predicted_primary_candidate_genes_with_v5.csv) · [Plotting code](manuscript/scripts/plot_results.R) · [Plot data](docs/results/maize_dta_gwas/scan_pvalues.csv.gz)
 
-### Maize transfer learning: train on Ames, predict Goodman plant height
+<a id="maize-transfer-learning-train-on-ames-predict-goodman-plant-height"></a>
+<a id="transfer-maize-height"></a>
+### C.6 Maize: plant height — Ames → Goodman
 
 **Train on 1,942 Ames accessions → predict plant height for 207 Goodman/282 accessions.**
 This regional experiment uses **2,187 SNPs on chromosome 1, positions 1–5 Mb (AGPv4)**.
@@ -742,7 +775,9 @@ analysis is needed to distinguish regional signals. No Manhattan figure is inclu
 [Archive](docs/results/maize_transfer/README.md) ·
 [GWAS workflow](docs/MAIZE_REGIONAL_GWAS.md)
 
-## Transfer learning to landraces
+<a id="transfer-learning-to-landraces"></a>
+<a id="section-d"></a>
+## D. Transfer learning to landraces
 
 Predictotype applies models trained in phenotyped panels to **different,
 genotyped landrace populations**. Genotype harmonization and reference-based
@@ -761,7 +796,9 @@ The highlighted landrace traits lack measured target values for evaluation, so
 biologically interpretable candidates. They do not establish causal genes or
 independently validate the predicted phenotypes.
 
-### Maize: Ames → Romero Navarro landraces
+<a id="maize-ames--romero-navarro-landraces"></a>
+<a id="landraces-maize"></a>
+### D.1 Maize: Ames → Romero Navarro landraces
 
 Nine source-trained models were applied to the landraces. Flowering-time GWAS
 used 30,774 QC SNPs with kinship and three genotype PCs. Five distinct published
@@ -795,7 +832,9 @@ association, not validation against measured landrace flowering times.*
 [All maize trait/population candidate tables](manuscript/tables/maize_candidates/README.md) ·
 [Full biological review](docs/results/maize_new_target_traits/shared_candidate_review/README.md)
 
-### Sorghum: SAP → Lasky landraces
+<a id="sorghum-sap--lasky-landraces"></a>
+<a id="landraces-sorghum"></a>
+### D.2 Sorghum: SAP → Lasky landraces
 
 Nine models trained on SAP lipid measurements generate separate **CTL-like
 (2019)** and **LIN-like (2022)** scores. GWAS used 217,316 QC SNPs, kinship and
@@ -837,7 +876,12 @@ management and sampling effects and do not isolate a nutrient treatment.
 [Selected maize and sorghum examples as CSV](result/landrace_transfer_highlights.csv) ·
 [Detailed maize and sorghum records](docs/LANDRACE_TRANSFER_DETAILS.md)
 
-## Saved results and figure code
+<a id="section-e"></a>
+## E. Data, methods and manuscript
+
+<a id="saved-results-and-figure-code"></a>
+<a id="saved-results"></a>
+### E.1 Saved results and figure code
 
 - [Combined summary CSV](docs/results/benchmark_summary.csv): 36 dataset/selection/model combinations, including all three rice neural networks.
 - [Combined split scores CSV](docs/results/benchmark_splits.csv): 180 unique scores; repeated rrBLUP baselines count only once.
@@ -870,7 +914,9 @@ The CSV archives preserve numerical outputs, not fitted models or raw genotype
 matrices; those remain in the local run folders. RMSE/MAE across different trait
 scales should not be compared directly.
 
-## Within-panel preprocessing and evaluation
+<a id="within-panel-preprocessing-and-evaluation"></a>
+<a id="preprocessing"></a>
+### E.2 Within-panel preprocessing and evaluation
 
 1. Read marker calls with an explicit encoding and align samples by ID.
 2. Treat documented missing calls as `NA`, never automatically as reference.
@@ -899,7 +945,9 @@ scripts. The published numbers were collected from saved summaries and per-split
 outputs; duplicated rrBLUP baselines were checked for agreement. The assistant
 rendered the figures from saved CSVs without rerunning training or GWAS.
 
-## Running the experiments
+<a id="running-the-experiments"></a>
+<a id="running-experiments"></a>
+### E.3 Running the experiments
 
 See [example commands](docs/EXAMPLE_COMMANDS.md) for package installation, all
 maize/wheat/rice scripts and baseline-path settings. The [detailed run guide](docs/RUN_GUIDE.md)
@@ -907,7 +955,9 @@ provides additional implementation details for the earlier maize/wheat examples.
 Scripts in `examples/` fit models only when you run them; source-only functions
 live in `R/`. Preprocessing checks are in `tests/`.
 
-## What these experiments establish
+<a id="what-these-experiments-establish"></a>
+<a id="interpretation"></a>
+### E.4 Interpretation and limitations
 
 These fixed-setting exploratory benchmarks favour different models in different
 datasets. The one-step RNN leads the Arabidopsis FT10 comparison on mean correlation, RMSE and MAE; classical methods lead the other datasets.
@@ -924,17 +974,9 @@ Future large-panel prediction experiments will use genotype QC and LD pruning
 as the default marker-selection workflow, without an additional GWAS-selection
 arm. Completed GWAS comparisons remain available in the results archives.
 
-## References
-
-- [TASSEL tutorial panel](https://tassel.maizegenetics.net/user_manual/appendix/tasseltutorialdatasets/)
-- [BGLR package and wheat data](https://cloud.r-project.org/web/packages/BGLR/refman/BGLR.html)
-- [rrBLUP](https://cran.r-project.org/package=rrBLUP)
-- [glmnet](https://cran.r-project.org/package=glmnet), [ranger](https://cran.r-project.org/package=ranger), [XGBoost](https://cran.r-project.org/package=xgboost), [e1071](https://cran.r-project.org/package=e1071)
-- [Keras 3 for R](https://keras3.posit.co/)
-- [GWAS-based feature selection and independent evaluation](https://pmc.ncbi.nlm.nih.gov/articles/PMC4476450/)
-
-
-## Manuscript and additional genome-wide maize experiments
+<a id="manuscript-and-additional-genome-wide-maize-experiments"></a>
+<a id="manuscript"></a>
+### E.5 Manuscript and additional experiments
 
 The Methods and Results draft uses the supplied Springer Nature LaTeX template.
 See [the manuscript source](manuscript/predictotype.tex),
@@ -952,3 +994,15 @@ metrics, gene tables, fit time, process peak memory and Slurm accounting.
 [Slurm submission](scripts/slurm/submit_maize_extension.sh) are retained.
 The [validation note](docs/VALIDATION_AND_RESOURCES.md) distinguishes existing MLM
 controls from proposed prediction and candidate-recovery validation.
+
+<a id="references"></a>
+## F. References
+
+- [TASSEL tutorial panel](https://tassel.maizegenetics.net/user_manual/appendix/tasseltutorialdatasets/)
+- [BGLR package and wheat data](https://cloud.r-project.org/web/packages/BGLR/refman/BGLR.html)
+- [rrBLUP](https://cran.r-project.org/package=rrBLUP)
+- [glmnet](https://cran.r-project.org/package=glmnet), [ranger](https://cran.r-project.org/package=ranger), [XGBoost](https://cran.r-project.org/package=xgboost), [e1071](https://cran.r-project.org/package=e1071)
+- [Keras 3 for R](https://keras3.posit.co/)
+- [GWAS-based feature selection and independent evaluation](https://pmc.ncbi.nlm.nih.gov/articles/PMC4476450/)
+
+
