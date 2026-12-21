@@ -1,33 +1,50 @@
 # Predictotype
 
-Predictotype learns how much weight to give each genetic marker when predicting a phenotype. It uses predictions from 11 algorithms to characterize each SNP, then fits one genomic prediction model. A separate GWAS analysis tests which genetic signals survive prediction across populations.
+Predictotype is an R package and research toolkit for **predicting phenotypes from genetic markers**. It supports two goals. Within a population, we want to predict traits for individuals that have been genotyped but have no phenotype measurements. Across populations, we want to learn from one group and predict the same trait in another group of the same species.
+
+For example, can we use flowering times measured in one maize panel to predict when lines in a second panel will flower? And if we use those predictions in a genome-wide association study (GWAS), do we recover the same regions we would find with measured flowering times?
+
+The **Predictotype model** combines evidence from 11 algorithms. Each makes predictions for training individuals it has never seen. A small neural network learns from how consistently each SNP relates to those predictions and to the measured trait. It then adjusts how much that SNP can contribute to a single genomic ridge model.
+
+The R package provides data preparation and individual prediction methods. The current Predictotype model runs through a separate Python command with R/BGLR for the Bayesian fits.
 
 [Run Predictotype](scripts/m16/README.md) · [R package](docs/GETTING_STARTED.md) · [Algorithms](#algorithms) · [Model](#model) · [Simulations](#simulations) · [Organisms](#organisms)
 
 <a id="algorithms"></a>
 ## 1. Prediction algorithms
 
-**Inside** marks the 11 algorithms that supply out-of-fold predictions to Predictotype. **Standalone** marks the 13 models scored individually in the 353-trait benchmark. A method can serve both roles. References link to the method or implementation.
+### 1.1 The 11 algorithms that feed Predictotype
 
-| Algorithm | How it predicts a phenotype | Role | Reference |
-|---|---|---|---|
-| rrBLUP | Fits additive effects for all markers with a common ridge penalty estimated from the data. | Both | [rrBLUP](https://cran.r-project.org/web/packages/rrBLUP/rrBLUP.pdf) |
-| Random forest (RF) | Averages trees trained on resampled individuals with random subsets of markers at each split. | Both | [RandomForestRegressor](https://scikit-learn.org/stable/modules/generated/sklearn.ensemble.RandomForestRegressor.html) |
-| XGBoost | Adds regularized trees sequentially to correct prediction errors. | Both | [XGBoost](https://xgboost.readthedocs.io/en/stable/) |
-| Support vector regression (SVR) | Uses a radial kernel to learn nonlinear relationships with a tolerance band for small errors. | Both | [SVR](https://scikit-learn.org/stable/modules/generated/sklearn.svm.SVR.html) |
-| BayesA | Lets each marker have its own effect variance, allowing different amounts of shrinkage. | Inside | [BGLR](https://cran.r-project.org/web/packages/BGLR/BGLR.pdf) |
-| BayesB | Allows zero effects and marker-specific variances for included markers. | Both | [BGLR](https://cran.r-project.org/web/packages/BGLR/BGLR.pdf) |
-| BayesCπ | Estimates the inclusion probability with a shared variance for included markers. | Both | [BGLR BayesC](https://cran.r-project.org/web/packages/BGLR/BGLR.pdf) |
-| Bayesian LASSO | Shrinks marker effects toward zero with a double-exponential prior. | Inside | [BGLR BL](https://cran.r-project.org/web/packages/BGLR/BGLR.pdf) |
-| Epistatic GBLUP | Squares entries of the genomic relationship matrix to model additive-by-additive similarity. | Inside | [Kernel implementation](scripts/m16/learners.py) |
-| Multi-kernel GBLUP | Combines centered additive and epistatic kernels in equal proportions. | Inside | [Kernel implementation](scripts/m16/learners.py) |
-| RKHS | Uses a Gaussian kernel to give more influence to genetically similar individuals. | Both | [Kernel implementation](scripts/m16/learners.py) |
-| LASSO | Uses an absolute-value penalty that can shrink marker effects to zero. | Standalone | [LASSO](https://scikit-learn.org/stable/modules/linear_model.html#lasso) |
-| Elastic net | Combines absolute and squared penalties to handle groups of correlated markers. | Standalone | [Elastic net](https://scikit-learn.org/stable/modules/linear_model.html#elastic-net) |
-| LightGBM | Grows boosted trees by splitting the leaf with the largest gain. | Standalone | [LightGBM](https://lightgbm.readthedocs.io/en/latest/Features.html) |
-| Dense neural network (DNN) | Learns nonlinear combinations of pooled genotype inputs through a fully connected hidden layer. | Standalone | [PyTorch Linear](https://docs.pytorch.org/docs/stable/generated/torch.nn.Linear.html) |
-| Convolutional neural network (CNN) | Applies shared filters across neighboring bins of ordered genotype inputs. | Standalone | [PyTorch Conv1d](https://docs.pytorch.org/docs/stable/generated/torch.nn.Conv1d.html) |
-| Recurrent neural network (RNN) | Processes ordered genotype bins with a gated recurrent unit and averages hidden states. | Standalone | [PyTorch GRU](https://docs.pytorch.org/docs/stable/generated/torch.nn.GRU.html) |
+Each row below supplies one prediction vector. We use these vectors to estimate SNP effects. We never average the 11 predicted phenotypes into a final score.
+
+| Algorithm | How it predicts a phenotype | Reference |
+|---|---|---|
+| rrBLUP | Fits additive effects for all markers with a common ridge penalty estimated from the data. | [rrBLUP](https://cran.r-project.org/web/packages/rrBLUP/rrBLUP.pdf) |
+| Random forest (RF) | Averages trees trained on resampled individuals with random subsets of markers at each split. | [RandomForestRegressor](https://scikit-learn.org/stable/modules/generated/sklearn.ensemble.RandomForestRegressor.html) |
+| XGBoost | Adds regularized trees sequentially to correct prediction errors. | [XGBoost](https://xgboost.readthedocs.io/en/stable/) |
+| Support vector regression (SVR) | Uses a radial kernel to learn nonlinear relationships with a tolerance band for small errors. | [SVR](https://scikit-learn.org/stable/modules/generated/sklearn.svm.SVR.html) |
+| BayesA | Lets each marker have its own effect variance, allowing different amounts of shrinkage. | [BGLR](https://cran.r-project.org/web/packages/BGLR/BGLR.pdf) |
+| BayesB | Allows zero effects and marker-specific variances for included markers. | [BGLR](https://cran.r-project.org/web/packages/BGLR/BGLR.pdf) |
+| BayesCπ | Estimates the inclusion probability with a shared variance for included markers. | [BGLR BayesC](https://cran.r-project.org/web/packages/BGLR/BGLR.pdf) |
+| Bayesian LASSO | Shrinks marker effects toward zero with a double-exponential prior. | [BGLR BL](https://cran.r-project.org/web/packages/BGLR/BGLR.pdf) |
+| Epistatic GBLUP | Squares entries of the genomic relationship matrix to model additive-by-additive similarity. | [Kernel implementation](scripts/m16/learners.py) |
+| Multi-kernel GBLUP | Combines centered additive and epistatic kernels in equal proportions. | [Kernel implementation](scripts/m16/learners.py) |
+| RKHS | Uses a Gaussian kernel to give more influence to genetically similar individuals. | [Kernel implementation](scripts/m16/learners.py) |
+
+### 1.2 Additional algorithms used only for comparison
+
+To see whether combining evidence helps, we also fit algorithms individually and compare their predictions with Predictotype on the same held-out individuals. The benchmark of 353 panel–trait combinations compares Predictotype with seven methods above (rrBLUP, RF, XGBoost, SVR, BayesB, BayesCπ and RKHS) and the six below.
+
+**DNN, CNN and RNN were removed from the Predictotype inputs.** They remain individual benchmarks. Predictotype still has its own neural network, which learns a scale for each marker. The current inputs include four Bayesian methods, including Bayesian LASSO, which is distinct from the ordinary LASSO below.
+
+| Algorithm | How it predicts a phenotype | Reference |
+|---|---|---|
+| LASSO | Uses an absolute-value penalty that can shrink marker effects to zero. | [LASSO](https://scikit-learn.org/stable/modules/linear_model.html#lasso) |
+| Elastic net | Combines absolute and squared penalties to handle groups of correlated markers. | [Elastic net](https://scikit-learn.org/stable/modules/linear_model.html#elastic-net) |
+| LightGBM | Grows boosted trees by splitting the leaf with the largest gain. | [LightGBM](https://lightgbm.readthedocs.io/en/latest/Features.html) |
+| Dense neural network (DNN) | Learns nonlinear combinations of pooled genotype inputs through a fully connected hidden layer. | [PyTorch Linear](https://docs.pytorch.org/docs/stable/generated/torch.nn.Linear.html) |
+| Convolutional neural network (CNN) | Applies shared filters across neighboring bins of ordered genotype inputs. | [PyTorch Conv1d](https://docs.pytorch.org/docs/stable/generated/torch.nn.Conv1d.html) |
+| Recurrent neural network (RNN) | Processes ordered genotype bins with a gated recurrent unit and averages hidden states. | [PyTorch GRU](https://docs.pytorch.org/docs/stable/generated/torch.nn.GRU.html) |
 
 <a id="model"></a>
 ## 2. The Predictotype model
@@ -105,27 +122,18 @@ We used [AlphaSimR](scripts/m16/generate.R) to generate two populations with **4
 
 Each simulation series contains 90 independent population pairs. The 17,280 signal and 4,320 noise-only scans per method include repeated settings on the same pairs. The tables compare Predictotype with individual methods and omit earlier development variants. **Bold underlining** marks the best value in each comparable numeric column. Differences are descriptive.
 
-### 3.1 Phenotype prediction
+### 3.1 Predicting phenotypes in a held-out population
 
-Accuracy is Pearson correlation between predictions and measured target phenotypes, averaged over signal scenarios. Both simulation series held out a whole population. We have no separate within-population simulation benchmark. The five-fold within-population results in section 4 use real data.
+**Predictotype averaged r = 0.1480 versus 0.0973 for rrBLUP** on the same independent population pairs. We calculated Pearson correlation between predicted and measured target phenotypes for each signal scenario, then averaged those correlations. Both simulation series test cross-population prediction. Section 4 covers within-population prediction on real data.
 
-The first simulation series tested nine individual algorithms. The independent series used fresh population pairs and included Predictotype and rrBLUP. Compare methods within each series only.
-
-**Individual algorithms · first series**
-
-| Algorithm | Mean r ↑ | Regions per scan ↑ | Top 10 region matches ↑ | Null FWER ↓ |
+| Model | Mean r ↑ | Significant regions recovered per scan ↑ | Matches among top 10 ↑ | Noise-only scans with a hit ↓ |
 |---|---:|---:|---:|---:|
-| LASSO | <ins><strong>0.1490</strong></ins> | <ins><strong>1.531</strong></ins> | <ins><strong>1.637</strong></ins> | 100.00% |
-| ElasticNet | 0.1430 | 1.271 | 1.521 | 99.93% |
-| rrBLUP | 0.1015 | 0.055 | 0.876 | <ins><strong>8.38%</strong></ins> |
-| XGBoost | 0.0980 | 0.552 | 1.252 | 74.77% |
-| RF | 0.0815 | 0.350 | 1.011 | 34.07% |
-| SVR | 0.0754 | 0.028 | 0.630 | 22.41% |
-| DNN | 0.0149 | 0.020 | 0.512 | 30.79% |
-| CNN | 0.0107 | 0.046 | 0.523 | 48.38% |
-| RNN | 0.0061 | 0.035 | 0.522 | 38.52% |
+| rrBLUP | 0.0973 | 0.048 | 0.870 | <ins><strong>7.57%</strong></ins> |
+| Predictotype | <ins><strong>0.1480</strong></ins> | <ins><strong>0.614</strong></ins> | <ins><strong>1.483</strong></ins> | 18.08% |
 
-Region counts and null errors here use Bonferroni. Top 10 counts use ranked leads regardless of significance. LASSO had high correlation but made a discovery in every noise-only scan. [All baseline metrics](docs/results/predictotype/simulation_baselines.csv)
+Both scans used the same Bonferroni rule (0.05 divided by the number of tested SNPs). The top-ten comparison counts causal regions matched by the ten highest-ranked leads regardless of significance. Predictotype recovered more regions, but also produced more false alarms when the phenotype was random. Section 3.3 evaluates how to reduce those false alarms.
+
+The [earlier nine-algorithm simulation](docs/results/predictotype/simulation_baselines.csv) used different simulated individuals and predates Predictotype. Its scores cannot supply a head-to-head ranking with the current model. Section 4.1 compares Predictotype directly with all 13 individual baselines on matched folds.
 
 ### 3.2 Transfer learning · independent series
 
@@ -133,26 +141,41 @@ Both methods saw the same source lines and markers. Only target genotypes entere
 
 | Method | 10 generations | 35 generations | 100 generations | Visible | Hidden | Overall r |
 |---|---:|---:|---:|---:|---:|---:|
-| Predictotype | <ins><strong>0.1913</strong></ins> | <ins><strong>0.1363</strong></ins> | <ins><strong>0.1164</strong></ins> | <ins><strong>0.2122</strong></ins> | <ins><strong>0.0837</strong></ins> | <ins><strong>0.1480</strong></ins> |
 | rrBLUP | 0.1405 | 0.0830 | 0.0685 | 0.1311 | 0.0636 | 0.0973 |
+| Predictotype | <ins><strong>0.1913</strong></ins> | <ins><strong>0.1363</strong></ins> | <ins><strong>0.1164</strong></ins> | <ins><strong>0.2122</strong></ins> | <ins><strong>0.0837</strong></ins> | <ins><strong>0.1480</strong></ins> |
 
 [Transfer correlations by split and mask](docs/results/predictotype/simulation_transfer.csv)
 
 ### 3.3 Can the predicted trait recover causal regions?
 
-We run a GWAS on target predictions and check whether the measured source GWAS supports each marker. For effects in the same direction we take the larger P-value. Opposite signs receive a score of one. Each rule gets its own cutoff estimated from noise-only scans on other population pairs. The measured source alone provides a reference.
+**What is the ground truth?** In every signal scan we know which 10, 50, 200 or 500 SNPs generated the trait. We use that list to score discoveries. A GWAS on measured phenotypes is a useful comparison, but it can miss causal SNPs too.
 
-The table uses a nominal 5% genome-wide null error rate. All Predictotype rows use identical phenotype predictions.
+| What we count | Number of opportunities | What qualifies as a recovery |
+|---|---:|---|
+| Exact causal SNP | 1,641,600 across 8,640 visible-site scans | The causal SNP itself passes the screen, before grouping nearby hits. |
+| Causal site recovered within 250 kb | 3,283,200 across 17,280 visible and hidden scans | A lead falls within 250 kb of a causal site on the same chromosome. Each lead and causal site can be matched once. |
+
+Each causal count occurs in 2,160 visible scans, so the first denominator is 2,160 × (10 + 50 + 200 + 500). Including hidden sites doubles it. These totals count repeated opportunities across settings and directions. They are **not** counts of unique variants. Dense clusters of causal sites can share one lead, so the second denominator counts sites, not independently resolvable regions.
+
+**How we decide which associations to report**
+
+1. **Predicted target GWAS.** Fit the phenotype predictor using only the source population. In the target population, test each marker against the predicted phenotype. A small P-value may reflect patterns learned during training, even when the source phenotype was noise.
+2. **Optional source support.** Also test the marker against the measured source phenotype. Align the counted allele. If both effects point in the same direction, use the larger (weaker) P-value as the score. For example, target 0.00001 and source 0.003 give a score of 0.003. A missing or opposite effect gives a score of 1. The source supplied the training data, so agreement is not independent replication.
+3. **Empirical calibration.** Run the same procedure on simulated traits with no genetic signal. Record the smallest score from each whole-genome scan. Use those minima to set a cutoff that aims to let only 5% of noise-only scans report any hit. We split population pairs into five groups, learn the cutoff from 3,456 noise scans in four groups, and test it on the fifth. Each model and screening rule gets its own cutoff. Calibration changes which markers pass, leaving phenotype predictions unchanged.
+
+**Results at a nominal 5% genome-wide error rate**
+
+Predictotype with source support recovered **9,119 / 1,641,600 (0.555%)** exact causal SNPs. Under the same procedure rrBLUP recovered **1,652 / 1,641,600 (0.101%)**. That is about 5.5 times as many exact recoveries, although both methods missed most causal sites. Regional recovery was **11,259 / 3,283,200 (0.343%)** versus **2,358 / 3,283,200 (0.072%)**.
 
 | Screen | Exact SNPs ↑ | Regions ↑ | Unmatched ↓ | Precision ↑ | Mean FDR ↓ | Null FWER ↓ |
 |---|---:|---:|---:|---:|---:|---:|
-| Predictotype · calibration | 6,835 | 8,480 | 16,496 | 33.95% | 18.98% | <ins><strong>4.907%</strong></ins> |
-| Predictotype · calibration + support | <ins><strong>9,119</strong></ins> | <ins><strong>11,259</strong></ins> | 11,889 | <ins><strong>48.64%</strong></ins> | 17.96% | <ins><strong>4.907%</strong></ins> |
-| rrBLUP · calibration | 448 | 715 | <ins><strong>2,422</strong></ins> | 22.79% | <ins><strong>8.54%</strong></ins> | <ins><strong>4.907%</strong></ins> |
-| rrBLUP · calibration + support | 1,652 | 2,358 | 4,070 | 36.68% | 11.15% | 4.954% |
-| Measured source alone | 8,475 | 10,707 | 12,447 | 46.24% | 18.33% | 4.954% |
+| Predictotype · calibrated cutoff only | 6,835 | 8,480 | 16,496 | 33.95% | 18.98% | <ins><strong>4.907%</strong></ins> |
+| Predictotype · source agreement, then calibrated cutoff | <ins><strong>9,119</strong></ins> | <ins><strong>11,259</strong></ins> | 11,889 | <ins><strong>48.64%</strong></ins> | 17.96% | <ins><strong>4.907%</strong></ins> |
+| rrBLUP · calibrated cutoff only | 448 | 715 | <ins><strong>2,422</strong></ins> | 22.79% | <ins><strong>8.54%</strong></ins> | <ins><strong>4.907%</strong></ins> |
+| rrBLUP · source agreement, then calibrated cutoff | 1,652 | 2,358 | 4,070 | 36.68% | 11.15% | 4.954% |
+| Measured source GWAS · calibrated cutoff | 8,475 | 10,707 | 12,447 | 46.24% | 18.33% | 4.954% |
 
-Exact counts include only visible causal SNPs. Regional recovery uses one-to-one matching within 250 kb after clumping. Low unmatched counts can accompany low discovery counts. Precision pools leads, while mean false discovery rate (FDR) averages per-scan unmatched fractions. Family-wise error rate (FWER) measures the fraction of noise-only scans with any hit.
+Unmatched leads have no remaining causal site within the matching window. Low unmatched counts can accompany low discovery counts. Precision pools leads, while mean false discovery rate (FDR) averages per-scan unmatched fractions. Family-wise error rate (FWER) measures the fraction of noise-only scans with any hit.
 
 Predictotype with source support recovered the most regions here. The same predictions with Bonferroni produced 27,217 unmatched leads and 18.08% null FWER. The reduction after calibration and support comes from the GWAS procedure. These simulations assume shared causal effects and cannot establish independent biological validation.
 
@@ -169,7 +192,6 @@ For each of 353 panel–trait combinations, five folds held out individuals from
 
 | Algorithm | Pooled r ↑ | Mean-fold r ↑ |
 |---|---:|---:|
-| Predictotype | <ins><strong>0.3963</strong></ins> | 0.4079 |
 | RKHS | 0.3902 | 0.4142 |
 | rrBLUP | 0.3774 | <ins><strong>0.4177</strong></ins> |
 | SVR | 0.3773 | 0.4037 |
@@ -183,6 +205,7 @@ For each of 353 panel–trait combinations, five folds held out individuals from
 | BayesCπ | 0.2918 | 0.3008 |
 | CNN | 0.2362 | 0.2877 |
 | RNN | 0.0734 | 0.1546 |
+| Predictotype | <ins><strong>0.3963</strong></ins> | 0.4079 |
 
 [All pooled trait scores](docs/results/predictotype/pooled.csv) · [All mean-fold trait scores](docs/results/predictotype/mean_fold.csv)
 
@@ -217,15 +240,38 @@ The transfer benchmark contains 252 tasks. Each column averages only tasks with 
 | DNN | 0.1742 | 0.3982 | 0.2779 | 0.0687 |
 | ElasticNet | 0.2205 | 0.4463 | 0.3087 | 0.1127 |
 | LASSO | 0.2129 | 0.4455 | 0.3230 | 0.1257 |
-| Predictotype | <ins><strong>0.3120</strong></ins> | 0.4978 | <ins><strong>0.3927</strong></ins> | 0.1369 |
 | RF | 0.2130 | 0.4444 | 0.3538 | 0.1350 |
 | RNN | 0.0511 | 0.1832 | 0.1487 | 0.0833 |
 | SVR | 0.2502 | 0.5018 | 0.0241 | 0.1298 |
 | XGBoost | 0.1693 | 0.3986 | 0.3017 | 0.1241 |
 | rrBLUP | 0.2690 | <ins><strong>0.5055</strong></ins> | 0.3907 | <ins><strong>0.1553</strong></ins> |
+| Predictotype | <ins><strong>0.3120</strong></ins> | 0.4978 | <ins><strong>0.3927</strong></ins> | 0.1369 |
 
 SVR had two undefined Arabidopsis correlations. On all 16 Arabidopsis tasks, rrBLUP averaged **0.3812** and Predictotype **0.3795**. The small lead on the 14 matched tasks reverses on the full set.
 
 [Matched transfer scores](docs/results/predictotype/transfer.csv) · [Earlier experiments and data sources](EARLIER_EXPERIMENTS.md)
 
-The current organism predictions already include redundancy weighting. Any new association screen should reuse aligned predictions and establish suitable null cutoffs for the relevant organisms and analysis settings.
+### 4.3 Do predicted phenotypes recover associations seen in measured traits?
+
+For **202 plant transfer tasks**, we ran two GWAS in the target population. One used measured phenotypes held out from training. The other used predictions for the same individuals. We counted measured leads with a predicted lead on the same chromosome within 250 kb. A match measures agreement with a measured-trait study. The real causal variants are unknown.
+
+Both scans used Bonferroni significance and grouped nearby hits before matching. The top-ten columns instead compare the ten strongest leads from each scan regardless of significance. Neither procedure applies the simulation-specific calibration thresholds or the source-support filter.
+
+| Organism | Tasks | Significant measured leads | Recovered by rrBLUP | Recovered by Predictotype | Top-ten matches, rrBLUP | Top-ten matches, Predictotype |
+|---|---:|---:|---:|---:|---:|---:|
+| Rice | 172 | 86 | 0 | <ins><strong>13</strong></ins> | 60 | <ins><strong>95</strong></ins> |
+| Maize | 14 | 14 | 0 | 0 | 1 | 1 |
+| Arabidopsis | 16 | 95 | 6 | <ins><strong>7</strong></ins> | 6 | <ins><strong>11</strong></ins> |
+| Total | 202 | 195 | 6 | <ins><strong>20</strong></ins> | 67 | <ins><strong>107</strong></ins> |
+
+Predictotype recovered **20 of 195** significant measured leads (10.3%) versus **6 of 195** for rrBLUP (3.1%). Rice accounted for 13 of the 14 additional matches. Predictotype called 442 significant leads versus 426 for rrBLUP. A predicted lead can cover more than one measured lead here. These counts cannot establish a false discovery rate.
+
+#### Flowering time and seed width
+
+- **Arabidopsis flowering time (FT10), AtPoly → Ath1001.** The measured GWAS found two significant leads. Predictotype matched one and rrBLUP matched neither. The strongest measured lead was on chromosome 5 at 18,590,741 bp. Both models ranked a marker 8,050 bp away at 18,582,691 among their top ten. Its P-value was 7.84 × 10⁻⁸ for Predictotype and 2.24 × 10⁻⁶ for rrBLUP. Only Predictotype crossed the threshold of 3.53 × 10⁻⁷. In the reverse transfer the measured scan had no significant leads.
+- **Rice seed width, RDP1 with AUS held out.** Predictotype recovered the exact measured lead `id5002716` on chromosome 5 at 5,343,859 bp. The measured scan had two significant leads. Predictotype called one, and rrBLUP called none.
+- **Maize days to anthesis, Ames ↔ Goodman.** Neither method recovered a significant measured lead in either direction. The rice improvement did not extend to this trait.
+
+[Download task-level GWAS results](docs/results/predictotype/target_gwas.csv) · [Study methods](docs/M16_BENCHMARK.md)
+
+The GWAS table excludes 35 rice tasks with insufficient targets or constant values and 15 human expression tasks evaluated separately in local genomic windows. The three C7AIR top-ten records retain recovery counts but lack lead-count fields in the archived export.
