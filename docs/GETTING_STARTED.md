@@ -1,6 +1,6 @@
 # Predictotype: installation, first trial and your own data
 
-The R package name is `predictotype` (lowercase). For the frozen M1-16 research model, follow the [separate Python and R instructions](../scripts/m16/README.md).
+The R package name is `predictotype` (lowercase). For the Predictotype research model, follow the [separate Python and R instructions](../scripts/m16/README.md).
 
 ## 1. Install the R package
 

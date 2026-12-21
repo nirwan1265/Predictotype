@@ -1,4 +1,4 @@
-# Run the frozen M1-16 predictor
+# Run Predictotype
 
 [Project](../../README.md) · [Results and simulation design](../../docs/M16_BENCHMARK.md)
 

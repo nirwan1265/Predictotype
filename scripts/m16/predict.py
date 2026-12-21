@@ -1,4 +1,4 @@
-"""Frozen M1-16 + adaptive Major + LD + redundancy weighting."""
+"""Predictotype + adaptive Major + LD + redundancy weighting."""
 import argparse
 from pathlib import Path
 import numpy as np
