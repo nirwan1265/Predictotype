@@ -31,20 +31,7 @@ Each row below supplies one prediction vector. We use these vectors to estimate 
 | Multi-kernel GBLUP | Combines centered additive and epistatic kernels in equal proportions. | [Kernel implementation](scripts/m16/learners.py) |
 | RKHS | Uses a Gaussian kernel to give more influence to genetically similar individuals. | [Kernel implementation](scripts/m16/learners.py) |
 
-### 1.2 Additional algorithms used only for comparison
-
-To see whether combining evidence helps, we also fit algorithms individually and compare their predictions with Predictotype on the same held-out individuals. The benchmark of 353 panel–trait combinations compares Predictotype with seven methods above (rrBLUP, RF, XGBoost, SVR, BayesB, BayesCπ and RKHS) and the six below.
-
-**DNN, CNN and RNN were removed from the Predictotype inputs.** They remain individual benchmarks. Predictotype still has its own neural network, which learns a scale for each marker. The current inputs include four Bayesian methods, including Bayesian LASSO, which is distinct from the ordinary LASSO below.
-
-| Algorithm | How it predicts a phenotype | Reference |
-|---|---|---|
-| LASSO | Uses an absolute-value penalty that can shrink marker effects to zero. | [LASSO](https://scikit-learn.org/stable/modules/linear_model.html#lasso) |
-| Elastic net | Combines absolute and squared penalties to handle groups of correlated markers. | [Elastic net](https://scikit-learn.org/stable/modules/linear_model.html#elastic-net) |
-| LightGBM | Grows boosted trees by splitting the leaf with the largest gain. | [LightGBM](https://lightgbm.readthedocs.io/en/latest/Features.html) |
-| Dense neural network (DNN) | Learns nonlinear combinations of pooled genotype inputs through a fully connected hidden layer. | [PyTorch Linear](https://docs.pytorch.org/docs/stable/generated/torch.nn.Linear.html) |
-| Convolutional neural network (CNN) | Applies shared filters across neighboring bins of ordered genotype inputs. | [PyTorch Conv1d](https://docs.pytorch.org/docs/stable/generated/torch.nn.Conv1d.html) |
-| Recurrent neural network (RNN) | Processes ordered genotype bins with a gated recurrent unit and averages hidden states. | [PyTorch GRU](https://docs.pytorch.org/docs/stable/generated/torch.nn.GRU.html) |
+We also evaluate individual components as predictors in their own right. The tables show only components with separate predictions for the individuals being evaluated. An algorithm used to build training features does not automatically produce a prediction for the held-out population.
 
 <a id="model"></a>
 ## 2. The Predictotype model
@@ -120,7 +107,7 @@ We used [AlphaSimR](scripts/m16/generate.R) to generate two populations with **4
 | Marker availability | Keep the causal SNPs visible or hide them before training and GWAS |
 | Transfer direction | Train on all of A and predict B, then reverse |
 
-Each simulation series contains 90 independent population pairs. The 17,280 signal and 4,320 noise-only scans per method include repeated settings on the same pairs. The tables compare Predictotype with individual methods and omit earlier development variants. **Bold underlining** marks the best value in each comparable numeric column. Differences are descriptive.
+Each simulation series contains 90 independent population pairs. The 17,280 signal and 4,320 noise-only scans per method include repeated settings on the same pairs. The tables compare Predictotype with its component algorithms where matched predictions are available. **Bold underlining** marks the best value in each comparable numeric column. Differences are descriptive.
 
 ### 3.1 Predicting phenotypes in a held-out population
 
@@ -133,18 +120,73 @@ Each simulation series contains 90 independent population pairs. The 17,280 sign
 
 Both scans used the same Bonferroni rule (0.05 divided by the number of tested SNPs). The top-ten comparison counts causal regions matched by the ten highest-ranked leads regardless of significance. Predictotype recovered more regions, but also produced more false alarms when the phenotype was random. Section 3.3 evaluates how to reduce those false alarms.
 
-The [earlier nine-algorithm simulation](docs/results/predictotype/simulation_baselines.csv) used different simulated individuals and predates Predictotype. Its scores cannot supply a head-to-head ranking with the current model. Section 4.1 compares Predictotype directly with all 13 individual baselines on matched folds.
+### 3.2 How does transfer accuracy change with the population and trait?
 
-### 3.2 Transfer learning · independent series
+The table shows mean Pearson correlation for each setting. Each row averages over all other factors. For example, the 20% heritability row includes all three population separations. The noise-only controls have no genetic signal and are used to measure false alarms.
 
-Both methods saw the same source lines and markers. Only target genotypes entered prediction. The table averages correlations over the other design factors for each column.
+| Setting | rrBLUP | Predictotype |
+|---|---:|---:|
+| Heritability · 20% | 0.0383 | <ins><strong>0.0409</strong></ins> |
+| Heritability · 40% | 0.0773 | <ins><strong>0.1018</strong></ins> |
+| Heritability · 60% | 0.1164 | <ins><strong>0.1824</strong></ins> |
+| Heritability · 80% | 0.1573 | <ins><strong>0.2668</strong></ins> |
+| Generations apart · 10 | 0.1405 | <ins><strong>0.1913</strong></ins> |
+| Generations apart · 35 | 0.0830 | <ins><strong>0.1363</strong></ins> |
+| Generations apart · 100 | 0.0685 | <ins><strong>0.1164</strong></ins> |
+| Genetic effects · Additive | 0.1246 | <ins><strong>0.1979</strong></ins> |
+| Genetic effects · Additive + dominance | 0.0963 | <ins><strong>0.1460</strong></ins> |
+| Genetic effects · Additive + interactions | 0.0711 | <ins><strong>0.1000</strong></ins> |
+| Causal SNPs · 10 | 0.0909 | <ins><strong>0.2335</strong></ins> |
+| Causal SNPs · 50 | 0.1005 | <ins><strong>0.1548</strong></ins> |
+| Causal SNPs · 200 | 0.0977 | <ins><strong>0.1071</strong></ins> |
+| Causal SNPs · 500 | <ins><strong>0.1002</strong></ins> | 0.0966 |
+| Causal markers · Hidden | 0.0636 | <ins><strong>0.0837</strong></ins> |
+| Causal markers · Visible | 0.1311 | <ins><strong>0.2122</strong></ins> |
+| Training direction · A → B | 0.0977 | <ins><strong>0.1482</strong></ins> |
+| Training direction · B → A | 0.0970 | <ins><strong>0.1478</strong></ins> |
 
-| Method | 10 generations | 35 generations | 100 generations | Visible | Hidden | Overall r |
-|---|---:|---:|---:|---:|---:|---:|
-| rrBLUP | 0.1405 | 0.0830 | 0.0685 | 0.1311 | 0.0636 | 0.0973 |
-| Predictotype | <ins><strong>0.1913</strong></ins> | <ins><strong>0.1363</strong></ins> | <ins><strong>0.1164</strong></ins> | <ins><strong>0.2122</strong></ins> | <ins><strong>0.0837</strong></ins> | <ins><strong>0.1480</strong></ins> |
+Predictotype's advantage over rrBLUP was largest for traits driven by few SNPs. At 10 causal SNPs, mean correlation was 0.2335 versus 0.0909. At 500 SNPs, rrBLUP led 0.1002 to 0.0966. Both methods lost accuracy as the populations separated.
 
-[Transfer correlations by split and mask](docs/results/predictotype/simulation_transfer.csv)
+[All 576 combinations per model](docs/results/predictotype/prediction_signal.csv) · [Noise-only results](docs/results/predictotype/prediction_null.csv)
+
+#### Which component algorithms transfer well on their own?
+
+We evaluated four components on a separate set of 90 simulated population pairs. The population sizes, genetic designs and evaluation rules were the same, but the individuals differed. Only rrBLUP had independent target predictions in both experiments among the 11 components. Compare scores within each table. Predictotype was evaluated on the pairs in section 3.1.
+
+| Model | Mean r ↑ | Regions per scan ↑ | Top 10 matches ↑ | Null FWER ↓ |
+|---|---:|---:|---:|---:|
+| rrBLUP | <ins><strong>0.1015</strong></ins> | 0.0550 | 0.8758 | <ins><strong>8.38%</strong></ins> |
+| RF | 0.0815 | 0.3496 | 1.0109 | 34.07% |
+| XGBoost | 0.0980 | <ins><strong>0.5520</strong></ins> | <ins><strong>1.2521</strong></ins> | 74.77% |
+| SVR | 0.0754 | 0.0284 | 0.6300 | 22.41% |
+
+<details>
+<summary>Component correlations by heritability, separation, effect type, SNP count, visibility and direction</summary>
+
+| Setting | rrBLUP | RF | XGBoost | SVR |
+|---|---:|---:|---:|---:|
+| Heritability · 20% | <ins><strong>0.0420</strong></ins> | 0.0195 | 0.0251 | 0.0311 |
+| Heritability · 40% | <ins><strong>0.0815</strong></ins> | 0.0572 | 0.0685 | 0.0612 |
+| Heritability · 60% | <ins><strong>0.1209</strong></ins> | 0.1015 | 0.1201 | 0.0904 |
+| Heritability · 80% | 0.1616 | 0.1478 | <ins><strong>0.1780</strong></ins> | 0.1191 |
+| Generations apart · 10 | <ins><strong>0.1432</strong></ins> | 0.1135 | 0.1346 | 0.1188 |
+| Generations apart · 35 | <ins><strong>0.0923</strong></ins> | 0.0726 | 0.0886 | 0.0637 |
+| Generations apart · 100 | 0.0691 | 0.0583 | <ins><strong>0.0707</strong></ins> | 0.0438 |
+| Genetic effects · Additive | <ins><strong>0.1311</strong></ins> | 0.1023 | 0.1239 | 0.0963 |
+| Genetic effects · Additive + dominance | <ins><strong>0.0995</strong></ins> | 0.0855 | 0.0994 | 0.0747 |
+| Genetic effects · Additive + interactions | <ins><strong>0.0740</strong></ins> | 0.0566 | 0.0706 | 0.0553 |
+| Causal SNPs · 10 | 0.1061 | 0.2000 | <ins><strong>0.2128</strong></ins> | 0.0773 |
+| Causal SNPs · 50 | <ins><strong>0.1066</strong></ins> | 0.0739 | 0.1043 | 0.0807 |
+| Causal SNPs · 200 | <ins><strong>0.0952</strong></ins> | 0.0291 | 0.0447 | 0.0734 |
+| Causal SNPs · 500 | <ins><strong>0.0981</strong></ins> | 0.0229 | 0.0299 | 0.0703 |
+| Causal markers · Hidden | <ins><strong>0.0676</strong></ins> | 0.0431 | 0.0506 | 0.0538 |
+| Causal markers · Visible | 0.1354 | 0.1199 | <ins><strong>0.1453</strong></ins> | 0.0970 |
+| Training direction · A → B | <ins><strong>0.1019</strong></ins> | 0.0816 | 0.0970 | 0.0765 |
+| Training direction · B → A | <ins><strong>0.1011</strong></ins> | 0.0814 | 0.0989 | 0.0744 |
+
+</details>
+
+[All component scenarios](docs/results/predictotype/individual_signal.csv) · [Component noise controls](docs/results/predictotype/individual_null.csv)
 
 ### 3.3 Can the predicted trait recover causal regions?
 
@@ -179,6 +221,31 @@ Unmatched leads have no remaining causal site within the matching window. Low un
 
 Predictotype with source support recovered the most regions here. The same predictions with Bonferroni produced 27,217 unmatched leads and 18.08% null FWER. The reduction after calibration and support comes from the GWAS procedure. These simulations assume shared causal effects and cannot establish independent biological validation.
 
+#### Regional recovery by simulation setting
+
+Both methods below use the calibrated source agreement rule. Counts sum over scans. Compare recovery and unmatched leads together. Each group of rows partitions the same scans, so adding across different factors would double-count them.
+
+| Setting | Causal opportunities | rrBLUP recovered | Predictotype recovered | rrBLUP unmatched | Predictotype unmatched |
+|---|---|---|---|---|---|
+| Heritability · 20% | 820,800 | 161 | 338 | 331 | 571 |
+| Heritability · 40% | 820,800 | 407 | 1,598 | 705 | 1,867 |
+| Heritability · 60% | 820,800 | 716 | 3,586 | 1,186 | 3,762 |
+| Heritability · 80% | 820,800 | 1,074 | 5,737 | 1,848 | 5,689 |
+| Generations apart · 10 | 1,094,400 | 1,024 | 4,056 | 2,207 | 5,751 |
+| Generations apart · 35 | 1,094,400 | 671 | 3,635 | 1,154 | 3,587 |
+| Generations apart · 100 | 1,094,400 | 663 | 3,568 | 709 | 2,551 |
+| Genetic effects · Additive | 1,094,400 | 1,016 | 5,262 | 2,060 | 5,452 |
+| Genetic effects · Additive + dominance | 1,094,400 | 790 | 3,495 | 1,184 | 4,000 |
+| Genetic effects · Additive + interactions | 1,094,400 | 552 | 2,502 | 826 | 2,437 |
+| Causal SNPs · 10 | 43,200 | 1,488 | 6,447 | 3,007 | 8,656 |
+| Causal SNPs · 50 | 216,000 | 625 | 3,978 | 646 | 2,391 |
+| Causal SNPs · 200 | 864,000 | 138 | 630 | 253 | 533 |
+| Causal SNPs · 500 | 2,160,000 | 107 | 204 | 164 | 309 |
+| Causal markers · Hidden | 1,641,600 | 472 | 1,982 | 1,907 | 6,382 |
+| Causal markers · Visible | 1,641,600 | 1,886 | 9,277 | 2,163 | 5,507 |
+| Training direction · A → B | 1,641,600 | 1,196 | 5,592 | 2,103 | 5,967 |
+| Training direction · B → A | 1,641,600 | 1,162 | 5,667 | 1,967 | 5,922 |
+
 [Study design, error rates and limitations](docs/M16_BENCHMARK.md)
 
 <a id="organisms"></a>
@@ -186,7 +253,7 @@ Predictotype with source support recovered the most regions here. The same predi
 
 ### 4.1 Within-population phenotype prediction
 
-Predictotype had the highest pooled mean among the methods shown. rrBLUP led on mean-fold correlation. The table excludes development variants and compares the current model with individual baselines.
+Predictotype had the highest pooled mean among the methods shown. rrBLUP led on mean-fold correlation. Seven of the 11 components were individually evaluated on all 353 combinations.
 
 For each of 353 panel–trait combinations, five folds held out individuals from the same panel. Pooled *r* combines all out-of-fold predictions before computing correlation. Mean-fold *r* averages the five separate correlations. We then average each metric equally across combinations.
 
@@ -196,15 +263,9 @@ For each of 353 panel–trait combinations, five folds held out individuals from
 | rrBLUP | 0.3774 | <ins><strong>0.4177</strong></ins> |
 | SVR | 0.3773 | 0.4037 |
 | RF | 0.3673 | 0.3796 |
-| LightGBM | 0.3655 | 0.3734 |
-| ElasticNet | 0.3615 | 0.3699 |
 | XGBoost | 0.3542 | 0.3623 |
-| LASSO | 0.3514 | 0.3604 |
-| DNN | 0.3336 | 0.3401 |
 | BayesB | 0.3268 | 0.3367 |
 | BayesCπ | 0.2918 | 0.3008 |
-| CNN | 0.2362 | 0.2877 |
-| RNN | 0.0734 | 0.1546 |
 | Predictotype | <ins><strong>0.3963</strong></ins> | 0.4079 |
 
 [All pooled trait scores](docs/results/predictotype/pooled.csv) · [All mean-fold trait scores](docs/results/predictotype/mean_fold.csv)
@@ -217,13 +278,13 @@ Best baseline means the individual algorithm with the highest average pooled cor
 |---|---:|---:|---|---:|
 | Arabidopsis | 103 | 0.3588 | RKHS | <ins><strong>0.3589</strong></ins> |
 | Barley | 2 | 0.6184 | RF | <ins><strong>0.6210</strong></ins> |
-| Bean | 5 | <ins><strong>0.5920</strong></ins> | ElasticNet | 0.5882 |
-| Drosophila | 46 | <ins><strong>0.0453</strong></ins> | DNN | 0.0405 |
+| Bean | 5 | <ins><strong>0.5920</strong></ins> | rrBLUP | 0.5813 |
+| Drosophila | 46 | <ins><strong>0.0453</strong></ins> | XGBoost | 0.0391 |
 | Lentil | 5 | 0.8136 | RKHS | <ins><strong>0.8141</strong></ins> |
 | Loblolly pine | 17 | 0.8253 | RKHS | <ins><strong>0.8281</strong></ins> |
 | Maize | 40 | <ins><strong>0.6101</strong></ins> | rrBLUP | 0.6099 |
 | Mouse | 19 | 0.3055 | SVR | <ins><strong>0.3425</strong></ins> |
-| Oyster | 2 | 0.3972 | LightGBM | <ins><strong>0.4270</strong></ins> |
+| Oyster | 2 | 0.3972 | XGBoost | <ins><strong>0.4207</strong></ins> |
 | Pig | 1 | 0.2806 | RKHS | <ins><strong>0.3046</strong></ins> |
 | Rice | 32 | <ins><strong>0.6840</strong></ins> | rrBLUP | 0.6730 |
 | Sorghum | 59 | <ins><strong>0.2218</strong></ins> | RKHS | 0.2172 |
@@ -232,16 +293,11 @@ Best baseline means the individual algorithm with the highest average pooled cor
 
 ### 4.2 Cross-population transfer learning
 
-The transfer benchmark contains 252 tasks. Each column averages only tasks with finite correlations for every displayed method. Counts in parentheses show included tasks over available tasks. Rice includes held-out RDP1 groups and C7AIR panels. Maize and Arabidopsis include both directions. Human tasks predict expression of three genes in held-out GEUVADIS populations.
+Four components have individual transfer predictions across the 252 tasks. Each column averages only tasks with finite correlations for every displayed method. Counts in parentheses show included tasks over available tasks. Rice includes held-out RDP1 groups and C7AIR panels. Maize and Arabidopsis include both directions. Human tasks predict expression of three genes in held-out GEUVADIS populations.
 
 | Algorithm | Rice (207/207) | Maize (14/14) | Arabidopsis (14/16) | Human (15/15) |
 |---|---:|---:|---:|---:|
-| CNN | 0.0827 | 0.3567 | 0.2597 | 0.1021 |
-| DNN | 0.1742 | 0.3982 | 0.2779 | 0.0687 |
-| ElasticNet | 0.2205 | 0.4463 | 0.3087 | 0.1127 |
-| LASSO | 0.2129 | 0.4455 | 0.3230 | 0.1257 |
 | RF | 0.2130 | 0.4444 | 0.3538 | 0.1350 |
-| RNN | 0.0511 | 0.1832 | 0.1487 | 0.0833 |
 | SVR | 0.2502 | 0.5018 | 0.0241 | 0.1298 |
 | XGBoost | 0.1693 | 0.3986 | 0.3017 | 0.1241 |
 | rrBLUP | 0.2690 | <ins><strong>0.5055</strong></ins> | 0.3907 | <ins><strong>0.1553</strong></ins> |

@@ -25,11 +25,12 @@ In the larger experiment, **all three Predictotype screens used RW**. The decrea
 
 Each quantitative panel–trait combination contributes once. The 353 matched combinations exclude the overlapping EZ_rice panel. Different traits may share individuals. These rows do not represent 353 independent populations.
 
-Five shuffled outer folds (seed 123) hold out each individual once. The M16 fitter receives only training outcomes. The final comparison reuses existing fits, aligns the four added baselines to the same held-out rows and scores all 18 models. Both summaries have 353 available and paired values for every model.
+Five shuffled outer folds (seed 123) hold out each individual once. The M16 fitter receives only training outcomes. The comparison uses seven component algorithms evaluated separately on the same held-out folds. All eight methods have 353 paired correlations.
 
 - **Pooled r** concatenates the five out-of-fold prediction vectors for a trait and computes one Pearson correlation with the corresponding measurements.
 - **Mean-fold r** takes the unweighted mean of five within-fold correlations for that trait. It is less sensitive to shifts in the level of predictions between folds. Both metrics are then averaged equally over panel–trait combinations.
-The [main comparison](../README.md#organisms) includes Predictotype and individual algorithms. Historical CSVs also include development variants. The highest pooled mean across those additional variants was 0.3966, compared with 0.3963 for Predictotype. The benchmark does not establish superiority over every model.
+
+The [main comparison](../README.md#organisms) ranks Predictotype alongside those seven components. Ranks and wins in the summary files use only these eight methods.
 
 [Full pooled summary](results/standalone353/pooled_summary.csv) · [Full mean-fold summary](results/standalone353/mean_fold_summary.csv)
 
@@ -67,3 +68,9 @@ For each model and rule, take one minimum score per null scan. Keep each populat
 - **Mean regional FDR** averages unmatched fractions over signal scans, assigning zero to scans with no calls. **Pooled precision** divides total recovered regions by total calls. They use different weighting and need not sum to one.
 
 The population pairs were new for the prediction comparison. The correction was developed on these simulations and evaluated by grouped cross-fitting. Its performance on fresh populations, different causal architectures and real traits remains uncertain. The published summaries support descriptive comparisons only.
+
+## Rebuilding the simulation tables
+
+Run [simulation_tables.py](../scripts/m16/simulation_tables.py) with Python, pandas and NumPy. Arguments in order are the Predictotype experiment metrics CSV, the component experiment metrics CSV, the calibrated scan CSV and an output directory. The first two files are the archived per-scan metrics, with Bonferroni and top-ten rows paired by genome, trait design, direction and model. The third file comes from [report.py](../scripts/m16/report.py). These raw archives remain on the cluster.
+
+The public signal CSVs show one row per model and combination of six settings. Each row averages 30 independent genome pairs. H2 is broad-sense heritability, split is generations since separation, planned is the causal count, and source 0 and 1 indicate A and B. A, AD and AE denote additive, additive with dominance and additive with pairwise interactions. Regions and unmatched leads are means per scan under Bonferroni. The null CSVs give the fraction of noise-only scans with any significant lead. For those controls the planned count determines the matching marker mask only.
