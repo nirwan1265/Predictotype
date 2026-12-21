@@ -1,10 +1,16 @@
 # Predictotype
 
-Predictotype is an R package and research toolkit for **predicting phenotypes from genetic markers**. It supports two goals. Within a population, we want to predict traits for individuals that have been genotyped but have no phenotype measurements. Across populations, we want to learn from one group and predict the same trait in another group of the same species.
+Predictotype is an R package and research toolkit for **predicting phenotypes from genetic markers**. It can predict traits for unmeasured individuals within a population or transfer what it learns from one population to another of the same species. We also ask whether a genome-wide association study (GWAS) of the predictions can recover the genomic regions associated with the measured trait.
 
-For example, can we use flowering times measured in one maize panel to predict when lines in a second panel will flower? And if we use those predictions in a genome-wide association study (GWAS), do we recover the same regions we would find with measured flowering times?
+The Predictotype model combines evidence from 11 algorithms. Each predicts phenotypes for training individuals held out from its fit. A neural network compares how strongly each genetic marker (SNP) relates to those predictions and to the measured phenotype. It uses that evidence to adjust the weight of each marker in a genomic ridge model.
 
-The **Predictotype model** combines evidence from 11 algorithms. Each makes predictions for training individuals it has never seen. A small neural network learns from how consistently each SNP relates to those predictions and to the measured trait. It then adjusts how much that SNP can contribute to a single genomic ridge model.
+**Predictotype was competitive on prediction accuracy and recovered more measured GWAS leads than rrBLUP across plant transfers.** Across [353 panel–trait combinations](#organisms), Predictotype had the highest mean pooled correlation among the methods compared (0.3963). When correlations were averaged across folds, rrBLUP led with 0.4177 versus 0.4079 for Predictotype.
+
+In the [cross-population benchmark](#transfer-prediction), Predictotype led or finished within 0.02 of the highest mean correlation for each of the four species. Individual traits showed larger differences.
+
+[Arabidopsis flowering time](#flowering-time-and-seed-width) illustrates why we evaluate both outcomes. When transferring from AtPoly to Ath1001, the models predicted flowering time almost equally well (Predictotype *r* = 0.661, rrBLUP *r* = 0.666). Both ranked the same marker near the strongest measured association on chromosome 5. **Only Predictotype’s marker passed the genome-wide significance threshold.** In rice, Predictotype recovered the exact lead SNP for seed width in the held-out AUS group. rrBLUP reported no significant leads for that trait.
+
+Across [202 plant transfer tasks](#plant-gwas), Predictotype matched **20 of 195 significant measured leads**, compared with **6 of 195** for rrBLUP. Rice accounted for 13 of the 14 additional matches. Neither method recovered a significant maize flowering-time lead. These matches show agreement with measured GWAS results. We evaluate recovery of known causal variants separately in [simulated maize](#simulations).
 
 The R package provides data preparation and individual prediction methods. The current Predictotype model runs through a separate Python command with R/BGLR for the Bayesian fits.
 
@@ -291,6 +297,7 @@ Best baseline means the individual algorithm with the highest average pooled cor
 | Soybean | 2 | 0.4209 | rrBLUP | <ins><strong>0.4409</strong></ins> |
 | Wheat | 20 | 0.5723 | RKHS | <ins><strong>0.5873</strong></ins> |
 
+<a id="transfer-prediction"></a>
 ### 4.2 Cross-population transfer learning
 
 Four components have individual transfer predictions across the 252 tasks. Each column averages only tasks with finite correlations for every displayed method. Counts in parentheses show included tasks over available tasks. Rice includes held-out RDP1 groups and C7AIR panels. Maize and Arabidopsis include both directions. Human tasks predict expression of three genes in held-out GEUVADIS populations.
@@ -307,6 +314,7 @@ SVR had two undefined Arabidopsis correlations. On all 16 Arabidopsis tasks, rrB
 
 [Matched transfer scores](docs/results/predictotype/transfer.csv) · [Earlier experiments and data sources](EARLIER_EXPERIMENTS.md)
 
+<a id="plant-gwas"></a>
 ### 4.3 Do predicted phenotypes recover associations seen in measured traits?
 
 For **202 plant transfer tasks**, we ran two GWAS in the target population. One used measured phenotypes held out from training. The other used predictions for the same individuals. We counted measured leads with a predicted lead on the same chromosome within 250 kb. A match measures agreement with a measured-trait study. The real causal variants are unknown.
