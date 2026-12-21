@@ -54,7 +54,7 @@ Includes exact CSV layouts, ID checks, genotype encodings and prediction example
 
 ```r
 install.packages("remotes")
-remotes::install_github("nirwan1265/Phentype-Prediction-using-ML-DL")
+remotes::install_github("nirwan1265/Predictotype")
 library(predictotype)
 
 # Install the backends needed for this example:
