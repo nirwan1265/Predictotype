@@ -60,6 +60,6 @@ Rscript scripts/plot_ft10_transfer.R
 
 The figure script writes one ranked PNG/PDF for each experiment, uses the supplied
 24-point `plot_theme`, colors by ML/DL, and puts titles and study context in the
-[repository captions](../../../README.md#transfer-learning-train-on-1001-genomes-predict-atpolydb).
+[repository captions](../../../EARLIER_EXPERIMENTS.md#transfer-learning-train-on-1001-genomes-predict-atpolydb).
 No SD bars are inferred from one external cohort. All metrics and the constant
 baseline remain available even though figures rank only finite correlations.

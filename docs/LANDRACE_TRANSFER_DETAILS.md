@@ -2,7 +2,7 @@
 
 The homepage shows a focused selection of maize and sorghum candidates. This page preserves the broader trait tables, population comparisons, references and archive information.
 
-[Homepage highlights](../README.md#transfer-learning-to-landraces) · [Sorghum data archive](../result/sorghum_lipid_gwas/)
+[Homepage highlights](../EARLIER_EXPERIMENTS.md#transfer-learning-to-landraces) · [Sorghum data archive](../result/sorghum_lipid_gwas/)
 
 ## Maize transfer: yield, saccharification and grain minerals
 

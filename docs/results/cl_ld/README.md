@@ -48,4 +48,4 @@ Rscript scripts/plot_cl_ld.R
 The figure uses the supplied 24-point `plot_theme`, ranks models from highest to
 lowest correlation, colors ML blue and DL orange, and omits embedded titles and
 uncertainty bars. Context and title appear in the
-[README caption](../../../README.md#transfer-learning-cauline-leaf-number-from-1001-genomes-to-atpolydb).
+[README caption](../../../EARLIER_EXPERIMENTS.md#transfer-learning-cauline-leaf-number-from-1001-genomes-to-atpolydb).
