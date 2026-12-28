@@ -1,57 +1,41 @@
-# Predictotype manuscript draft
+# Predictotype manuscript
 
-The [figure workspace](FIGURES.md) contains `scripts/`, `data/figures/` and
-`results/figures/` for the updated monochrome prediction plots and combined
-Manhattan figures. These are rendered from archived numerical results only.
+[Read the PDF](predictotype.pdf) · [Edit the manuscript](predictotype.tex) · [Figure guide](FIGURES.md)
 
-Open predictotype.tex in Overleaf with this entire manuscript directory.
-It uses the supplied sn-jnl class and sn-nature bibliography style.
-The original sn-article.tex remains the untouched example template.
-Only Methods and Results are drafted. No abstract, introduction or discussion
-has been written. The title and sole author are provisional.
+The draft retains the supplied Springer Nature template and bibliography style. It contains the abstract, introduction, methods, results, discussion, key points, supplementary results and references. The previous draft and its figure instructions are preserved under `archive/initial/`. The figures under `results/benchmark/` belong to the current manuscript. Older plots under `results/figures/` belong to the earlier experiments.
 
-The narrative uses checked completed results. It excludes stacking and superseded regional maize experiments.
-The five additional maize traits have completed, and their checked results and
-resource measurements are included.
-Completed Ames-to-NAM flowering prediction and NAM/landrace predicted-score
-associations are included with reproducible numerical tables. NAM evaluation
-excludes one IBM-labelled line, leaving 3,847 NAM lines. Landrace published-gene
-overlap is descriptive and does not substitute for unavailable measured target DTA.
-The weak regional landrace imputation results are reported explicitly.
-The NAM and landrace phosphorus pipelines have completed and are archived
-separately, pending incorporation into the manuscript. A further 17-trait
-NAM/landrace batch has completed. The Methods and Results now incorporate the
-focused GY/SY/SACC/Zn/Fe candidate review and its PANTHER follow-up, with paper
-references, candidate-count and evidence tables. Ten complete per-population
-candidate CSV tables are indexed in `tables/maize_candidates/README.md`.
-The other traits in the batch remain archived for subsequent biological review.
-The original four-species benchmark is still one trait per species.
-A four-species, three-trait comparison has not yet been completed.
+## Rebuild
 
-Regenerate the numerical source tables from the repository root with
-python3 scripts/export_manuscript_tables.py.
-Regenerate the candidate supplement with
-`python3 scripts/export_maize_candidate_tables.py`.
-The full within-panel CSV records variability and missing initial LASSO runs.
-Tables are rounded for presentation. New trait results must be reviewed before
-adding them to the manuscript.
+From the manuscript directory run `bash scripts/10_build.sh`. This uses R, ggplot2 (3.5 or newer), patchwork, scales, pdftools, Cairo, latexmk, BibTeX and pdfLaTeX. The tested R session is recorded in `results/benchmark/session.txt`. To update just the tables and figures, run `LC_ALL=en_US.UTF-8 Rscript scripts/08_render.R`. For TeX edits alone use `latexmk -pdf predictotype.tex`. The supplied PDFs allow compilation without R.
 
-Compile from this directory with
-latexmk -pdf -interaction=nonstopmode predictotype.tex
+## Data and scope
 
-## Items to resolve before submission
+The matched tables in `data/benchmark/` are a snapshot. The pooled, mean_fold, target_gwas, transfer, prediction_null and prediction_signal CSVs come from `docs/results/predictotype/` in the repository. The pilot comes from `docs/results/redundant16/summary.csv`. Calibration uses `docs/results/calib30/summary.csv` and the cluster file `calib30/report/pairs.csv`. The locus plots use full measured, rrBLUP and Predictotype P-value vectors for plant tasks 223 and 110 from `transfer16w/results/`. No individual genotypes or human-level outcomes are bundled.
 
-- Final author list, affiliations, title and journal style.
-- Expand dataset and software citations and version records.
-- Resource measurements for all 45 new model fits are archived and summarized.
-- No formal known-locus enrichment or complete retraining permutation test has run.
-- No population-separated prediction sensitivity analysis has run.
-- Three PCs and genomic kinship are already used in the score GWAS.
-- NAM scans additionally use recorded family intercepts.
-- Landrace gene cross-references retain one-to-many mappings. No enrichment test has run.
-- Candidate hits are retrospective and include within-scan-only significance.
-- The GWAS of genotype-derived scores is exploratory and dependent on model fitting.
-- Source and target may retain relatives or aliases after ID exclusion.
-- Goodman genotypes are used to impute Ames, making maize harmonization transductive.
-- Previously estimated phenotype BLUPs may share estimation across panels.
-- No missing plot placeholders are inserted. Figures will be added once finalized.
+The nine-method transfer analysis uses prediction.csv and scans.csv from docs/results/transfer_compare/. The original five-method summaries are retained for provenance. Script 01b excludes constant SVR and RKHS predictions for tasks 221, 231 and 233, including three numerically invalid correlations in the raw export. The matched comparisons cover 249 transfers and 199 plant scans. See [all models](results/benchmark/all_models.csv) and [excluded correlations](results/benchmark/excluded_correlations.csv). The four-method simulation comparison uses the same 90 pairs. Figure 8 uses the held-out summaries under data/benchmark/matched_fdr/. To recompute thresholds from archived regional events, run Rscript scripts/implementation/matched_fdr/02_compare.R from this directory before rebuilding. This optional step requires data.table. Script 01_events.py uses cluster archives to regenerate those events. The calibration check reproduces all four sets of source-supported regional recovery counts, unmatched counts, mean FDR and null FWER. Neither human cis analyses nor simulated calibration are pooled with the plant scans. No cross-species fit is reported.
+
+The source-only simulation comparison uses measured training scans. All repeated settings within one genome pair stay together in the bootstrap. Intervals are conditional on the saved cutoffs. The R scripts rebuild the analyses and figures from the supplied tables. Model training from raw cohorts requires separate inputs and a cluster environment. See `scripts/implementation/` for the fitter and selected workflow sources. Cluster drivers preserve their original module names and paths and are provided for provenance. They are not part of the manuscript build.
+
+Before submission, complete the dataset-level attribution and accession inventory for the 26 panel identifiers, review the target-genotype imputation assumptions, and update the matched comparisons if more results are available. The manuscript does not claim independent discovery from a predicted-trait scan.
+
+## Plant locus review
+
+[All nine methods](data/benchmark/plant/reviewed_matches.csv) and [merged windows](data/benchmark/plant/reviewed_regions.csv) retain repeated traits and identify their shared intervals. [Predictotype matches](results/benchmark/plant_matches.csv) include phenotype r and target marker LD. Use measured_pos and predicted_pos for annotation. In rice the original GWAS coordinates are MSU6 and annotation coordinates are IRGSP-1.0. [Shortlist](results/benchmark/gene_shortlist.csv) gives the three closest gene records per significant measured lead for transfers with Predictotype r ≥ 0.60. Empty matching_models means no qualifying regional match. Missing LD means no matching Predictotype lead. The [TPS1 marker data](results/benchmark/tps1_markers.csv) use M16 for Predictotype. Task 227 targets Ath1001 and 226 targets AtPoly.
+
+The scripts under scripts/implementation/plant require external archives and annotation resources for regeneration. The build uses the saved tables, including the rice marker crosswalk, and requires no cluster connection.
+
+## Rice grain length and human expression
+
+Figure 11 uses the [TEJ pairwise LD table](data/benchmark/plant/tej_ld.csv) and [public expression measurements](data/benchmark/plant/grain_expression.csv). The LD table uses MSU6, while the plotted marker coordinates use IRGSP-1.0 from reviewed_matches.csv. In plant/genes.csv the measured_bp and predicted_bp fields are distances to the gene. To refresh, run scripts/implementation/plant/tej_ld.py from transfer_compare and save stdout to the LD table. Run scripts/implementation/plant/grain_expression.py from the repository root with the directory of supplementary files from [GSE343654](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE343654), [GSE331540](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE331540) and [GSE326035](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE326035). [NCBI Gene 9269151](https://www.ncbi.nlm.nih.gov/gene/9269151) supplies the alias.
+
+[Human cis leads](data/benchmark/cis_leads.csv) are from scripts/implementation/cluster/cis_leads.py run under transfer_compare. Marker IDs and positions are local to the input map. The table includes significant leads from measured and Predictotype scans. See scans.csv for the five-method counts.
+
+## Within-population mouse results
+
+Section 2.16 and Figures 14–15 cover 19 traits and nine models. [Figure inputs](data/benchmark/mouse/) include the matched summary, annotations, LD results and the HDL and ALP marker scans. [Script 07d](scripts/07d_mouse.R) reconstructs the two figures and exports the [nine-method totals](results/benchmark/mouse_totals.csv). The regional comparison includes only significant measured markers with verified GRCm39 coordinates. The gold lines locate the gene midpoints at this scale. Filled points identify the same SNP in every row of each column.
+
+[Full trait results](results/mouse/summary.csv), [LD matches](results/mouse/LD_matches.csv), [recovery heatmap](results/mouse/mouse_recovery.pdf) and [correlation heatmap](results/mouse/mouse_correlation.pdf) accompany the main figures. See [mouse analysis notes](results/mouse/README.md) for the source files and the requirements for repeating the upstream scans. The manuscript rebuild needs only the bundled summaries and plot inputs.
+
+## Mouse and fly transfer
+
+[Figure 17](results/benchmark/07g_animals.pdf) compares the nine models on shared tests. [Figure 18](results/benchmark/07f_alpl.pdf) shows reciprocal ALP scans. The [transfer archive](results/overnight301/README.md) contains the additional BXD contrasts, the physical map, [matched comparisons](results/overnight301/common.csv) and [chromosome 4 peaks](results/overnight301/alp_peaks.csv). The 828 model comparisons form a separate follow-up analysis. They do not change the main benchmark denominators.
