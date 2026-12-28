@@ -1,0 +1,2 @@
+"trait","target","model","n_train","n_predicted","n_snps","fit_seconds"
+"GY","nam","dnn",172,3847,56997,31.602

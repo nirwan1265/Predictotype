@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="760" viewBox="0 0 960 760" role="img" aria-labelledby="title desc">
+<title id="title">Predictotype training and prediction</title><desc id="desc">Source-only training builds per-marker features, learns scales and fits ridge effects. Target dosages enter only at prediction.</desc>
+<defs><marker id="a" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#58628c"/></marker></defs>
+<rect width="960" height="760" rx="20" fill="#f6f7ff"/>
+<g font-family="Arial,Helvetica,sans-serif" text-anchor="middle">
+<text x="480" y="36" font-size="16" fill="#49389b" font-weight="700">PREDICTOTYPE   /   TRAINING POPULATION</text>
+<rect x="200" y="54" width="560" height="78" rx="13" fill="#182753" stroke="#b7c2df"/>
+<text x="480.0" y="85" font-size="20" fill="white" font-weight="700">Genotypes + measured phenotype</text>
+<text x="480.0" y="111" font-size="16" fill="white" font-weight="400">Training partitions only · recompute features in each fold</text>
+<path d="M480 132 V151 H167 V171" stroke="#58628c" stroke-width="2.5" fill="none" marker-end="url(#a)"/>
+<path d="M480 132 V151 H480 V171" stroke="#58628c" stroke-width="2.5" fill="none" marker-end="url(#a)"/>
+<path d="M480 132 V151 H793 V171" stroke="#58628c" stroke-width="2.5" fill="none" marker-end="url(#a)"/>
+<rect x="20" y="172" width="294" height="78" rx="13" fill="#ffffff" stroke="#b7c2df"/>
+<text x="167.0" y="203" font-size="20" fill="#19274b" font-weight="700">11 base learners</text>
+<text x="167.0" y="229" font-size="16" fill="#19274b" font-weight="400">Three-fold out-of-fold predictions</text>
+<rect x="333" y="172" width="294" height="78" rx="13" fill="#ffffff" stroke="#b7c2df"/>
+<text x="480.0" y="203" font-size="20" fill="#19274b" font-weight="700">Measured SNP evidence</text>
+<text x="480.0" y="229" font-size="16" fill="#19274b" font-weight="400">Marginal slopes + allele frequency</text>
+<rect x="646" y="172" width="294" height="78" rx="13" fill="#ffffff" stroke="#b7c2df"/>
+<text x="793.0" y="203" font-size="20" fill="#19274b" font-weight="700">Genetic context</text>
+<text x="793.0" y="229" font-size="16" fill="#19274b" font-weight="400">LD scores + top 1% marker ranking</text>
+<path d="M167 250 V276 H230 V299" stroke="#58628c" stroke-width="2.5" fill="none" marker-end="url(#a)"/>
+<path d="M480 250 V276 H390 V299" stroke="#58628c" stroke-width="2.5" fill="none" marker-end="url(#a)"/>
+<rect x="55" y="300" width="510" height="78" rx="13" fill="#e8e4ff" stroke="#b7c2df"/>
+<text x="310.0" y="331" font-size="20" fill="#19274b" font-weight="700">16 features per SNP</text>
+<text x="310.0" y="357" font-size="16" fill="#19274b" font-weight="400">1 observed + 11 predicted slopes + 3 RW summaries + MAF</text>
+<path d="M310 378 V409" stroke="#58628c" stroke-width="2.5" fill="none" marker-end="url(#a)"/>
+<rect x="55" y="410" width="510" height="78" rx="13" fill="#e8e4ff" stroke="#b7c2df"/>
+<text x="310.0" y="441" font-size="20" fill="#19274b" font-weight="700">Shared neural network   16 → 4 → 1</text>
+<text x="310.0" y="467" font-size="16" fill="#19274b" font-weight="400">Tanh hidden layer · one positive scale per SNP</text>
+<path d="M793 250 V520 H620 V549" stroke="#58628c" stroke-width="2.5" fill="none" marker-end="url(#a)"/>
+<path d="M310 488 V549" stroke="#58628c" stroke-width="2.5" fill="none" marker-end="url(#a)"/>
+<rect x="125" y="550" width="580" height="78" rx="13" fill="#182753" stroke="#b7c2df"/>
+<text x="415.0" y="581" font-size="20" fill="white" font-weight="700">LD adjustment + adaptive Major share</text>
+<text x="415.0" y="607" font-size="16" fill="white" font-weight="400">Tune the share on training folds, then fit weighted ridge</text>
+<rect x="720" y="550" width="220" height="78" rx="13" fill="#fff0ce" stroke="#b7c2df"/>
+<text x="830.0" y="581" font-size="20" fill="#19274b" font-weight="700">Target genotypes</text>
+<text x="830.0" y="607" font-size="16" fill="#19274b" font-weight="400">No target outcomes</text>
+<path d="M415 628 V666" stroke="#58628c" stroke-width="2.5" fill="none" marker-end="url(#a)"/>
+<path d="M830 628 V648 H600 V666" stroke="#58628c" stroke-width="2.5" fill="none" marker-end="url(#a)"/>
+<rect x="200" y="667" width="560" height="78" rx="13" fill="#49389b" stroke="#b7c2df"/>
+<text x="480.0" y="698" font-size="20" fill="white" font-weight="700">Predicted phenotype</text>
+<text x="480.0" y="724" font-size="16" fill="white" font-weight="400">Apply fitted SNP effects and restore the source trait scale</text>
+</g></svg>

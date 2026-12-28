@@ -1,0 +1,13 @@
+{
+  "trait": "Cu",
+  "genome_build": "AGPv4",
+  "target": "nam",
+  "n": 3847,
+  "markers": 57813,
+  "predicted_scans": 9,
+  "fixed_effects": ["(Intercept)", "factor(meta$family)10", "factor(meta$family)11", "factor(meta$family)12", "factor(meta$family)13", "factor(meta$family)14", "factor(meta$family)15", "factor(meta$family)16", "factor(meta$family)18", "factor(meta$family)19", "factor(meta$family)2", "factor(meta$family)20", "factor(meta$family)21", "factor(meta$family)22", "factor(meta$family)23", "factor(meta$family)24", "factor(meta$family)25", "factor(meta$family)26", "factor(meta$family)3", "factor(meta$family)4", "factor(meta$family)5", "factor(meta$family)6", "factor(meta$family)7", "factor(meta$family)8", "factor(meta$family)9", "PC1", "PC2", "PC3"],
+  "kinship": "Target genotype VanRaden relationship matrix",
+  "method": "rrBLUP null covariance once per outcome, blockwise GLS F, block size 1024",
+  "primary_family": "Nine models times retained markers within trait and target",
+  "interpretation": "Exploratory genotype-derived score associations; no independent phenotype validation"
+}

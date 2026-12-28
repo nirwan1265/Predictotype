@@ -1,0 +1,2 @@
+"trait","target","model","n_train","n_predicted","n_snps","fit_seconds"
+"Fe","landrace","svm",1453,3539,32170,839.43

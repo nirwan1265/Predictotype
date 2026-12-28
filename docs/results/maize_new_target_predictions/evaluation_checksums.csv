@@ -1,0 +1,5 @@
+"file","md5"
+"docs/results/maize_new_target_predictions/audit/nam_samples.csv","4ec3f4329e80b5c055ee7b1bbe8c3207"
+"docs/results/maize_new_target_predictions/predictions/nam/dta_predictions.csv","36d9111eb92236c564d72618f2b02b3a"
+"docs/results/maize_new_target_predictions/predictions/landrace/dta_predictions.csv","af5b48ec0055339a085b0f1ff0ef8e71"
+"scripts/evaluate_nam_dta_predictions.R","f6c1c240897062c74ce08c8f1185ce4c"

@@ -1,0 +1,2 @@
+"model","trait","elapsed_seconds","user_seconds","system_seconds","n_train","n_snps"
+"elastic_net","Mg",65.544,60.253,4.989,1454,82290

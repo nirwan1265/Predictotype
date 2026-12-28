@@ -7,7 +7,7 @@ Install from the repository (the repository name does not need to match the R pa
 
 ```r
 install.packages("remotes")
-remotes::install_github("nirwan1265/Phentype-Prediction-using-ML-DL",
+remotes::install_github("nirwan1265/Predictotype",
                         dependencies = NA, build_vignettes = FALSE)
 library(predictotype)
 ```

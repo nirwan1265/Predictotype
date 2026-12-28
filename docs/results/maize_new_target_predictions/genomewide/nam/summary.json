@@ -1,0 +1,8 @@
+{
+  "samples": 3848,
+  "markers": 62544,
+  "selection": "Frozen source-LD candidate markers with target DR2>=0.8 and target missingness<=0.05",
+  "note": "Source models are refitted separately on each target-compatible panel, without target phenotypes.",
+  "allele_coding": "Dosage of ALT in frozen source marker file",
+  "provenance": "Original landrace archive calls had already been imputed; no accuracy at untyped sites measured."
+}

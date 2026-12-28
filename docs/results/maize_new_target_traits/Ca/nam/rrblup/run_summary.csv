@@ -1,0 +1,2 @@
+"trait","target","model","n_train","n_predicted","n_snps","fit_seconds"
+"Ca","nam","rrblup",1454,3847,60298,20.91

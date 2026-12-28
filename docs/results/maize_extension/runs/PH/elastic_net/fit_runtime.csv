@@ -1,0 +1,2 @@
+"model","trait","elapsed_seconds","user_seconds","system_seconds","n_train","n_snps"
+"elastic_net","PH",107.497,99.477,7.451,1942,85891

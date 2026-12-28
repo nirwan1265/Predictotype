@@ -1,0 +1,2 @@
+"trait","target","model","n_train","n_predicted","n_snps","fit_seconds"
+"GY","landrace","lasso",172,3539,29813,10.831

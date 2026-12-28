@@ -1,0 +1,82 @@
+{
+  "window_bp": 25000,
+  "gff_header": [
+    "##gff-version\t3",
+    "#!genome-build\twareLab\tAGPv4",
+    "#!genome-version\tAGPv4",
+    "#!genome-date\t2015-12",
+    "#!genebuild-last-updated\t2015-12"
+  ],
+  "counts": {
+    "observed_primary": {
+      "model_snp_hits": 1,
+      "unique_genes": 1
+    },
+    "predicted_primary": {
+      "model_snp_hits": 29,
+      "unique_genes": 51
+    },
+    "within_scan_bonferroni": {
+      "model_snp_hits": 53,
+      "unique_genes": 96
+    },
+    "within_scan_fdr": {
+      "model_snp_hits": 215,
+      "unique_genes": 391
+    }
+  },
+  "files": [
+    {
+      "path": "/gpfs_common/share01/maize/ntanduk/imputation/Predictotype-maize-extension-v1/runs/PH/gwas/design.json",
+      "sha256": "eb3f044352842e6ce2031767a39dcbdbf55d7df9dd0f382f1651a9b51c5a7445"
+    },
+    {
+      "path": "/gpfs_common/share01/maize/ntanduk/imputation/Predictotype-maize-extension-v1/runs/PH/gwas/summary.csv",
+      "sha256": "d3a289ca048eb394acc54414087524ff3fd445376cb9630c7b107f40dd3f1c17"
+    },
+    {
+      "path": "/gpfs_common/share01/maize/ntanduk/imputation/annotation/Zm-B73-REFERENCE-GRAMENE-4.0_Zm00001d.1.gff3.gz",
+      "sha256": "efb3d6df870870eaa765a2f992d39c24ad32e97480e973f2fa446605594bcd82"
+    },
+    {
+      "path": "/gpfs_common/share01/maize/ntanduk/imputation/Predictotype-maize-extension-v1/runs/PH/gwas/observed_associations.csv",
+      "sha256": "59cb298a53c1ef7c5a79b021475fbad1cae63352b14ed2f521fd1279a1d41c47"
+    },
+    {
+      "path": "/gpfs_common/share01/maize/ntanduk/imputation/Predictotype-maize-extension-v1/runs/PH/gwas/rrblup_associations.csv",
+      "sha256": "627f6e047a14badc64fcb25574afad90c4aec80a7739774aa4540d2b7e2f5ad5"
+    },
+    {
+      "path": "/gpfs_common/share01/maize/ntanduk/imputation/Predictotype-maize-extension-v1/runs/PH/gwas/lasso_associations.csv",
+      "sha256": "0c77308ae05ae22b2fd2b24dc168c797607cc1c17a7525939baa9ee7ac410557"
+    },
+    {
+      "path": "/gpfs_common/share01/maize/ntanduk/imputation/Predictotype-maize-extension-v1/runs/PH/gwas/elastic_net_associations.csv",
+      "sha256": "0a9dd3e62e09af9602722990e161badb957758b87568456a0120dabcc9eae3f1"
+    },
+    {
+      "path": "/gpfs_common/share01/maize/ntanduk/imputation/Predictotype-maize-extension-v1/runs/PH/gwas/random_forest_associations.csv",
+      "sha256": "afe582bc3f12d603e77e4b444a28f8abb4b046d5a389ab66621fdaa5d6fe18c9"
+    },
+    {
+      "path": "/gpfs_common/share01/maize/ntanduk/imputation/Predictotype-maize-extension-v1/runs/PH/gwas/xgboost_associations.csv",
+      "sha256": "797ebb0bc74e6291bcfc66c7902b01b2c1054ceef1b1f49bd543ce2f0bdefca6"
+    },
+    {
+      "path": "/gpfs_common/share01/maize/ntanduk/imputation/Predictotype-maize-extension-v1/runs/PH/gwas/svm_associations.csv",
+      "sha256": "f8cefb2e7ba954d7e2a0f5c65468c62fa501bbd573931d29089efc786a3e94e4"
+    },
+    {
+      "path": "/gpfs_common/share01/maize/ntanduk/imputation/Predictotype-maize-extension-v1/runs/PH/gwas/dnn_associations.csv",
+      "sha256": "6c50009da367fabe958de7e4a9f6c271e98b19cebb5111e3c77e0c5923a51bd2"
+    },
+    {
+      "path": "/gpfs_common/share01/maize/ntanduk/imputation/Predictotype-maize-extension-v1/runs/PH/gwas/cnn_associations.csv",
+      "sha256": "bc890e2ee3cb9c9a0f1a61e627fa3ed0cdcfb4700b3908ce15b3ebaf6d238108"
+    },
+    {
+      "path": "/gpfs_common/share01/maize/ntanduk/imputation/Predictotype-maize-extension-v1/runs/PH/gwas/rnn_associations.csv",
+      "sha256": "aff6b05b66888e95048343f1ff4a83eef05c72562f21c4aba67159123e54a968"
+    }
+  ]
+}

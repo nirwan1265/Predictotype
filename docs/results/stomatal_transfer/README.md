@@ -1,6 +1,6 @@
 # Three-trait transfer: figure data and reproducibility
 
-This archive supports the [README experiment section](../../../README.md#transfer-learning-stomatal-traits-from-1001-genomes-to-atpolydb).
+This archive supports the [README experiment section](../../../EARLIER_EXPERIMENTS.md#transfer-learning-stomatal-traits-from-1001-genomes-to-atpolydb).
 It combines completed δ¹³C, stomatal-density and stomatal-size runs. No prediction
 models or GWAS were rerun while preparing the figures.
 

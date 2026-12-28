@@ -1,0 +1,15 @@
+{
+  "masked_sites": 41,
+  "evaluable_genotypes": 4605,
+  "concordance": 0.9706840390879479,
+  "dosage_rmse": 0.2777669212500232,
+  "minor_allele_carrier_concordance": 0.8346456692913385,
+  "mean_per_site_dosage_r2": 0.8266747891495574,
+  "sites_with_defined_r2": 33,
+  "reference_major_genotype_concordance": 0.8621064060803475,
+  "reference_mean_dosage_rmse": 0.6444845229238616,
+  "previously_untyped_sites_with_DR2": 16779,
+  "median_estimated_untyped_DR2": 0.33,
+  "untyped_DR2_ge_08": 5450,
+  "empirical_untyped_accuracy": null
+}

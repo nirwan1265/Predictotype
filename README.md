@@ -1,822 +1,341 @@
-# Predictotype — Genomic phenotype prediction
+# Predictotype
 
-**predictotype** is an installable R package with functions and reproducible comparisons for predicting plant phenotypes from
-genetic markers. Completed benchmarks cover maize flowering time, wheat grain
-yield, rice plant height, and Arabidopsis flowering time and cauline leaf number,
-including prediction from 1001 Genomes into AtPolyDB.
+Predictotype is an R package and research toolkit for **predicting phenotypes from genetic markers**. It can predict traits for unmeasured individuals within a population or transfer what it learns from one population to another of the same species. We also ask whether a genome-wide association study (GWAS) of the predictions can recover the genomic regions associated with the measured trait.
 
-**Transfer learning across datasets:** train nine prediction models on **1001
-Genomes** genotypes and measured flowering time, then apply those trained models
-to **AtPolyDB** genotypes to predict flowering time in a different accession panel.
-Reference-based imputation bridges the different SNP panels. The best observed
-target-panel correlation is **0.819** (LD-selected rrBLUP; 868 training accessions,
-194 prediction targets). [See the transfer-learning workflow and results](#transfer-learning-train-on-1001-genomes-predict-atpolydb).
-The [cauline leaf number experiment](#transfer-learning-cauline-leaf-number-from-1001-genomes-to-atpolydb)
-also predicts 194 targets: 86 with measured values for evaluation and 108 without
-measured values in the phenotype file.
+The Predictotype model combines evidence from 11 algorithms. Each predicts phenotypes for training individuals held out from its fit. A neural network compares how strongly each genetic marker (SNP) relates to those predictions and to the measured phenotype. It uses that evidence to adjust the weight of each marker in a genomic ridge model.
 
-Each experiment below has its own figure, ordered **best to worst by test
-Pearson correlation**. Blue denotes **ML** (including statistical baselines such
-as rrBLUP); orange denotes **DL**. For within-panel benchmarks, points are
-five-split means and lines are **±1 descriptive SD**, not confidence intervals.
-These methods share five outer 80/20 splits (seeds 123–127). The separate external
-prediction experiments use one fixed source/target cohort and show individual
-scores without SD bars. RMSE, MAE and external prediction bias are preserved in
-the linked CSV tables; their rankings can differ from correlation.
+**Predictotype was competitive on prediction accuracy and recovered more measured GWAS leads than rrBLUP across plant transfers.** Across [353 panel–trait combinations](#organisms), Predictotype had the highest mean pooled correlation among the methods compared (0.3963). When correlations were averaged across folds, rrBLUP led with 0.4177 versus 0.4079 for Predictotype.
 
-## Algorithms benchmarked
+In the [cross-population benchmark](#transfer-prediction), Predictotype led or finished within 0.02 of the highest mean correlation for each of the four species. Individual traits showed larger differences.
 
-| Method | R backend | Settings/design used |
+[Arabidopsis flowering time](#flowering-time-and-seed-width) illustrates why we evaluate both outcomes. When transferring from AtPoly to Ath1001, the models predicted flowering time almost equally well (Predictotype *r* = 0.661, rrBLUP *r* = 0.666). Both ranked the same marker near the strongest measured association on chromosome 5. **Only Predictotype’s marker passed the genome-wide significance threshold.** In rice, Predictotype recovered the exact lead SNP for seed width in the held-out AUS group. rrBLUP reported no significant leads for that trait.
+
+Across [202 plant transfer tasks](#plant-gwas), Predictotype matched **20 of 195 significant measured leads**, compared with **6 of 195** for rrBLUP. Rice accounted for 13 of the 14 additional matches. Neither method recovered a significant maize flowering-time lead. These matches show agreement with measured GWAS results. We evaluate recovery of known causal variants separately in [simulated maize](#simulations).
+
+The R package provides data preparation and individual prediction methods. The current Predictotype model runs through a separate Python command with R/BGLR for the Bayesian fits.
+
+[Run Predictotype](scripts/m16/README.md) · [R package](docs/GETTING_STARTED.md) · [Algorithms](#algorithms) · [Model](#model) · [Simulations](#simulations) · [Organisms](#organisms)
+
+<a id="algorithms"></a>
+## 1. Prediction algorithms
+
+### 1.1 The 11 algorithms that feed Predictotype
+
+Each row below supplies one prediction vector. We use these vectors to estimate SNP effects. We never average the 11 predicted phenotypes into a final score.
+
+| Algorithm | How it predicts a phenotype | Reference |
 |---|---|---|
-| rrBLUP | `rrBLUP` | Centered marker ridge regression |
-| LASSO | `glmnet` | alpha=1; lambda.min from five-fold CV inside training; maize five-split benchmark |
-| Elastic net | `glmnet` | alpha=0.5; training-only five-fold lambda CV |
-| Random forest | `ranger` | 500 trees; remaining regression defaults; one thread |
-| XGBoost | `xgboost` | Squared-error objective; 500 rounds; depth 3; learning rate 0.01; one thread |
-| SVR | `e1071` | Radial epsilon-regression; default kernel controls; training-derived input scaling |
-| DNN | `keras3` | Dense 256/128/64/32, ReLU, dropout 0.1; L2=0.001 on first two layers |
-| CNN | `keras3` | Conv1D filters 32/16/8; kernels 14/10/8; pooled features, dense 64/32 |
-| LSTM / RNN | `keras3` | One timestep containing all marker features; LSTM 64, dense 32, linear output |
-
-Neural models use Adamax (learning rate 0.001), batch size 32, at most 100 epochs,
-and early stopping with patience 15 and best-weight restoration. They reserve
-20% of outer training for validation: **176 fitting + 44 validation** for maize,
-**384 fitting + 95 validation** for wheat, and **121 fitting + 30 validation** for rice. Classical models fit all outer-training
-samples; no full-training neural refit follows epoch selection.
-
-**Architecture limits:** the maize, rice and Arabidopsis CNNs use separate chromosome branches. Wheat
-has no supplied genomic map, so its CNN explicitly convolves over the supplied
-column order; it does not establish physical genomic neighborhoods. The RNN is
-a single-step gated-vector model, not recurrence over SNP positions. Neither
-architecture uses attention heads.
-
-Also implemented, but **not included in these completed five-split benchmarks**:
-gradient boosting via `gbm`, Bayesian ridge/LASSO via `BGLR`, and a DNN+RNN hybrid.
-These Bayesian methods are not BayesR. Historical `src/BayesR.R` is unfinished
-and is not evidence of a completed BayesR benchmark.
-
-## Install predictotype from GitHub
-
-**Start here:** [installation, Conda, a one-fit trial, and your own data](docs/GETTING_STARTED.md).
-Includes exact CSV layouts, ID checks, genotype encodings and prediction examples.
-
-
-```r
-install.packages("remotes")
-remotes::install_github("nirwan1265/Phentype-Prediction-using-ML-DL")
-library(predictotype)
-
-# Install the backends needed for this example:
-install.packages(c("BGLR", "rrBLUP", "glmnet"))
-result <- gp_wheat(models = c("rrblup", "elastic_net"), tune = TRUE)
-result$summary
-```
-
-Use `gp_maize()`, `gp_wheat()` or `gp_rice()` for the three datasets, or
-`gp_benchmark(X, y)` for your own data. Each supports fixed `controls`, optional
-training-only `tune = TRUE`, custom `grids`, and output CSVs. `gp_fit()` retains
-individual fitted models; `gp_predict()` predicts new genotypes using their
-saved preprocessing. See the [package guide](docs/PACKAGE_GUIDE.md) for all three
-examples, neural settings, tuning grids, installation and limitations.
-
-These package tuning workflows are new; the figures below retain the original
-fixed-setting experiments. Version 0.1.0 is distributed through GitHub.
-
-For neural models, see the [Conda/reticulate setup guide](docs/PYTHON_SETUP.md).
-It provides an environment recipe and fresh-session backend selection.
-
-## Constrained stacking
-
-Use `ensemble = TRUE` to add one consensus prediction per test sample.
-The default is off. Each outer training set supplies its own five-fold
-out-of-fold predictions. Weights are nonnegative and sum to one.
-The test phenotypes are used only for evaluation. The example needs the
-BGLR, rrBLUP, glmnet and e1071 R packages.
-
-```r
-library(predictotype)
-fit <- gp_wheat(environment = 1L, models = c("rrblup", "elastic_net", "svm"),
-                seeds = 123L, ensemble = TRUE, ensemble_folds = 5L)
-fit$summary
-fit$ensembles[[1]]$weights
-subset(fit$predictions, model == "constrained")
-```
-
-For transfer to an unphenotyped population, use
-`gp_constrained_stack(oof, y, target)`. Supply a matrix of out-of-fold
-source predictions, named source outcomes and a target prediction matrix.
-Both matrices require sample IDs as row names and matching model names as
-columns. The function returns `weights` and `predictions`. Use two to nine
-base models. Keep source and target sample IDs disjoint.
-
-The maize grain phosphorus workflow uses
-`bash scripts/slurm/submit_phosphorus_consensus.sh` from the HPC project root
-with the prepared maize panel and saved source-to-target predictions.
-The array fits nine models on five source folds. After successful fits,
-one dependent job combines predictions, scans the consensus scores for the
-same 168 Goodman lines as the original analysis and annotates hits within
-25 kb using AGPv4 coordinates and v5 gene cross-references. Associations with
-genotype-derived scores are exploratory and cannot independently validate loci.
-
-## Maize: flowering time
-
-The TASSEL maize panel contains 281 genotyped lines; 276 have aligned, observed
-**days to pollination (`dpoll`)**. Each split uses 220 training and 56 test lines.
-From 3,093 starting SNPs, 48 markers with inconsistent calls are excluded;
-training-only QC retains 2,515–2,532 SNPs. rrBLUP leads on mean correlation and
-RMSE in this experiment. [Dataset source](https://tassel.maizegenetics.net/user_manual/appendix/tasseltutorialdatasets/).
-
-![Maize flowering-time models ranked by mean test correlation](docs/figures/maize_benchmark.png)
-
-*Maize flowering time: all QC-passing SNPs, mean ± SD across five repeated holdouts.*
-[PDF](docs/figures/maize_benchmark.pdf) · [Summary CSV](docs/results/maize_summary.csv) · [Split scores CSV](docs/results/maize_splits.csv)
-
-## Wheat: grain yield
-
-The BGLR wheat dataset contains 599 lines with **standardized grain yield in
-environment 1** and 1,279 pre-imputed DArT markers. Each split uses 479 training
-and 120 test lines, retaining usable training-variable markers. DArT values are
-0/1 presence/absence, not diploid SNP dosages. Radial SVR leads on mean
-correlation, RMSE and MAE. [Dataset documentation](https://cloud.r-project.org/web/packages/BGLR/refman/BGLR.html).
-
-![Wheat grain-yield models ranked by mean test correlation](docs/figures/wheat_benchmark.png)
-
-*Wheat grain yield: all usable DArT markers, mean ± SD across five repeated holdouts.
-CNN uses supplied column order because no genomic map is available. LASSO was
-not run across five wheat splits and is omitted.*
-[PDF](docs/figures/wheat_benchmark.pdf) · [Summary CSV](docs/results/wheat_summary.csv) · [Split scores CSV](docs/results/wheat_splits.csv)
-
-## Rice: plant height
-
-The C7AIR S4 workbook contains 7,098 SNPs across 544 accessions, with **plant height
-in centimetres for 189 accessions**. Heights were measured in Beaumont, Texas,
-in 2017 and averaged across two replications. Each split uses 151 training and
-38 test accessions; training-only QC retains 5,471–5,546 SNPs. Missing `--` calls
-become `NA`, and complementary allele encodings are reconciled with an audit
-trail before training-only mean imputation. [Morales et al. (2020), S4 Table](https://doi.org/10.1371/journal.pone.0232479).
-
-Elastic net leads on mean correlation and RMSE; XGBoost has the lowest mean MAE.
-RNN leads the three neural models, but does not outperform the strongest ML
-models under these settings.
-
-![Rice plant-height models ranked by mean test correlation](docs/figures/rice_benchmark.png)
-
-*Rice plant height: all QC-passing SNPs, mean ± SD across five repeated holdouts.
-RMSE and MAE in the linked tables are in centimetres.*
-[PDF](docs/figures/rice_benchmark.pdf) · [Summary CSV](docs/results/rice_summary.csv) · [Split scores CSV](docs/results/rice_splits.csv)
-
-## Arabidopsis: flowering time (FT10)
-
-AtPolyDB (call method 75, Horton et al.) provides 214,051 SNPs for 1,307
-accessions, but only 194 have observed FT10 values in this archive. We selected
-10,000 markers by even spacing along chromosome/position-sorted marker indices,
-independently of phenotype values, then applied training-only missingness and
-MAF filtering. Each split has 155 training and 39 test accessions; neural models
-reserve 31 of the 155 training samples for early stopping. This is a fixed-setting
-comparison, not a full-training neural refit or a tuning experiment.
-[Dataset and publication details](https://easygwas.biochem.mpg.de/data/public/dataset/view/1/)
-· [Archived PLINK download](https://zenodo.org/records/5596117).
-
-The one-step RNN leads on mean correlation (0.730), RMSE (10.820) and MAE
-(8.569), compared with rrBLUP (0.712, 11.210 and 8.740). These modest differences
-are descriptive; the overlapping holdouts do not establish statistical superiority.
-This cross-dataset result does not show that more SNPs improve neural prediction:
-species, trait, sample size and genetic architecture also changed. A marker-density
-experiment must vary marker count within this same dataset and sample splits.
-
-![Arabidopsis FT10 models ranked by mean test correlation](docs/figures/arabidopsis_benchmark.png)
-
-*FT10: nine models on five matching splits, mean ± descriptive SD. CNN uses the
-real chromosome map; RNN is a single-timestep LSTM.*
-[PDF](docs/figures/arabidopsis_benchmark.pdf) · [Summary CSV](docs/results/arabidopsis_summary.csv) · [Split scores CSV](docs/results/arabidopsis_splits.csv)
-
-To reproduce from the downloaded archive, run the preparation command in Terminal,
-then the R commands from the repository root. Input tables stay in Downloads:
-
-```sh
-python3 scripts/prepare_atpoly_ft10.py
-```
-
-```r
-source("scripts/use_conda_backend.R")
-source("examples/arabidopsis_ft10_five_splits.R")
-# Set this to the output directory printed above:
-Sys.setenv(ATPOLY_BASELINE_DIR = arabidopsis_ft10$output_dir)
-source("examples/arabidopsis_ft10_ml_five_splits.R")
-arabidopsis_ft10_ml$combined_summary
-```
-
-## Transfer learning: train on 1001 Genomes, predict AtPolyDB
-
-**1001 Genomes genotypes + measured flowering time → trained prediction model →
-AtPolyDB genotypes → predicted AtPolyDB flowering time.**
-
-The task is to predict flowering time in a different Arabidopsis dataset using
-what the model learned from 1001 Genomes. Here, **transfer learning means direct
-application of source-trained predictors across datasets**, with no target-data
-fine-tuning. The same workflow is evaluated with six statistical/ML models and
-three neural networks.
-
-| Stage | Dataset | What happens |
-|---|---|---|
-| Train | **1001 Genomes: 868 accessions** | Learn the relationship between source genotypes and measured flowering time. SNP selection and model fitting use source data. |
-| Predict | **AtPolyDB: 194 accessions** | Apply the trained model to imputed target genotypes to predict flowering time. |
-| Evaluate | **The same 194 AtPolyDB accessions** | Compare predictions with measured target flowering time, withheld from model fitting. |
-
-Reference-based imputation supplies target dosages at additional source-panel
-SNP positions, allowing the trained models to use features beyond the original
-shared SNPs. All exact target IDs were excluded from phenotype training and the
-imputation reference. No offset correction uses target phenotypes. Each experiment
-uses this same fixed source/target cohort, not five random splits.
-
-Both datasets label the trait **FT10**, but the source endpoint is days to the
-first open flower and the target endpoint is days to the first buds. Their
-measurement difference and growing conditions limit absolute agreement. Positive
-**bias = mean(predicted − observed)** means predictions are later than observed.
-The source-mean baseline has RMSE **26.947 days**, MAE **24.555 days**, and bias
-**+20.253 days**. Its correlation is undefined, so it appears in the CSVs but not
-the correlation plots. See the [genome-wide selection methods](docs/ARABIDOPSIS_LD_GWAS_COMPARISON.md).
-
-### Genome-wide transfer: LD-selected SNPs
-
-The imputation-quality pool contains **2,993,500 SNPs**, of which **2,971,232**
-pass source-training QC. Source-only LD pruning (50 kb window, step 1,
-r² = 0.2) retains **141,491 SNPs**, with no subsequent marker cap. rrBLUP leads
-this arm on correlation (**0.819**), RMSE (**19.984 days**) and MAE
-(**17.980 days**), with bias **+17.150 days**.
-
-![LD-selected flowering-time transfer ranked by external test correlation](docs/figures/ft10_transfer_ld.png)
-
-*Train on 868 1001 Genomes accessions; predict 194 AtPolyDB accessions.
-Genome-wide LD arm: 141,491 SNPs.
-Individual external correlations. SNP selection uses source genotypes; the
-initial imputation-quality pool also uses target genotype information.*
-[PDF](docs/figures/ft10_transfer_ld.pdf) · [Results CSV](docs/results/ft10_transfer/ld_summary.csv)
-
-### Genome-wide transfer: training-only GWAS-selected SNPs
-
-A mixed-model GWAS using the **868 source outcomes**, source kinship and three
-source PCs retains **165,144 SNPs** at nominal **p < 0.05** from the full source-QC
-pool. This is a predictive filter, not genome-wide significance. LD and GWAS are
-separate selection arms; the GWAS set is not the intersection with LD pruning.
-
-XGBoost has the highest correlation (**0.818**), closely followed by rrBLUP
-(**0.813**) and the one-step RNN (**0.811**). rrBLUP has the lowest RMSE
-(**19.595 days**) and MAE (**17.584 days**), with bias **+16.633 days**.
-
-![GWAS-selected flowering-time transfer ranked by external test correlation](docs/figures/ft10_transfer_gwas.png)
-
-*Train on 868 1001 Genomes accessions; predict 194 AtPolyDB accessions.
-Genome-wide GWAS arm: 165,144 SNPs and
-individual external correlations. Target phenotypes are used for scoring only.
-Different marker counts are part of the two selection strategies, not a controlled
-marker-density comparison.*
-[PDF](docs/figures/ft10_transfer_gwas.pdf) · [Results CSV](docs/results/ft10_transfer/gwas_summary.csv)
-
-Substantial positive bias remains in both genome-wide experiments. These
-descriptive rankings do not establish statistical superiority. Exact-ID exclusion does not resolve
-aliases or near-duplicates, and imputation DR2 is estimated quality rather than
-measured target accuracy. Reusing these target results to choose the next model
-or setting makes this panel development data; final claims need new evaluation.
-
-[All transfer scores](docs/results/ft10_transfer/summary.csv) ·
-[All target predictions](docs/results/ft10_transfer/target_predictions.csv) ·
-[Original outputs and provenance](docs/results/ft10_transfer/README.md).
-
-## Transfer learning: cauline leaf number from 1001 Genomes to AtPolyDB
-
-**Train on 818 1001 Genomes accessions → predict cauline leaf number for 194
-AtPolyDB accessions → evaluate against the 86 available measured values.**
-
-Cauline leaf number (**CL**, [AraPheno phenotype 705](https://arapheno.1001genomes.org/phenotype/705/))
-is the number of leaves on the flowering stem. Nine source-trained models use
-**141,292 LD-selected SNPs** to predict the imputed AtPoly genotypes. The other
-**108 targets have no measured CL in this phenotype file**: their predictions
-are saved, but they do not contribute to the accuracy scores. All exact target
-IDs are excluded from source training; target outcomes are withheld from fitting.
-
-This experiment transfers prediction across genotype panels using held-out
-accessions. Source and measured-target outcomes come from the **same phenotype
-study**, so it is not independent replication in another growing experiment.
-It uses one fixed cohort, not five random splits. Source-only QC and LD pruning
-(50 kb window, step 1, r² = 0.2) define the prediction markers; no GWAS-selected
-results are included in this comparison. Neural models reserve 20% of source
-samples for early stopping; the RNN is a one-step LSTM.
-
-rrBLUP leads this LD comparison on correlation (**0.736**), RMSE (**4.113 leaves**)
-and MAE (**2.928 leaves**), with mean bias **+0.206 leaves**. The source-mean baseline
-has RMSE **5.817 leaves** and MAE **4.343 leaves**. These are descriptive results
-on 86 evaluated accessions, not evidence of universal model superiority.
-
-![Cauline leaf number LD models ranked by held-out target correlation](docs/figures/cl_transfer_ld.png)
-
-*Cauline leaf number: 818 source-training accessions, 194 AtPoly predictions,
-86 measured targets used for scoring, and 141,292 LD-selected SNPs. Ranked by
-Pearson correlation, with blue for ML/statistical methods and orange for DL.
-One fixed evaluation; no between-split SD bars. The constant source-mean baseline
-has undefined correlation and is retained in the CSVs.*
-[PDF](docs/figures/cl_transfer_ld.pdf) · [Results CSV](docs/results/cl_ld/summary.csv) ·
-[All target predictions](docs/results/cl_ld/target_predictions.csv) ·
-[Original outputs and provenance](docs/results/cl_ld/README.md)
-
-### Cauline leaf number GWAS and candidate genes
-
-We mapped each model's predicted CL scores across **194 AtPoly targets**, using
-the retained source-LD panel after target MAF/variance QC (**131,873 SNPs**).
-All nine scans use target kinship and three genotype PCs, with an outcome-specific
-P3D null fit and GLS SNP tests. These are associations with genotype-derived
-scores; they do not independently validate measured-trait loci.
-
-All nine scans completed. Bonferroni correction across nine models × tested SNPs
-retained **49 distinct SNPs**, overlapping 26 genes and placing 341 genes within
-±10 kb. Counts are significant SNPs and positional candidates, not independent
-loci. DNN and RNN had no hits at this strict threshold; CNN had one.
-
-![Cauline leaf number predicted-score Manhattan plots for nine models](docs/figures/cl_score_manhattan.png)
-
-*Each panel maps one model's predictions for all 194 targets. Model colors are
-consistent with the stomatal-trait figures. All SNPs are plotted, with shared
-physical chromosome positions and a common y scale. Larger dots and the dashed
-line identify the across-nine-model Bonferroni threshold. Panel counts are
-significant SNPs, not independent loci. Multiple-testing correction does not
-remove dependence between genotype-derived scores and the genotypes scanned.*
-[PDF](docs/figures/cl_score_manhattan.pdf) ·
-[Scan summary](docs/results/cl_score_review/scores_summary.csv) ·
-[Full plotted associations, CSV.gz](docs/results/cl_score_review/score_associations.csv.gz)
-
-We also compared **measured CL and rrBLUP-predicted CL on exactly the same 86
-targets**, using shared kinship, PCs and 125,997 target-QC markers. Measured CL
-had **eight** within-scan Bonferroni-significant SNPs; predicted CL had **zero**.
-No significant-marker replication was demonstrated. The smaller target subset
-and different correction family distinguish this comparison from the nine-model
-194-target scans above.
-
-<details>
-<summary>Measured versus rrBLUP-predicted CL: paired Manhattan figure, 86 targets</summary>
-
-![Measured and rrBLUP-predicted cauline leaf number on the same 86 targets](docs/figures/cl_paired_manhattan.png)
-
-*Both panels use the same accessions, marker panel and axis scales. The dashed
-line is the within-scan Bonferroni threshold, 0.05 / 125,997. Measured outcomes
-are shown separately from model predictions; they are never mixed.*
-[PDF](docs/figures/cl_paired_manhattan.pdf) ·
-[Paired summary](docs/results/cl_score_review/paired_comparison_summary.csv) ·
-[Full plotted associations, CSV.gz](docs/results/cl_score_review/paired_associations.csv.gz)
-
-</details>
-
-The following candidates have relevant published functions. This is an
-illustrative literature shortlist, not an exhaustive gene list or enrichment
-test. RF denotes random forest; distances are to the annotated gene body.
-
-| Candidate | Evidence in this experiment | Published relevance |
-|---|---|---|
-| **HUA2** · AT5G23150 | SNP overlaps CDS/exon; rrBLUP, LASSO, elastic net, RF and XGBoost scores | Natural variation affects flowering and shoot morphology. [Paper](https://pubmed.ncbi.nlm.nih.gov/17764945/) |
-| **SPL5** · AT3G15270 | 4,447 bp from a hit; RF, XGBoost and SVM scores | The spl3 spl4 spl5 triple mutant forms extra cauline leaves; redundant gene-function evidence. [Paper](https://pmc.ncbi.nlm.nih.gov/articles/PMC4991793/) |
-| **SPL15** · AT3G57920 | 6,754 bp from a hit; XGBoost scores | Cauline leaf identity and floral-transition regulation. [Paper](https://pmc.ncbi.nlm.nih.gov/articles/PMC12177290/) |
-| **AGL19** · AT4G22950 | 1,156 bp from a hit; RF, XGBoost and SVM scores | Floral activator in an FLC-independent vernalization pathway. [Paper](https://pmc.ncbi.nlm.nih.gov/articles/PMC1482485/) |
-| **FLK** · AT3G04610 | 6,512 bp from a **measured-CL** hit in 86 targets | Promotes flowering through repression of FLC. [Paper](https://pmc.ncbi.nlm.nih.gov/articles/PMC515126/) |
-
-HUA2's direct overlap and established biology make it an interesting follow-up
-candidate, but no variant consequence or causal effect has been established.
-The other genes are nearby candidates with alternative neighbors. The four
-highlighted score loci are not significant in the 86-target measured scan.
-Their support comes from statistical/ML models; this experiment does not show
-superior neural-network gene discovery. Models share data and markers, so
-agreement across them is not independent replication.
-
-[Exact candidate support](docs/results/cl_score_review/literature_candidate_support.csv) ·
-[Measured-target annotations](docs/results/cl_score_review/measured_target_snp_genes.csv) ·
-[Literature review](docs/results/cl_score_review/LITERATURE.md) ·
-[Checks, complete tables and reproduction](docs/results/cl_score_review/README.md) ·
-[Plotting script](scripts/plot_cl_gwas.R)
-
-## Transfer learning: stomatal traits from 1001 Genomes to AtPolyDB
-
-We trained source models to predict **leaf carbon isotope composition (δ¹³C,
-‰ relative to VPDB), stomatal density (stomata/mm²), and stomatal size (µm²)**
-from genotypes, then transferred those models to 194 imputed AtPolyDB accessions.
-The microscopy and isotope measurements come from the same controlled-growth
-[Dittberner et al. study](https://pmc.ncbi.nlm.nih.gov/articles/PMC7611081/)
-([AraPheno 752](https://arapheno.1001genomes.org/phenotype/752/),
-[748](https://arapheno.1001genomes.org/phenotype/748/) and
-[750](https://arapheno.1001genomes.org/phenotype/750/)). These traits are absent
-from the downloaded AtPoly phenotype file, but separate AraPheno observations
-exist for some targets. Those measurements are held out for evaluation; the
-remaining target phenotypes are predicted only. This is transfer across genotype
-panels with disjoint accession IDs, without target fine-tuning, rather than
-replication in an independent growing environment.
-
-| Phenotype | Source accessions | Measured / unmeasured targets | Source-QC/LD prediction SNPs |
-|---|---:|---:|---:|
-| δ¹³C | 270 | 40 / 154 | 83,032 |
-| Stomatal density | 286 | 44 / 150 | 85,815 |
-| Stomatal size | 286 | 44 / 150 | 85,815 |
-
-All nine models use source-only QC and LD selection, with no GWAS-based marker
-selection. Neural models reserve source samples for early stopping; the RNN is
-a one-step LSTM. Target measurements do not enter model fitting. These are
-fixed external evaluations, not five repeated splits.
-
-### 1. Relationships among the measured phenotypes
-
-The three comparisons are **stomatal size versus density (panel A), stomatal
-size versus δ¹³C (panel B), and stomatal density versus δ¹³C (panel C)**.
-Each correlation compares two measured phenotypes across the same accessions.
-All three pairs use the same 270 source accessions and, separately, the same 40 targets
-with complete measurements. Size and density are moderately negatively
-correlated; size–δ¹³C is weaker, and density–δ¹³C is weak. These are descriptive
-phenotypic correlations, not estimates of genetic correlation or evidence of
-causal relationships.
-
-![Measured phenotype relationships, separated into source and target cohorts](docs/figures/stomatal_measured_correlations.png)
-
-*Columns A–C show size–density, size–δ¹³C and density–δ¹³C, respectively.
-Each point is an accession with all three measured traits. Top: 270 source
-accessions; bottom: 40 held-out targets. Pearson r is printed in each panel.
-No missing phenotype is imputed for this figure. The additional 16 source and
-four target accessions with size/density but without δ¹³C are excluded from
-all three plotted comparisons. Correlations are descriptive and unadjusted for
-population structure.*
-[PDF](docs/figures/stomatal_measured_correlations.pdf) ·
-[Measurements](docs/results/stomatal_transfer/measured_phenotypes.csv) ·
-[Pearson and Spearman correlations](docs/results/stomatal_transfer/measured_correlations.csv)
-
-| Measured pair | Source Pearson r (n = 270) | Target Pearson r (n = 40) |
+| rrBLUP | Fits additive effects for all markers with a common ridge penalty estimated from the data. | [rrBLUP](https://cran.r-project.org/web/packages/rrBLUP/rrBLUP.pdf) |
+| Random forest (RF) | Averages trees trained on resampled individuals with random subsets of markers at each split. | [RandomForestRegressor](https://scikit-learn.org/stable/modules/generated/sklearn.ensemble.RandomForestRegressor.html) |
+| XGBoost | Adds regularized trees sequentially to correct prediction errors. | [XGBoost](https://xgboost.readthedocs.io/en/stable/) |
+| Support vector regression (SVR) | Uses a radial kernel to learn nonlinear relationships with a tolerance band for small errors. | [SVR](https://scikit-learn.org/stable/modules/generated/sklearn.svm.SVR.html) |
+| BayesA | Lets each marker have its own effect variance, allowing different amounts of shrinkage. | [BGLR](https://cran.r-project.org/web/packages/BGLR/BGLR.pdf) |
+| BayesB | Allows zero effects and marker-specific variances for included markers. | [BGLR](https://cran.r-project.org/web/packages/BGLR/BGLR.pdf) |
+| BayesCπ | Estimates the inclusion probability with a shared variance for included markers. | [BGLR BayesC](https://cran.r-project.org/web/packages/BGLR/BGLR.pdf) |
+| Bayesian LASSO | Shrinks marker effects toward zero with a double-exponential prior. | [BGLR BL](https://cran.r-project.org/web/packages/BGLR/BGLR.pdf) |
+| Epistatic GBLUP | Squares entries of the genomic relationship matrix to model additive-by-additive similarity. | [Kernel implementation](scripts/m16/learners.py) |
+| Multi-kernel GBLUP | Combines centered additive and epistatic kernels in equal proportions. | [Kernel implementation](scripts/m16/learners.py) |
+| RKHS | Uses a Gaussian kernel to give more influence to genetically similar individuals. | [Kernel implementation](scripts/m16/learners.py) |
+
+We also evaluate individual components as predictors in their own right. The tables show only components with separate predictions for the individuals being evaluated. An algorithm used to build training features does not automatically produce a prediction for the held-out population.
+
+<a id="model"></a>
+## 2. The Predictotype model
+
+Suppose ten algorithms give a SNP similar effects and one gives a very different estimate. The ten may rely on nearly identical information. Predictotype measures that overlap, summarizes the evidence for each marker, and learns how strongly to shrink its effect.
+
+![Predictotype training and prediction diagram. Training genotypes and phenotypes supply per-marker evidence to a neural network. Target genotypes enter only after ridge fitting.](docs/figures/predictotype.svg)
+
+### Step 1 · Make predictions within the training population
+
+Start with aligned genotype dosages and measured training phenotypes. Hold the target individuals aside. Inside each training partition, divide the individuals into three folds. Fit each of the 11 learners on two folds and predict the third. Repeat until every training individual has 11 predictions from fits that excluded that individual.
+
+The fitter estimates marker means from the relevant training subset, imputes missing dosages with those means and excludes constant markers. All transformations applied to target genotypes come from training.
+
+### Step 2 · Build 16 features for each SNP
+
+For each standardized marker, estimate its marginal slope against the measured phenotype and against each out-of-fold prediction vector. These slopes summarize association and can reflect linkage with other markers.
+
+| Input to the network | Features | What the network sees |
+|---|---:|---|
+| Measured slope | 1 | Strength and direction of the observed association |
+| Predicted slopes | 11 | One estimate from each algorithm |
+| Weighted spread | 1 | How much the algorithms disagree |
+| Weighted sign agreement | 1 | Fraction of predictor weight matching the observed direction |
+| Weighted absolute discrepancy | 1 | Average distance from the observed slope |
+| Minor allele frequency | 1 | How common the less frequent allele is |
+
+**Redundancy weighting (RW).** Compute correlations between the 11 out-of-fold prediction vectors. Each varying predictor receives a weight proportional to the reciprocal of the sum of its squared correlations with all predictors, including itself. Normalize the weights to sum to one. Constant predictors receive zero weight.
+
+For example, two identical predictions and one unrelated prediction receive weights of ¼, ¼ and ½. These weights affect only the three summaries. All 11 slopes remain available. A distinctive predictor can still be inaccurate.
+
+### Step 3 · Learn a marker scale
+
+Standardize the features across variable training markers. The same neural network processes every SNP. Its 16 inputs feed four hidden units with a tanh activation, followed by a single linear output. For marker *j* the calculation is
+
+$$
+h_j=\tanh(W f_j+b), \qquad g_j=1+0.5\tanh(v^T h_j+c).
+$$
+
+The raw scale lies between 0.5 and 1.5. The fitter then divides each scale by the root mean square across markers. A larger scale lets the ridge model shrink that marker less. The signed effect is estimated during ridge fitting.
+
+### Step 4 · Account for linkage and major effects
+
+- **Linkage disequilibrium (LD).** Nearby SNPs often carry overlapping information. With marker positions, estimate an LD score from up to 50 neighbors on each side within 250 kb on the same chromosome. Multiply each scale by the LD score raised to −0.25. Without a map the fitter uses genome-wide correlations.
+- **Polygenic background.** Square the adjusted scales and divide by their mean to obtain background weights across all variable markers.
+- **Adaptive Major.** Rank markers by absolute marginal association after adjusting for an intercept and three genotype principal components. Keep the top 1% for an extra component and normalize its weights to mean one across the entire marker set. Blend the background and extra component using a share selected from 0%, 1%, 5%, 10%, 20% and 40%. At zero the full background remains.
+
+### Step 5 · Fit, validate and predict
+
+Let *X* be the centered, scaled training genotype matrix and *D* the diagonal matrix of blended marker weights. Predictotype solves a weighted ridge problem for standardized outcome *y*.
+
+$$
+\hat\beta = D X^T(X D X^T + I)^{-1}y.
+$$
+
+During training, each network update uses the ridge solution and a penalty that favors marker scales near one. The fitter uses 50 AdamW updates with learning rate 0.01 and weight decay 0.05.
+
+A separate three-fold training split evaluates the Major shares. Each fit rebuilds its own out-of-fold predictions and RW summaries. Choose the smallest share within one paired standard error of the minimum validation mean squared error. Refit on the full training population, apply the estimated effects to target genotypes and restore the source phenotype scale.
+
+[Feature calculations](scripts/m16/features.py) · [Network and solver](scripts/m16/predict.py) · [Input formats and commands](scripts/m16/README.md)
+
+<a id="simulations"></a>
+## 3. Evaluation on simulated maize
+
+We used [AlphaSimR](scripts/m16/generate.R) to generate two populations with **400 individuals each**, 10 chromosomes and 10,000 sites before filtering. We know which SNPs affect each simulated phenotype, so we can test both prediction accuracy and locus recovery.
+
+| Design choice | What we varied |
+|---|---|
+| Population separation | 10, 35 or 100 generations, with 30 independent pairs per setting |
+| Trait complexity | 10, 50, 200 or 500 causal SNPs shared by both populations |
+| Gene action | Additive, additive with dominance in hybrids, or additive with pairwise interactions |
+| Heritability | 20%, 40%, 60% or 80%, plus a noise-only control |
+| Marker availability | Keep the causal SNPs visible or hide them before training and GWAS |
+| Transfer direction | Train on all of A and predict B, then reverse |
+
+Each simulation series contains 90 independent population pairs. The 17,280 signal and 4,320 noise-only scans per method include repeated settings on the same pairs. The tables compare Predictotype with its component algorithms where matched predictions are available. **Bold underlining** marks the best value in each comparable numeric column. Differences are descriptive.
+
+### 3.1 Predicting phenotypes in a held-out population
+
+**Predictotype averaged r = 0.1480 versus 0.0973 for rrBLUP** on the same independent population pairs. We calculated Pearson correlation between predicted and measured target phenotypes for each signal scenario, then averaged those correlations. Both simulation series test cross-population prediction. Section 4 covers within-population prediction on real data.
+
+| Model | Mean r ↑ | Significant regions recovered per scan ↑ | Matches among top 10 ↑ | Noise-only scans with a hit ↓ |
+|---|---:|---:|---:|---:|
+| rrBLUP | 0.0973 | 0.048 | 0.870 | <ins><strong>7.57%</strong></ins> |
+| Predictotype | <ins><strong>0.1480</strong></ins> | <ins><strong>0.614</strong></ins> | <ins><strong>1.483</strong></ins> | 18.08% |
+
+Both scans used the same Bonferroni rule (0.05 divided by the number of tested SNPs). The top-ten comparison counts causal regions matched by the ten highest-ranked leads regardless of significance. Predictotype recovered more regions, but also produced more false alarms when the phenotype was random. Section 3.3 evaluates how to reduce those false alarms.
+
+### 3.2 How does transfer accuracy change with the population and trait?
+
+The table shows mean Pearson correlation for each setting. Each row averages over all other factors. For example, the 20% heritability row includes all three population separations. The noise-only controls have no genetic signal and are used to measure false alarms.
+
+| Setting | rrBLUP | Predictotype |
 |---|---:|---:|
-| Size–density | −0.486 | −0.521 |
-| Size–δ¹³C | −0.205 | −0.219 |
-| Density–δ¹³C | 0.026 | 0.147 |
+| Heritability · 20% | 0.0383 | <ins><strong>0.0409</strong></ins> |
+| Heritability · 40% | 0.0773 | <ins><strong>0.1018</strong></ins> |
+| Heritability · 60% | 0.1164 | <ins><strong>0.1824</strong></ins> |
+| Heritability · 80% | 0.1573 | <ins><strong>0.2668</strong></ins> |
+| Generations apart · 10 | 0.1405 | <ins><strong>0.1913</strong></ins> |
+| Generations apart · 35 | 0.0830 | <ins><strong>0.1363</strong></ins> |
+| Generations apart · 100 | 0.0685 | <ins><strong>0.1164</strong></ins> |
+| Genetic effects · Additive | 0.1246 | <ins><strong>0.1979</strong></ins> |
+| Genetic effects · Additive + dominance | 0.0963 | <ins><strong>0.1460</strong></ins> |
+| Genetic effects · Additive + interactions | 0.0711 | <ins><strong>0.1000</strong></ins> |
+| Causal SNPs · 10 | 0.0909 | <ins><strong>0.2335</strong></ins> |
+| Causal SNPs · 50 | 0.1005 | <ins><strong>0.1548</strong></ins> |
+| Causal SNPs · 200 | 0.0977 | <ins><strong>0.1071</strong></ins> |
+| Causal SNPs · 500 | <ins><strong>0.1002</strong></ins> | 0.0966 |
+| Causal markers · Hidden | 0.0636 | <ins><strong>0.0837</strong></ins> |
+| Causal markers · Visible | 0.1311 | <ins><strong>0.2122</strong></ins> |
+| Training direction · A → B | 0.0977 | <ins><strong>0.1482</strong></ins> |
+| Training direction · B → A | 0.0970 | <ins><strong>0.1478</strong></ins> |
 
-### 2. Prediction performance on measured AtPoly targets
+Predictotype's advantage over rrBLUP was largest for traits driven by few SNPs. At 10 causal SNPs, mean correlation was 0.2335 versus 0.0909. At 500 SNPs, rrBLUP led 0.1002 to 0.0966. Both methods lost accuracy as the populations separated.
 
-Each figure ranks models by held-out target correlation, best at the top, with
-blue for statistical/ML methods and orange for DL. Correlation does not replace
-error metrics: all RMSE, MAE, bias and source-mean baselines are retained in the
-[30-row results table](docs/results/stomatal_transfer/prediction_summary.csv).
-The constant baseline has undefined correlation and is omitted from the figures.
-No between-split SD or confidence intervals are invented for these fixed cohorts.
+[All 576 combinations per model](docs/results/predictotype/prediction_signal.csv) · [Noise-only results](docs/results/predictotype/prediction_null.csv)
 
-**δ¹³C — 40 measured targets.** SVM leads correlation (0.477), RMSE (1.130‰)
-and MAE (0.885‰); the source-mean RMSE is 1.263‰.
+#### Which component algorithms transfer well on their own?
 
-![Carbon isotope prediction models ranked by held-out correlation](docs/figures/d13c_transfer_prediction.png)
+We evaluated four components on a separate set of 90 simulated population pairs. The population sizes, genetic designs and evaluation rules were the same, but the individuals differed. Only rrBLUP had independent target predictions in both experiments among the 11 components. Compare scores within each table. Predictotype was evaluated on the pairs in section 3.1.
 
-[PDF](docs/figures/d13c_transfer_prediction.pdf)
-
-**Stomatal density — 44 measured targets.** XGBoost leads correlation (0.399)
-and RMSE (18.357 stomata/mm²), compared with source-mean RMSE 20.050.
-LASSO has the lowest MAE (12.985 stomata/mm²).
-
-![Stomatal density prediction models ranked by held-out correlation](docs/figures/stomatal_density_transfer_prediction.png)
-
-[PDF](docs/figures/stomatal_density_transfer_prediction.pdf)
-
-**Stomatal size — 44 measured targets.** XGBoost leads correlation (0.298),
-RMSE (6.502 µm²) and MAE (5.374 µm²); source-mean RMSE is 6.706 µm².
-
-![Stomatal size prediction models ranked by held-out correlation](docs/figures/stomatal_size_transfer_prediction.png)
-
-[PDF](docs/figures/stomatal_size_transfer_prediction.pdf) ·
-[All target predictions, including unmeasured targets](docs/results/stomatal_transfer/target_predictions.csv)
-
-### 3. Mapping each model's predicted scores
-
-The following are **mixed-model scans of predictions for all 194 targets**,
-including those without measured traits. They use target kinship and three
-PCs, with a P3D-style null fit per outcome and GLS SNP tests. The response is a
-model output calculated from genotypes, so these associations are not independent
-confirmation of measured-trait loci. Smaller p-values and more hits do not mean
-better prediction or more accurate gene discovery.
-
-One figure per trait contains nine model panels. Each model has the same color
-across figures; panels share genomic positions and, within each trait, the same
-y scale. Every scanned SNP is drawn—no background thinning. Larger dots pass
-Bonferroni correction across all nine models × tested SNPs; the dashed line
-marks that threshold. Counts in panels are significant SNPs, not independent
-loci. Standard Bonferroni correction does not account for prediction uncertainty
-or remove the circularity of mapping genotype-derived scores.
+| Model | Mean r ↑ | Regions per scan ↑ | Top 10 matches ↑ | Null FWER ↓ |
+|---|---:|---:|---:|---:|
+| rrBLUP | <ins><strong>0.1015</strong></ins> | 0.0550 | 0.8758 | <ins><strong>8.38%</strong></ins> |
+| RF | 0.0815 | 0.3496 | 1.0109 | 34.07% |
+| XGBoost | 0.0980 | <ins><strong>0.5520</strong></ins> | <ins><strong>1.2521</strong></ins> | 74.77% |
+| SVR | 0.0754 | 0.0284 | 0.6300 | 22.41% |
 
 <details>
-<summary>δ¹³C: nine-model Manhattan figure — 79,646 SNPs per model</summary>
+<summary>Component correlations by heritability, separation, effect type, SNP count, visibility and direction</summary>
 
-![Carbon isotope predicted-score Manhattan plots by model](docs/figures/d13c_score_manhattan.png)
-
-[PDF](docs/figures/d13c_score_manhattan.pdf) ·
-[Full plotted associations, CSV.gz](docs/results/stomatal_transfer/d13c_associations.csv.gz) ·
-[Gene annotations](docs/results/d13c_score_annotation/README.md)
+| Setting | rrBLUP | RF | XGBoost | SVR |
+|---|---:|---:|---:|---:|
+| Heritability · 20% | <ins><strong>0.0420</strong></ins> | 0.0195 | 0.0251 | 0.0311 |
+| Heritability · 40% | <ins><strong>0.0815</strong></ins> | 0.0572 | 0.0685 | 0.0612 |
+| Heritability · 60% | <ins><strong>0.1209</strong></ins> | 0.1015 | 0.1201 | 0.0904 |
+| Heritability · 80% | 0.1616 | 0.1478 | <ins><strong>0.1780</strong></ins> | 0.1191 |
+| Generations apart · 10 | <ins><strong>0.1432</strong></ins> | 0.1135 | 0.1346 | 0.1188 |
+| Generations apart · 35 | <ins><strong>0.0923</strong></ins> | 0.0726 | 0.0886 | 0.0637 |
+| Generations apart · 100 | 0.0691 | 0.0583 | <ins><strong>0.0707</strong></ins> | 0.0438 |
+| Genetic effects · Additive | <ins><strong>0.1311</strong></ins> | 0.1023 | 0.1239 | 0.0963 |
+| Genetic effects · Additive + dominance | <ins><strong>0.0995</strong></ins> | 0.0855 | 0.0994 | 0.0747 |
+| Genetic effects · Additive + interactions | <ins><strong>0.0740</strong></ins> | 0.0566 | 0.0706 | 0.0553 |
+| Causal SNPs · 10 | 0.1061 | 0.2000 | <ins><strong>0.2128</strong></ins> | 0.0773 |
+| Causal SNPs · 50 | <ins><strong>0.1066</strong></ins> | 0.0739 | 0.1043 | 0.0807 |
+| Causal SNPs · 200 | <ins><strong>0.0952</strong></ins> | 0.0291 | 0.0447 | 0.0734 |
+| Causal SNPs · 500 | <ins><strong>0.0981</strong></ins> | 0.0229 | 0.0299 | 0.0703 |
+| Causal markers · Hidden | <ins><strong>0.0676</strong></ins> | 0.0431 | 0.0506 | 0.0538 |
+| Causal markers · Visible | 0.1354 | 0.1199 | <ins><strong>0.1453</strong></ins> | 0.0970 |
+| Training direction · A → B | <ins><strong>0.1019</strong></ins> | 0.0816 | 0.0970 | 0.0765 |
+| Training direction · B → A | <ins><strong>0.1011</strong></ins> | 0.0814 | 0.0989 | 0.0744 |
 
 </details>
 
-<details>
-<summary>Stomatal density: nine-model Manhattan figure — 82,189 SNPs per model</summary>
+[All component scenarios](docs/results/predictotype/individual_signal.csv) · [Component noise controls](docs/results/predictotype/individual_null.csv)
 
-![Stomatal density predicted-score Manhattan plots by model](docs/figures/stomatal_density_score_manhattan.png)
+### 3.3 Can the predicted trait recover causal regions?
 
-[PDF](docs/figures/stomatal_density_score_manhattan.pdf) ·
-[Full plotted associations, CSV.gz](docs/results/stomatal_transfer/stomatal_density_associations.csv.gz) ·
-[Gene annotations](docs/results/stomatal_density_score_annotation/README.md)
+**What is the ground truth?** In every signal scan we know which 10, 50, 200 or 500 SNPs generated the trait. We use that list to score discoveries. A GWAS on measured phenotypes is a useful comparison, but it can miss causal SNPs too.
 
-</details>
+| What we count | Number of opportunities | What qualifies as a recovery |
+|---|---:|---|
+| Exact causal SNP | 1,641,600 across 8,640 visible-site scans | The causal SNP itself passes the screen, before grouping nearby hits. |
+| Causal site recovered within 250 kb | 3,283,200 across 17,280 visible and hidden scans | A lead falls within 250 kb of a causal site on the same chromosome. Each lead and causal site can be matched once. |
 
-<details>
-<summary>Stomatal size: nine-model Manhattan figure — 82,189 SNPs per model</summary>
+Each causal count occurs in 2,160 visible scans, so the first denominator is 2,160 × (10 + 50 + 200 + 500). Including hidden sites doubles it. These totals count repeated opportunities across settings and directions. They are **not** counts of unique variants. Dense clusters of causal sites can share one lead, so the second denominator counts sites, not independently resolvable regions.
 
-![Stomatal size predicted-score Manhattan plots by model](docs/figures/stomatal_size_score_manhattan.png)
+**How we decide which associations to report**
 
-[PDF](docs/figures/stomatal_size_score_manhattan.pdf) ·
-[Full plotted associations, CSV.gz](docs/results/stomatal_transfer/stomatal_size_associations.csv.gz) ·
-[Gene annotations and checked results](docs/results/stomatal_size_score_annotation/REVIEW.md)
+1. **Predicted target GWAS.** Fit the phenotype predictor using only the source population. In the target population, test each marker against the predicted phenotype. A small P-value may reflect patterns learned during training, even when the source phenotype was noise.
+2. **Optional source support.** Also test the marker against the measured source phenotype. Align the counted allele. If both effects point in the same direction, use the larger (weaker) P-value as the score. For example, target 0.00001 and source 0.003 give a score of 0.003. A missing or opposite effect gives a score of 1. The source supplied the training data, so agreement is not independent replication.
+3. **Empirical calibration.** Run the same procedure on simulated traits with no genetic signal. Record the smallest score from each whole-genome scan. Use those minima to set a cutoff that aims to let only 5% of noise-only scans report any hit. We split population pairs into five groups, learn the cutoff from 3,456 noise scans in four groups, and test it on the fifth. Each model and screening rule gets its own cutoff. Calibration changes which markers pass, leaving phenotype predictions unchanged.
 
-</details>
+**Results at a nominal 5% genome-wide error rate**
 
-[All scan counts](docs/results/stomatal_transfer/gwas_summary.csv).
-The lower tested counts reflect target MAF/nonzero-variance QC after prediction.
+Predictotype with source support recovered **9,119 / 1,641,600 (0.555%)** exact causal SNPs. Under the same procedure rrBLUP recovered **1,652 / 1,641,600 (0.101%)**. That is about 5.5 times as many exact recoveries, although both methods missed most causal sites. Regional recovery was **11,259 / 3,283,200 (0.343%)** versus **2,358 / 3,283,200 (0.072%)**.
 
-### 4. Candidate genes and biological interpretation
+| Screen | Exact SNPs ↑ | Regions ↑ | Unmatched ↓ | Precision ↑ | Mean FDR ↓ | Null FWER ↓ |
+|---|---:|---:|---:|---:|---:|---:|
+| Predictotype · calibrated cutoff only | 6,835 | 8,480 | 16,496 | 33.95% | 18.98% | <ins><strong>4.907%</strong></ins> |
+| Predictotype · source agreement, then calibrated cutoff | <ins><strong>9,119</strong></ins> | <ins><strong>11,259</strong></ins> | 11,889 | <ins><strong>48.64%</strong></ins> | 17.96% | <ins><strong>4.907%</strong></ins> |
+| rrBLUP · calibrated cutoff only | 448 | 715 | <ins><strong>2,422</strong></ins> | 22.79% | <ins><strong>8.54%</strong></ins> | <ins><strong>4.907%</strong></ins> |
+| rrBLUP · source agreement, then calibrated cutoff | 1,652 | 2,358 | 4,070 | 36.68% | 11.15% | 4.954% |
+| Measured source GWAS · calibrated cutoff | 8,475 | 10,707 | 12,447 | 46.24% | 18.33% | 4.954% |
 
-The table highlights previously reviewed candidates in the strict across-model
-set. It is **illustrative, not an exhaustive or enriched gene set**. A dash means
-no strict hit within the ±10 kb gene-body window for that trait. RF denotes
-random forest. The literature describes gene-level function, not effects of our
-specific SNPs on these traits.
+Unmatched leads have no remaining causal site within the matching window. Low unmatched counts can accompany low discovery counts. Precision pools leads, while mean false discovery rate (FDR) averages per-scan unmatched fractions. Family-wise error rate (FWER) measures the fraction of noise-only scans with any hit.
 
-| Candidate | δ¹³C score | Density score | Size score | SNP–gene relationship | Published evidence |
+Predictotype with source support recovered the most regions here. The same predictions with Bonferroni produced 27,217 unmatched leads and 18.08% null FWER. The reduction after calibration and support comes from the GWAS procedure. These simulations assume shared causal effects and cannot establish independent biological validation.
+
+#### Regional recovery by simulation setting
+
+Both methods below use the calibrated source agreement rule. Counts sum over scans. Compare recovery and unmatched leads together. Each group of rows partitions the same scans, so adding across different factors would double-count them.
+
+| Setting | Causal opportunities | rrBLUP recovered | Predictotype recovered | rrBLUP unmatched | Predictotype unmatched |
 |---|---|---|---|---|---|
-| **NOGC1** · AT1G62580 | RNN | — | — | Overlaps gene | [Guard-cell closure](https://pmc.ncbi.nlm.nih.gov/articles/PMC3608778/) |
-| **MIR824** · AT4G24415 | RNN | — | DNN | 1,076 bp away | [Stomatal development](https://pmc.ncbi.nlm.nih.gov/articles/PMC2002609/) |
-| **MYB16** · AT5G15310 | — | DNN / RNN | DNN | 5,404 bp away | [Stomatal development/density](https://pmc.ncbi.nlm.nih.gov/articles/PMC8774054/) |
-| **HDA6** · AT5G63110 | — | DNN / RNN | DNN | 9,552 bp away | [Stomatal development/density](https://pmc.ncbi.nlm.nih.gov/articles/PMC13594222/) |
-| **CMT3** · AT1G69770 | — | DNN | DNN | 7,529 bp away | [Stomatal and epidermal cell density](https://pmc.ncbi.nlm.nih.gov/articles/PMC3733579/) |
-| **CAX3** · AT3G51860 | — | RF / rrBLUP / SVM | RF / rrBLUP / SVM | 19 bp away | [Guard-cell physiology](https://pmc.ncbi.nlm.nih.gov/articles/PMC3490596/) |
-| **CPK13** · AT3G51850 | — | RF / rrBLUP / SVM | RF / rrBLUP / SVM | 7,041 bp away | [Guard-cell opening](https://pmc.ncbi.nlm.nih.gov/articles/PMC4149717/) |
+| Heritability · 20% | 820,800 | 161 | 338 | 331 | 571 |
+| Heritability · 40% | 820,800 | 407 | 1,598 | 705 | 1,867 |
+| Heritability · 60% | 820,800 | 716 | 3,586 | 1,186 | 3,762 |
+| Heritability · 80% | 820,800 | 1,074 | 5,737 | 1,848 | 5,689 |
+| Generations apart · 10 | 1,094,400 | 1,024 | 4,056 | 2,207 | 5,751 |
+| Generations apart · 35 | 1,094,400 | 671 | 3,635 | 1,154 | 3,587 |
+| Generations apart · 100 | 1,094,400 | 663 | 3,568 | 709 | 2,551 |
+| Genetic effects · Additive | 1,094,400 | 1,016 | 5,262 | 2,060 | 5,452 |
+| Genetic effects · Additive + dominance | 1,094,400 | 790 | 3,495 | 1,184 | 4,000 |
+| Genetic effects · Additive + interactions | 1,094,400 | 552 | 2,502 | 826 | 2,437 |
+| Causal SNPs · 10 | 43,200 | 1,488 | 6,447 | 3,007 | 8,656 |
+| Causal SNPs · 50 | 216,000 | 625 | 3,978 | 646 | 2,391 |
+| Causal SNPs · 200 | 864,000 | 138 | 630 | 253 | 533 |
+| Causal SNPs · 500 | 2,160,000 | 107 | 204 | 164 | 309 |
+| Causal markers · Hidden | 1,641,600 | 472 | 1,982 | 1,907 | 6,382 |
+| Causal markers · Visible | 1,641,600 | 1,886 | 9,277 | 2,163 | 5,507 |
+| Training direction · A → B | 1,641,600 | 1,196 | 5,592 | 2,103 | 5,967 |
+| Training direction · B → A | 1,641,600 | 1,162 | 5,667 | 1,967 | 5,922 |
 
-MYB16, HDA6 and CMT3 provide developmental/density connections; NOGC1, CAX3
-and CPK13 concern mature guard-cell function. CMT3 affects both epidermal and
-stomatal cell density without a corresponding increase in stomatal index in
-the cited study. MIR824 is a nearby regulatory candidate, not a directly hit gene.
-CAX3 and CPK13 are alternative candidates around the **same SNP**, not independent
-signals. The full [candidate-support CSV](docs/results/stomatal_transfer/candidate_gene_support.csv)
-records exact SNPs, models, distances and adjusted p-values.
+[Study design, error rates and limitations](docs/M16_BENCHMARK.md)
 
-Recurrence between size and density is consistent with their phenotypic
-relationship, but does not demonstrate pleiotropy: shared accessions, marker
-panels, LD, population structure and modeling choices can also produce recurrence.
-The weaker correlations with δ¹³C further argue against treating all three traits
-as interchangeable. There are 133, 573 and 912 window candidates for δ¹³C,
-density and size, respectively; no matched-background enrichment test was done.
-DNN's many score hits despite weak prediction illustrate why candidate biology
-and prediction accuracy must be reported separately.
+<a id="organisms"></a>
+## 4. Evaluation on real organisms
 
-[Literature: δ¹³C](docs/results/d13c_score_annotation/LITERATURE.md) ·
-[Literature: density](docs/results/stomatal_density_score_annotation/LITERATURE.md) ·
-[Evidence limits and follow-up](docs/results/transfer_candidate_review/README.md) ·
-[Figure/data methods and reproduction](docs/results/stomatal_transfer/README.md)
+### 4.1 Within-population phenotype prediction
 
-## Transfer learning: raffinose at 32°C from 1001 Genomes to AtPolyDB
+Predictotype had the highest pooled mean among the methods shown. rrBLUP led on mean-fold correlation. Seven of the 11 components were individually evaluated on all 353 combinations.
 
-**Train on 207 measured 1001 Genomes accessions → predict 194 AtPoly accessions**
-using 82,882 source-QC/LD-selected SNPs. The phenotype is raffinose concentration
-in nmol/g fresh weight after four hours at 32°C
-([AraPheno 1910](https://arapheno.1001genomes.org/phenotype/1910/)), not direct heat
-survival. It is absent from the downloaded AtPoly phenotype file, but AraPheno
-provides measurements for **43 targets**, held out for evaluation; the other
-**151 targets are prediction-only**. Source and target measurements belong to
-the same study, so this tests transfer across genotype panels rather than
-independent phenotyping environments. No target outcomes enter fitting or early stopping.
+For each of 353 panel–trait combinations, five folds held out individuals from the same panel. Pooled *r* combines all out-of-fold predictions before computing correlation. Mean-fold *r* averages the five separate correlations. We then average each metric equally across combinations.
 
-![Raffinose prediction models ranked by measured-target correlation](docs/figures/raffinose_32c_transfer_prediction.png)
+| Algorithm | Pooled r ↑ | Mean-fold r ↑ |
+|---|---:|---:|
+| RKHS | 0.3902 | 0.4142 |
+| rrBLUP | 0.3774 | <ins><strong>0.4177</strong></ins> |
+| SVR | 0.3773 | 0.4037 |
+| RF | 0.3673 | 0.3796 |
+| XGBoost | 0.3542 | 0.3623 |
+| BayesB | 0.3268 | 0.3367 |
+| BayesCπ | 0.2918 | 0.3008 |
+| Predictotype | <ins><strong>0.3963</strong></ins> | 0.4079 |
 
-*Models ranked by correlation on the same 43 measured targets; ML includes
-statistical predictors, DL denotes neural networks. Constant LASSO and elastic-net
-predictions have undefined correlation and appear below the ranked models.
-RNN leads on correlation (0.467) and RMSE (72.443), versus rrBLUP correlation
-0.442 and RMSE 74.433. rrBLUP has lower MAE (58.053 versus RNN 59.429).
-The source-mean RMSE is 78.627; SVM, DNN and XGBoost exceed this baseline RMSE.
-One external cohort is shown, with no between-split error bars.*
+[All pooled trait scores](docs/results/predictotype/pooled.csv) · [All mean-fold trait scores](docs/results/predictotype/mean_fold.csv)
 
-[Prediction PDF](docs/figures/raffinose_32c_transfer_prediction.pdf) ·
-[All prediction metrics](docs/results/raffinose_32c/prediction_summary.csv) ·
-[All target predictions](docs/results/raffinose_32c/target_predictions.csv)
+#### Organism averages
 
-### Raffinose predicted-score GWAS and candidate genes
+Best baseline means the individual algorithm with the highest average pooled correlation for that organism. The panel count varies widely, so single-trait results deserve particular caution.
 
-We mapped six models' predicted scores on all **194 targets**, using target
-kinship, three genotype PCs and rrBLUP P3D-style GLS tests. CNN, LASSO and elastic
-net were excluded after inspection of prediction performance. Target MAF/variance
-QC retained **79,919 SNPs** from the LD prediction panel; this is not a scan of
-all imputed variants. Measured phenotypes were not substituted into score scans.
+| Organism | Panel–trait combinations | Predictotype | Best baseline | Baseline r |
+|---|---:|---:|---|---:|
+| Arabidopsis | 103 | 0.3588 | RKHS | <ins><strong>0.3589</strong></ins> |
+| Barley | 2 | 0.6184 | RF | <ins><strong>0.6210</strong></ins> |
+| Bean | 5 | <ins><strong>0.5920</strong></ins> | rrBLUP | 0.5813 |
+| Drosophila | 46 | <ins><strong>0.0453</strong></ins> | XGBoost | 0.0391 |
+| Lentil | 5 | 0.8136 | RKHS | <ins><strong>0.8141</strong></ins> |
+| Loblolly pine | 17 | 0.8253 | RKHS | <ins><strong>0.8281</strong></ins> |
+| Maize | 40 | <ins><strong>0.6101</strong></ins> | rrBLUP | 0.6099 |
+| Mouse | 19 | 0.3055 | SVR | <ins><strong>0.3425</strong></ins> |
+| Oyster | 2 | 0.3972 | XGBoost | <ins><strong>0.4207</strong></ins> |
+| Pig | 1 | 0.2806 | RKHS | <ins><strong>0.3046</strong></ins> |
+| Rice | 32 | <ins><strong>0.6840</strong></ins> | rrBLUP | 0.6730 |
+| Sorghum | 59 | <ins><strong>0.2218</strong></ins> | RKHS | 0.2172 |
+| Soybean | 2 | 0.4209 | rrBLUP | <ins><strong>0.4409</strong></ins> |
+| Wheat | 20 | 0.5723 | RKHS | <ins><strong>0.5873</strong></ins> |
 
-![Six-model raffinose predicted-score Manhattan plots](docs/figures/raffinose_32c_score_manhattan.png)
+<a id="transfer-prediction"></a>
+### 4.2 Cross-population transfer learning
 
-*Every tested SNP is plotted, colored by model, with common axes. The dashed line
-is Bonferroni 0.05/(6 × 79,919). Strict SNP counts: rrBLUP 36, random forest 1,
-XGBoost 28, SVM 9, DNN 31 and RNN 0. Across models there are 101 distinct SNPs,
-30 directly overlapped genes and 538 genes within ±10 kb. RNN has two hits under
-within-model correction only; prediction quality and hit counts are different outcomes.*
+Four components have individual transfer predictions across the 252 tasks. Each column averages only tasks with finite correlations for every displayed method. Counts in parentheses show included tasks over available tasks. Rice includes held-out RDP1 groups and C7AIR panels. Maize and Arabidopsis include both directions. Human tasks predict expression of three genes in held-out GEUVADIS populations.
 
-| Candidate | Model; nearest significant SNP distance | Biological context |
-|---|---|---|
-| **HSFB1 / HSF4 — AT4G36990** | rrBLUP; 1,422 bp | Galactinol-related regulation of translation provides a plausible link to raffinose-family sugar metabolism. [Study](https://www.sciencedirect.com/science/article/abs/pii/S0098847218306944) |
-| **HSP1 — AT4G14830** | rrBLUP; 132 bp | Small heat-shock protein; broad stress biology, not specific raffinose evidence. [NCBI](https://www.ncbi.nlm.nih.gov/gene/827140) |
-| **ERD2 — AT1G56410** | XGBoost; 470 bp | HSP70-family annotation in the GFF3; a general stress-response hypothesis. |
+| Algorithm | Rice (207/207) | Maize (14/14) | Arabidopsis (14/16) | Human (15/15) |
+|---|---:|---:|---:|---:|
+| RF | 0.2130 | 0.4444 | 0.3538 | 0.1350 |
+| SVR | 0.2502 | 0.5018 | 0.0241 | 0.1298 |
+| XGBoost | 0.1693 | 0.3986 | 0.3017 | 0.1241 |
+| rrBLUP | 0.2690 | <ins><strong>0.5055</strong></ins> | 0.3907 | <ins><strong>0.1553</strong></ins> |
+| Predictotype | <ins><strong>0.3120</strong></ins> | 0.4978 | <ins><strong>0.3927</strong></ins> | 0.1369 |
 
-All three highlighted genes are **nearby candidates, not direct overlaps**.
-HSFB1 is a plausible follow-up lead, not a validated raffinose locus. These are
-associations with genotype-derived predictions, so they are not independent
-trait-discovery evidence. Neither correction nor recognizable gene names removes
-that circularity. The gene review is targeted, not an enrichment analysis.
+SVR had two undefined Arabidopsis correlations. On all 16 Arabidopsis tasks, rrBLUP averaged **0.3812** and Predictotype **0.3795**. The small lead on the 14 matched tasks reverses on the full set.
 
-[Manhattan PDF](docs/figures/raffinose_32c_score_manhattan.pdf) ·
-[GWAS summary](docs/results/raffinose_32c/gwas_summary.csv) ·
-[All plotted associations](docs/results/raffinose_32c/score_associations.csv.gz) ·
-[Complete candidate genes](docs/results/raffinose_32c/gene_annotation/all_models_candidate_genes.csv) ·
-[Directly overlapped genes](docs/results/raffinose_32c/gene_annotation/all_models_overlapping_genes.csv) ·
-[Literature note](docs/results/raffinose_32c/LITERATURE.md) ·
-[Archive and reproduction](docs/results/raffinose_32c/README.md) ·
-[Workflow](docs/ARABIDOPSIS_RAFFINOSE_32C.md) ·
-[Plotting code](scripts/plot_raffinose_results.R)
+[Matched transfer scores](docs/results/predictotype/transfer.csv) · [Earlier experiments and data sources](EARLIER_EXPERIMENTS.md)
 
-## Maize transfer learning: flowering time from Ames to Goodman
+<a id="plant-gwas"></a>
+### 4.3 Do predicted phenotypes recover associations seen in measured traits?
 
-**Can a model trained on Ames lines predict when Goodman lines flower?** We trained nine models on 1,942 Ames lines using 85,891 LD-pruned SNPs across all ten chromosomes. We predicted days to anthesis (DTA) for 207 Goodman lines and evaluated the 206 with recorded DTA. Goodman genotypes served as the reference for imputing Ames genotypes, so this was a transductive comparison. Goodman flowering times were withheld during training.
+For **202 plant transfer tasks**, we ran two GWAS in the target population. One used measured phenotypes held out from training. The other used predictions for the same individuals. We counted measured leads with a predicted lead on the same chromosome within 250 kb. A match measures agreement with a measured-trait study. The real causal variants are unknown.
 
-**rrBLUP ranked first** by correlation (*r* = 0.898), RMSE (4.70 days) and MAE (4.10 days). The Ames-mean baseline had an RMSE of 9.79 days. All nine models predicted earlier flowering on average than recorded in Goodman. The RNN had the smallest mean bias (−1.28 days).
+Both scans used Bonferroni significance and grouped nearby hits before matching. The top-ten columns instead compare the ten strongest leads from each scan regardless of significance. Neither procedure applies the simulation-specific calibration thresholds or the source-support filter.
 
-![Nine models ranked by Goodman flowering-time correlation, from rrBLUP at 0.898 to support vector regression at 0.815](docs/figures/maize_dta_prediction.png)
+| Organism | Tasks | Significant measured leads | Recovered by rrBLUP | Recovered by Predictotype | Top-ten matches, rrBLUP | Top-ten matches, Predictotype |
+|---|---:|---:|---:|---:|---:|---:|
+| Rice | 172 | 86 | 0 | <ins><strong>13</strong></ins> | 60 | <ins><strong>95</strong></ins> |
+| Maize | 14 | 14 | 0 | 0 | 1 | 1 |
+| Arabidopsis | 16 | 95 | 6 | <ins><strong>7</strong></ins> | 6 | <ins><strong>11</strong></ins> |
+| Total | 202 | 195 | 6 | <ins><strong>20</strong></ins> | 67 | <ins><strong>107</strong></ins> |
 
-*Figure 1. Pearson correlations on one fixed Goodman cohort. Blue denotes statistical and machine-learning models (ML), and orange denotes deep learning (DL).*
+Predictotype recovered **20 of 195** significant measured leads (10.3%) versus **6 of 195** for rrBLUP (3.1%). Rice accounted for 13 of the 14 additional matches. Predictotype called 442 significant leads versus 426 for rrBLUP. A predicted lead can cover more than one measured lead here. These counts cannot establish a false discovery rate.
 
-### Three models share a lead SNP near *ZCN8*
+#### Flowering time and seed width
 
-We tested 85,798 SNPs that passed Goodman quality filters in the same 206 lines. Each mixed model included genomic kinship and three principal components. The recorded DTA scan identified one genome-wide significant SNP, inside **Zm00001d004931** on chromosome 2 (*P* = 1.15 × 10⁻⁷). LASSO, elastic net and XGBoost each ranked **8:126885347:A:C** first, 3,104 bp upstream of *ZCN8* (Zm00001d010752, B73 v5 **Zm00001eb353250**).
+- **Arabidopsis flowering time (FT10), AtPoly → Ath1001.** The measured GWAS found two significant leads. Predictotype matched one and rrBLUP matched neither. The strongest measured lead was on chromosome 5 at 18,590,741 bp. Both models ranked a marker 8,050 bp away at 18,582,691 among their top ten. Its P-value was 7.84 × 10⁻⁸ for Predictotype and 2.24 × 10⁻⁶ for rrBLUP. Only Predictotype crossed the threshold of 3.53 × 10⁻⁷. In the reverse transfer the measured scan had no significant leads.
+- **Rice seed width, RDP1 with AUS held out.** Predictotype recovered the exact measured lead `id5002716` on chromosome 5 at 5,343,859 bp. The measured scan had two significant leads. Predictotype called one, and rrBLUP called none.
+- **Maize days to anthesis, Ames ↔ Goodman.** Neither method recovered a significant measured lead in either direction. The rice improvement did not extend to this trait.
 
-![Manhattan plots for recorded flowering time and nine model predictions, highlighting the shared chromosome 8 marker near ZCN8](docs/figures/maize_dta_manhattan.png)
+[Download task-level GWAS results](docs/results/predictotype/target_gwas.csv) · [Study methods](docs/M16_BENCHMARK.md)
 
-*Figure 2. Each orange diamond marks the same SNP near ZCN8. Dashed lines show Bonferroni thresholds for recorded DTA (P = 5.83 × 10⁻⁷) and the nine predicted scores considered together (P = 6.48 × 10⁻⁸). Other markers above threshold are enlarged in navy. Positions use B73 AGPv4.*
-
-| Outcome at the focal SNP | Days per additional C allele | Raw *P* | Bonferroni-adjusted *P* |
-|---|---:|---:|---:|
-| Recorded DTA | −1.154 | 0.00226 | 1.000 |
-| XGBoost | −1.428 | 1.35 × 10⁻¹² | 1.04 × 10⁻⁶ |
-| LASSO | −2.010 | 2.68 × 10⁻¹¹ | 2.07 × 10⁻⁵ |
-| Elastic net | −1.981 | 4.09 × 10⁻¹¹ | 3.16 × 10⁻⁵ |
-| rrBLUP | −1.502 | 1.48 × 10⁻⁷ | 0.114 |
-
-The C allele was associated with earlier flowering in recorded DTA and all nine predictions. [Meng et al. (2011)](https://doi.org/10.1105/tpc.110.081406) established *ZCN8* as a maize floral activator. [Li et al. (2016)](https://doi.org/10.1111/tpj.13174) reported an Ames flowering-time association 3.2 kb **downstream** of *ZCN8*. Our marker is **upstream**. The studies implicate the same region, but marker equivalence has not been established.
-
-**Interpretation.** The most accurate predictor and the strongest signal near *ZCN8* came from different models. The predicted-score scans reuse genotypes that generated the predictions, so they describe the models' genetic signals and cannot independently validate the locus. The recorded DTA association at this SNP did not survive genome-wide correction.
-
-[Manuscript and methods](docs/MAIZE_DTA_ZCN8.md) · [Prediction metrics](docs/results/maize_dta_gwas/metrics.csv) · [All ten SNP estimates](docs/results/maize_dta_gwas/zcn8_associations.csv) · [GWAS summary](docs/results/maize_dta_gwas/summary.csv) · [Observed genes](docs/results/maize_dta_gwas/v5/observed_primary_candidate_genes_with_v5.csv) · [Predicted-score genes](docs/results/maize_dta_gwas/v5/predicted_primary_candidate_genes_with_v5.csv) · [Plotting code](scripts/plot_maize_dta.R) · [Plot data](docs/results/maize_dta_gwas/scan_pvalues.csv.gz)
-
-## Maize transfer learning: train on Ames, predict Goodman plant height
-
-**Train on 1,942 Ames accessions → predict plant height for 207 Goodman/282 accessions.**
-This regional experiment uses **2,187 SNPs on chromosome 1, positions 1–5 Mb (AGPv4)**.
-Sparse Ames GBS genotypes were imputed using the dense Goodman panel; variants passed
-estimated Beagle DR2 ≥0.8 and source-only missingness/MAF/variance filters. No GWAS
-selection or LD pruning was used for this prediction panel. Goodman phenotype labels
-were withheld from model fitting, but Goodman genotypes supplied the imputation reference:
-**this is transductive transfer, not independent external validation**. The regional
-imputation pilot had limited accuracy and does not validate previously untyped Ames sites.
-
-![Regional Ames to Goodman plant-height prediction ranked by correlation](docs/figures/maize_transfer_regional.png)
-
-*Models ranked best to worst by Pearson correlation on the same 207 Goodman targets;
-ML includes statistical predictors, DL denotes neural networks. LASSO has the highest
-correlation (0.476), while random forest has the lowest RMSE (20.707) and MAE (17.010).
-The source-mean baseline has RMSE 23.851. This is one fixed cohort, with no between-split
-error bars. The RNN uses the existing one-step LSTM implementation.*
-
-[Prediction metrics](docs/results/maize_transfer/prediction_summary.csv) ·
-[Target predictions](docs/results/maize_transfer/target_predictions.csv) ·
-[Figure PDF](docs/figures/maize_transfer_regional.pdf) ·
-[Plotting code](scripts/plot_maize_transfer.R) ·
-[Prediction workflow](docs/MAIZE_REGIONAL_TRANSFER.md)
-
-### Regional maize candidate genes and published evidence
-
-Observed height and all nine predicted scores were scanned on **207 targets / 2,187 SNPs**,
-using rrBLUP P3D-style GLS tests, with kinship and three PCs from fingerprint markers on
-chromosomes 2–10. Annotation includes gene-body overlaps and genes within **25 kb**.
-The observed-height scan had **no Bonferroni-significant hits**. Predicted-score hits,
-corrected over nine models × markers, nominate **39 genes**. These are exploratory
-associations with genotype-derived predictions, not independent trait discoveries.
-
-| Candidate (v4 → v5) | Models; closest SNP distance | Published evidence |
-|---|---|---|
-| **Bestrophin**: Zm00001d027298 → Zm00001eb000510 | XGBoost; 7,062 bp | Candidate near a measured 21-day shoot-height signal in [Wang & Du (2026), Table 1](https://doi.org/10.3390/genes17050570). |
-| **polm1 / MED12a**: Zm00001d027299 → Zm00001eb000520 | XGBoost; overlap | Nominated at the same published shoot-height signal as bestrophin. Regional overlap, not proof of the same causal variant. |
-| **DCL1 / fuzzy tassel**: Zm00001d027412 → Zm00001eb001570 | rrBLUP, SVM; overlap | Maize mutant evidence for reduced height and altered vegetative/inflorescence development: [Thompson et al. (2014)](https://doi.org/10.1105/tpc.114.132670). |
-| **NAC78**: Zm00001d027395 → Zm00001eb001460 | CNN, elastic net, LASSO, RNN, rrBLUP, SVM, XGBoost; overlap | Flowering-time candidate in [Wang et al. (2026)](https://doi.org/10.1002/tpg2.70185); a related trait, not a demonstrated height effect. |
-| **Histone annotation**: Zm00001d027394 → no counterpart listed | Same seven models as NAC78; 5 bp | Also nominated by Wang et al.; retained under its v4 identifier. |
-| **Remorin**: Zm00001d027403 → Zm00001eb001510 | SVM; 561 bp | Exact gene appears in the flowering-time candidate table of Wang et al.; not established as a causal regulator. |
-| **Callose synthase 9**: Zm00001d027392 → Zm00001eb001430 | rrBLUP, SVM; overlap | Plausible functional annotation. The callose gene discussed by [Guo et al. (2022)](https://doi.org/10.3390/plants11101339) has a different identifier, so that paper is not exact-gene confirmation. |
-
-Distances and SNP coordinates remain **v4**; gene-ID conversion is not coordinate liftover.
-The shoot-height study measured seedlings, whereas this benchmark uses PH. Neighboring
-candidates and agreement across models are not independent replications; LD/conditional
-analysis is needed to distinguish regional signals. No Manhattan figure is included here.
-
-[Full strict gene table with v5 IDs](docs/results/maize_transfer/gene_annotation/predicted_primary_candidate_genes_with_v5.csv) ·
-[Within-scan Bonferroni genes (55)](docs/results/maize_transfer/gene_annotation/within_scan_bonferroni_candidate_genes_with_v5.csv) ·
-[Within-scan FDR genes (123)](docs/results/maize_transfer/gene_annotation/within_scan_fdr_candidate_genes_with_v5.csv) ·
-[GWAS summary](docs/results/maize_transfer/gwas_summary.csv) ·
-[Literature review and references](docs/results/maize_transfer/LITERATURE.md) ·
-[Archive](docs/results/maize_transfer/README.md) ·
-[GWAS workflow](docs/MAIZE_REGIONAL_GWAS.md)
-
-## Saved results and figure code
-
-- [Combined summary CSV](docs/results/benchmark_summary.csv): 36 dataset/selection/model combinations, including all three rice neural networks.
-- [Combined split scores CSV](docs/results/benchmark_splits.csv): 180 unique scores; repeated rrBLUP baselines count only once.
-- [Original run CSV archives](docs/results/runs/): all 15 completed five-split runs, including test predictions, original summaries and paired comparisons.
-- [Export script](scripts/export_benchmark_results.py): rebuilds tables and archives from the named local runs; checks duplicated baseline scores for agreement.
-- [Figure script](scripts/plot_benchmarks.R): uses ggplot2 and the supplied 24-point theme; creates one PNG/PDF per experiment with captions in this README and no embedded titles.
-- [FT10 transfer archive](docs/results/ft10_transfer/README.md): 30 scores (nine models plus a source-mean baseline for each of three experiments) and 5,820 target predictions, kept separate from the five-split results.
-- [Transfer export script](scripts/export_ft10_transfer_results.py) verifies all saved metrics against individual predictions; [transfer figure script](scripts/plot_ft10_transfer.R) uses the same supplied theme for three separate PNG/PDF figures.
-- [Cauline leaf number LD archive](docs/results/cl_ld/README.md): 10 scores including the source-mean baseline and 1,940 predictions, with missing outcomes preserved. [Export script](scripts/export_cl_ld_results.py) and [figure script](scripts/plot_cl_ld.R).
-
-To regenerate figures from committed CSVs (no model fitting):
-
-```r
-# If needed: install.packages("ggplot2")
-source("scripts/plot_benchmarks.R")
-source("scripts/plot_ft10_transfer.R")
-source("scripts/plot_cl_ld.R")
-```
-
-To re-export from the original local run folders:
-
-```sh
-python3 scripts/export_benchmark_results.py
-python3 scripts/export_ft10_transfer_results.py
-python3 scripts/export_cl_ld_results.py
-```
-
-The CSV archives preserve numerical outputs, not fitted models or raw genotype
-matrices; those remain in the local run folders. RMSE/MAE across different trait
-scales should not be compared directly.
-
-## Within-panel preprocessing and evaluation
-
-1. Read marker calls with an explicit encoding and align samples by ID.
-2. Treat documented missing calls as `NA`, never automatically as reference.
-   In maize, exclude and report 48 markers whose calls conflict with their
-   declared alleles; do not guess a strand correction or alternate genotype.
-3. Split samples 80/20 with seeds **123–127**. Within training, remove constant,
-   insufficiently observed, or excessively missing markers. Maize, rice and Arabidopsis additionally
-   uses MAF ≥0.05; wheat DArT does not use this diploid SNP filter.
-4. Learn marker means and scaling from training samples and apply those same
-   values to test data. Full-marker comparisons do not use phenotype-based
-   feature selection. The archived GWAS-selection comparison uses only training outcomes.
-5. Evaluate each method on matching test samples. Save predictions, marker order,
-   QC, settings, sample IDs, and software versions; failures remain visible.
-
-The five splits are repeated random holdouts, **not independent replicates**.
-Means/SDs describe these runs; no formal significance or universal superiority
-is claimed. The test splits were reused while exploring model families, so a
-new final test set or nested validation is needed for model-selection claims.
-Neural stopping and glmnet tuning happen after outer-training preprocessing;
-their internal validation scores are tuning aids, not independently preprocessed
-accuracy estimates. Random splitting can share relatives/population structure
-between sets; group-based holdouts address a different, harder transfer task.
-
-The user executed the preprocessing checks, rrBLUP adapter check and benchmark
-scripts. The published numbers were collected from saved summaries and per-split
-outputs; duplicated rrBLUP baselines were checked for agreement. The assistant
-rendered the figures from saved CSVs without rerunning training or GWAS.
-
-## Running the experiments
-
-See [example commands](docs/EXAMPLE_COMMANDS.md) for package installation, all
-maize/wheat/rice scripts and baseline-path settings. The [detailed run guide](docs/RUN_GUIDE.md)
-provides additional implementation details for the earlier maize/wheat examples.
-Scripts in `examples/` fit models only when you run them; source-only functions
-live in `R/`. Preprocessing checks are in `tests/`.
-
-## What these experiments establish
-
-These fixed-setting exploratory benchmarks favour different models in different
-datasets. The one-step RNN leads the Arabidopsis FT10 comparison on mean correlation, RMSE and MAE; classical methods lead the other datasets.
-A larger marker panel or a mapping population would be a new experiment, not a
-guarantee that DL wins. Future comparisons should predefine tuning and reserve
-independent evaluation data, with population/family holdouts where relevant.
-
-The external flowering-time experiments show useful ranking across studies,
-alongside large systematic prediction offsets. The LD arm favors rrBLUP; in the
-GWAS arm XGBoost leads correlation and rrBLUP leads RMSE/MAE. These external
-results assess a different task from the within-panel five-split benchmarks.
-
-Future large-panel prediction experiments will use genotype QC and LD pruning
-as the default marker-selection workflow, without an additional GWAS-selection
-arm. Completed GWAS comparisons remain available in the results archives.
-
-## References
-
-- [TASSEL tutorial panel](https://tassel.maizegenetics.net/user_manual/appendix/tasseltutorialdatasets/)
-- [BGLR package and wheat data](https://cloud.r-project.org/web/packages/BGLR/refman/BGLR.html)
-- [rrBLUP](https://cran.r-project.org/package=rrBLUP)
-- [glmnet](https://cran.r-project.org/package=glmnet), [ranger](https://cran.r-project.org/package=ranger), [XGBoost](https://cran.r-project.org/package=xgboost), [e1071](https://cran.r-project.org/package=e1071)
-- [Keras 3 for R](https://keras3.posit.co/)
-- [GWAS-based feature selection and independent evaluation](https://pmc.ncbi.nlm.nih.gov/articles/PMC4476450/)
+The GWAS table excludes 35 rice tasks with insufficient targets or constant values and 15 human expression tasks evaluated separately in local genomic windows. The three C7AIR top-ten records retain recovery counts but lack lead-count fields in the archived export.

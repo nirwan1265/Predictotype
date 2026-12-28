@@ -1,0 +1,11 @@
+target	stage	job
+nam	prepare	2776945
+nam	predict	2776946
+nam	gwas_prepare	2776947
+nam	scan	2776948
+nam	annotation	2776949
+landrace	prepare	2776950
+landrace	predict	2776951
+landrace	gwas_prepare	2776952
+landrace	scan	2776953
+landrace	annotation	2776954

@@ -1,9 +1,6 @@
 # Predictotype: installation, first trial and your own data
 
-The R package name is `predictotype` (lowercase). The repository currently uses
-`nirwan1265/Phentype-Prediction-using-ML-DL`; its planned new name is
-`nirwan1265/Predictotype`. After the rename, use the new name in GitHub install
-and clone commands. `library(predictotype)` stays the same.
+The R package name is `predictotype` (lowercase). For the Predictotype research model, follow the [separate Python and R instructions](../scripts/m16/README.md).
 
 ## 1. Install the R package
 
@@ -11,9 +8,7 @@ In R/RStudio:
 
 ```r
 install.packages("remotes")
-remotes::install_github("nirwan1265/Phentype-Prediction-using-ML-DL")
-# After the repository is renamed, use instead:
-# remotes::install_github("nirwan1265/Predictotype")
+remotes::install_github("nirwan1265/Predictotype")
 library(predictotype)
 ```
 
@@ -34,13 +29,12 @@ is not already installed. In Terminal, clone the repository and create its Pytho
 backend environment (skip creation if `predictotype` already exists):
 
 ```sh
-git clone https://github.com/nirwan1265/Phentype-Prediction-using-ML-DL.git
-cd Phentype-Prediction-using-ML-DL
+git clone https://github.com/nirwan1265/Predictotype.git
+cd Predictotype
 conda env create -f environments/predictotype.yml
 ```
 
-After the rename, use `https://github.com/nirwan1265/Predictotype.git` and
-`cd Predictotype` instead. R and RStudio stay outside Conda.
+R and RStudio stay outside Conda.
 
 Install the R interface packages once:
 

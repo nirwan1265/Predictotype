@@ -1,0 +1,1 @@
+model,marker,chromosome,position,ref,alt,p_value,p_primary,p_bonferroni_model,q_bh_model,gene_id,gene_id_v5,v5_mapping_status,v5_match_count,coordinate_build,gene_start,gene_end,strand,description,distance_bp,relation

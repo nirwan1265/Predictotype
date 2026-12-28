@@ -18,3 +18,7 @@
 ^(phosphorus|raffinose)-consensus-.*$
 ^arabidopsis-.*$
 ^transfer-logs$
+
+^manuscript$
+^sorghum-lipids-(inputs|work)$
+^phylogeny-pilot-(inputs|work)$

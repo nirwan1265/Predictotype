@@ -1,0 +1,2 @@
+"trait","target","model","n_train","n_predicted","n_snps","fit_seconds"
+"GY","landrace","cnn",172,3539,29813,81.075

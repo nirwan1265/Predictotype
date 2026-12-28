@@ -1,0 +1,11 @@
+{
+  "trait": "DTA",
+  "genome_build": "AGPv4",
+  "n": 3539,
+  "markers": 30774,
+  "fixed_effects": ["intercept", "PC1", "PC2", "PC3"],
+  "predicted_scans": 9,
+  "design": "Landrace nine predicted DTA scores; 3 PCs and genomic kinship; P3D GLS F tests; no observed target phenotypes",
+  "interpretation": "Genotype-derived score mapping is exploratory. Correction does not establish independent validation.",
+  "family_correction": "Primary family is nine times retained markers. Per-scan Bonferroni and BH also recorded."
+}

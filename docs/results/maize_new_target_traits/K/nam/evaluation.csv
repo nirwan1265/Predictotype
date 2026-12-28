@@ -1,0 +1,10 @@
+"model","n_predicted","n","correlation","rmse","mae","bias"
+"rrblup",3847,0,NA,NA,NA,NA
+"lasso",3847,0,NA,NA,NA,NA
+"elastic_net",3847,0,NA,NA,NA,NA
+"random_forest",3847,0,NA,NA,NA,NA
+"xgboost",3847,0,NA,NA,NA,NA
+"svm",3847,0,NA,NA,NA,NA
+"dnn",3847,0,NA,NA,NA,NA
+"cnn",3847,0,NA,NA,NA,NA
+"rnn",3847,0,NA,NA,NA,NA

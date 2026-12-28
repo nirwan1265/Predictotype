@@ -1,0 +1,2 @@
+"trait","target","model","n_train","n_predicted","n_snps","fit_seconds"
+"Ca","nam","random_forest",1454,3847,60298,111.252

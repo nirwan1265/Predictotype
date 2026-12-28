@@ -1,0 +1,2 @@
+"trait","target","model","n_train","n_predicted","n_snps","fit_seconds"
+"B","landrace","random_forest",1454,3539,32178,97.482

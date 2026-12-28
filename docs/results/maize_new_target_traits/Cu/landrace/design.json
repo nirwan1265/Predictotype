@@ -1,0 +1,14 @@
+{
+  "trait": "Cu",
+  "label": "Grain Cu",
+  "target": "landrace",
+  "units": "micrograms per gram",
+  "n_train": 1454,
+  "n_predicted": 3539,
+  "prediction_markers": 32182,
+  "source": "https://doi.org/10.1093/g3journal/jkab059",
+  "source_selection": "MAF >=0.01 and variance re-estimated using this trait's source labels; frozen source-LD candidates",
+  "target_selection": "Completed DR2>=0.8, missingness<=0.05 target-compatible panel; no new imputation",
+  "target_labels_in_fit": false,
+  "source_signature": ["d7492025ec2fc7ddae3982f834dc9df2", "2839580d741ee5988e9f6bf757a54445", "354651dfb320b72abc8b048a2ce29d79", "92747bd72c69652f0ec65bef65bafb59", "adfaf2480a9944870c3aab30c7459706", "016ff078f1511652d187c2001824072a"]
+}
