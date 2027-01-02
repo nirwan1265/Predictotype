@@ -1,65 +1,36 @@
-# Figure data, scripts and outputs
+# Figure and script guide
 
-The README now presents black-and-white prediction rankings and combined
-Manhattan plots. This directory keeps the inputs, scripts and outputs needed
-to regenerate that presentation without fitting prediction models or GWAS.
+Run [10_build.sh](scripts/10_build.sh) to rebuild all figures, tables and the PDF. Vector PDF and 180 dpi PNG copies are under [results/benchmark](results/benchmark/). The paper uses the vector versions.
 
-| Location | Contents |
-|---|---|
-| `scripts/prepare_figure_data.py` | Standardizes saved correlation results and freezes source hashes and original GWAS correction families. |
-| `scripts/prepare_landrace_plot_data.py` | Extracts plotting columns from the saved complete maize flowering and sorghum LIN-PC association files; keeps every SNP and records original file hashes. |
-| `scripts/figure_theme.R` | Shared 24-point theme, facet styling and no embedded figure titles. |
-| `scripts/plot_results.R` | Produces monochrome ranked correlations and combined model-colored Manhattan plots. |
-| `scripts/plot_measured_traits.R` | Produces the measured stomatal-trait relationships in monochrome, with separate source/target facets. |
-| `data/figures/` | Correlation CSVs, complete plotting-column data for the two landrace examples, model colors, significance counts and source manifests. |
-| `results/figures/` | PNG and PDF figures used by the repository README. |
+| Manuscript order | Plot | Source |
+|---|---|---|
+| 1 | [Prediction and target-only GWAS design](results/benchmark/01_design.pdf) | [04_design](scripts/04_design.R) |
+| 2 | [Pooled and mean-fold correlations](results/benchmark/02_within.pdf) | [05_prediction](scripts/05_prediction.R) |
+| 3 | [Species by method](results/benchmark/03_species.pdf) | [05_prediction](scripts/05_prediction.R) |
+| 4 | [Transfer by species](results/benchmark/04_transfer.pdf) | [05_prediction](scripts/05_prediction.R) |
+| 5 | [Matched leads and distinct regions after transfer](results/benchmark/07o_transfer_recovery.pdf) | [07o_transfer_recovery](scripts/07o_transfer_recovery.R) |
+| 6 | [Phenotype correlation and marker LD](results/benchmark/07a_lead_ld.pdf) | [07a_leads](scripts/07a_leads.R) |
+| 7 | [Rice grain length and expression](results/benchmark/07c_grain.pdf) | [07c_grain](scripts/07c_grain.R) |
+| 8 | [Arabidopsis and rice scans](results/benchmark/07_loci.pdf) | [07_loci](scripts/07_loci.R) |
+| 9 | [Raffinose and TPS1](results/benchmark/07b_tps1.pdf) | [07b_tps1](scripts/07b_tps1.R) |
+| 10 | [Soybean protein and barley heading date](results/benchmark/crop_lead_recovery.pdf) | [07i_crop_recovery](scripts/07i_crop_recovery.R) |
+| 11 | [Animal prediction and GWAS recovery](results/benchmark/07g_animals.pdf) | [07g_transfer](scripts/07g_transfer.R) |
+| 12 | [Reciprocal ALP scans and LD](results/benchmark/07f_alpl.pdf) | [07g_transfer](scripts/07g_transfer.R) |
+| 13 | [Mouse recovery across nine methods](results/benchmark/07d_mouse.pdf) | [07d_mouse](scripts/07d_mouse.R) |
+| 14 | [Mouse HDL near Apoa2 and ALP near Alpl](results/benchmark/07e_mouse_loci.pdf) | [07d_mouse](scripts/07d_mouse.R) |
+| 15 | [Fly startle response](results/startle/startle.pdf) | [figure](scripts/implementation/startle/figure.R) |
+| 16 | [Simulated architectures](results/benchmark/05_simulation.pdf) | [06_simulation](scripts/06_simulation.R) |
+| 17 | [Calibrated regional calls](results/benchmark/06_calibration.pdf) | [06_simulation](scripts/06_simulation.R) |
+| 18 | [Differences within 90 genome pairs](results/benchmark/06b_pairs.pdf) | [06b_pairs](scripts/06b_pairs.R) |
+| 19 | [Matched mean FDR](results/benchmark/06d_fdr.pdf) | [06d_fdr](scripts/06d_fdr.R) |
+| 20 | [Prediction and recovery in independent selfing simulations](results/benchmark/07p_selfing_recovery.pdf) | [07p_selfing_recovery](scripts/07p_selfing_recovery.R) |
+| 21 | [Original nine-method GWAS recovery](results/benchmark/06c_recovery.pdf) | [06c_recovery](scripts/06c_recovery.R) |
 
-Run from the **repository root**, using Python 3 and R with `ggplot2`, `jsonlite`,
-`ragg`, `png` and `patchwork` installed:
+[Physical-coordinate ALP plot](results/overnight301/alpl_physical.pdf) uses [07h](scripts/07h_alpl_map.R). See the [additional ALP panels](results/overnight301/) for diet and sex comparisons.
 
-```bash
-python3 manuscript/scripts/prepare_figure_data.py
-Rscript manuscript/scripts/plot_results.R
-Rscript manuscript/scripts/plot_measured_traits.R
-```
 
-The canonical full association tables already in `docs/results/` are referenced
-by path and SHA256 in `data/figures/manifest.json`; they are not duplicated.
-The two landrace plotting-column tables are committed under `data/figures/`,
-so rendering those examples does not require access to the private HPC account.
-Their original full files are identified in `landrace_sources.json`. The source
-marker/effect/SE archives and retrieval instructions remain in the linked
-research-result folders. Re-extracting the landrace plotting data requires the
-original files at the paths recorded by `prepare_landrace_plot_data.py`.
+[00](scripts/00_extract_loci.py) optionally refreshes the locus input from the original cluster archives. [01](scripts/01_validate.R) checks paired inputs and denominators. [02](scripts/02_summarize.R) computes descriptive summaries and [02b](scripts/02b_pairs.R) computes paired intervals. [03](scripts/03_theme.R) defines the supplied theme using current ggplot2 legend and line width arguments. Legends move below dense panels to avoid covering observations. [08](scripts/08_render.R) runs the R scripts in order. [09](scripts/09_verify.R) checks the completed PDF, TeX log and figure count.
 
-## Presentation and thresholds
+The [model source](scripts/implementation/) keeps original module names so imports resolve. Legacy scripts with unnumbered names in this directory are only for the prior draft.
 
-- Correlation charts use black markers and retain the original numerical values.
-  Five repeated holdouts have descriptive ±1 SD; fixed external evaluations
-  have no invented error bars. Undefined constant-prediction correlations are
-  explicitly labeled. There is no ML/DL color grouping.
-- Each predicted-score Manhattan overlays all algorithms on one physical
-  chromosome axis. Every saved association point is plotted, without thinning.
-  Background points are grey; primary significant points are larger and use
-  the same algorithm colors across all figures. Overlapping points can obscure
-  each other; per-model significant counts are saved as CSV.
-- Each Bonferroni line uses the original experiment's testing family. Maize
-  Goodman predictions use nine × 85,798 tests; its measured-DTA scan is a
-  separate figure with 85,798 tests. Paired measured/predicted CL retains the
-  original within-scan correction. Sorghum LIN PC retains all **598,488,264**
-  planned tests, including outcomes not selected for that example.
-- In the sorghum example, −log10(p) values above 50 are shown as triangles at
-  50 to keep the other models readable. Original p-values, including numerical
-  underflow zeros, are retained in the plotting data. No correction is changed.
-- All other Manhattan plots show the full saved p-value range, with zero p
-  clamped to the machine's smallest positive normal double only for plotting.
-- Correlation PDFs retain vector elements. Dense Manhattan PDFs embed the
-  complete 200-dpi PNG to avoid millions of vector point objects. PNGs and
-  scripts are supplied so a higher resolution can be regenerated when required
-  by a journal. The measured-trait comparison retains its original 180-dpi
-  rendering settings.
-
-These formatting changes do not alter source phenotypes, predictions, SNP
-selection, model fitting, p-values, candidate-gene criteria or significance
-thresholds. Gene tables and study-specific limitations remain linked in the
-README. Genotype-derived-score GWAS is not independent prediction validation.
+The [DGRP startle figure](results/startle/startle.pdf) compares both sexes across nine models. Run `Rscript scripts/implementation/startle/figure.R` from this directory to regenerate it from the [dense scan summaries](results/startle/README.md).

@@ -1,0 +1,5 @@
+model,measured_regions,recovered,exact,high_ld
+FixedSnpGBLUP,159,3,0,0
+Predictotype,159,9,1,1
+WeightedGBLUP,159,9,0,2
+rrBLUP,159,6,0,0

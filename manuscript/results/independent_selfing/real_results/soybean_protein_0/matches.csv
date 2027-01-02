@@ -1,0 +1,4 @@
+model,measured,predicted,r2,exact
+Predictotype,Gm06_46292681_G_T,Gm06_46292681_G_T,1.0,True
+M1_LD_Major,Gm06_46292681_G_T,Gm06_46292681_G_T,1.0,True
+BayesR,Gm06_46292681_G_T,Gm06_46386548_A_C,0.9614236982102308,False

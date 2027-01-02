@@ -1,0 +1,13 @@
+species,model,measured,called,regional,exact,high_ld
+Arabidopsis,FixedSnpGBLUP,95,44,3,0,0
+Arabidopsis,Predictotype,95,193,7,0,0
+Arabidopsis,WeightedGBLUP,95,237,6,0,0
+Arabidopsis,rrBLUP,95,322,6,0,0
+maize,FixedSnpGBLUP,14,98,0,0,0
+maize,Predictotype,14,46,0,0,0
+maize,WeightedGBLUP,14,104,0,0,0
+maize,rrBLUP,14,49,0,0,0
+rice,FixedSnpGBLUP,86,44,0,0,0
+rice,Predictotype,86,188,13,2,5
+rice,WeightedGBLUP,86,95,3,0,2
+rice,rrBLUP,86,36,0,0,0

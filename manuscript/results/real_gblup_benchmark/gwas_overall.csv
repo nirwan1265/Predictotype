@@ -1,0 +1,5 @@
+model,measured,called,regional,exact,high_ld
+FixedSnpGBLUP,195,186,3,0,0
+Predictotype,195,427,20,2,5
+WeightedGBLUP,195,436,9,0,2
+rrBLUP,195,407,6,0,0
