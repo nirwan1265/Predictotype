@@ -42,11 +42,6 @@ We aligned Ames genotyping-by-sequencing data with Goodman HapMap3.21 markers on
 
 For reciprocal transfer we reversed training and prediction roles on these prepared genotype matrices. Target phenotypes remained withheld, but target genotypes could contribute to imputation or marker selection before fitting. This distinction matters when the intended application requires a model trained before any target genotypes are available.
 
-\subsection{Within-panel prediction design}
-The within-population analysis comprised 353 panel--trait combinations from 14 species. The dataset included ten plant species, fruit flies, mice, pigs and oysters. A combination was one trait recorded in one panel. Repeated measurements of related traits and multiple traits from the same lines contributed separate combinations. We excluded the overlapping EasyGeSe rice panel. We restricted the comparison to combinations with correlations available for all eight methods. The accompanying data files identify the panel, trait and sample size of each combination.
-
-For each combination we retained individuals with finite trait measurements, shuffled indices with seed 123 and divided them into five folds. Each individual received one prediction from a model fitted to the other four folds. We used identical evaluation partitions for all methods. We evaluated seven individual learners with complete coverage alongside Predictotype. These were ridge regression best linear unbiased prediction (rrBLUP), random forest, support vector regression (SVR), XGBoost, BayesB, BayesC$\pi$ and reproducing kernel Hilbert space regression (RKHS).
-
 \subsection{Predictotype implementation}
 \subsubsection{Genotype preparation and cross-fitted predictions}
 We coded diploid genotypes as allele dosages from zero to two. Within each training partition, we centered each marker at its observed mean and replaced missing centered values by zero. We discarded invariant markers using a standard deviation tolerance of $10^{-6}$. We applied the training means, retained marker indices and scaling constants to the corresponding held-out genotypes. We centered the phenotype at its training mean and divided it by its training standard deviation.
@@ -155,36 +150,18 @@ For the separate top-ten comparison, we applied the same LD filter to SNPs ranke
 We examined the chromosome 4 ALP association in both directions for the chow-fed males and repeated the comparison in the other three BXD groups. To retain markers without verified physical coordinates, we plotted 22 tested markers on either side of the first minimum-$P$ marker in target map order. We report ties and give physical distances only for verified GRCm39 positions. The region was selected after examining the results. These analyses quantify agreement with measured associations and do not estimate a causal discovery rate.
 
 \section{Supplementary prediction and association results}
-\subsection{The leading prediction method depended on the correlation summary}
-The 353 tasks covered 26 panel identifiers and ranged from 62 to 4,421 scored individuals. Predictotype had the highest mean pooled correlation (0.3963), followed by RKHS (0.3902) and rrBLUP (0.3774). When we calculated correlation within each fold first, rrBLUP ranked first (0.4177), followed by RKHS (0.4142) and Predictotype (0.4079, Fig.~\ref{fig:within}).
+\subsection{Within-species accuracy under two correlation summaries}
+Pooled correlation uses all held-out predictions in a panel--trait combination together, while mean-fold correlation averages the five fold-specific values. The choice changed the leading method (Fig.~\ref{fig:within}).
 
 \panelplot{.94}{02_within}{Within-population accuracy under two summaries of the same held-out predictions. Filled points pool predictions within each panel--trait task before calculating correlation. Open points average five fold correlations. Each task contributes equal weight to the plotted means. Each segment connects two summaries of the same predictions.}{within}
 
 Predictotype exceeded rrBLUP on 195 of 353 tasks by pooled correlation and on 141 by mean-fold correlation. The median paired differences (Predictotype minus rrBLUP) were $+0.0031$ and $-0.0035$, respectively. The mean pooled difference of $+0.0188$ exceeded its median, so the overall average overstates the gain for a typical task.
 
-\subsection{Prediction varied substantially among species}
-Predictotype had the largest species mean for five of the 14 species under pooled scoring (Fig.~\ref{fig:species}). Rice showed a mean of 0.6840 across 32 tasks, compared with 0.6730 for rrBLUP. In maize the difference was 0.0002 across 40 tasks. In Arabidopsis, which provided 103 tasks, RKHS and Predictotype differed by less than 0.0002. SVR led in mice (0.3425 versus 0.3055 for Predictotype). All eight methods had mean correlations below 0.05 in fruit flies. Even the highest rank therefore corresponded to little predictive information in that dataset.
-
-In the pig PFAI benchmark (1,709 individuals), pooled held-out correlation was 0.281 for Predictotype, 0.286 for rrBLUP and 0.305 for RKHS. This comparison covers one pig trait. In a separate starvation-resistance experiment, Predictotype reached $r=0.451$--$0.556$ within DSPR fly panels. Transfer between the broader DSPR panels gave negative mean correlations for every method. Supplementary Section~\ref{sec:additionaltransfer} reports the cattle and human experiments.
-
-\panelplot{1}{03_species}{Mean pooled correlation by species and model. Numbers in parentheses count panel--trait combinations. Each cell gives the arithmetic mean for one species. Lighter colors indicate higher correlations. Species with few traits, particularly pig, provide limited evidence about performance on additional phenotypes.}{species}
-
-Giving each species equal weight yielded means of 0.4818 for Predictotype, 0.4775 for RKHS and 0.4689 for rrBLUP. The difference between these values and the task-weighted estimates reflects the large contributions of Arabidopsis, sorghum and fruit flies to the latter.
-
-\FloatBarrier
-\subsection{Transfer performance varied with the target population}
-The nine methods could be compared on 249 of 252 transfers (Fig.~\ref{fig:gbluprecovery}A). SVR and RKHS returned constant predictions for three transfers from AtPoly to Ath1001 involving carbon isotope composition, stomatal density and stomatal size. Pearson correlation was undefined for those predictions. The matched set included 207 rice, 14 maize, 13 Arabidopsis and 15 human gene expression tasks.
-
-\panelplot{.98}{04_transfer}{Mean Pearson correlation between observed and predicted values in held-out populations. Parentheses give the number of matched tasks. Lighter colors indicate higher correlations and bold type marks the highest mean in each column.}{transfer}
-
-Predictotype had the highest mean correlation in rice (0.3120), followed by rrBLUP (0.2690) and RKHS (0.2637). The rice mean largely reflects the 204 RDP1 subgroup transfers, where Predictotype averaged 0.3140 and rrBLUP 0.2712. Across the three C7AIR tasks, LightGBM averaged 0.1888 and Predictotype 0.1753. In Arabidopsis, the difference between Predictotype (0.4077) and rrBLUP (0.4069) was less than 0.001.
-
-RKHS led in maize (0.5109), followed by rrBLUP (0.5055), SVR (0.5018) and Predictotype (0.4978). Predictotype was within 0.02 of the highest mean in each species. This descriptive comparison of means does not establish equivalence on individual traits.
-
-Across the 241 transfers with defined paired correlations for the GBLUP follow-up, Predictotype beat weighted GBLUP on 136 tasks and trailed on 105. The median paired difference was $+0.0058$ (95\% cluster-bootstrap interval $-0.0027$ to $+0.0083$). The four species clusters and the predominance of rice tasks limit inference across panels. The median paired difference versus fixed-SNP GBLUP was $+0.256$ (95\% interval $+0.019$ to $+0.289$); this comparator uses fixed effects chosen in the source, which can be sensitive to differences between source and target.
+\subsection{Transfers excluded from the matched comparison}
+SVR and RKHS returned constant predictions for three of the 252 transfers, all from AtPoly to Ath1001 and involving carbon isotope composition, stomatal density and stomatal size. Pearson correlation was undefined for those predictions, leaving 249 matched transfers. The median paired difference in transfer correlation between Predictotype and fixed-SNP GBLUP was $+0.256$ (95\% interval $+0.019$ to $+0.289$). That comparator uses fixed effects chosen in the source, which can be sensitive to differences between source and target.
 
 \subsection{Target LD distinguished proximity from marker concordance}
-Nearby leads can represent different alleles. For example, all seven Arabidopsis matches for Predictotype had $r^2_{\mathrm{LD}}<0.03$ in the locus follow-up (Fig.~\ref{fig:leadld}). Three concerned annual precipitation at the accession collection site, an environmental descriptor. Rice contributed both exact matches. The comparisons below use individual marker identities and target LD to clarify what each regional match preserves.
+Nearby leads can represent different alleles. For example, all seven Arabidopsis matches for Predictotype had $r^2_{\mathrm{LD}}<0.03$ in the locus follow-up (Fig.~\ref{fig:leadld}). Three concerned annual precipitation at the accession collection site, an environmental descriptor. Rice contributed both exact matches. Individual marker identities and target LD clarify what each regional match preserves.
 
 \panelplot{1}{07a_lead_ld}{Phenotype prediction and marker concordance for all 20 Predictotype regional matches. Each row identifies a trait, withheld rice subgroup or Arabidopsis chromosome, and measured lead position in Mb. Rice positions are on chromosome 5. The left panel repeats the target correlation for each lead in a transfer. The right panel shows squared dosage correlation in that target. Filled points indicate the same marker in both scans and open points indicate distinct markers. L/W denotes length divided by width. Gene labels identify intervals.}{leadld}
 
