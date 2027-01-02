@@ -1,0 +1,339 @@
+\appendix
+\setcounter{table}{0}
+\renewcommand{\thetable}{S\arabic{table}}
+\renewcommand{\theHtable}{supplement.\arabic{table}}
+\setcounter{figure}{0}
+\renewcommand{\thefigure}{S\arabic{figure}}
+\renewcommand{\theHfigure}{supplement.\arabic{figure}}
+\section{Supplementary Methods}
+\subsection{Panel and trait inventory}
+The machine-readable supplementary table \texttt{supplement\_panel\_traits.csv} records one row per panel, trait and assessment group in the available archives. The scored count is the number with measured phenotypes used for evaluation, or the pooled evaluation sample for within-panel work. Blank counts indicate values not recorded in the summaries used for the inventory. GLGC comparisons use published summary statistics. Source columns identify the archive used for each entry.
+
+The transfer benchmark comprised 252 tasks (Table~\ref{tab:panel_scope}). Each task specified a trait, a training panel or set of groups, and a held-out population. We distinguished transfers between named panels from withholding subgroups within a panel. Each transfer remained within one species.
+
+\begin{itemize}
+\item \textbf{Maize.} We transferred in both directions between Ames and Goodman using a common set of 85,891 markers. The seven traits were days to anthesis, plant height and grain concentrations of iron, magnesium, manganese, zinc and phosphorus\cite{peiffer2014,wu2021}. Source sample sizes ranged from 1,453 to 1,942 in Ames and 168 to 206 in Goodman. The scored target size depended on the availability of measurements.
+\item \textbf{Arabidopsis.} We evaluated eight traits in both directions between AtPoly and Ath1001\cite{horton2012,genomes2016,arapheno2017}. The traits were flowering time at $10\,^{\circ}$C (FT10), stomatal density, stomatal size, carbon isotope composition, raffinose at $32\,^{\circ}$C, cauline leaf number (CL), phosphorus concentration (P31) and annual precipitation at the collection site (BIO12). BIO12 describes the environment of origin, rather than a phenotype measured on the plant. For FT10 the source and target panels contained 194 and 868 accessions, respectively, in the AtPoly-to-Ath1001 direction.
+\item \textbf{Rice.} In the Rice Diversity Panel 1 (RDP1)\cite{zhao2011rdp}, we held out each of six groups in turn for each of 34 traits, giving 204 tasks. Training excluded the entire held-out group. Three further tasks predicted height in C7AIR panels\cite{morales2020} representing Aus, Indica and temperate Japonica.
+\item \textbf{Human expression.} In GEUVADIS\cite{geuvadis2013}, we predicted expression of \textit{COMT}, \textit{BCR} and \textit{CHEK2}. Each of CEU, FIN, GBR, TSI and YRI served once per gene as the target, with the other four populations providing training data. These 15 tasks evaluated expression prediction. We restricted the genome-wide recovery analysis to plant panels.
+\end{itemize}
+
+\begin{table}[!htbp]
+\centering\small
+\caption{Scope of the primary empirical studies. The accompanying CSV lists task-level sample counts and the supporting archives.}\label{tab:panel_scope}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lp{.34\linewidth}p{.34\linewidth}@{}}
+\toprule
+Species & Source and target & Traits or study scope\\
+\midrule
+Rice & RDP1 groups and C7AIR panels & 34 RDP1 traits and C7AIR height\\
+Maize & Ames and Goodman, both directions & Anthesis, height and five grain minerals\\
+Arabidopsis & AtPoly and Ath1001, both directions & Eight outcomes, including one environmental descriptor\\
+Soybean & SoyNAM family groups, both directions & Seed protein and oil, 5,544 lines across groups\\
+Barley & Held-out families under both water treatments & Heading date, with separate scans by treatment\\
+Mouse & BXD strains and heterogeneous stock & ALP follow-up from 43 BXD strain means to 876 HS males\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsubsection{Marker harmonization and the boundary of the holdout}
+For cross-panel transfers we used aligned marker columns and checked that training and target sample identifiers were disjoint. This check does not exclude shared ancestry or close relatives across panels.
+We aligned Ames genotyping-by-sequencing data with Goodman HapMap3.21 markers on AGPv4 coordinates. The archived harmonization used Goodman as the dense reference for Beagle imputation of Ames, with an effective population size parameter of 100,000 and an approximate map of 1 cM/Mb. Nine unresolved imputation intervals were excluded. The resulting marker panel retained 85,891 SNPs after filtering and LD pruning. For Arabidopsis, the original alignment used positions and compatible alleles, with 76,066 candidate anchors after cross-platform checks. The imputation panel excluded exact AtPoly identifiers from the 1001 Genomes reference. Beagle used an effective population size parameter of 10,000 and the same map approximation. The archived prediction panels had undergone LD pruning at $r^2=0.2$ in 50-kb windows.
+
+For reciprocal transfer we reversed training and prediction roles on these prepared genotype matrices. Target phenotypes remained withheld, but target genotypes could contribute to imputation or marker selection before fitting. This distinction matters when the intended application requires a model trained before any target genotypes are available.
+
+\subsection{Within-panel prediction design}
+The within-population analysis comprised 353 panel--trait combinations from 14 species. The dataset included ten plant species, fruit flies, mice, pigs and oysters. A combination was one trait recorded in one panel. Repeated measurements of related traits and multiple traits from the same lines contributed separate combinations. We excluded the overlapping EasyGeSe rice panel. We restricted the comparison to combinations with correlations available for all eight methods. The accompanying data files identify the panel, trait and sample size of each combination.
+
+For each combination we retained individuals with finite trait measurements, shuffled indices with seed 123 and divided them into five folds. Each individual received one prediction from a model fitted to the other four folds. We used identical evaluation partitions for all methods. We evaluated seven individual learners with complete coverage alongside Predictotype. These were ridge regression best linear unbiased prediction (rrBLUP), random forest, support vector regression (SVR), XGBoost, BayesB, BayesC$\pi$ and reproducing kernel Hilbert space regression (RKHS).
+
+\subsection{Predictotype implementation}
+\subsubsection{Genotype preparation and cross-fitted predictions}
+We coded diploid genotypes as allele dosages from zero to two. Within each training partition, we centered each marker at its observed mean and replaced missing centered values by zero. We discarded invariant markers using a standard deviation tolerance of $10^{-6}$. We applied the training means, retained marker indices and scaling constants to the corresponding held-out genotypes. We centered the phenotype at its training mean and divided it by its training standard deviation.
+
+We generated an $n\times 11$ matrix of predictions for the $n$ source individuals using three shuffled folds (seed 470). For each fold, all eleven algorithms trained on the other two folds and predicted the held-out individuals. We repeated preprocessing in each fit. We restored predictions to source phenotype units before assembling the cross-fitted matrix. This procedure prevents a learner from supplying an in-sample prediction for the individual whose marker evidence it helps summarize.
+
+\subsubsection{Contributing algorithms}
+The ridge learner estimated the residual-to-genetic variance ratio by restricted maximum likelihood after removing the intercept\cite{endelman2011}. It used centered dosages. The remaining learners used standardized variable markers. Random forest\cite{breiman2001rf} used 32 trees and considered 10\% of the predictors at each split. XGBoost\cite{chen2016xgb} fitted 30 trees of maximum depth three with 20\% column sampling per tree. SVR used the radial basis function kernel with the scikit-learn default settings.
+
+We fitted BayesA, BayesB, BayesC$\pi$ and Bayesian LASSO using BGLR\cite{perez2014bglr}. Each chain ran for 1,500 iterations, discarded the first 500 and retained every fifth iteration thereafter. For the two mixture models we specified an initial inclusion probability of 0.05 and prior count of 10. The fitted intercept and posterior mean marker effects generated held-out predictions.
+
+Three kernel regressions captured additional patterns of relatedness. Let $Z$ contain standardized genotypes for $m$ variable markers and let $K=ZZ^\mathsf{T}/m$. The epistatic kernel used the elementwise square of $K$. The mixed kernel averaged separately centered and scaled additive and epistatic kernels. The Gaussian kernel used $\exp(-d_{ij}/d_0)$, where $d_{ij}=K_{ii}+K_{jj}-2K_{ij}$ and $d_0$ was the median positive distance among training pairs. We centered kernels with training means, scaled them to unit mean diagonal and used a unit ridge penalty.
+
+\subsubsection{Sixteen features per marker}
+For marker $j$, let $z_j$ denote its centered dosage vector scaled to unit root mean square, $y$ the standardized source trait and $u_k$ the cross-fitted predictions from algorithm $k$ expressed on the same scale. We computed marginal slopes
+\[
+ a_j=n^{-1}z_j^\mathsf{T}y,\qquad b_{jk}=n^{-1}z_j^\mathsf{T}(u_k-\bar u_k).
+\]
+These slopes summarize marginal association, which can arise from linkage disequilibrium (LD) with other markers. They do not identify causal alleles.
+
+To reduce the influence of redundant algorithms on the summaries, we computed the correlation matrix $R$ of the varying prediction columns. We assigned each varying column a mass $q_k=1/\sum_l R_{kl}^2$, including its self-correlation, and set $q_k=0$ for a constant column. Normalizing gave $w_k=q_k/\sum_l q_l$. With $\bar b_j=\sum_k w_k b_{jk}$, the three additional features were
+\begin{align*}
+ S_j &= \left[\sum_k w_k(b_{jk}-\bar b_j)^2\right]^{1/2},\\
+ A_j &= \sum_k w_k\,\mathbf{1}\{\operatorname{sign}(b_{jk})=\operatorname{sign}(a_j)\},\\
+ E_j &= \sum_k w_k\,|b_{jk}-a_j|.
+\end{align*}
+These quantities measure dispersion, agreement in direction and discrepancy from the observed slope. We retained all eleven individual slopes. The observed slope, the three summaries and minor allele frequency completed the 16 features. We standardized each feature across retained training markers, with a lower bound of $10^{-7}$ on its scale. Redundancy weighting acts on the three summaries only. A learner with distinctive predictions can still be inaccurate.
+
+\subsubsection{Neural marker scales, LD adjustment and major effects}
+The same network processed each feature vector $f_j$. A four-unit hidden layer and a scalar output gave
+\[
+ h_j=\tanh(W f_j+b),\qquad g_j=1+0.5\tanh(v^\mathsf{T}h_j+c).
+\]
+The network has 73 trainable parameters, independent of marker count. We divided the raw scales by their root mean square across SNPs. For each mapped marker, we considered up to 50 neighbors on either side within 250 kb on the same chromosome. We computed
+\[
+ L_j=1+\sum_{l\in\mathcal N_j}\max\{r_{jl}^2-1/(n-1),0\},
+ \qquad B_j=\frac{g_j^2L_j^{-1/2}}{m^{-1}\sum_l g_l^2L_l^{-1/2}}.
+\]
+Here $r_{jl}$ is the source dosage correlation. For unmapped markers the implementation uses all other markers. The exponent on the marker scale is $-1/4$ before squaring. This assigns less background weight to markers with extensive local correlation, conditional on the network output.
+
+We projected the source phenotype and marker dosages off an intercept and the first three genotype principal components (PCs). We ranked markers by the absolute inner product of the residual phenotype and each standardized residual marker. The highest ranking 1\% (at least one marker) formed the major-effect set $T$. We used the same background weights within this set and renormalized them across all markers:
+\[
+ M_j=\frac{B_j\mathbf{1}\{j\in T\}}{m^{-1}\sum_{l\in T}B_l},
+ \qquad D_{jj}=(1-\gamma)B_j+\gamma M_j .
+\]
+The top percentile is a ranking rule, distinct from a GWAS significance threshold. At every candidate value of $\gamma$, all variable markers retain a background contribution.
+
+\subsubsection{Effect estimation and selection of the mixture}
+For the final ridge system, we divided the centered dosages by the common factor $\sqrt{\sum_j 2p_j(1-p_j)}$, where $p_j$ is the training allele frequency. This produces $X$, distinct from the marker-wise standardization used to calculate slopes. For diagonal $D$ the fitted effects were
+\[
+ \hat\beta=DX^\mathsf{T}(XDX^\mathsf{T}+I_n)^{-1}y.
+\]
+We solved the dual system by preconditioned conjugate gradients using the unweighted ridge inverse as a preconditioner. Each network update used the optimized ridge objective with an additional penalty $0.1\,m^{-1}\sum_j(\sqrt{D_{jj}}-1)^2$. We performed 50 AdamW updates\cite{adamw2019} (learning rate 0.01, weight decay 0.05, initialization seed 123) and solved once more at the resulting scales.
+
+We selected $\gamma$ from $\{0,0.01,0.05,0.10,0.20,0.40\}$ in a separate three-fold split of the source (seed 2026). Within each training portion we regenerated the eleven cross-fitted predictions, marker summaries, LD scores and major-effect ranks. For each share, we calculated the three paired validation mean squared error differences relative to the share with the smallest mean error. We chose the smallest share whose mean excess error was within one estimated standard error of zero. Finally, we rebuilt the features and refitted the selected model on all source individuals. We transformed target genotypes using the source parameters and restored $X_{\mathrm{target}}\hat\beta$ to the source phenotype scale.
+
+\subsubsection{Rice grain expression and human local association checks}
+\subsubsection{Rice grain expression}
+For brown rice length in the withheld temperate japonica (TEJ) group, we examined the unclumped marker tests around the chromosome 5 lead. We compared the locations of flanking markers with annotated genes and calculated pairwise LD before mean imputation. We inspected public Gene Expression Omnibus (GEO) data for \textit{Os05g0190300} (NCBI Gene 9269151, acid phosphatase 1). We retained unique exon read counts for endosperm four and five days after flowering (GSE343654 and GSE331540) and the reported fragments per kilobase per million mapped reads (FPKM) for a separate grain-filling study (GSE326035). We used the public samples to assess expression descriptively. They were not matched to the TEJ accessions, and we made no cross-study comparison of absolute expression.
+
+\subsubsection{Human local association checks}
+We examined the 15 GEUVADIS transfers separately using the five methods with archived local association scans (Predictotype, BayesB, BayesC$\pi$, LightGBM and RKHS). For each target and expression trait, we used the Bonferroni cutoff for the markers in the tested \textit{cis} interval and the same 250-kb lead-matching rule. These tests concern local associations with gene expression and are excluded from the plant genome-wide totals.
+
+\subsection{Within-population association analysis in mice}
+We examined 19 traits in the heterogeneous stock mouse panel \cite{valdar2006mouse} distributed with BGLR \cite{perez2014bglr}. The panel contained 1,814 mice and 10,074 autosomal markers before trait-specific filtering. We matched each measured phenotype to its out-of-fold prediction by mouse identifier and verified the same five partitions across nine methods. Each mouse contributed one prediction from a model fitted without its fold. The training sets overlapped across folds, and related mice could occur in different folds. This analysis therefore measures within-population concordance. We report it separately from the independent-panel transfers.
+
+For each trait, we restricted all scans to the same mice with recorded phenotypes and markers with minor allele frequency of at least 5\%. We fitted a separate null mixed model by restricted maximum likelihood for each measured or predicted outcome. Fixed effects included an intercept, sex, fold and the first three genotype principal components. We modelled relatedness using the genomic relationship matrix described above. We did not adjust for age, litter or cage. We applied the generalized least squares marker test with a Bonferroni threshold of $0.05/m_{\mathrm{test}}$ within each scan, without further adjustment across traits.
+
+We counted exact SNP--trait matches before clumping. To assess how much repeated marker information contributed to those counts, we ranked significant markers by increasing $P$ and retained a lead if its dosage $r^2$ with every earlier retained lead on the same chromosome was below 0.50. We applied this procedure separately to each outcome. A measured lead counted as matched if at least one predicted lead on the same chromosome had $r^2\geq0.50$ with it. One predicted lead could match multiple measured leads. We used LD for this comparison because the supplied mouse map did not establish physical distances in base pairs.
+
+For candidate annotation we mapped rs identifiers through Ensembl Variation, retaining unique GRCm39 positions on the expected chromosome. We queried Mouse Genome Informatics gene intervals within 250 kb of each mapped marker. Markers lacking verified coordinates still contributed to the association and LD analyses. We selected the \textit{Apoa2} and \textit{Alpl} regions for post hoc examination because of their established biological relevance. The predicted traits were derived from the genotypes under test. We therefore interpreted their threshold crossings as descriptive evidence of concordance with the measured scans. The simulation-based error calibration described below was not applied to mice.
+
+\subsection{Within-panel prediction of startle response in flies}
+We analysed female and male control startle responses from Jordan et al.~\cite{jordan2012startle}, obtained through DGRPool (trait 1541). The same 171 lines from the Drosophila Genetic Reference Panel (DGRP) had measurements for both sexes. We fitted each of the nine methods separately by sex, using the same five folds and 10,000 input markers. Each model trained on 136 or 137 lines and predicted the remaining 35 or 34. We pooled one held-out prediction per line. Both sexes shared line genotypes, so the two analyses do not provide independent replication.
+
+We selected the intronic variant 2L\_916669 in \textit{GluRIIC} after screening 46 fly phenotypes on the prediction panel. To examine how marker density affected this finding, we retained the original predictions and expanded the association scan. Of 2,476,799 variants, 1,806,820 biallelic SNPs passed a minor allele frequency threshold of 5\% and a call rate threshold of 80\%. We imputed missing dosages with the marker mean and recomputed the relationship matrix and first three genotype principal components. We fitted a separate null mixed model for each of the 20 outcomes with an intercept, fold and these components as fixed effects. The per-scan Bonferroni threshold was $2.77\times10^{-8}$. This threshold did not account for selection across phenotypes and algorithms.
+
+We retested the focal SNP using four additional five-fold partitions. With the original folds, we also refitted Predictotype after excluding the focal SNP alone or all input markers within 250 kb on either side. The SNP remained in the association scan in both checks.
+
+\subsection{Starvation resistance within and between fly populations}
+We averaged survival time in hours by line and sex using the starvation assays of Everman et al.~\cite{everman2019stress} (doi:10.25386/genetics.7713173). The Drosophila Synthetic Population Resource (DSPR) comprised 858 lines per sex in pA and 854 female and 856 male lines in pB. We matched 152 Drosophila Genetic Reference Panel (DGRP) lines per sex. These assays were separate from the startle-response experiment.
+
+We aligned biallelic markers on the dm3 assembly and reconstructed DSPR alternate-allele dosages using the founder allele calls and ancestry probabilities on a 10-kb grid \cite{dsprgenos}. We chose 10,000 evenly spaced indices among 11,605 eligible grid points with variants segregating in both founder sets and represented in the DGRP. This shared panel excludes private variants. Each training split determined its own marker filters.
+
+Within each panel and sex, we pooled held-out predictions from five shuffled folds (seed 123) and also calculated correlations within each fold. We then transferred in both directions between subpanels 11 and 12 of pA and between 21 and 22 of pB. These pairs share founders within their respective panels. We separately transferred between pA and pB, between each DSPR panel and the DGRP in both directions, and from pooled pA and pB to the DGRP. Panel, assay batch and genetic background can vary together in these comparisons.
+
+\subsection{Cross-population prediction of mouse biochemical traits}
+We evaluated transfer separately from the within-stock analysis. The heterogeneous stock (HS) provided individual measurements, whereas the external panels provided strain means. For the BXD recombinant inbred panel \cite{bxdgn}, we selected four measurements each of alkaline phosphatase (ALP), HDL cholesterol and total cholesterol. For ALP these comprised 14-week-old females and males (GeneNetwork traits 12824 and 12894) and 29-week-old males on chow or high-fat diets (17829 and 17830). We analysed these groups separately. Each measurement included 18--43 strains across the three traits. We matched HS sex to the reported BXD sex, pooling HS sexes for two HDL measurements without sex labels. We converted cholesterol from mg/dL to mmol/L by dividing by 38.67 where necessary. ALP was expressed in U/L.
+
+We checked HS dosage orientation against overlapping genotypes in a second release of the same stock (doi:10.5522/04/24114471.v1) and used Mouse HapMap founder alleles to align the two panels. We compared 716 directly shared markers with an expanded panel of 3,738 markers. For the additional markers we inferred BXD founder dosage when the two flanking genotypes agreed and spanned at most 3 Mb. We left discordant intervals missing. Prediction used markers segregating in the source after filtering for a call rate of at least 80\% and a minor allele frequency of at least 5\%. Neither the individual target responses nor the target strain means entered fitting or model selection.
+
+We also paired HS with the atherosclerosis Hybrid Mouse Diversity Panel (Ath-HMDP) \cite{bennett2015ath}. We used sex-specific mean HDL and total cholesterol before and after dietary challenge (96--100 strains per analysis, supplementary Table S2). We calculated expected offspring dosages from maternal strain genotypes (Mendeley Data, identifier 2pvr3dd2m2, version 1) and the C57BL/6J paternal background. These estimates assume the reference paternal allele at the retained markers. We retained 835 shared markers after checking allele orientation against reference strains. Some maternal lines were BXD strains, limiting independence across panels.
+
+\subsection{Evaluation of the additional animal experiments}
+For each comparison we fitted Predictotype and eight individual methods on the same source lines. We averaged Pearson correlations with equal weight per comparison. The nine-method figure uses comparisons for which all methods gave variable predictions. We also report results for individual models across all evaluable comparisons. Constant predictions have defined RMSE but no correlation or association scan. We compared RMSE within a trait because units differ across traits.
+
+We scanned measured and predicted phenotypes on the same target individuals or strains using each target's available marker panel after quality control. We fitted a kinship mixed model with an intercept and three genotype principal components, adding sex for pooled HS analyses and fold for pooled fly validation. We estimated variance components separately for each outcome.
+
+\subsubsection{Definition and recovery of GWAS lead SNPs in mice and flies}
+A lead SNP represents an association signal after grouping correlated markers by linkage disequilibrium (LD). We selected leads separately for the measured phenotype and for each model's predictions. In each scan, we ranked SNPs with $P<0.05/m$ by increasing $P$ value, where $m$ is the number of markers tested after quality control. We retained the first SNP and then retained each subsequent SNP only if its $r^2$ with every previously retained lead on the same mouse chromosome or fly chromosome arm was below 0.50. We calculated $r^2$ as the squared Pearson correlation between marker dosages in the target sample after replacing missing dosages with the target marker mean. We imposed no additional physical distance limit.
+
+We counted a measured lead as recovered if the predicted scan retained the identical SNP or a lead on the same chromosome or arm with $r^2\geq0.50$ to that measured lead. Each measured lead counted at most once per comparison. One predicted lead could recover several measured leads. We report the number recovered over the total number of significant measured leads across the comparisons. A scan without a significant measured lead contributed no recovery opportunities. If the denominator was zero, recovery was undefined. Repeated targets and separate analyses of males and females could count the same region more than once. These counts describe association signals and do not identify causal genes.
+
+For the separate top-ten comparison, we applied the same LD filter to SNPs ranked by $P$ value regardless of significance. We counted how many of the first ten measured leads matched at least one of the first ten predicted leads. This descriptive overlap did not enter the count of significant leads recovered.
+
+We examined the chromosome 4 ALP association in both directions for the chow-fed males and repeated the comparison in the other three BXD groups. To retain markers without verified physical coordinates, we plotted 22 tested markers on either side of the first minimum-$P$ marker in target map order. We report ties and give physical distances only for verified GRCm39 positions. The region was selected after examining the results. These analyses quantify agreement with measured associations and do not estimate a causal discovery rate.
+
+\section{Supplementary prediction and association results}
+\subsection{The leading prediction method depended on the correlation summary}
+The 353 tasks covered 26 panel identifiers and ranged from 62 to 4,421 scored individuals. Predictotype had the highest mean pooled correlation (0.3963), followed by RKHS (0.3902) and rrBLUP (0.3774). When we calculated correlation within each fold first, rrBLUP ranked first (0.4177), followed by RKHS (0.4142) and Predictotype (0.4079, Fig.~\ref{fig:within}).
+
+\panelplot{.94}{02_within}{Within-population accuracy under two summaries of the same held-out predictions. Filled points pool predictions within each panel--trait task before calculating correlation. Open points average five fold correlations. Each task contributes equal weight to the plotted means. Each segment connects two summaries of the same predictions.}{within}
+
+Predictotype exceeded rrBLUP on 195 of 353 tasks by pooled correlation and on 141 by mean-fold correlation. The median paired differences (Predictotype minus rrBLUP) were $+0.0031$ and $-0.0035$, respectively. The mean pooled difference of $+0.0188$ exceeded its median, so the overall average overstates the gain for a typical task.
+
+\subsection{Prediction varied substantially among species}
+Predictotype had the largest species mean for five of the 14 species under pooled scoring (Fig.~\ref{fig:species}). Rice showed a mean of 0.6840 across 32 tasks, compared with 0.6730 for rrBLUP. In maize the difference was 0.0002 across 40 tasks. In Arabidopsis, which provided 103 tasks, RKHS and Predictotype differed by less than 0.0002. SVR led in mice (0.3425 versus 0.3055 for Predictotype). All eight methods had mean correlations below 0.05 in fruit flies. Even the highest rank therefore corresponded to little predictive information in that dataset.
+
+In the pig PFAI benchmark (1,709 individuals), pooled held-out correlation was 0.281 for Predictotype, 0.286 for rrBLUP and 0.305 for RKHS. This comparison covers one pig trait. In a separate starvation-resistance experiment, Predictotype reached $r=0.451$--$0.556$ within DSPR fly panels. Transfer between the broader DSPR panels gave negative mean correlations for every method. Supplementary Section~\ref{sec:additionaltransfer} reports the cattle and human experiments.
+
+\panelplot{1}{03_species}{Mean pooled correlation by species and model. Numbers in parentheses count panel--trait combinations. Each cell gives the arithmetic mean for one species. Lighter colors indicate higher correlations. Species with few traits, particularly pig, provide limited evidence about performance on additional phenotypes.}{species}
+
+Giving each species equal weight yielded means of 0.4818 for Predictotype, 0.4775 for RKHS and 0.4689 for rrBLUP. The difference between these values and the task-weighted estimates reflects the large contributions of Arabidopsis, sorghum and fruit flies to the latter.
+
+\FloatBarrier
+\subsection{Transfer performance varied with the target population}
+The nine methods could be compared on 249 of 252 transfers (Fig.~\ref{fig:gbluprecovery}A). SVR and RKHS returned constant predictions for three transfers from AtPoly to Ath1001 involving carbon isotope composition, stomatal density and stomatal size. Pearson correlation was undefined for those predictions. The matched set included 207 rice, 14 maize, 13 Arabidopsis and 15 human gene expression tasks.
+
+\panelplot{.98}{04_transfer}{Mean Pearson correlation between observed and predicted values in held-out populations. Parentheses give the number of matched tasks. Lighter colors indicate higher correlations and bold type marks the highest mean in each column.}{transfer}
+
+Predictotype had the highest mean correlation in rice (0.3120), followed by rrBLUP (0.2690) and RKHS (0.2637). The rice mean largely reflects the 204 RDP1 subgroup transfers, where Predictotype averaged 0.3140 and rrBLUP 0.2712. Across the three C7AIR tasks, LightGBM averaged 0.1888 and Predictotype 0.1753. In Arabidopsis, the difference between Predictotype (0.4077) and rrBLUP (0.4069) was less than 0.001.
+
+RKHS led in maize (0.5109), followed by rrBLUP (0.5055), SVR (0.5018) and Predictotype (0.4978). Predictotype was within 0.02 of the highest mean in each species. This descriptive comparison of means does not establish equivalence on individual traits.
+
+Across the 241 transfers with defined paired correlations for the GBLUP follow-up, Predictotype beat weighted GBLUP on 136 tasks and trailed on 105. The median paired difference was $+0.0058$ (95\% cluster-bootstrap interval $-0.0027$ to $+0.0083$). The four species clusters and the predominance of rice tasks limit inference across panels. The median paired difference versus fixed-SNP GBLUP was $+0.256$ (95\% interval $+0.019$ to $+0.289$); this comparator uses fixed effects chosen in the source, which can be sensitive to differences between source and target.
+
+\subsection{Target LD distinguished proximity from marker concordance}
+Nearby leads can represent different alleles. For example, all seven Arabidopsis matches for Predictotype had $r^2_{\mathrm{LD}}<0.03$ in the locus follow-up (Fig.~\ref{fig:leadld}). Three concerned annual precipitation at the accession collection site, an environmental descriptor. Rice contributed both exact matches. The comparisons below use individual marker identities and target LD to clarify what each regional match preserves.
+
+\panelplot{1}{07a_lead_ld}{Phenotype prediction and marker concordance for all 20 Predictotype regional matches. Each row identifies a trait, withheld rice subgroup or Arabidopsis chromosome, and measured lead position in Mb. Rice positions are on chromosome 5. The left panel repeats the target correlation for each lead in a transfer. The right panel shows squared dosage correlation in that target. Filled points indicate the same marker in both scans and open points indicate distinct markers. L/W denotes length divided by width. Gene labels identify intervals.}{leadld}
+
+\subsubsection{Two linked markers flank a rice acid phosphatase gene}
+In the 88 TEJ accessions, the measured and predicted brown rice length scans shared the lead \texttt{id5002861} at 5,530,647 bp. Predictotype alone among the nine methods recovered this measured region. A second significant marker, \texttt{id5002870}, lay 7,205 bp away at 5,537,852 bp. In marker order, measured $P$ values were $2.85\times10^{-8}$ and $5.70\times10^{-8}$, and Predictotype $P$ values were $5.02\times10^{-6}$ and $5.32\times10^{-6}$. Both passed the threshold of $7.05\times10^{-6}$ across 7,093 tested markers. The two markers had identical dosages in all 87 accessions with both calls ($r^2_{\mathrm{LD}}=1$). We counted them as one regional match.
+
+The only annotated gene between these markers was \textit{Os05g0190300} (5,534,529--5,536,108 bp), separated from the two markers by 3,882 and 1,744 bp, respectively (Fig.~\ref{fig:grain}). Its position motivated a check for expression during grain development. All ten early endosperm samples had zero to two unique exon reads. In the separate grain-filling dataset, 13 of 17 samples had zero reported FPKM and the maximum was 1.72. These observations provide limited support for appreciable expression under the sampled conditions. The flanking markers do not delimit the causal interval, and variants outside this span could contribute to the association.
+
+\panelplot{1}{07c_grain}{Brown rice length and expression of \textit{Os05g0190300}. The top track shows the two significant markers and the gene span on chromosome 5. Lower panels show individual public RNA sequencing samples in table order. On the left, samples 1--4 were collected five days after flowering and samples 5--10 four days after flowering. The right panel uses a separate study and unit. Sample indices do not represent a time course.}{grain}
+
+\subsection{A targeted check of \textit{TPS1} in Arabidopsis}
+Functional experiments have implicated \textit{TPS1} in warm-temperature raffinose accumulation \cite{reicheltTPS1}. We revisited the corresponding phenotype measured after four hours at $32\,^{\circ}\mathrm{C}$ (AraPheno 1910). The transfers partition accessions from the same study and therefore do not constitute an independent experimental replication. Training on 43 AtPoly accessions and predicting 207 Ath1001 accessions gave $r=0.253$. The reverse transfer gave $r=0.473$.
+
+In Ath1001, the measured lead at 29,185,842 bp and the Predictotype lead at 29,340,858 bp on chromosome 1 were 155,016 bp apart ($r^2_{\mathrm{LD}}=0.00059$). The predicted lead lay 211,482 bp from the nearest boundary of \textit{TPS1} (AT1G78580, 29,552,340--29,560,912 bp). Its maximum squared dosage correlation with the five tested intragenic markers was 0.0184 (Fig.~\ref{fig:tps}). The smallest intragenic $P$ values were 0.230 for measured and 0.0371 for predicted raffinose. In AtPoly the corresponding minima across four markers were 0.0132 and 0.0416.
+
+\panelplot{1}{07b_tps1}{Raffinose associations and LD in Ath1001. The upper panels show measured and Predictotype scans. Black points exceed the genome-wide threshold (dashed). The lower panel shows LD relative to the Predictotype lead at 29,340,858 bp (dotted line). Its self-comparison gives one. The gold band marks \textit{TPS1}.}{tps}
+
+Including 10 kb on each side yielded 13 tested markers in Ath1001 and 11 in AtPoly. None reached genome-wide significance in the measured scan or any of the nine predicted scans in either direction. The data provide little support for assigning the regional match to \textit{TPS1}. Sparse marker coverage limits conclusions about untyped variants.
+
+\subsection{Alkaline phosphatase transferred between mouse populations}
+With the expanded marker panel, Predictotype had the highest mean correlation across 12 HS-to-BXD comparisons ($r=0.2793$), followed by RF ($0.2738$) and rrBLUP ($0.2569$). In the reverse direction, LightGBM returned constant predictions in five comparisons. Among the seven comparisons evaluable for every method, Predictotype averaged $0.1251$, XGBoost $0.1177$ and rrBLUP $0.0522$ (Fig.~\ref{fig:animaltransfer}). Across all 12 reverse comparisons, Predictotype averaged $0.1434$ and rrBLUP $0.0716$. The ranking changed with the marker panel. With only 716 directly shared markers, BayesB had the highest mean correlation from HS to BXD ($0.2964$, compared with $0.2862$ for Predictotype).
+
+ALP accounted for 13 of the 14 measured lead matches that Predictotype made across both directions of the expanded BXD analysis. Across eight ALP comparisons, Predictotype and RF each matched 13 of 14 measured lead opportunities, compared with eight for rrBLUP. They called 25, 23 and 13 predicted leads, respectively. RF achieved the highest mean ALP correlation among methods evaluable in all eight comparisons ($0.5427$). Predictotype achieved $0.4703$ and rrBLUP $0.3692$. Mean RMSE was lower for rrBLUP (47.10 U/L) than for RF (48.46 U/L) or Predictotype (49.93 U/L).
+
+For HDL and total cholesterol, Predictotype averaged $r=0.0519$ and $0.1119$, respectively. It recovered one of 18 HDL lead opportunities and none of 17 total cholesterol opportunities despite calling 61 and 35 leads. The HDL match arose after training on high-fat-fed BXD males. The predicted lead rs13476249 and the measured HS lead rs8245216 near \textit{Apoa2} were 3.21 Mb apart ($r^2=0.548$), providing limited localization. Mean correlations also approached zero between HS and Ath-HMDP ($0.0279$ toward Ath-HMDP and $-0.0320$ toward HS). The measured Ath-HMDP scans yielded no significant leads. In the reverse direction, Predictotype called 85 leads and matched one of 30 measured opportunities. Unmatched calls warrant caution, although incomplete detection in the measured GWAS precludes classifying each as a false positive.
+
+\panelplot{1}{07g_animals}{Prediction and association recovery across mouse and fly panels. Each column uses the same comparisons for all nine methods. The upper panel gives mean Pearson correlation. The lower panel gives the number of significant measured leads matched through LD over the number available across scans. A dash indicates no measured lead. Mouse columns include 12, 7, 8 and 8 comparisons, respectively, using the expanded BXD panel and the shared Ath-HMDP (Ath) panel. Fly columns include six pooled five-fold tests, eight subpanel transfers, four pA--pB transfers and ten transfers involving the DGRP. Repeated scans can share target lines and loci.}{animaltransfer}
+
+\subsection{Within-population recovery of mouse associations}
+Five of the 19 measured mouse traits yielded significant associations. Alkaline phosphatase (ALP) accounted for 29 SNPs, high-density lipoprotein (HDL) cholesterol and total cholesterol for 25 each, and low-density lipoprotein cholesterol and triglycerides for one each. The two cholesterol scans shared all 25 significant SNPs on chromosome 1. Thus the 81 SNP--trait pairs included repeated evidence from the same markers. The measured scans yielded 14 lead--trait pairs after LD clumping.
+
+Predictotype recovered 79 of the 81 pairs and 12 of the 14 LD leads (Fig.~\ref{fig:mousecounts}). It missed the single measured associations for low-density lipoprotein cholesterol and triglycerides. LightGBM recovered 80 pairs and 13 leads. BayesC$\pi$ matched all 14 leads. Predictotype produced 51 additional SNP--trait calls, compared with 37 for LightGBM and seven for rrBLUP. In particular, Predictotype called 16 markers for body weight and five for body mass index, although neither measured scan yielded a significant marker. Both phosphorus scans yielded zero significant markers. The additional calls lack confirmation in the measured data. Their number alone cannot establish the false discovery rate.
+
+\panelplot{1}{07d_mouse}{Within-population association recovery across 19 mouse traits. The left panel counts significant measured SNP--trait pairs that also passed the threshold for the predicted phenotype. The middle panel counts predicted calls without a significant measured counterpart at that SNP. The right panel counts measured leads matched after LD clumping. Repeated traits and correlated markers contribute to the totals.}{mousecounts}
+
+\subsubsection{The HDL lead lay 14.6 kb from \textit{Apoa2}}
+Across 1,594 mice, rrBLUP had a higher HDL prediction correlation than Predictotype ($r=0.475$ versus 0.462). Predictotype nevertheless recovered all 25 significant measured SNPs and rrBLUP recovered five. After LD clumping, Predictotype matched five of five measured leads and rrBLUP matched three. LightGBM, BayesB and XGBoost also recovered all 25 SNPs. For total cholesterol in 1,689 mice, Predictotype recovered the same 25 markers and rrBLUP recovered six. The measured traits were correlated ($r=0.601$ across 1,590 mice with both measurements), limiting the additional evidence supplied by the second scan.
+
+The strongest HDL association in both the measured and Predictotype scans was rs8245216 at chromosome 1 position 171,068,588 bp (Fig.~\ref{fig:mouseloci}). Its $P$ values were $6.22\times10^{-16}$ for measured HDL, $3.33\times10^{-26}$ for Predictotype and $3.92\times10^{-4}$ for rrBLUP. The marker falls within \textit{Ndufs2} and lies 14,640 bp from \textit{Apoa2}. Previous mouse crosses implicated \textit{Apoa2} in the plasma HDL quantitative trait locus \textit{Hdlq5} \cite{wang2004apoa2}. This evidence supports prioritizing \textit{Apoa2} for follow-up. The intragenic \textit{Apoa2} marker rs8258245 passed the threshold of $4.97\times10^{-6}$ for Predictotype ($P=1.44\times10^{-8}$) but fell short for measured HDL ($P=2.10\times10^{-5}$). Its LD with rs8245216 was modest ($r^2=0.202$). The measured scan therefore leaves the intragenic signal unconfirmed.
+
+\panelplot{1}{07e_mouse_loci}{Mouse HDL cholesterol and alkaline phosphatase associations near \textit{Apoa2} and \textit{Alpl}. Each column follows the same markers across three scans. We show the 24 of 25 significant measured HDL SNPs and 25 of 29 significant measured ALP SNPs with verified GRCm39 coordinates. Filled points track the Predictotype lead in every row (rs8245216 for HDL and rs13478006 for ALP). Gold marks the gene position and dashed lines denote scan-specific thresholds. Each column has a common vertical scale across rows. Selection on measured significance omits additional predicted calls.}{mouseloci}
+
+\subsubsection{All nine methods recovered the ALP signal near \textit{Alpl}}
+Among 1,691 mice, the 29 significant measured ALP markers on chromosome 4 collapsed to a single LD lead. All nine algorithms recovered all 29 markers. Predictotype called three additional markers and rrBLUP called seven. Their prediction correlations were 0.591 and 0.597, respectively.
+
+The measured lead, rs13478010 at 137,853,545 bp ($P=5.92\times10^{-22}$), and the Predictotype lead, rs13478006 at 137,447,706 bp ($P=4.56\times10^{-50}$), were 405,839 bp apart. Their dosage correlation was nearly perfect ($r^2=0.995$). The Predictotype lead also passed the measured threshold ($P=1.66\times10^{-21}$) and lay 21,338 bp from \textit{Alpl}, which encodes tissue-nonspecific alkaline phosphatase \cite{mgialpl}. A 250-kb distance rule would have separated these two leads despite their close genetic correspondence. The broad LD pattern limits resolution of the causal variant.
+
+\FloatBarrier
+\subsection{An exploratory startle response association in the DGRP}
+In the initial male scan, 2L\_916669 ranked first for Predictotype ($P=3.01\times10^{-6}$) and passed the threshold for 7,352 tested markers ($6.80\times10^{-6}$). In the dense scan it ranked 41st and fell short of genome-wide significance (Fig.~\ref{fig:startle}). Neither measured phenotype yielded a genome-wide significant marker. Consequently, we could not estimate recovery of significant measured loci for startle response.
+
+Predictotype gave the smallest nominal $P$ value among the nine methods at 2L\_916669 in males ($4.65\times10^{-6}$) and females ($1.08\times10^{-3}$). The corresponding measured values were $P=0.611$ and $0.411$. Across 113 SNPs in \textit{GluRIIC}, the smallest measured $P$ values were 0.064 and 0.066. The focal SNP was in LD with a coding SNP at 2L\_915609 ($r^2=0.741$). RKHS had the highest prediction correlations in males and females ($r=0.194$ and $0.193$), compared with $0.169$ and $0.170$ for Predictotype.
+
+Across five partitions, the estimated Predictotype association retained the same direction in both sexes. Removing all 58 input markers in the surrounding 500 kb left nominal associations in males ($P=8.59\times10^{-6}$) and females ($P=1.68\times10^{-3}$). Markers outside this interval may capture correlated genetic variation. Because prediction and testing share genotype information, persistence after local exclusion cannot establish a causal effect or greater accuracy than the measured phenotypes.
+
+\panelplot{0.93}{results/startle/startle}{Startle response in 171 DGRP lines. (A) Measured and predicted associations within 10 kb of 2L\_916669. (B) Nominal association at the focal SNP for each outcome. Dashed lines mark the per-scan Bonferroni threshold.}{startle}
+\FloatBarrier
+
+\subsection{Starvation resistance transferred more readily within DSPR panels}
+For starvation resistance, Predictotype had the highest average pooled correlation across the six panel-by-sex combinations ($0.3316$), closely followed by RKHS ($0.3278$). Averaging the 30 individual fold correlations gave nearly identical values for the two methods ($0.3486$ and $0.3481$). Mean RMSE favoured RKHS (23.40 h versus 23.89 h). Predictotype correlations ranged from $0.4512$ to $0.5559$ within the DSPR panels but were $-0.0443$ in DGRP females and $0.0614$ in DGRP males. Predictotype and rrBLUP each recovered two of four significant measured lead opportunities. BayesB, BayesC$\pi$ and XGBoost each recovered three.
+
+Across the eight transfers between subpanels sharing founders, mean correlations were $0.3887$ for RKHS, $0.3877$ for rrBLUP and $0.3732$ for Predictotype. All four measured lead opportunities arose in transfers from subpanel 21 to 22, with two per sex. Both measured scans ranked 3L\_19179939 first. RF matched all four opportunities among 21 calls. Predictotype made 14 calls and rrBLUP made four, with no matches for either method.
+
+Transfer between the two broader DSPR panels yielded negative mean correlations for all nine methods. Across transfers involving the DGRP, the highest mean correlation was $0.0461$ for rrBLUP. No method recovered a significant measured lead in either set of cross-panel transfers (Fig.~\ref{fig:animaltransfer}). The limited number of measured associations and potential differences between assay batches constrain interpretation of these comparisons.
+
+\panelplot{1}{06_calibration}{Recovery and unmatched calls after empirical calibration. Each black bar counts distinct causal sites matched within a scan and summed across scans. White bars count leads with no available causal match. The source GWAS uses measured training phenotypes alone. The two panels use the same scale.}{cal}
+\panelplot{.95}{06b_pairs}{Changes relative to scanning the measured source phenotype alone. Each point represents one simulated population pair, aggregated over 192 signal scans. Differences are Predictotype with support minus source GWAS at a common nominal 5\% error rate. Points above and to the left of the origin indicate increased recovery with fewer unmatched leads.}{pairs}
+\section{Supplementary simulation results}
+In the separate three-pair pilot, redundancy weighting changed mean correlation from 0.32245 to 0.32350. With 56 leads under either specification, matched regions increased from 31 to 33 and unmatched leads decreased from 25 to 23. The small development sample limits conclusions about the independent contribution of this component.
+
+With source support, Predictotype recovered 9,119 of 1,641,600 exact causal SNP opportunities (0.5555\%) and rrBLUP recovered 1,652 (0.1006\%). For regions, the respective counts were 11,259 and 2,358 of 3,283,200 opportunities (0.343\% and 0.072\%). Absolute recovery was low. Predictotype reported more unmatched leads than rrBLUP with support (11,889 versus 4,070) and had a higher mean FDR (17.96\% versus 11.15\%), despite higher pooled precision. Thus, similar null error rates did not imply the same false discovery burden in scans with genetic signal.
+
+The calibrated source GWAS alone recovered 10,707 regions with 12,447 unmatched leads. Predictotype with support recovered 552 more regions in aggregate, a 5.2\% increase, with 558 fewer unmatched leads. These totals do not identify which loci were unique to either screen. Because the simulation assigned shared causal effects and evaluated both directions, source and measured-target GWAS have identical aggregate counts when summed over directions.
+
+Predictotype with support recovered more regions than the source scan in 66 of 90 population pairs, tied in two and recovered fewer in 22 (Fig.~\ref{fig:pairs}). The paired 95\% bootstrap interval for the net gain of 552 regions was 355 to 753. The corresponding interval for the change in unmatched leads was $-1{,}037$ to $-79$. In 33 pairs, the method gained regions while reducing unmatched calls. In another 33, it gained regions while increasing unmatched calls. Against rrBLUP with support, Predictotype recovered more regions in every pair, with 8,901 more matched regions and 7,819 more unmatched leads overall.
+
+Population separation changed the balance between recovery and unmatched calls. At 10 generations, Predictotype with support gained 452 matches over the source scan and added 1,682 unmatched leads. At 35 generations it gained 99 matches with 672 fewer unmatched leads. At 100 generations it gained only one match and produced 1,568 fewer unmatched leads. Thus the pooled increase in recovery arose mainly at the shortest separation, where the null error rate also exceeded the nominal level.
+
+Across 17,280 signal scans, mean prediction correlations were 0.1480 for Predictotype, 0.1399 for LightGBM, 0.0973 for rrBLUP and 0.0949 for XGBoost. At the nominal 5\% null FWER threshold with source support, Predictotype recovered 11,259 causal regions versus 8,730 for LightGBM and 6,729 for XGBoost. Predictotype also returned 11,889 unmatched leads versus 5,320 and 5,473, respectively. We therefore compared recovery at common mean FDR targets.
+
+At 5\% mean FDR, Predictotype recovered 56 more regions than LightGBM (Supplementary Table~\ref{tab:fdr}). The paired 95\% bootstrap interval ranged from $-42$ to 153. At 10\%, 15\% and 20\%, the gains were 705 (556 to 858), 1,358 (1,162 to 1,557) and 1,661 (1,469 to 1,847), respectively. Intervals condition on the fitted fold thresholds. At 10\%, Predictotype recovered more regions in 75 of 90 pairs, tied in one and recovered fewer in 14.
+
+LightGBM had a lower pooled fraction of unmatched leads than Predictotype at every target (Supplementary Fig.~\ref{fig:fdr}). At 10\% mean FDR, Predictotype reported 6,030 unmatched leads among 14,248 calls (42.3\%) and LightGBM reported 3,930 among 11,443 (34.3\%). Thus, the additional 705 matches came with 2,100 additional unmatched leads. Matching mean FDR across scans did not equalize the fraction of false leads in a pooled follow-up list.
+
+
+\begin{table}[!htbp]
+\caption{Simulation results at a nominal 5\% genome-wide error rate. Exact counts cover 8,640 visible-marker scans. Regional precision and mean FDR cover 17,280 signal scans. FWER uses 4,320 noise scans. Support requires agreement in direction with the measured source association.}\label{tab:cal}
+\centering\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Screen & Exact SNPs & Precision & FDR & FWER\\
+\midrule
+Source GWAS & 8,475 & 46.24\% & 18.33\% & 4.95\%\\
+rrBLUP & 448 & 22.79\% & 8.54\% & 4.91\%\\
+rrBLUP + support & 1,652 & 36.68\% & 11.15\% & 4.95\%\\
+LightGBM + support & 6,906 & 62.14\% & 13.66\% & 5.12\%\\
+XGBoost + support & 5,279 & 55.15\% & 13.83\% & 5.00\%\\
+Predictotype & 6,835 & 33.95\% & 18.98\% & 4.91\%\\
+Predictotype + support & 9,119 & 48.64\% & 17.96\% & 4.91\%\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[!htbp]
+\centering\small
+\caption{Causal regions recovered across signal scans at each target mean FDR. Parentheses give the observed mean FDR in held-out pairs. Each count sums regional matches across scans, so a locus may contribute in multiple settings.}\label{tab:fdr}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Model & 5\% & 10\% & 15\% & 20\%\\
+\midrule
+rrBLUP & 1,367 (4.99\%) & 2,195 (10.01\%) & 2,814 (14.97\%) & 3,346 (19.97\%)\\
+XGBoost & 3,788 (5.01\%) & 5,804 (9.98\%) & 6,986 (15.01\%) & 7,912 (19.97\%)\\
+LightGBM & 4,904 (4.99\%) & 7,513 (10.01\%) & 9,058 (15.00\%) & 10,149 (19.98\%)\\
+Predictotype & 4,960 (5.01\%) & 8,218 (10.03\%) & 10,416 (14.97\%) & 11,810 (19.93\%)\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\panelplot{.98}{05_simulation}{Simulated transfer accuracy across genetic architectures. Each point averages over all other factors with equal replication per combination. A denotes additive effects, AD additive and dominance effects in hybrids, and AE additive and pairwise epistatic effects. The lines connect tested settings. Both directions from a genome pair share the underlying architecture.}{simulation_detail}
+
+\panelplot{1}{06d_fdr}{Recovery and false calls at matched mean FDR. Each point combines predictions for five held-out folds. The left panel counts causal regions matched across scans. The right panel divides the total number of unmatched leads by the total number of reported leads. This pooled fraction gives greater weight to scans with many calls.}{fdr}
+
+
+
+\FloatBarrier
+\section{Supplementary plant GWAS comparison}
+Under the top-ten rule for the original nine-model benchmark, Predictotype matched 104 measured regions, LightGBM 103 and rrBLUP 67. Predictotype and LightGBM each matched 94 in rice and one in maize. Their totals differed by one in Arabidopsis (nine versus eight). The larger separation at genome-wide significance depended on the threshold and number of predicted calls.
+
+\panelplot{1}{06c_recovery}{Association recovery across 199 matched plant transfers for the original nine-model benchmark. The panels count significant predicted calls, significant measured leads matched within 250 kb and matches between the ten highest-ranked leads, respectively. Each panel uses a separate horizontal scale.}{recovery}
+
+\section{Supplementary results: cattle and human population transfers}\label{sec:additionaltransfer}
+
+\subsection{Milk fat percentage in cattle}
+We trained on 677 F2 cattle and evaluated milk fat percentage in 32,529 mixed-ancestry cattle. The available genotype panel covered chromosome 27. Of 12,392 aligned markers, 11,255 passed target scan filters. Regional association tests adjusted for birth year, breed proportions and three marker principal components. BayesC$\pi$ had the highest prediction correlation ($r=0.200$). Predictotype and rrBLUP both gave correlations close to zero ($r=-0.035$ and $-0.036$, respectively). Predictotype called 2,653 significant LD-clumped leads and matched 731 of 796 measured leads, with zero matches between the measured and predicted top-ten lists. rrBLUP matched 746 measured leads among 2,707 calls. The high call counts and weak phenotype correlations limit the interpretation of regional overlap.
+
+\subsection{Human expression transfers yielded one measured local lead}
+Across 15 gene--population combinations the only significant measured \textit{cis} lead was for \textit{COMT} expression in GBR (marker \texttt{v4097}, $P=2.31\times10^{-6}$ across 1,941 markers). None of the five methods with local scans recovered this lead. Predictotype achieved phenotype $r=0.245$ for this transfer and gave $P=0.758$ at the measured lead. In the \textit{CHEK2} scans, Predictotype yielded one significant lead in FIN and two in TSI. None had a significant measured counterpart. Neither the measured nor the Predictotype scans yielded significant leads for \textit{BCR}. A single measured lead offers too little information to estimate general recovery performance in humans.
+
+\FloatBarrier
+
+\subsection{European-to-East-Asian transfer of human gene expression}
+In the MAGE cohort\cite{taylor2024mage}, 142 European donors supplied training data and 141 East Asian donors supplied held-out measurements from lymphoblastoid cells. We selected ten genes from each of three strata of European local association evidence. Models used aligned SNPs within 100 kb of each transcription start site. Target evaluation adjusted for population, sex and sequencing batch. Across the 29 genes with defined correlations for all nine models, mean $r$ was 0.0965 for Predictotype and 0.1141 for rrBLUP. Across all 30 genes, seven measured scans contained 19 significant local leads. Predictotype matched 17 (six exact) among 198 predicted leads. rrBLUP matched 18 (eight exact) among 243. Predictotype also called a lead in all 23 genes without a significant measured lead. For \textit{TMBIM4}, Predictotype reached $r=0.569$ and matched five of five measured leads. For \textit{POLR2J3}, it reached $r=0.465$ and matched six of eight. Together these genes contributed 13 of the 19 measured leads.
+
+A targeted panel of seven expressed lipid-related genes gave a mean Predictotype correlation of $-0.023$. The strongest was \textit{LDLR} ($r=0.181$). All nine models matched the single measured lead, at \textit{SORT1}. Predictotype matched that SNP exactly despite a negative expression correlation ($r=-0.204$). These outcomes concern RNA abundance in cultured cells.
+
+\subsection{Measured human blood lipid associations across populations}
+Using public GLGC summary statistics\cite{graham2021lipids}, we clumped significant European markers using European reference LD and checked their East Asian associations at $P\leq5\times10^{-8}$. An East Asian proxy required $r^2\geq0.5$ within 1 Mb. Of 3,209 European HDL leads, 117 matched exactly and another 42 matched only through a proxy. Of 2,753 LDL leads, 65 matched exactly and another 19 through a proxy. Only 1,976 HDL and 1,536 LDL lead SNPs appeared in the East Asian summary files. Both studies used measured lipids; these counts describe association sharing and provide no estimate of individual cholesterol prediction accuracy.
+
+\subsection{Human cell response to compounds}
+Using the DREAM toxicogenetics benchmark\cite{dream2015tox}, we trained on 267 European donors and scored predictions for 203 East Asian donors for each of 91 compound-response traits. We used the published EC10 response matrix and an autosomal scaffold capped at one source-common SNP per 100 kb bin. Across the 819 model--compound comparisons, SVR had the highest mean correlation ($r=0.020$), followed by RKHS ($0.019$). Predictotype averaged $0.004$ and rrBLUP averaged $0.011$. Giving every target donor the European mean for each compound yielded mean RMSE 0.24464 on the published assay scale, compared with 0.24457 for RKHS and 0.24604 for Predictotype. Individual genotypes added little predictive accuracy in this transfer.

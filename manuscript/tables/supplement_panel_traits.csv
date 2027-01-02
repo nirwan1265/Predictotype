@@ -1,0 +1,853 @@
+study,source_panel,target_panel,trait,group,n_train,n_scored,archive
+Barley family transfer,Family group 0,Family group 1,Heading date,barley_WL_HEA,,705,manuscript/results/expansion3/all_scores.csv
+Barley family transfer,Family group 0,Family group 1,Heading date,barley_WW_HEA,,704,manuscript/results/expansion3/all_scores.csv
+Barley family transfer,Family group 1,Family group 0,Heading date,barley_WL_HEA,,589,manuscript/results/expansion3/all_scores.csv
+Barley family transfer,Family group 1,Family group 0,Heading date,barley_WW_HEA,,593,manuscript/results/expansion3/all_scores.csv
+Cattle milk-fat transfer,F2 cattle,Mixed-ancestry cattle,Milk fat percentage,,677,32529,manuscript/results/expansion3/all_scores.csv
+Core plant transfer,Ames,Goodman,DTA,external,1942,206,docs/results/transfer_expand17/plan.csv
+Core plant transfer,Ames,Goodman,Fe,external,1453,168,docs/results/transfer_expand17/plan.csv
+Core plant transfer,Ames,Goodman,Mg,external,1454,168,docs/results/transfer_expand17/plan.csv
+Core plant transfer,Ames,Goodman,Mn,external,1454,168,docs/results/transfer_expand17/plan.csv
+Core plant transfer,Ames,Goodman,P,external,1455,168,docs/results/transfer_expand17/plan.csv
+Core plant transfer,Ames,Goodman,PH,external,1942,207,docs/results/transfer_expand17/plan.csv
+Core plant transfer,Ames,Goodman,Zn,external,1454,168,docs/results/transfer_expand17/plan.csv
+Core plant transfer,AtPoly,Ath1001,BIO12,external,134,681,docs/results/transfer_expand17/plan.csv
+Core plant transfer,AtPoly,Ath1001,CL,external,86,818,docs/results/transfer_expand17/plan.csv
+Core plant transfer,AtPoly,Ath1001,D13C,external,40,270,docs/results/transfer_expand17/plan.csv
+Core plant transfer,AtPoly,Ath1001,FT10,external,194,868,docs/results/transfer_expand17/plan.csv
+Core plant transfer,AtPoly,Ath1001,P31,external,93,112,docs/results/transfer_expand17/plan.csv
+Core plant transfer,AtPoly,Ath1001,RAFFINOSE_32C,external,43,207,docs/results/transfer_expand17/plan.csv
+Core plant transfer,AtPoly,Ath1001,STOMATAL_DENSITY,external,44,286,docs/results/transfer_expand17/plan.csv
+Core plant transfer,AtPoly,Ath1001,STOMATAL_SIZE,external,44,286,docs/results/transfer_expand17/plan.csv
+Core plant transfer,Ath1001,AtPoly,BIO12,external,681,134,docs/results/transfer_expand17/plan.csv
+Core plant transfer,Ath1001,AtPoly,CL,external,818,86,docs/results/transfer_expand17/plan.csv
+Core plant transfer,Ath1001,AtPoly,D13C,external,270,40,docs/results/transfer_expand17/plan.csv
+Core plant transfer,Ath1001,AtPoly,FT10,external,868,194,docs/results/transfer_expand17/plan.csv
+Core plant transfer,Ath1001,AtPoly,P31,external,112,93,docs/results/transfer_expand17/plan.csv
+Core plant transfer,Ath1001,AtPoly,RAFFINOSE_32C,external,207,43,docs/results/transfer_expand17/plan.csv
+Core plant transfer,Ath1001,AtPoly,STOMATAL_DENSITY,external,286,44,docs/results/transfer_expand17/plan.csv
+Core plant transfer,Ath1001,AtPoly,STOMATAL_SIZE,external,286,44,docs/results/transfer_expand17/plan.csv
+Core plant transfer,C7AIR other groups,C7AIR Aus,Height,,139,49,docs/results/transfer17/panel1/transfer17.csv
+Core plant transfer,C7AIR other groups,C7AIR Indica,Height,,141,47,docs/results/transfer17/panel2/transfer17.csv
+Core plant transfer,C7AIR other groups,C7AIR Temperate Japonica,Height,,147,41,docs/results/transfer17/panel3/transfer17.csv
+Core plant transfer,Goodman,Ames,DTA,external,206,1942,docs/results/transfer_expand17/plan.csv
+Core plant transfer,Goodman,Ames,Fe,external,168,1453,docs/results/transfer_expand17/plan.csv
+Core plant transfer,Goodman,Ames,Mg,external,168,1454,docs/results/transfer_expand17/plan.csv
+Core plant transfer,Goodman,Ames,Mn,external,168,1454,docs/results/transfer_expand17/plan.csv
+Core plant transfer,Goodman,Ames,P,external,168,1455,docs/results/transfer_expand17/plan.csv
+Core plant transfer,Goodman,Ames,PH,external,207,1942,docs/results/transfer_expand17/plan.csv
+Core plant transfer,Goodman,Ames,Zn,external,168,1454,docs/results/transfer_expand17/plan.csv
+Core plant transfer,RDP1,RDP1,Alkali_spreading_value,ADMIX,342,61,docs/results/transfer_expand17/plan.csv
+Core plant transfer,RDP1,RDP1,Alkali_spreading_value,AROMATIC,389,14,docs/results/transfer_expand17/plan.csv
+Core plant transfer,RDP1,RDP1,Alkali_spreading_value,AUS,347,56,docs/results/transfer_expand17/plan.csv
+Core plant transfer,RDP1,RDP1,Alkali_spreading_value,IND,320,83,docs/results/transfer_expand17/plan.csv
+Core plant transfer,RDP1,RDP1,Alkali_spreading_value,TEJ,308,95,docs/results/transfer_expand17/plan.csv
+Core plant transfer,RDP1,RDP1,Alkali_spreading_value,TRJ,309,94,docs/results/transfer_expand17/plan.csv
+Core plant transfer,RDP1,RDP1,Amylose_content,ADMIX,340,61,docs/results/transfer_expand17/plan.csv
+Core plant transfer,RDP1,RDP1,Amylose_content,AROMATIC,387,14,docs/results/transfer_expand17/plan.csv
+Core plant transfer,RDP1,RDP1,Amylose_content,AUS,346,55,docs/results/transfer_expand17/plan.csv
+Core plant transfer,RDP1,RDP1,Amylose_content,IND,318,83,docs/results/transfer_expand17/plan.csv
+Core plant transfer,RDP1,RDP1,Amylose_content,TEJ,307,94,docs/results/transfer_expand17/plan.csv
+Core plant transfer,RDP1,RDP1,Amylose_content,TRJ,307,94,docs/results/transfer_expand17/plan.csv
+Core plant transfer,RDP1,RDP1,Awn_presence,ADMIX,313,56,docs/results/transfer_expand17/plan.csv
+Core plant transfer,RDP1,RDP1,Awn_presence,AROMATIC,357,12,docs/results/transfer_expand17/plan.csv
+Core plant transfer,RDP1,RDP1,Awn_presence,AUS,314,55,docs/results/transfer_expand17/plan.csv
+Core plant transfer,RDP1,RDP1,Awn_presence,IND,298,71,docs/results/transfer_expand17/plan.csv
+Core plant transfer,RDP1,RDP1,Awn_presence,TEJ,283,86,docs/results/transfer_expand17/plan.csv
+Core plant transfer,RDP1,RDP1,Awn_presence,TRJ,280,89,docs/results/transfer_expand17/plan.csv
+Core plant transfer,RDP1,RDP1,Blast_resistance,ADMIX,328,57,docs/results/transfer_expand17/plan.csv
+Core plant transfer,RDP1,RDP1,Blast_resistance,AROMATIC,372,13,docs/results/transfer_expand17/plan.csv
+Core plant transfer,RDP1,RDP1,Blast_resistance,AUS,328,57,docs/results/transfer_expand17/plan.csv
+Core plant transfer,RDP1,RDP1,Blast_resistance,IND,306,79,docs/results/transfer_expand17/plan.csv
+Core plant transfer,RDP1,RDP1,Blast_resistance,TEJ,291,94,docs/results/transfer_expand17/plan.csv
+Core plant transfer,RDP1,RDP1,Blast_resistance,TRJ,300,85,docs/results/transfer_expand17/plan.csv
+Core plant transfer,RDP1,RDP1,Brown_rice_length_width_ratio,ADMIX,319,58,docs/results/transfer_expand17/plan.csv
+Core plant transfer,RDP1,RDP1,Brown_rice_length_width_ratio,AROMATIC,365,12,docs/results/transfer_expand17/plan.csv
+Core plant transfer,RDP1,RDP1,Brown_rice_length_width_ratio,AUS,322,55,docs/results/transfer_expand17/plan.csv
+Core plant transfer,RDP1,RDP1,Brown_rice_length_width_ratio,IND,303,74,docs/results/transfer_expand17/plan.csv
+Core plant transfer,RDP1,RDP1,Brown_rice_length_width_ratio,TEJ,289,88,docs/results/transfer_expand17/plan.csv
+Core plant transfer,RDP1,RDP1,Brown_rice_length_width_ratio,TRJ,287,90,docs/results/transfer_expand17/plan.csv
+Core plant transfer,RDP1,RDP1,Brown_rice_seed_length,ADMIX,319,58,docs/results/transfer_expand17/plan.csv
+Core plant transfer,RDP1,RDP1,Brown_rice_seed_length,AROMATIC,365,12,docs/results/transfer_expand17/plan.csv
+Core plant transfer,RDP1,RDP1,Brown_rice_seed_length,AUS,322,55,docs/results/transfer_expand17/plan.csv
+Core plant transfer,RDP1,RDP1,Brown_rice_seed_length,IND,303,74,docs/results/transfer_expand17/plan.csv
+Core plant transfer,RDP1,RDP1,Brown_rice_seed_length,TEJ,289,88,docs/results/transfer_expand17/plan.csv
+Core plant transfer,RDP1,RDP1,Brown_rice_seed_length,TRJ,287,90,docs/results/transfer_expand17/plan.csv
+Core plant transfer,RDP1,RDP1,Brown_rice_seed_width,ADMIX,319,58,docs/results/transfer_expand17/plan.csv
+Core plant transfer,RDP1,RDP1,Brown_rice_seed_width,AROMATIC,365,12,docs/results/transfer_expand17/plan.csv
+Core plant transfer,RDP1,RDP1,Brown_rice_seed_width,AUS,322,55,docs/results/transfer_expand17/plan.csv
+Core plant transfer,RDP1,RDP1,Brown_rice_seed_width,IND,303,74,docs/results/transfer_expand17/plan.csv
+Core plant transfer,RDP1,RDP1,Brown_rice_seed_width,TEJ,289,88,docs/results/transfer_expand17/plan.csv
+Core plant transfer,RDP1,RDP1,Brown_rice_seed_width,TRJ,287,90,docs/results/transfer_expand17/plan.csv
+Core plant transfer,RDP1,RDP1,Brown_rice_surface_area,ADMIX,319,58,docs/results/transfer_expand17/plan.csv
+Core plant transfer,RDP1,RDP1,Brown_rice_surface_area,AROMATIC,365,12,docs/results/transfer_expand17/plan.csv
+Core plant transfer,RDP1,RDP1,Brown_rice_surface_area,AUS,322,55,docs/results/transfer_expand17/plan.csv
+Core plant transfer,RDP1,RDP1,Brown_rice_surface_area,IND,303,74,docs/results/transfer_expand17/plan.csv
+Core plant transfer,RDP1,RDP1,Brown_rice_surface_area,TEJ,289,88,docs/results/transfer_expand17/plan.csv
+Core plant transfer,RDP1,RDP1,Brown_rice_surface_area,TRJ,287,90,docs/results/transfer_expand17/plan.csv
+Core plant transfer,RDP1,RDP1,Brown_rice_volume,ADMIX,319,58,docs/results/transfer_expand17/plan.csv
+Core plant transfer,RDP1,RDP1,Brown_rice_volume,AROMATIC,365,12,docs/results/transfer_expand17/plan.csv
+Core plant transfer,RDP1,RDP1,Brown_rice_volume,AUS,322,55,docs/results/transfer_expand17/plan.csv
+Core plant transfer,RDP1,RDP1,Brown_rice_volume,IND,303,74,docs/results/transfer_expand17/plan.csv
+Core plant transfer,RDP1,RDP1,Brown_rice_volume,TEJ,289,88,docs/results/transfer_expand17/plan.csv
+Core plant transfer,RDP1,RDP1,Brown_rice_volume,TRJ,287,90,docs/results/transfer_expand17/plan.csv
+Core plant transfer,RDP1,RDP1,Culm_habit,ADMIX,325,59,docs/results/transfer_expand17/plan.csv
+Core plant transfer,RDP1,RDP1,Culm_habit,AROMATIC,372,12,docs/results/transfer_expand17/plan.csv
+Core plant transfer,RDP1,RDP1,Culm_habit,AUS,329,55,docs/results/transfer_expand17/plan.csv
+Core plant transfer,RDP1,RDP1,Culm_habit,IND,304,80,docs/results/transfer_expand17/plan.csv
+Core plant transfer,RDP1,RDP1,Culm_habit,TEJ,297,87,docs/results/transfer_expand17/plan.csv
+Core plant transfer,RDP1,RDP1,Culm_habit,TRJ,293,91,docs/results/transfer_expand17/plan.csv
+Core plant transfer,RDP1,RDP1,FT_ratio_of_Arkansas_Aberdeen,ADMIX,296,53,docs/results/transfer_expand17/plan.csv
+Core plant transfer,RDP1,RDP1,FT_ratio_of_Arkansas_Aberdeen,AROMATIC,337,12,docs/results/transfer_expand17/plan.csv
+Core plant transfer,RDP1,RDP1,FT_ratio_of_Arkansas_Aberdeen,AUS,295,54,docs/results/transfer_expand17/plan.csv
+Core plant transfer,RDP1,RDP1,FT_ratio_of_Arkansas_Aberdeen,IND,286,63,docs/results/transfer_expand17/plan.csv
+Core plant transfer,RDP1,RDP1,FT_ratio_of_Arkansas_Aberdeen,TEJ,264,85,docs/results/transfer_expand17/plan.csv
+Core plant transfer,RDP1,RDP1,FT_ratio_of_Arkansas_Aberdeen,TRJ,267,82,docs/results/transfer_expand17/plan.csv
+Core plant transfer,RDP1,RDP1,FT_ratio_of_Faridpur_Aberdeen,ADMIX,260,44,docs/results/transfer_expand17/plan.csv
+Core plant transfer,RDP1,RDP1,FT_ratio_of_Faridpur_Aberdeen,AROMATIC,295,9,docs/results/transfer_expand17/plan.csv
+Core plant transfer,RDP1,RDP1,FT_ratio_of_Faridpur_Aberdeen,AUS,254,50,docs/results/transfer_expand17/plan.csv
+Core plant transfer,RDP1,RDP1,FT_ratio_of_Faridpur_Aberdeen,IND,251,53,docs/results/transfer_expand17/plan.csv
+Core plant transfer,RDP1,RDP1,FT_ratio_of_Faridpur_Aberdeen,TEJ,235,69,docs/results/transfer_expand17/plan.csv
+Core plant transfer,RDP1,RDP1,FT_ratio_of_Faridpur_Aberdeen,TRJ,225,79,docs/results/transfer_expand17/plan.csv
+Core plant transfer,RDP1,RDP1,Flag_leaf_length,ADMIX,319,58,docs/results/transfer_expand17/plan.csv
+Core plant transfer,RDP1,RDP1,Flag_leaf_length,AROMATIC,365,12,docs/results/transfer_expand17/plan.csv
+Core plant transfer,RDP1,RDP1,Flag_leaf_length,AUS,322,55,docs/results/transfer_expand17/plan.csv
+Core plant transfer,RDP1,RDP1,Flag_leaf_length,IND,302,75,docs/results/transfer_expand17/plan.csv
+Core plant transfer,RDP1,RDP1,Flag_leaf_length,TEJ,290,87,docs/results/transfer_expand17/plan.csv
+Core plant transfer,RDP1,RDP1,Flag_leaf_length,TRJ,287,90,docs/results/transfer_expand17/plan.csv
+Core plant transfer,RDP1,RDP1,Flag_leaf_width,ADMIX,319,58,docs/results/transfer_expand17/plan.csv
+Core plant transfer,RDP1,RDP1,Flag_leaf_width,AROMATIC,365,12,docs/results/transfer_expand17/plan.csv
+Core plant transfer,RDP1,RDP1,Flag_leaf_width,AUS,322,55,docs/results/transfer_expand17/plan.csv
+Core plant transfer,RDP1,RDP1,Flag_leaf_width,IND,302,75,docs/results/transfer_expand17/plan.csv
+Core plant transfer,RDP1,RDP1,Flag_leaf_width,TEJ,290,87,docs/results/transfer_expand17/plan.csv
+Core plant transfer,RDP1,RDP1,Flag_leaf_width,TRJ,287,90,docs/results/transfer_expand17/plan.csv
+Core plant transfer,RDP1,RDP1,Florets_per_panicle,ADMIX,319,58,docs/results/transfer_expand17/plan.csv
+Core plant transfer,RDP1,RDP1,Florets_per_panicle,AROMATIC,365,12,docs/results/transfer_expand17/plan.csv
+Core plant transfer,RDP1,RDP1,Florets_per_panicle,AUS,322,55,docs/results/transfer_expand17/plan.csv
+Core plant transfer,RDP1,RDP1,Florets_per_panicle,IND,302,75,docs/results/transfer_expand17/plan.csv
+Core plant transfer,RDP1,RDP1,Florets_per_panicle,TEJ,290,87,docs/results/transfer_expand17/plan.csv
+Core plant transfer,RDP1,RDP1,Florets_per_panicle,TRJ,287,90,docs/results/transfer_expand17/plan.csv
+Core plant transfer,RDP1,RDP1,Flowering_time_at_Aberdeen,ADMIX,304,55,docs/results/transfer_expand17/plan.csv
+Core plant transfer,RDP1,RDP1,Flowering_time_at_Aberdeen,AROMATIC,347,12,docs/results/transfer_expand17/plan.csv
+Core plant transfer,RDP1,RDP1,Flowering_time_at_Aberdeen,AUS,305,54,docs/results/transfer_expand17/plan.csv
+Core plant transfer,RDP1,RDP1,Flowering_time_at_Aberdeen,IND,290,69,docs/results/transfer_expand17/plan.csv
+Core plant transfer,RDP1,RDP1,Flowering_time_at_Aberdeen,TEJ,273,86,docs/results/transfer_expand17/plan.csv
+Core plant transfer,RDP1,RDP1,Flowering_time_at_Aberdeen,TRJ,276,83,docs/results/transfer_expand17/plan.csv
+Core plant transfer,RDP1,RDP1,Flowering_time_at_Arkansas,ADMIX,316,58,docs/results/transfer_expand17/plan.csv
+Core plant transfer,RDP1,RDP1,Flowering_time_at_Arkansas,AROMATIC,362,12,docs/results/transfer_expand17/plan.csv
+Core plant transfer,RDP1,RDP1,Flowering_time_at_Arkansas,AUS,319,55,docs/results/transfer_expand17/plan.csv
+Core plant transfer,RDP1,RDP1,Flowering_time_at_Arkansas,IND,302,72,docs/results/transfer_expand17/plan.csv
+Core plant transfer,RDP1,RDP1,Flowering_time_at_Arkansas,TEJ,288,86,docs/results/transfer_expand17/plan.csv
+Core plant transfer,RDP1,RDP1,Flowering_time_at_Arkansas,TRJ,283,91,docs/results/transfer_expand17/plan.csv
+Core plant transfer,RDP1,RDP1,Flowering_time_at_Faridpur,ADMIX,261,44,docs/results/transfer_expand17/plan.csv
+Core plant transfer,RDP1,RDP1,Flowering_time_at_Faridpur,AROMATIC,296,9,docs/results/transfer_expand17/plan.csv
+Core plant transfer,RDP1,RDP1,Flowering_time_at_Faridpur,AUS,254,51,docs/results/transfer_expand17/plan.csv
+Core plant transfer,RDP1,RDP1,Flowering_time_at_Faridpur,IND,252,53,docs/results/transfer_expand17/plan.csv
+Core plant transfer,RDP1,RDP1,Flowering_time_at_Faridpur,TEJ,236,69,docs/results/transfer_expand17/plan.csv
+Core plant transfer,RDP1,RDP1,Flowering_time_at_Faridpur,TRJ,226,79,docs/results/transfer_expand17/plan.csv
+Core plant transfer,RDP1,RDP1,Leaf_pubescence,ADMIX,247,41,docs/results/transfer_expand17/plan.csv
+Core plant transfer,RDP1,RDP1,Leaf_pubescence,AROMATIC,279,9,docs/results/transfer_expand17/plan.csv
+Core plant transfer,RDP1,RDP1,Leaf_pubescence,AUS,240,48,docs/results/transfer_expand17/plan.csv
+Core plant transfer,RDP1,RDP1,Leaf_pubescence,IND,238,50,docs/results/transfer_expand17/plan.csv
+Core plant transfer,RDP1,RDP1,Leaf_pubescence,TEJ,216,72,docs/results/transfer_expand17/plan.csv
+Core plant transfer,RDP1,RDP1,Leaf_pubescence,TRJ,220,68,docs/results/transfer_expand17/plan.csv
+Core plant transfer,RDP1,RDP1,Panicle_fertility,ADMIX,318,58,docs/results/transfer_expand17/plan.csv
+Core plant transfer,RDP1,RDP1,Panicle_fertility,AROMATIC,364,12,docs/results/transfer_expand17/plan.csv
+Core plant transfer,RDP1,RDP1,Panicle_fertility,AUS,321,55,docs/results/transfer_expand17/plan.csv
+Core plant transfer,RDP1,RDP1,Panicle_fertility,IND,302,74,docs/results/transfer_expand17/plan.csv
+Core plant transfer,RDP1,RDP1,Panicle_fertility,TEJ,289,87,docs/results/transfer_expand17/plan.csv
+Core plant transfer,RDP1,RDP1,Panicle_fertility,TRJ,286,90,docs/results/transfer_expand17/plan.csv
+Core plant transfer,RDP1,RDP1,Panicle_length,ADMIX,317,58,docs/results/transfer_expand17/plan.csv
+Core plant transfer,RDP1,RDP1,Panicle_length,AROMATIC,363,12,docs/results/transfer_expand17/plan.csv
+Core plant transfer,RDP1,RDP1,Panicle_length,AUS,320,55,docs/results/transfer_expand17/plan.csv
+Core plant transfer,RDP1,RDP1,Panicle_length,IND,301,74,docs/results/transfer_expand17/plan.csv
+Core plant transfer,RDP1,RDP1,Panicle_length,TEJ,289,86,docs/results/transfer_expand17/plan.csv
+Core plant transfer,RDP1,RDP1,Panicle_length,TRJ,285,90,docs/results/transfer_expand17/plan.csv
+Core plant transfer,RDP1,RDP1,Panicle_number_per_plant,ADMIX,314,58,docs/results/transfer_expand17/plan.csv
+Core plant transfer,RDP1,RDP1,Panicle_number_per_plant,AROMATIC,360,12,docs/results/transfer_expand17/plan.csv
+Core plant transfer,RDP1,RDP1,Panicle_number_per_plant,AUS,317,55,docs/results/transfer_expand17/plan.csv
+Core plant transfer,RDP1,RDP1,Panicle_number_per_plant,IND,300,72,docs/results/transfer_expand17/plan.csv
+Core plant transfer,RDP1,RDP1,Panicle_number_per_plant,TEJ,286,86,docs/results/transfer_expand17/plan.csv
+Core plant transfer,RDP1,RDP1,Panicle_number_per_plant,TRJ,283,89,docs/results/transfer_expand17/plan.csv
+Core plant transfer,RDP1,RDP1,Plant_height,ADMIX,324,59,docs/results/transfer_expand17/plan.csv
+Core plant transfer,RDP1,RDP1,Plant_height,AROMATIC,371,12,docs/results/transfer_expand17/plan.csv
+Core plant transfer,RDP1,RDP1,Plant_height,AUS,328,55,docs/results/transfer_expand17/plan.csv
+Core plant transfer,RDP1,RDP1,Plant_height,IND,304,79,docs/results/transfer_expand17/plan.csv
+Core plant transfer,RDP1,RDP1,Plant_height,TEJ,295,88,docs/results/transfer_expand17/plan.csv
+Core plant transfer,RDP1,RDP1,Plant_height,TRJ,293,90,docs/results/transfer_expand17/plan.csv
+Core plant transfer,RDP1,RDP1,Primary_panicle_branch_number,ADMIX,317,58,docs/results/transfer_expand17/plan.csv
+Core plant transfer,RDP1,RDP1,Primary_panicle_branch_number,AROMATIC,363,12,docs/results/transfer_expand17/plan.csv
+Core plant transfer,RDP1,RDP1,Primary_panicle_branch_number,AUS,320,55,docs/results/transfer_expand17/plan.csv
+Core plant transfer,RDP1,RDP1,Primary_panicle_branch_number,IND,301,74,docs/results/transfer_expand17/plan.csv
+Core plant transfer,RDP1,RDP1,Primary_panicle_branch_number,TEJ,289,86,docs/results/transfer_expand17/plan.csv
+Core plant transfer,RDP1,RDP1,Primary_panicle_branch_number,TRJ,285,90,docs/results/transfer_expand17/plan.csv
+Core plant transfer,RDP1,RDP1,Protein_content,ADMIX,333,60,docs/results/transfer_expand17/plan.csv
+Core plant transfer,RDP1,RDP1,Protein_content,AROMATIC,380,13,docs/results/transfer_expand17/plan.csv
+Core plant transfer,RDP1,RDP1,Protein_content,AUS,337,56,docs/results/transfer_expand17/plan.csv
+Core plant transfer,RDP1,RDP1,Protein_content,IND,316,77,docs/results/transfer_expand17/plan.csv
+Core plant transfer,RDP1,RDP1,Protein_content,TEJ,298,95,docs/results/transfer_expand17/plan.csv
+Core plant transfer,RDP1,RDP1,Protein_content,TRJ,301,92,docs/results/transfer_expand17/plan.csv
+Core plant transfer,RDP1,RDP1,Seed_length,ADMIX,319,58,docs/results/transfer_expand17/plan.csv
+Core plant transfer,RDP1,RDP1,Seed_length,AROMATIC,365,12,docs/results/transfer_expand17/plan.csv
+Core plant transfer,RDP1,RDP1,Seed_length,AUS,322,55,docs/results/transfer_expand17/plan.csv
+Core plant transfer,RDP1,RDP1,Seed_length,IND,303,74,docs/results/transfer_expand17/plan.csv
+Core plant transfer,RDP1,RDP1,Seed_length,TEJ,289,88,docs/results/transfer_expand17/plan.csv
+Core plant transfer,RDP1,RDP1,Seed_length,TRJ,287,90,docs/results/transfer_expand17/plan.csv
+Core plant transfer,RDP1,RDP1,Seed_length_width_ratio,ADMIX,319,58,docs/results/transfer_expand17/plan.csv
+Core plant transfer,RDP1,RDP1,Seed_length_width_ratio,AROMATIC,365,12,docs/results/transfer_expand17/plan.csv
+Core plant transfer,RDP1,RDP1,Seed_length_width_ratio,AUS,322,55,docs/results/transfer_expand17/plan.csv
+Core plant transfer,RDP1,RDP1,Seed_length_width_ratio,IND,303,74,docs/results/transfer_expand17/plan.csv
+Core plant transfer,RDP1,RDP1,Seed_length_width_ratio,TEJ,289,88,docs/results/transfer_expand17/plan.csv
+Core plant transfer,RDP1,RDP1,Seed_length_width_ratio,TRJ,287,90,docs/results/transfer_expand17/plan.csv
+Core plant transfer,RDP1,RDP1,Seed_number_per_panicle,ADMIX,318,58,docs/results/transfer_expand17/plan.csv
+Core plant transfer,RDP1,RDP1,Seed_number_per_panicle,AROMATIC,364,12,docs/results/transfer_expand17/plan.csv
+Core plant transfer,RDP1,RDP1,Seed_number_per_panicle,AUS,321,55,docs/results/transfer_expand17/plan.csv
+Core plant transfer,RDP1,RDP1,Seed_number_per_panicle,IND,302,74,docs/results/transfer_expand17/plan.csv
+Core plant transfer,RDP1,RDP1,Seed_number_per_panicle,TEJ,289,87,docs/results/transfer_expand17/plan.csv
+Core plant transfer,RDP1,RDP1,Seed_number_per_panicle,TRJ,286,90,docs/results/transfer_expand17/plan.csv
+Core plant transfer,RDP1,RDP1,Seed_surface_area,ADMIX,319,58,docs/results/transfer_expand17/plan.csv
+Core plant transfer,RDP1,RDP1,Seed_surface_area,AROMATIC,365,12,docs/results/transfer_expand17/plan.csv
+Core plant transfer,RDP1,RDP1,Seed_surface_area,AUS,322,55,docs/results/transfer_expand17/plan.csv
+Core plant transfer,RDP1,RDP1,Seed_surface_area,IND,303,74,docs/results/transfer_expand17/plan.csv
+Core plant transfer,RDP1,RDP1,Seed_surface_area,TEJ,289,88,docs/results/transfer_expand17/plan.csv
+Core plant transfer,RDP1,RDP1,Seed_surface_area,TRJ,287,90,docs/results/transfer_expand17/plan.csv
+Core plant transfer,RDP1,RDP1,Seed_volume,ADMIX,319,58,docs/results/transfer_expand17/plan.csv
+Core plant transfer,RDP1,RDP1,Seed_volume,AROMATIC,365,12,docs/results/transfer_expand17/plan.csv
+Core plant transfer,RDP1,RDP1,Seed_volume,AUS,322,55,docs/results/transfer_expand17/plan.csv
+Core plant transfer,RDP1,RDP1,Seed_volume,IND,303,74,docs/results/transfer_expand17/plan.csv
+Core plant transfer,RDP1,RDP1,Seed_volume,TEJ,289,88,docs/results/transfer_expand17/plan.csv
+Core plant transfer,RDP1,RDP1,Seed_volume,TRJ,287,90,docs/results/transfer_expand17/plan.csv
+Core plant transfer,RDP1,RDP1,Seed_width,ADMIX,319,58,docs/results/transfer_expand17/plan.csv
+Core plant transfer,RDP1,RDP1,Seed_width,AROMATIC,365,12,docs/results/transfer_expand17/plan.csv
+Core plant transfer,RDP1,RDP1,Seed_width,AUS,322,55,docs/results/transfer_expand17/plan.csv
+Core plant transfer,RDP1,RDP1,Seed_width,IND,303,74,docs/results/transfer_expand17/plan.csv
+Core plant transfer,RDP1,RDP1,Seed_width,TEJ,289,88,docs/results/transfer_expand17/plan.csv
+Core plant transfer,RDP1,RDP1,Seed_width,TRJ,287,90,docs/results/transfer_expand17/plan.csv
+Core plant transfer,RDP1,RDP1,Straighthead_suseptability,ADMIX,285,55,docs/results/transfer_expand17/plan.csv
+Core plant transfer,RDP1,RDP1,Straighthead_suseptability,AROMATIC,327,13,docs/results/transfer_expand17/plan.csv
+Core plant transfer,RDP1,RDP1,Straighthead_suseptability,AUS,314,26,docs/results/transfer_expand17/plan.csv
+Core plant transfer,RDP1,RDP1,Straighthead_suseptability,IND,270,70,docs/results/transfer_expand17/plan.csv
+Core plant transfer,RDP1,RDP1,Straighthead_suseptability,TEJ,250,90,docs/results/transfer_expand17/plan.csv
+Core plant transfer,RDP1,RDP1,Straighthead_suseptability,TRJ,254,86,docs/results/transfer_expand17/plan.csv
+Core plant transfer,RDP1,RDP1,Year06Flowering_time_at_Arkansas,ADMIX,284,53,docs/results/transfer_expand17/plan.csv
+Core plant transfer,RDP1,RDP1,Year06Flowering_time_at_Arkansas,AROMATIC,326,11,docs/results/transfer_expand17/plan.csv
+Core plant transfer,RDP1,RDP1,Year06Flowering_time_at_Arkansas,AUS,282,55,docs/results/transfer_expand17/plan.csv
+Core plant transfer,RDP1,RDP1,Year06Flowering_time_at_Arkansas,IND,280,57,docs/results/transfer_expand17/plan.csv
+Core plant transfer,RDP1,RDP1,Year06Flowering_time_at_Arkansas,TEJ,255,82,docs/results/transfer_expand17/plan.csv
+Core plant transfer,RDP1,RDP1,Year06Flowering_time_at_Arkansas,TRJ,258,79,docs/results/transfer_expand17/plan.csv
+Core plant transfer,RDP1,RDP1,Year07Flowering_time_at_Arkansas,ADMIX,310,57,docs/results/transfer_expand17/plan.csv
+Core plant transfer,RDP1,RDP1,Year07Flowering_time_at_Arkansas,AROMATIC,355,12,docs/results/transfer_expand17/plan.csv
+Core plant transfer,RDP1,RDP1,Year07Flowering_time_at_Arkansas,AUS,312,55,docs/results/transfer_expand17/plan.csv
+Core plant transfer,RDP1,RDP1,Year07Flowering_time_at_Arkansas,IND,299,68,docs/results/transfer_expand17/plan.csv
+Core plant transfer,RDP1,RDP1,Year07Flowering_time_at_Arkansas,TEJ,281,86,docs/results/transfer_expand17/plan.csv
+Core plant transfer,RDP1,RDP1,Year07Flowering_time_at_Arkansas,TRJ,278,89,docs/results/transfer_expand17/plan.csv
+DREAM compound-response transfer,EUR donors,EAS donors,NCGC00013043.09,,267,203,manuscript/results/dream_transfer/scores.csv
+DREAM compound-response transfer,EUR donors,EAS donors,NCGC00013051.07,,267,203,manuscript/results/dream_transfer/scores.csv
+DREAM compound-response transfer,EUR donors,EAS donors,NCGC00015095.11,,267,203,manuscript/results/dream_transfer/scores.csv
+DREAM compound-response transfer,EUR donors,EAS donors,NCGC00015139.06,,267,203,manuscript/results/dream_transfer/scores.csv
+DREAM compound-response transfer,EUR donors,EAS donors,NCGC00015199.16,,267,203,manuscript/results/dream_transfer/scores.csv
+DREAM compound-response transfer,EUR donors,EAS donors,NCGC00015283.07,,267,203,manuscript/results/dream_transfer/scores.csv
+DREAM compound-response transfer,EUR donors,EAS donors,NCGC00015422.03,,267,203,manuscript/results/dream_transfer/scores.csv
+DREAM compound-response transfer,EUR donors,EAS donors,NCGC00015523.09,,267,203,manuscript/results/dream_transfer/scores.csv
+DREAM compound-response transfer,EUR donors,EAS donors,NCGC00015785.05,,267,203,manuscript/results/dream_transfer/scores.csv
+DREAM compound-response transfer,EUR donors,EAS donors,NCGC00015888.05,,267,203,manuscript/results/dream_transfer/scores.csv
+DREAM compound-response transfer,EUR donors,EAS donors,NCGC00016083.17,,267,203,manuscript/results/dream_transfer/scores.csv
+DREAM compound-response transfer,EUR donors,EAS donors,NCGC00016246.06,,267,203,manuscript/results/dream_transfer/scores.csv
+DREAM compound-response transfer,EUR donors,EAS donors,NCGC00016260.10,,267,203,manuscript/results/dream_transfer/scores.csv
+DREAM compound-response transfer,EUR donors,EAS donors,NCGC00016373.05,,267,203,manuscript/results/dream_transfer/scores.csv
+DREAM compound-response transfer,EUR donors,EAS donors,NCGC00016543.04,,267,203,manuscript/results/dream_transfer/scores.csv
+DREAM compound-response transfer,EUR donors,EAS donors,NCGC00017159.11,,267,203,manuscript/results/dream_transfer/scores.csv
+DREAM compound-response transfer,EUR donors,EAS donors,NCGC00018163.08,,267,203,manuscript/results/dream_transfer/scores.csv
+DREAM compound-response transfer,EUR donors,EAS donors,NCGC00024928.17,,267,203,manuscript/results/dream_transfer/scores.csv
+DREAM compound-response transfer,EUR donors,EAS donors,NCGC00025114.07,,267,203,manuscript/results/dream_transfer/scores.csv
+DREAM compound-response transfer,EUR donors,EAS donors,NCGC00080412.03,,267,203,manuscript/results/dream_transfer/scores.csv
+DREAM compound-response transfer,EUR donors,EAS donors,NCGC00090687.03,,267,203,manuscript/results/dream_transfer/scores.csv
+DREAM compound-response transfer,EUR donors,EAS donors,NCGC00090708.06,,267,203,manuscript/results/dream_transfer/scores.csv
+DREAM compound-response transfer,EUR donors,EAS donors,NCGC00090728.02,,267,203,manuscript/results/dream_transfer/scores.csv
+DREAM compound-response transfer,EUR donors,EAS donors,NCGC00090754.07,,267,203,manuscript/results/dream_transfer/scores.csv
+DREAM compound-response transfer,EUR donors,EAS donors,NCGC00090756.10,,267,203,manuscript/results/dream_transfer/scores.csv
+DREAM compound-response transfer,EUR donors,EAS donors,NCGC00090774.03,,267,203,manuscript/results/dream_transfer/scores.csv
+DREAM compound-response transfer,EUR donors,EAS donors,NCGC00090786.02,,267,203,manuscript/results/dream_transfer/scores.csv
+DREAM compound-response transfer,EUR donors,EAS donors,NCGC00090821.04,,267,203,manuscript/results/dream_transfer/scores.csv
+DREAM compound-response transfer,EUR donors,EAS donors,NCGC00090838.02,,267,203,manuscript/results/dream_transfer/scores.csv
+DREAM compound-response transfer,EUR donors,EAS donors,NCGC00090844.02,,267,203,manuscript/results/dream_transfer/scores.csv
+DREAM compound-response transfer,EUR donors,EAS donors,NCGC00090861.02,,267,203,manuscript/results/dream_transfer/scores.csv
+DREAM compound-response transfer,EUR donors,EAS donors,NCGC00090885.04,,267,203,manuscript/results/dream_transfer/scores.csv
+DREAM compound-response transfer,EUR donors,EAS donors,NCGC00090942.04,,267,203,manuscript/results/dream_transfer/scores.csv
+DREAM compound-response transfer,EUR donors,EAS donors,NCGC00090978.02,,267,203,manuscript/results/dream_transfer/scores.csv
+DREAM compound-response transfer,EUR donors,EAS donors,NCGC00090997.08,,267,203,manuscript/results/dream_transfer/scores.csv
+DREAM compound-response transfer,EUR donors,EAS donors,NCGC00091008.05,,267,203,manuscript/results/dream_transfer/scores.csv
+DREAM compound-response transfer,EUR donors,EAS donors,NCGC00091010.04,,267,203,manuscript/results/dream_transfer/scores.csv
+DREAM compound-response transfer,EUR donors,EAS donors,NCGC00091022.03,,267,203,manuscript/results/dream_transfer/scores.csv
+DREAM compound-response transfer,EUR donors,EAS donors,NCGC00091030.04,,267,203,manuscript/results/dream_transfer/scores.csv
+DREAM compound-response transfer,EUR donors,EAS donors,NCGC00091034.07,,267,203,manuscript/results/dream_transfer/scores.csv
+DREAM compound-response transfer,EUR donors,EAS donors,NCGC00091069.02,,267,203,manuscript/results/dream_transfer/scores.csv
+DREAM compound-response transfer,EUR donors,EAS donors,NCGC00091093.03,,267,203,manuscript/results/dream_transfer/scores.csv
+DREAM compound-response transfer,EUR donors,EAS donors,NCGC00091110.02,,267,203,manuscript/results/dream_transfer/scores.csv
+DREAM compound-response transfer,EUR donors,EAS donors,NCGC00091114.02,,267,203,manuscript/results/dream_transfer/scores.csv
+DREAM compound-response transfer,EUR donors,EAS donors,NCGC00091123.02,,267,203,manuscript/results/dream_transfer/scores.csv
+DREAM compound-response transfer,EUR donors,EAS donors,NCGC00091188.02,,267,203,manuscript/results/dream_transfer/scores.csv
+DREAM compound-response transfer,EUR donors,EAS donors,NCGC00091207.04,,267,203,manuscript/results/dream_transfer/scores.csv
+DREAM compound-response transfer,EUR donors,EAS donors,NCGC00091212.03,,267,203,manuscript/results/dream_transfer/scores.csv
+DREAM compound-response transfer,EUR donors,EAS donors,NCGC00091217.03,,267,203,manuscript/results/dream_transfer/scores.csv
+DREAM compound-response transfer,EUR donors,EAS donors,NCGC00091222.03,,267,203,manuscript/results/dream_transfer/scores.csv
+DREAM compound-response transfer,EUR donors,EAS donors,NCGC00091246.02,,267,203,manuscript/results/dream_transfer/scores.csv
+DREAM compound-response transfer,EUR donors,EAS donors,NCGC00091249.03,,267,203,manuscript/results/dream_transfer/scores.csv
+DREAM compound-response transfer,EUR donors,EAS donors,NCGC00091257.03,,267,203,manuscript/results/dream_transfer/scores.csv
+DREAM compound-response transfer,EUR donors,EAS donors,NCGC00091258.03,,267,203,manuscript/results/dream_transfer/scores.csv
+DREAM compound-response transfer,EUR donors,EAS donors,NCGC00091332.04,,267,203,manuscript/results/dream_transfer/scores.csv
+DREAM compound-response transfer,EUR donors,EAS donors,NCGC00091343.02,,267,203,manuscript/results/dream_transfer/scores.csv
+DREAM compound-response transfer,EUR donors,EAS donors,NCGC00091352.07,,267,203,manuscript/results/dream_transfer/scores.csv
+DREAM compound-response transfer,EUR donors,EAS donors,NCGC00091367.06,,267,203,manuscript/results/dream_transfer/scores.csv
+DREAM compound-response transfer,EUR donors,EAS donors,NCGC00091383.02,,267,203,manuscript/results/dream_transfer/scores.csv
+DREAM compound-response transfer,EUR donors,EAS donors,NCGC00091387.06,,267,203,manuscript/results/dream_transfer/scores.csv
+DREAM compound-response transfer,EUR donors,EAS donors,NCGC00091424.02,,267,203,manuscript/results/dream_transfer/scores.csv
+DREAM compound-response transfer,EUR donors,EAS donors,NCGC00091432.04,,267,203,manuscript/results/dream_transfer/scores.csv
+DREAM compound-response transfer,EUR donors,EAS donors,NCGC00091433.03,,267,203,manuscript/results/dream_transfer/scores.csv
+DREAM compound-response transfer,EUR donors,EAS donors,NCGC00091446.02,,267,203,manuscript/results/dream_transfer/scores.csv
+DREAM compound-response transfer,EUR donors,EAS donors,NCGC00091486.02,,267,203,manuscript/results/dream_transfer/scores.csv
+DREAM compound-response transfer,EUR donors,EAS donors,NCGC00091497.04,,267,203,manuscript/results/dream_transfer/scores.csv
+DREAM compound-response transfer,EUR donors,EAS donors,NCGC00091498.08,,267,203,manuscript/results/dream_transfer/scores.csv
+DREAM compound-response transfer,EUR donors,EAS donors,NCGC00091499.06,,267,203,manuscript/results/dream_transfer/scores.csv
+DREAM compound-response transfer,EUR donors,EAS donors,NCGC00091525.06,,267,203,manuscript/results/dream_transfer/scores.csv
+DREAM compound-response transfer,EUR donors,EAS donors,NCGC00091548.02,,267,203,manuscript/results/dream_transfer/scores.csv
+DREAM compound-response transfer,EUR donors,EAS donors,NCGC00091594.02,,267,203,manuscript/results/dream_transfer/scores.csv
+DREAM compound-response transfer,EUR donors,EAS donors,NCGC00091707.02,,267,203,manuscript/results/dream_transfer/scores.csv
+DREAM compound-response transfer,EUR donors,EAS donors,NCGC00091808.03,,267,203,manuscript/results/dream_transfer/scores.csv
+DREAM compound-response transfer,EUR donors,EAS donors,NCGC00091814.03,,267,203,manuscript/results/dream_transfer/scores.csv
+DREAM compound-response transfer,EUR donors,EAS donors,NCGC00091825.02,,267,203,manuscript/results/dream_transfer/scores.csv
+DREAM compound-response transfer,EUR donors,EAS donors,NCGC00091826.02,,267,203,manuscript/results/dream_transfer/scores.csv
+DREAM compound-response transfer,EUR donors,EAS donors,NCGC00091833.02,,267,203,manuscript/results/dream_transfer/scores.csv
+DREAM compound-response transfer,EUR donors,EAS donors,NCGC00091839.04,,267,203,manuscript/results/dream_transfer/scores.csv
+DREAM compound-response transfer,EUR donors,EAS donors,NCGC00091871.05,,267,203,manuscript/results/dream_transfer/scores.csv
+DREAM compound-response transfer,EUR donors,EAS donors,NCGC00091875.04,,267,203,manuscript/results/dream_transfer/scores.csv
+DREAM compound-response transfer,EUR donors,EAS donors,NCGC00091881.02,,267,203,manuscript/results/dream_transfer/scores.csv
+DREAM compound-response transfer,EUR donors,EAS donors,NCGC00091937.02,,267,203,manuscript/results/dream_transfer/scores.csv
+DREAM compound-response transfer,EUR donors,EAS donors,NCGC00091950.03,,267,203,manuscript/results/dream_transfer/scores.csv
+DREAM compound-response transfer,EUR donors,EAS donors,NCGC00095460.05,,267,203,manuscript/results/dream_transfer/scores.csv
+DREAM compound-response transfer,EUR donors,EAS donors,NCGC00163741.06,,267,203,manuscript/results/dream_transfer/scores.csv
+DREAM compound-response transfer,EUR donors,EAS donors,NCGC00163776.06,,267,203,manuscript/results/dream_transfer/scores.csv
+DREAM compound-response transfer,EUR donors,EAS donors,NCGC00248441.01,,267,203,manuscript/results/dream_transfer/scores.csv
+DREAM compound-response transfer,EUR donors,EAS donors,NCGC00248442.01,,267,203,manuscript/results/dream_transfer/scores.csv
+DREAM compound-response transfer,EUR donors,EAS donors,NCGC00248443.01,,267,203,manuscript/results/dream_transfer/scores.csv
+DREAM compound-response transfer,EUR donors,EAS donors,NCGC00248444.01,,267,203,manuscript/results/dream_transfer/scores.csv
+DREAM compound-response transfer,EUR donors,EAS donors,NCGC00248445.01,,267,203,manuscript/results/dream_transfer/scores.csv
+Fly startle-response GWAS,DGRP,DGRP,Startle response,F,,171,manuscript/results/startle/summary.csv
+Fly startle-response GWAS,DGRP,DGRP,Startle response,M,,171,manuscript/results/startle/summary.csv
+Fly starvation resistance,A,B,Starvation resistance,A->B F,,854,manuscript/results/overnight301/comparisons.csv
+Fly starvation resistance,A,B,Starvation resistance,A->B M,,856,manuscript/results/overnight301/comparisons.csv
+Fly starvation resistance,A,D,Starvation resistance,A->D F,,152,manuscript/results/overnight301/comparisons.csv
+Fly starvation resistance,A,D,Starvation resistance,A->D M,,152,manuscript/results/overnight301/comparisons.csv
+Fly starvation resistance,AB,D,Starvation resistance,AB->D F,,152,manuscript/results/overnight301/comparisons.csv
+Fly starvation resistance,AB,D,Starvation resistance,AB->D M,,152,manuscript/results/overnight301/comparisons.csv
+Fly starvation resistance,B,A,Starvation resistance,B->A F,,858,manuscript/results/overnight301/comparisons.csv
+Fly starvation resistance,B,A,Starvation resistance,B->A M,,858,manuscript/results/overnight301/comparisons.csv
+Fly starvation resistance,B,D,Starvation resistance,B->D F,,152,manuscript/results/overnight301/comparisons.csv
+Fly starvation resistance,B,D,Starvation resistance,B->D M,,152,manuscript/results/overnight301/comparisons.csv
+Fly starvation resistance,D,A,Starvation resistance,D->A F,,858,manuscript/results/overnight301/comparisons.csv
+Fly starvation resistance,D,A,Starvation resistance,D->A M,,858,manuscript/results/overnight301/comparisons.csv
+Fly starvation resistance,D,B,Starvation resistance,D->B F,,854,manuscript/results/overnight301/comparisons.csv
+Fly starvation resistance,D,B,Starvation resistance,D->B M,,856,manuscript/results/overnight301/comparisons.csv
+Fly starvation resistance,transfer_11_12_F,transfer_11_12_F,Starvation resistance,transfer_11_12_F,,383,manuscript/results/overnight301/comparisons.csv
+Fly starvation resistance,transfer_11_12_M,transfer_11_12_M,Starvation resistance,transfer_11_12_M,,383,manuscript/results/overnight301/comparisons.csv
+Fly starvation resistance,transfer_12_11_F,transfer_12_11_F,Starvation resistance,transfer_12_11_F,,475,manuscript/results/overnight301/comparisons.csv
+Fly starvation resistance,transfer_12_11_M,transfer_12_11_M,Starvation resistance,transfer_12_11_M,,475,manuscript/results/overnight301/comparisons.csv
+Fly starvation resistance,transfer_21_22_F,transfer_21_22_F,Starvation resistance,transfer_21_22_F,,462,manuscript/results/overnight301/comparisons.csv
+Fly starvation resistance,transfer_21_22_M,transfer_21_22_M,Starvation resistance,transfer_21_22_M,,463,manuscript/results/overnight301/comparisons.csv
+Fly starvation resistance,transfer_22_21_F,transfer_22_21_F,Starvation resistance,transfer_22_21_F,,392,manuscript/results/overnight301/comparisons.csv
+Fly starvation resistance,transfer_22_21_M,transfer_22_21_M,Starvation resistance,transfer_22_21_M,,393,manuscript/results/overnight301/comparisons.csv
+Fly starvation resistance,within_A_F,within_A_F,Starvation resistance,within_A_F,,858,manuscript/results/overnight301/comparisons.csv
+Fly starvation resistance,within_A_M,within_A_M,Starvation resistance,within_A_M,,858,manuscript/results/overnight301/comparisons.csv
+Fly starvation resistance,within_B_F,within_B_F,Starvation resistance,within_B_F,,854,manuscript/results/overnight301/comparisons.csv
+Fly starvation resistance,within_B_M,within_B_M,Starvation resistance,within_B_M,,856,manuscript/results/overnight301/comparisons.csv
+Fly starvation resistance,within_D_F,within_D_F,Starvation resistance,within_D_F,,152,manuscript/results/overnight301/comparisons.csv
+Fly starvation resistance,within_D_M,within_D_M,Starvation resistance,within_D_M,,152,manuscript/results/overnight301/comparisons.csv
+GEUVADIS cis-expression transfer,GEUVADIS_other4,CEU,BCR,,,,manuscript/data/benchmark/prediction.csv
+GEUVADIS cis-expression transfer,GEUVADIS_other4,CEU,CHEK2,,,,manuscript/data/benchmark/prediction.csv
+GEUVADIS cis-expression transfer,GEUVADIS_other4,CEU,COMT,,,,manuscript/data/benchmark/prediction.csv
+GEUVADIS cis-expression transfer,GEUVADIS_other4,FIN,BCR,,,,manuscript/data/benchmark/prediction.csv
+GEUVADIS cis-expression transfer,GEUVADIS_other4,FIN,CHEK2,,,,manuscript/data/benchmark/prediction.csv
+GEUVADIS cis-expression transfer,GEUVADIS_other4,FIN,COMT,,,,manuscript/data/benchmark/prediction.csv
+GEUVADIS cis-expression transfer,GEUVADIS_other4,GBR,BCR,,,,manuscript/data/benchmark/prediction.csv
+GEUVADIS cis-expression transfer,GEUVADIS_other4,GBR,CHEK2,,,,manuscript/data/benchmark/prediction.csv
+GEUVADIS cis-expression transfer,GEUVADIS_other4,GBR,COMT,,,,manuscript/data/benchmark/prediction.csv
+GEUVADIS cis-expression transfer,GEUVADIS_other4,TSI,BCR,,,,manuscript/data/benchmark/prediction.csv
+GEUVADIS cis-expression transfer,GEUVADIS_other4,TSI,CHEK2,,,,manuscript/data/benchmark/prediction.csv
+GEUVADIS cis-expression transfer,GEUVADIS_other4,TSI,COMT,,,,manuscript/data/benchmark/prediction.csv
+GEUVADIS cis-expression transfer,GEUVADIS_other4,YRI,BCR,,,,manuscript/data/benchmark/prediction.csv
+GEUVADIS cis-expression transfer,GEUVADIS_other4,YRI,CHEK2,,,,manuscript/data/benchmark/prediction.csv
+GEUVADIS cis-expression transfer,GEUVADIS_other4,YRI,COMT,,,,manuscript/data/benchmark/prediction.csv
+GLGC summary-statistic comparison,EUR GWAS,EAS GWAS,HDL cholesterol,,,,manuscript/predictotype-supplement.tex
+GLGC summary-statistic comparison,EUR GWAS,EAS GWAS,LDL cholesterol,,,,manuscript/predictotype-supplement.tex
+MAGE cis-expression transfer,EUR donors,EAS donors,ADNP2,ENSG00000101544,142,141,manuscript/results/mage30/all_scores.csv
+MAGE cis-expression transfer,EUR donors,EAS donors,ARIH2OS,ENSG00000221883,142,141,manuscript/results/mage30/all_scores.csv
+MAGE cis-expression transfer,EUR donors,EAS donors,ARL3,ENSG00000138175,142,141,manuscript/results/mage30/all_scores.csv
+MAGE cis-expression transfer,EUR donors,EAS donors,CMIP,ENSG00000153815,142,141,manuscript/results/mage30/all_scores.csv
+MAGE cis-expression transfer,EUR donors,EAS donors,COL19A1,ENSG00000082293,142,141,manuscript/results/mage30/all_scores.csv
+MAGE cis-expression transfer,EUR donors,EAS donors,CSRP1,ENSG00000159176,142,141,manuscript/results/mage30/all_scores.csv
+MAGE cis-expression transfer,EUR donors,EAS donors,DDR2,ENSG00000162733,142,141,manuscript/results/mage30/all_scores.csv
+MAGE cis-expression transfer,EUR donors,EAS donors,DNAJB5,ENSG00000137094,142,141,manuscript/results/mage30/all_scores.csv
+MAGE cis-expression transfer,EUR donors,EAS donors,FAM120B,ENSG00000112584,142,141,manuscript/results/mage30/all_scores.csv
+MAGE cis-expression transfer,EUR donors,EAS donors,FIG4,ENSG00000112367,142,141,manuscript/results/mage30/all_scores.csv
+MAGE cis-expression transfer,EUR donors,EAS donors,GPATCH2,ENSG00000092978,142,141,manuscript/results/mage30/all_scores.csv
+MAGE cis-expression transfer,EUR donors,EAS donors,JKAMP,ENSG00000050130,142,141,manuscript/results/mage30/all_scores.csv
+MAGE cis-expression transfer,EUR donors,EAS donors,MAP3K1,ENSG00000095015,142,141,manuscript/results/mage30/all_scores.csv
+MAGE cis-expression transfer,EUR donors,EAS donors,MAVS,ENSG00000088888,142,141,manuscript/results/mage30/all_scores.csv
+MAGE cis-expression transfer,EUR donors,EAS donors,POLR2J3,ENSG00000168255,142,141,manuscript/results/mage30/all_scores.csv
+MAGE cis-expression transfer,EUR donors,EAS donors,RAN,ENSG00000132341,142,141,manuscript/results/mage30/all_scores.csv
+MAGE cis-expression transfer,EUR donors,EAS donors,RIOK1,ENSG00000124784,142,141,manuscript/results/mage30/all_scores.csv
+MAGE cis-expression transfer,EUR donors,EAS donors,RNF121,ENSG00000137522,142,141,manuscript/results/mage30/all_scores.csv
+MAGE cis-expression transfer,EUR donors,EAS donors,RP11-89K11.1,ENSG00000259658,142,141,manuscript/results/mage30/all_scores.csv
+MAGE cis-expression transfer,EUR donors,EAS donors,SEPN1,ENSG00000162430,142,141,manuscript/results/mage30/all_scores.csv
+MAGE cis-expression transfer,EUR donors,EAS donors,SLC39A7,ENSG00000112473,142,141,manuscript/results/mage30/all_scores.csv
+MAGE cis-expression transfer,EUR donors,EAS donors,SRI,ENSG00000075142,142,141,manuscript/results/mage30/all_scores.csv
+MAGE cis-expression transfer,EUR donors,EAS donors,SUZ12,ENSG00000178691,142,141,manuscript/results/mage30/all_scores.csv
+MAGE cis-expression transfer,EUR donors,EAS donors,THUMPD1,ENSG00000066654,142,141,manuscript/results/mage30/all_scores.csv
+MAGE cis-expression transfer,EUR donors,EAS donors,TMBIM4,ENSG00000155957,142,141,manuscript/results/mage30/all_scores.csv
+MAGE cis-expression transfer,EUR donors,EAS donors,TRAPPC6B,ENSG00000182400,142,141,manuscript/results/mage30/all_scores.csv
+MAGE cis-expression transfer,EUR donors,EAS donors,USP3,ENSG00000140455,142,141,manuscript/results/mage30/all_scores.csv
+MAGE cis-expression transfer,EUR donors,EAS donors,WRNIP1,ENSG00000124535,142,141,manuscript/results/mage30/all_scores.csv
+MAGE cis-expression transfer,EUR donors,EAS donors,ZBTB8A,ENSG00000160062,142,141,manuscript/results/mage30/all_scores.csv
+MAGE cis-expression transfer,EUR donors,EAS donors,ZUFSP,ENSG00000153975,142,141,manuscript/results/mage30/all_scores.csv
+MAGE lipid-gene case study,EUR donors,EAS donors,LDLR expression,,142,141,manuscript/predictotype-supplement.tex
+MAGE lipid-gene case study,EUR donors,EAS donors,SORT1 expression,,142,141,manuscript/predictotype-supplement.tex
+Mouse biochemical transfer,A_F_HDL_post,H_HDL_F,HDL,mouse_ath1 shared to HS,96,775,manuscript/results/overnight301/comparisons.csv
+Mouse biochemical transfer,A_F_HDL_pre,H_HDL_F,HDL,mouse_ath1 shared to HS,96,775,manuscript/results/overnight301/comparisons.csv
+Mouse biochemical transfer,A_F_Tot.Cholesterol_post,H_Tot.Cholesterol_F,Tot.Cholesterol,mouse_ath1 shared to HS,96,816,manuscript/results/overnight301/comparisons.csv
+Mouse biochemical transfer,A_F_Tot.Cholesterol_pre,H_Tot.Cholesterol_F,Tot.Cholesterol,mouse_ath1 shared to HS,96,816,manuscript/results/overnight301/comparisons.csv
+Mouse biochemical transfer,A_M_HDL_post,H_HDL_M,HDL,mouse_ath1 shared to HS,99,819,manuscript/results/overnight301/comparisons.csv
+Mouse biochemical transfer,A_M_HDL_pre,H_HDL_M,HDL,mouse_ath1 shared to HS,99,819,manuscript/results/overnight301/comparisons.csv
+Mouse biochemical transfer,A_M_Tot.Cholesterol_post,H_Tot.Cholesterol_M,Tot.Cholesterol,mouse_ath1 shared to HS,100,873,manuscript/results/overnight301/comparisons.csv
+Mouse biochemical transfer,A_M_Tot.Cholesterol_pre,H_Tot.Cholesterol_M,Tot.Cholesterol,mouse_ath1 shared to HS,99,873,manuscript/results/overnight301/comparisons.csv
+Mouse biochemical transfer,B_10749,H_HDL_all,HDL,mouse_x1 direct to HS,18,1594,manuscript/results/overnight301/comparisons.csv
+Mouse biochemical transfer,B_10749,H_HDL_all,HDL,mouse_x1 expanded to HS,18,1594,manuscript/results/overnight301/comparisons.csv
+Mouse biochemical transfer,B_10750,H_HDL_all,HDL,mouse_x1 direct to HS,18,1594,manuscript/results/overnight301/comparisons.csv
+Mouse biochemical transfer,B_10750,H_HDL_all,HDL,mouse_x1 expanded to HS,18,1594,manuscript/results/overnight301/comparisons.csv
+Mouse biochemical transfer,B_12824,H_ALP_F,ALP,mouse_x1 direct to HS,23,815,manuscript/results/overnight301/comparisons.csv
+Mouse biochemical transfer,B_12824,H_ALP_F,ALP,mouse_x1 expanded to HS,23,815,manuscript/results/overnight301/comparisons.csv
+Mouse biochemical transfer,B_12881,H_Tot.Cholesterol_F,Tot.Cholesterol,mouse_x1 direct to HS,23,816,manuscript/results/overnight301/comparisons.csv
+Mouse biochemical transfer,B_12881,H_Tot.Cholesterol_F,Tot.Cholesterol,mouse_x1 expanded to HS,23,816,manuscript/results/overnight301/comparisons.csv
+Mouse biochemical transfer,B_12894,H_ALP_M,ALP,mouse_x1 direct to HS,42,876,manuscript/results/overnight301/comparisons.csv
+Mouse biochemical transfer,B_12894,H_ALP_M,ALP,mouse_x1 expanded to HS,42,876,manuscript/results/overnight301/comparisons.csv
+Mouse biochemical transfer,B_12951,H_Tot.Cholesterol_M,Tot.Cholesterol,mouse_x1 direct to HS,42,873,manuscript/results/overnight301/comparisons.csv
+Mouse biochemical transfer,B_12951,H_Tot.Cholesterol_M,Tot.Cholesterol,mouse_x1 expanded to HS,42,873,manuscript/results/overnight301/comparisons.csv
+Mouse biochemical transfer,B_17801,H_Tot.Cholesterol_M,Tot.Cholesterol,mouse_x1 direct to HS,43,873,manuscript/results/overnight301/comparisons.csv
+Mouse biochemical transfer,B_17801,H_Tot.Cholesterol_M,Tot.Cholesterol,mouse_x1 expanded to HS,43,873,manuscript/results/overnight301/comparisons.csv
+Mouse biochemical transfer,B_17802,H_Tot.Cholesterol_M,Tot.Cholesterol,mouse_x1 direct to HS,41,873,manuscript/results/overnight301/comparisons.csv
+Mouse biochemical transfer,B_17802,H_Tot.Cholesterol_M,Tot.Cholesterol,mouse_x1 expanded to HS,41,873,manuscript/results/overnight301/comparisons.csv
+Mouse biochemical transfer,B_17803,H_HDL_M,HDL,mouse_x1 direct to HS,43,819,manuscript/results/overnight301/comparisons.csv
+Mouse biochemical transfer,B_17803,H_HDL_M,HDL,mouse_x1 expanded to HS,43,819,manuscript/results/overnight301/comparisons.csv
+Mouse biochemical transfer,B_17804,H_HDL_M,HDL,mouse_x1 direct to HS,41,819,manuscript/results/overnight301/comparisons.csv
+Mouse biochemical transfer,B_17804,H_HDL_M,HDL,mouse_x1 expanded to HS,41,819,manuscript/results/overnight301/comparisons.csv
+Mouse biochemical transfer,B_17829,H_ALP_M,ALP,mouse_x1 direct to HS,43,876,manuscript/results/overnight301/comparisons.csv
+Mouse biochemical transfer,B_17829,H_ALP_M,ALP,mouse_x1 expanded to HS,43,876,manuscript/results/overnight301/comparisons.csv
+Mouse biochemical transfer,B_17830,H_ALP_M,ALP,mouse_x1 direct to HS,39,876,manuscript/results/overnight301/comparisons.csv
+Mouse biochemical transfer,B_17830,H_ALP_M,ALP,mouse_x1 expanded to HS,39,876,manuscript/results/overnight301/comparisons.csv
+Mouse biochemical transfer,H_ALP_F,B_12824,ALP,mouse_x1 direct from HS,815,23,manuscript/results/overnight301/comparisons.csv
+Mouse biochemical transfer,H_ALP_F,B_12824,ALP,mouse_x1 expanded from HS,815,23,manuscript/results/overnight301/comparisons.csv
+Mouse biochemical transfer,H_ALP_M,B_12894,ALP,mouse_x1 direct from HS,876,42,manuscript/results/overnight301/comparisons.csv
+Mouse biochemical transfer,H_ALP_M,B_12894,ALP,mouse_x1 expanded from HS,876,42,manuscript/results/overnight301/comparisons.csv
+Mouse biochemical transfer,H_ALP_M,B_17829,ALP,mouse_x1 direct from HS,876,43,manuscript/results/overnight301/comparisons.csv
+Mouse biochemical transfer,H_ALP_M,B_17829,ALP,mouse_x1 expanded from HS,876,43,manuscript/results/overnight301/comparisons.csv
+Mouse biochemical transfer,H_ALP_M,B_17830,ALP,mouse_x1 direct from HS,876,39,manuscript/results/overnight301/comparisons.csv
+Mouse biochemical transfer,H_ALP_M,B_17830,ALP,mouse_x1 expanded from HS,876,39,manuscript/results/overnight301/comparisons.csv
+Mouse biochemical transfer,H_HDL_F,A_F_HDL_post,HDL,mouse_ath1 shared from HS,775,96,manuscript/results/overnight301/comparisons.csv
+Mouse biochemical transfer,H_HDL_F,A_F_HDL_pre,HDL,mouse_ath1 shared from HS,775,96,manuscript/results/overnight301/comparisons.csv
+Mouse biochemical transfer,H_HDL_M,A_M_HDL_post,HDL,mouse_ath1 shared from HS,819,99,manuscript/results/overnight301/comparisons.csv
+Mouse biochemical transfer,H_HDL_M,A_M_HDL_pre,HDL,mouse_ath1 shared from HS,819,99,manuscript/results/overnight301/comparisons.csv
+Mouse biochemical transfer,H_HDL_M,B_17803,HDL,mouse_x1 direct from HS,819,43,manuscript/results/overnight301/comparisons.csv
+Mouse biochemical transfer,H_HDL_M,B_17803,HDL,mouse_x1 expanded from HS,819,43,manuscript/results/overnight301/comparisons.csv
+Mouse biochemical transfer,H_HDL_M,B_17804,HDL,mouse_x1 direct from HS,819,41,manuscript/results/overnight301/comparisons.csv
+Mouse biochemical transfer,H_HDL_M,B_17804,HDL,mouse_x1 expanded from HS,819,41,manuscript/results/overnight301/comparisons.csv
+Mouse biochemical transfer,H_HDL_all,B_10749,HDL,mouse_x1 direct from HS,1594,18,manuscript/results/overnight301/comparisons.csv
+Mouse biochemical transfer,H_HDL_all,B_10749,HDL,mouse_x1 expanded from HS,1594,18,manuscript/results/overnight301/comparisons.csv
+Mouse biochemical transfer,H_HDL_all,B_10750,HDL,mouse_x1 direct from HS,1594,18,manuscript/results/overnight301/comparisons.csv
+Mouse biochemical transfer,H_HDL_all,B_10750,HDL,mouse_x1 expanded from HS,1594,18,manuscript/results/overnight301/comparisons.csv
+Mouse biochemical transfer,H_Tot.Cholesterol_F,A_F_Tot.Cholesterol_post,Tot.Cholesterol,mouse_ath1 shared from HS,816,96,manuscript/results/overnight301/comparisons.csv
+Mouse biochemical transfer,H_Tot.Cholesterol_F,A_F_Tot.Cholesterol_pre,Tot.Cholesterol,mouse_ath1 shared from HS,816,96,manuscript/results/overnight301/comparisons.csv
+Mouse biochemical transfer,H_Tot.Cholesterol_F,B_12881,Tot.Cholesterol,mouse_x1 direct from HS,816,23,manuscript/results/overnight301/comparisons.csv
+Mouse biochemical transfer,H_Tot.Cholesterol_F,B_12881,Tot.Cholesterol,mouse_x1 expanded from HS,816,23,manuscript/results/overnight301/comparisons.csv
+Mouse biochemical transfer,H_Tot.Cholesterol_M,A_M_Tot.Cholesterol_post,Tot.Cholesterol,mouse_ath1 shared from HS,873,100,manuscript/results/overnight301/comparisons.csv
+Mouse biochemical transfer,H_Tot.Cholesterol_M,A_M_Tot.Cholesterol_pre,Tot.Cholesterol,mouse_ath1 shared from HS,873,99,manuscript/results/overnight301/comparisons.csv
+Mouse biochemical transfer,H_Tot.Cholesterol_M,B_12951,Tot.Cholesterol,mouse_x1 direct from HS,873,42,manuscript/results/overnight301/comparisons.csv
+Mouse biochemical transfer,H_Tot.Cholesterol_M,B_12951,Tot.Cholesterol,mouse_x1 expanded from HS,873,42,manuscript/results/overnight301/comparisons.csv
+Mouse biochemical transfer,H_Tot.Cholesterol_M,B_17801,Tot.Cholesterol,mouse_x1 direct from HS,873,43,manuscript/results/overnight301/comparisons.csv
+Mouse biochemical transfer,H_Tot.Cholesterol_M,B_17801,Tot.Cholesterol,mouse_x1 expanded from HS,873,43,manuscript/results/overnight301/comparisons.csv
+Mouse biochemical transfer,H_Tot.Cholesterol_M,B_17802,Tot.Cholesterol,mouse_x1 direct from HS,873,41,manuscript/results/overnight301/comparisons.csv
+Mouse biochemical transfer,H_Tot.Cholesterol_M,B_17802,Tot.Cholesterol,mouse_x1 expanded from HS,873,41,manuscript/results/overnight301/comparisons.csv
+Mouse within-panel GWAS,HS,HS,ALP,,,1691,manuscript/data/benchmark/mouse/summary.csv
+Mouse within-panel GWAS,HS,HS,ALT,,,1592,manuscript/data/benchmark/mouse/summary.csv
+Mouse within-panel GWAS,HS,HS,AST,,,1629,manuscript/data/benchmark/mouse/summary.csv
+Mouse within-panel GWAS,HS,HS,Albumin,,,1670,manuscript/data/benchmark/mouse/summary.csv
+Mouse within-panel GWAS,HS,HS,BMI,,,1814,manuscript/data/benchmark/mouse/summary.csv
+Mouse within-panel GWAS,HS,HS,BodyLength,,,1814,manuscript/data/benchmark/mouse/summary.csv
+Mouse within-panel GWAS,HS,HS,Calcium,,,1677,manuscript/data/benchmark/mouse/summary.csv
+Mouse within-panel GWAS,HS,HS,Chloride,,,1728,manuscript/data/benchmark/mouse/summary.csv
+Mouse within-panel GWAS,HS,HS,Creatinine,,,1160,manuscript/data/benchmark/mouse/summary.csv
+Mouse within-panel GWAS,HS,HS,EndNormalBW,,,1814,manuscript/data/benchmark/mouse/summary.csv
+Mouse within-panel GWAS,HS,HS,Glucose,,,1640,manuscript/data/benchmark/mouse/summary.csv
+Mouse within-panel GWAS,HS,HS,HDL,,,1594,manuscript/data/benchmark/mouse/summary.csv
+Mouse within-panel GWAS,HS,HS,LDL,,,1637,manuscript/data/benchmark/mouse/summary.csv
+Mouse within-panel GWAS,HS,HS,Phosphorous,,,1490,manuscript/data/benchmark/mouse/summary.csv
+Mouse within-panel GWAS,HS,HS,Sodium,,,1719,manuscript/data/benchmark/mouse/summary.csv
+Mouse within-panel GWAS,HS,HS,Tot.Cholesterol,,,1689,manuscript/data/benchmark/mouse/summary.csv
+Mouse within-panel GWAS,HS,HS,Tot.Protein,,,1570,manuscript/data/benchmark/mouse/summary.csv
+Mouse within-panel GWAS,HS,HS,Triglycerides,,,1457,manuscript/data/benchmark/mouse/summary.csv
+Mouse within-panel GWAS,HS,HS,Urea,,,1671,manuscript/data/benchmark/mouse/summary.csv
+SoyNAM family transfer,Family group 0,Family group 1,oil,soybean_oil,2747,2797,manuscript/results/expansion3/all_scores.csv
+SoyNAM family transfer,Family group 0,Family group 1,protein,soybean_protein,2747,2797,manuscript/results/expansion3/all_scores.csv
+SoyNAM family transfer,Family group 1,Family group 0,oil,soybean_oil,2797,2747,manuscript/results/expansion3/all_scores.csv
+SoyNAM family transfer,Family group 1,Family group 0,protein,soybean_protein,2797,2747,manuscript/results/expansion3/all_scores.csv
+Within-panel prediction,Ames,Ames,ASI,Maize,,1908,manuscript/data/benchmark/pooled.csv
+Within-panel prediction,Ames,Ames,B,Maize,,1454,manuscript/data/benchmark/pooled.csv
+Within-panel prediction,Ames,Ames,Ca,Maize,,1454,manuscript/data/benchmark/pooled.csv
+Within-panel prediction,Ames,Ames,Cu,Maize,,1454,manuscript/data/benchmark/pooled.csv
+Within-panel prediction,Ames,Ames,DTA,Maize,,1942,manuscript/data/benchmark/pooled.csv
+Within-panel prediction,Ames,Ames,DTS,Maize,,1908,manuscript/data/benchmark/pooled.csv
+Within-panel prediction,Ames,Ames,EH,Maize,,1932,manuscript/data/benchmark/pooled.csv
+Within-panel prediction,Ames,Ames,Fe,Maize,,1453,manuscript/data/benchmark/pooled.csv
+Within-panel prediction,Ames,Ames,GY,Maize,,172,manuscript/data/benchmark/pooled.csv
+Within-panel prediction,Ames,Ames,K,Maize,,1454,manuscript/data/benchmark/pooled.csv
+Within-panel prediction,Ames,Ames,Mg,Maize,,1454,manuscript/data/benchmark/pooled.csv
+Within-panel prediction,Ames,Ames,Mn,Maize,,1454,manuscript/data/benchmark/pooled.csv
+Within-panel prediction,Ames,Ames,Mo,Maize,,1454,manuscript/data/benchmark/pooled.csv
+Within-panel prediction,Ames,Ames,Ni,Maize,,1453,manuscript/data/benchmark/pooled.csv
+Within-panel prediction,Ames,Ames,P,Maize,,1455,manuscript/data/benchmark/pooled.csv
+Within-panel prediction,Ames,Ames,PH,Maize,,1942,manuscript/data/benchmark/pooled.csv
+Within-panel prediction,Ames,Ames,SACC,Maize,,178,manuscript/data/benchmark/pooled.csv
+Within-panel prediction,Ames,Ames,SY,Maize,,179,manuscript/data/benchmark/pooled.csv
+Within-panel prediction,Ames,Ames,Zn,Maize,,1454,manuscript/data/benchmark/pooled.csv
+Within-panel prediction,AtPoly,AtPoly,FT10,Arabidopsis,,194,manuscript/data/benchmark/pooled.csv
+Within-panel prediction,AtPoly_more,AtPoly_more,0W,Arabidopsis,,137,manuscript/data/benchmark/pooled.csv
+Within-panel prediction,AtPoly_more,AtPoly_more,0W_GH_FT,Arabidopsis,,153,manuscript/data/benchmark/pooled.csv
+Within-panel prediction,AtPoly_more,AtPoly_more,0W_GH_LN,Arabidopsis,,135,manuscript/data/benchmark/pooled.csv
+Within-panel prediction,AtPoly_more,AtPoly_more,2W,Arabidopsis,,152,manuscript/data/benchmark/pooled.csv
+Within-panel prediction,AtPoly_more,AtPoly_more,4W,Arabidopsis,,119,manuscript/data/benchmark/pooled.csv
+Within-panel prediction,AtPoly_more,AtPoly_more,8W,Arabidopsis,,155,manuscript/data/benchmark/pooled.csv
+Within-panel prediction,AtPoly_more,AtPoly_more,8W_GH_FT,Arabidopsis,,162,manuscript/data/benchmark/pooled.csv
+Within-panel prediction,AtPoly_more,AtPoly_more,8W_GH_LN,Arabidopsis,,163,manuscript/data/benchmark/pooled.csv
+Within-panel prediction,AtPoly_more,AtPoly_more,After_Vern_Growth,Arabidopsis,,110,manuscript/data/benchmark/pooled.csv
+Within-panel prediction,AtPoly_more,AtPoly_more,Aphid_number,Arabidopsis,,94,manuscript/data/benchmark/pooled.csv
+Within-panel prediction,AtPoly_more,AtPoly_more,As,Arabidopsis,,175,manuscript/data/benchmark/pooled.csv
+Within-panel prediction,AtPoly_more,AtPoly_more,As2,Arabidopsis,,175,manuscript/data/benchmark/pooled.csv
+Within-panel prediction,AtPoly_more,AtPoly_more,As2_CFU2,Arabidopsis,,175,manuscript/data/benchmark/pooled.csv
+Within-panel prediction,AtPoly_more,AtPoly_more,As75,Arabidopsis,,93,manuscript/data/benchmark/pooled.csv
+Within-panel prediction,AtPoly_more,AtPoly_more,As_CFU2,Arabidopsis,,175,manuscript/data/benchmark/pooled.csv
+Within-panel prediction,AtPoly_more,AtPoly_more,At1,Arabidopsis,,175,manuscript/data/benchmark/pooled.csv
+Within-panel prediction,AtPoly_more,AtPoly_more,At1_CFU2,Arabidopsis,,175,manuscript/data/benchmark/pooled.csv
+Within-panel prediction,AtPoly_more,AtPoly_more,At2,Arabidopsis,,175,manuscript/data/benchmark/pooled.csv
+Within-panel prediction,AtPoly_more,AtPoly_more,At2_CFU2,Arabidopsis,,175,manuscript/data/benchmark/pooled.csv
+Within-panel prediction,AtPoly_more,AtPoly_more,B11,Arabidopsis,,93,manuscript/data/benchmark/pooled.csv
+Within-panel prediction,AtPoly_more,AtPoly_more,Bacterial_titer,Arabidopsis,,95,manuscript/data/benchmark/pooled.csv
+Within-panel prediction,AtPoly_more,AtPoly_more,Bs,Arabidopsis,,175,manuscript/data/benchmark/pooled.csv
+Within-panel prediction,AtPoly_more,AtPoly_more,Bs_CFU2,Arabidopsis,,175,manuscript/data/benchmark/pooled.csv
+Within-panel prediction,AtPoly_more,AtPoly_more,Ca43,Arabidopsis,,93,manuscript/data/benchmark/pooled.csv
+Within-panel prediction,AtPoly_more,AtPoly_more,Cd114,Arabidopsis,,93,manuscript/data/benchmark/pooled.csv
+Within-panel prediction,AtPoly_more,AtPoly_more,Co59,Arabidopsis,,93,manuscript/data/benchmark/pooled.csv
+Within-panel prediction,AtPoly_more,AtPoly_more,Cu65,Arabidopsis,,93,manuscript/data/benchmark/pooled.csv
+Within-panel prediction,AtPoly_more,AtPoly_more,DSDS50,Arabidopsis,,109,manuscript/data/benchmark/pooled.csv
+Within-panel prediction,AtPoly_more,AtPoly_more,DW,Arabidopsis,,95,manuscript/data/benchmark/pooled.csv
+Within-panel prediction,AtPoly_more,AtPoly_more,FLC,Arabidopsis,,167,manuscript/data/benchmark/pooled.csv
+Within-panel prediction,AtPoly_more,AtPoly_more,FRI,Arabidopsis,,164,manuscript/data/benchmark/pooled.csv
+Within-panel prediction,AtPoly_more,AtPoly_more,FT16,Arabidopsis,,193,manuscript/data/benchmark/pooled.csv
+Within-panel prediction,AtPoly_more,AtPoly_more,FT22,Arabidopsis,,193,manuscript/data/benchmark/pooled.csv
+Within-panel prediction,AtPoly_more,AtPoly_more,FT_Diameter_Field,Arabidopsis,,180,manuscript/data/benchmark/pooled.csv
+Within-panel prediction,AtPoly_more,AtPoly_more,FT_Duration_GH,Arabidopsis,,147,manuscript/data/benchmark/pooled.csv
+Within-panel prediction,AtPoly_more,AtPoly_more,FT_Field,Arabidopsis,,180,manuscript/data/benchmark/pooled.csv
+Within-panel prediction,AtPoly_more,AtPoly_more,FT_GH,Arabidopsis,,166,manuscript/data/benchmark/pooled.csv
+Within-panel prediction,AtPoly_more,AtPoly_more,FW,Arabidopsis,,95,manuscript/data/benchmark/pooled.csv
+Within-panel prediction,AtPoly_more,AtPoly_more,Fe56,Arabidopsis,,93,manuscript/data/benchmark/pooled.csv
+Within-panel prediction,AtPoly_more,AtPoly_more,Germ_in_dark,Arabidopsis,,93,manuscript/data/benchmark/pooled.csv
+Within-panel prediction,AtPoly_more,AtPoly_more,Hypocotyl_length,Arabidopsis,,89,manuscript/data/benchmark/pooled.csv
+Within-panel prediction,AtPoly_more,AtPoly_more,K39,Arabidopsis,,93,manuscript/data/benchmark/pooled.csv
+Within-panel prediction,AtPoly_more,AtPoly_more,LC_Duration_GH,Arabidopsis,,147,manuscript/data/benchmark/pooled.csv
+Within-panel prediction,AtPoly_more,AtPoly_more,LD,Arabidopsis,,167,manuscript/data/benchmark/pooled.csv
+Within-panel prediction,AtPoly_more,AtPoly_more,LDV,Arabidopsis,,168,manuscript/data/benchmark/pooled.csv
+Within-panel prediction,AtPoly_more,AtPoly_more,LFS_GH,Arabidopsis,,148,manuscript/data/benchmark/pooled.csv
+Within-panel prediction,AtPoly_more,AtPoly_more,LN10,Arabidopsis,,177,manuscript/data/benchmark/pooled.csv
+Within-panel prediction,AtPoly_more,AtPoly_more,LN16,Arabidopsis,,176,manuscript/data/benchmark/pooled.csv
+Within-panel prediction,AtPoly_more,AtPoly_more,LN22,Arabidopsis,,176,manuscript/data/benchmark/pooled.csv
+Within-panel prediction,AtPoly_more,AtPoly_more,Li7,Arabidopsis,,93,manuscript/data/benchmark/pooled.csv
+Within-panel prediction,AtPoly_more,AtPoly_more,MT_GH,Arabidopsis,,147,manuscript/data/benchmark/pooled.csv
+Within-panel prediction,AtPoly_more,AtPoly_more,Mg25,Arabidopsis,,93,manuscript/data/benchmark/pooled.csv
+Within-panel prediction,AtPoly_more,AtPoly_more,Mn55,Arabidopsis,,93,manuscript/data/benchmark/pooled.csv
+Within-panel prediction,AtPoly_more,AtPoly_more,Mo98,Arabidopsis,,93,manuscript/data/benchmark/pooled.csv
+Within-panel prediction,AtPoly_more,AtPoly_more,Na23,Arabidopsis,,93,manuscript/data/benchmark/pooled.csv
+Within-panel prediction,AtPoly_more,AtPoly_more,Ni60,Arabidopsis,,93,manuscript/data/benchmark/pooled.csv
+Within-panel prediction,AtPoly_more,AtPoly_more,P31,Arabidopsis,,93,manuscript/data/benchmark/pooled.csv
+Within-panel prediction,AtPoly_more,AtPoly_more,RP_GH,Arabidopsis,,147,manuscript/data/benchmark/pooled.csv
+Within-panel prediction,AtPoly_more,AtPoly_more,S34,Arabidopsis,,93,manuscript/data/benchmark/pooled.csv
+Within-panel prediction,AtPoly_more,AtPoly_more,SD,Arabidopsis,,162,manuscript/data/benchmark/pooled.csv
+Within-panel prediction,AtPoly_more,AtPoly_more,SDV,Arabidopsis,,159,manuscript/data/benchmark/pooled.csv
+Within-panel prediction,AtPoly_more,AtPoly_more,Se82,Arabidopsis,,93,manuscript/data/benchmark/pooled.csv
+Within-panel prediction,AtPoly_more,AtPoly_more,Secondary_Dormancy,Arabidopsis,,93,manuscript/data/benchmark/pooled.csv
+Within-panel prediction,AtPoly_more,AtPoly_more,Seed_Dormancy,Arabidopsis,,83,manuscript/data/benchmark/pooled.csv
+Within-panel prediction,AtPoly_more,AtPoly_more,Seed_bank_133_91,Arabidopsis,,110,manuscript/data/benchmark/pooled.csv
+Within-panel prediction,AtPoly_more,AtPoly_more,Seedling_Growth,Arabidopsis,,100,manuscript/data/benchmark/pooled.csv
+Within-panel prediction,AtPoly_more,AtPoly_more,Silique_16,Arabidopsis,,95,manuscript/data/benchmark/pooled.csv
+Within-panel prediction,AtPoly_more,AtPoly_more,Storage_28_days,Arabidopsis,,110,manuscript/data/benchmark/pooled.csv
+Within-panel prediction,AtPoly_more,AtPoly_more,Storage_56_days,Arabidopsis,,110,manuscript/data/benchmark/pooled.csv
+Within-panel prediction,AtPoly_more,AtPoly_more,Storage_7_days,Arabidopsis,,110,manuscript/data/benchmark/pooled.csv
+Within-panel prediction,AtPoly_more,AtPoly_more,Trichome_avg_C,Arabidopsis,,94,manuscript/data/benchmark/pooled.csv
+Within-panel prediction,AtPoly_more,AtPoly_more,Trichome_avg_JA,Arabidopsis,,94,manuscript/data/benchmark/pooled.csv
+Within-panel prediction,AtPoly_more,AtPoly_more,Vern_Growth,Arabidopsis,,110,manuscript/data/benchmark/pooled.csv
+Within-panel prediction,AtPoly_more,AtPoly_more,Width_10,Arabidopsis,,176,manuscript/data/benchmark/pooled.csv
+Within-panel prediction,AtPoly_more,AtPoly_more,Width_16,Arabidopsis,,175,manuscript/data/benchmark/pooled.csv
+Within-panel prediction,AtPoly_more,AtPoly_more,Width_22,Arabidopsis,,175,manuscript/data/benchmark/pooled.csv
+Within-panel prediction,AtPoly_more,AtPoly_more,Zn66,Arabidopsis,,93,manuscript/data/benchmark/pooled.csv
+Within-panel prediction,Ath1001,Ath1001,1288_shoots_21d_protocol_b,Arabidopsis,,152,manuscript/data/benchmark/pooled.csv
+Within-panel prediction,Ath1001,Ath1001,1307_NAT_Natural_seed_Aging_Treatment,Arabidopsis,,100,manuscript/data/benchmark/pooled.csv
+Within-panel prediction,Ath1001,Ath1001,1392_Leaf_P_Mine_g_g,Arabidopsis,,81,manuscript/data/benchmark/pooled.csv
+Within-panel prediction,Ath1001,Ath1001,145_M130T666,Arabidopsis,,207,manuscript/data/benchmark/pooled.csv
+Within-panel prediction,Ath1001,Ath1001,1895_Trichome_length,Arabidopsis,,302,manuscript/data/benchmark/pooled.csv
+Within-panel prediction,Ath1001,Ath1001,1910_Raffinose_32C,Arabidopsis,,250,manuscript/data/benchmark/pooled.csv
+Within-panel prediction,Ath1001,Ath1001,1911_Raffinose_22C,Arabidopsis,,250,manuscript/data/benchmark/pooled.csv
+Within-panel prediction,Ath1001,Ath1001,261_FT10,Arabidopsis,,1003,manuscript/data/benchmark/pooled.csv
+Within-panel prediction,Ath1001,Ath1001,262_FT16,Arabidopsis,,970,manuscript/data/benchmark/pooled.csv
+Within-panel prediction,Ath1001,Ath1001,273_P31,Arabidopsis,,150,manuscript/data/benchmark/pooled.csv
+Within-panel prediction,Ath1001,Ath1001,389_RGR,Arabidopsis,,402,manuscript/data/benchmark/pooled.csv
+Within-panel prediction,Ath1001,Ath1001,390_rosetteDM,Arabidopsis,,407,manuscript/data/benchmark/pooled.csv
+Within-panel prediction,Ath1001,Ath1001,391_GrowthRate,Arabidopsis,,407,manuscript/data/benchmark/pooled.csv
+Within-panel prediction,Ath1001,Ath1001,65_P31,Arabidopsis,,62,manuscript/data/benchmark/pooled.csv
+Within-panel prediction,Ath1001,Ath1001,660_MRL75,Arabidopsis,,136,manuscript/data/benchmark/pooled.csv
+Within-panel prediction,Ath1001,Ath1001,699_Inter_specific_pollination_of_Arabidopsis_thaliana_and_Malcolmia_littorea,Arabidopsis,,283,manuscript/data/benchmark/pooled.csv
+Within-panel prediction,Ath1001,Ath1001,700_Length,Arabidopsis,,680,manuscript/data/benchmark/pooled.csv
+Within-panel prediction,Ath1001,Ath1001,704_RL,Arabidopsis,,850,manuscript/data/benchmark/pooled.csv
+Within-panel prediction,Ath1001,Ath1001,705_CL,Arabidopsis,,904,manuscript/data/benchmark/pooled.csv
+Within-panel prediction,Ath1001,Ath1001,706_RBN,Arabidopsis,,674,manuscript/data/benchmark/pooled.csv
+Within-panel prediction,Ath1001,Ath1001,707_Diameter,Arabidopsis,,656,manuscript/data/benchmark/pooled.csv
+Within-panel prediction,Ath1001,Ath1001,748_stomata_density,Arabidopsis,,330,manuscript/data/benchmark/pooled.csv
+Within-panel prediction,Ath1001,Ath1001,750_stomatasize,Arabidopsis,,330,manuscript/data/benchmark/pooled.csv
+Within-panel prediction,Ath1001,Ath1001,752_delta_13C,Arabidopsis,,310,manuscript/data/benchmark/pooled.csv
+Within-panel prediction,Ath1001,Ath1001,768_Gravitropic_setpoint_angle_GSA,Arabidopsis,,138,manuscript/data/benchmark/pooled.csv
+Within-panel prediction,BAP,BAP,ADF_DM,Sorghum,,312,manuscript/data/benchmark/pooled.csv
+Within-panel prediction,BAP,BAP,Anthesis_date_days,Sorghum,,141,manuscript/data/benchmark/pooled.csv
+Within-panel prediction,BAP,BAP,Brix_maturity,Sorghum,,326,manuscript/data/benchmark/pooled.csv
+Within-panel prediction,BAP,BAP,Brix_milk,Sorghum,,130,manuscript/data/benchmark/pooled.csv
+Within-panel prediction,BAP,BAP,Dry_tons_per_acre,Sorghum,,327,manuscript/data/benchmark/pooled.csv
+Within-panel prediction,BAP,BAP,Dry_weight_kg,Sorghum,,327,manuscript/data/benchmark/pooled.csv
+Within-panel prediction,BAP,BAP,Harvest_date_days,Sorghum,,326,manuscript/data/benchmark/pooled.csv
+Within-panel prediction,BAP,BAP,Lignin_DM,Sorghum,,311,manuscript/data/benchmark/pooled.csv
+Within-panel prediction,BAP,BAP,NDF_DM,Sorghum,,312,manuscript/data/benchmark/pooled.csv
+Within-panel prediction,BAP,BAP,NFC_DM,Sorghum,,312,manuscript/data/benchmark/pooled.csv
+Within-panel prediction,BAP,BAP,Stalk_height_cm,Sorghum,,327,manuscript/data/benchmark/pooled.csv
+Within-panel prediction,BAP,BAP,Total_fresh_weight_kg,Sorghum,,326,manuscript/data/benchmark/pooled.csv
+Within-panel prediction,BGLR_mouse,BGLR_mouse,ALP,Mouse,,1691,manuscript/data/benchmark/pooled.csv
+Within-panel prediction,BGLR_mouse,BGLR_mouse,ALT,Mouse,,1592,manuscript/data/benchmark/pooled.csv
+Within-panel prediction,BGLR_mouse,BGLR_mouse,AST,Mouse,,1629,manuscript/data/benchmark/pooled.csv
+Within-panel prediction,BGLR_mouse,BGLR_mouse,Albumin,Mouse,,1670,manuscript/data/benchmark/pooled.csv
+Within-panel prediction,BGLR_mouse,BGLR_mouse,BMI,Mouse,,1814,manuscript/data/benchmark/pooled.csv
+Within-panel prediction,BGLR_mouse,BGLR_mouse,BodyLength,Mouse,,1814,manuscript/data/benchmark/pooled.csv
+Within-panel prediction,BGLR_mouse,BGLR_mouse,Calcium,Mouse,,1677,manuscript/data/benchmark/pooled.csv
+Within-panel prediction,BGLR_mouse,BGLR_mouse,Chloride,Mouse,,1728,manuscript/data/benchmark/pooled.csv
+Within-panel prediction,BGLR_mouse,BGLR_mouse,Creatinine,Mouse,,1160,manuscript/data/benchmark/pooled.csv
+Within-panel prediction,BGLR_mouse,BGLR_mouse,EndNormalBW,Mouse,,1814,manuscript/data/benchmark/pooled.csv
+Within-panel prediction,BGLR_mouse,BGLR_mouse,Glucose,Mouse,,1640,manuscript/data/benchmark/pooled.csv
+Within-panel prediction,BGLR_mouse,BGLR_mouse,HDL,Mouse,,1594,manuscript/data/benchmark/pooled.csv
+Within-panel prediction,BGLR_mouse,BGLR_mouse,LDL,Mouse,,1637,manuscript/data/benchmark/pooled.csv
+Within-panel prediction,BGLR_mouse,BGLR_mouse,Phosphorous,Mouse,,1490,manuscript/data/benchmark/pooled.csv
+Within-panel prediction,BGLR_mouse,BGLR_mouse,Sodium,Mouse,,1719,manuscript/data/benchmark/pooled.csv
+Within-panel prediction,BGLR_mouse,BGLR_mouse,Tot.Cholesterol,Mouse,,1689,manuscript/data/benchmark/pooled.csv
+Within-panel prediction,BGLR_mouse,BGLR_mouse,Tot.Protein,Mouse,,1570,manuscript/data/benchmark/pooled.csv
+Within-panel prediction,BGLR_mouse,BGLR_mouse,Triglycerides,Mouse,,1457,manuscript/data/benchmark/pooled.csv
+Within-panel prediction,BGLR_mouse,BGLR_mouse,Urea,Mouse,,1671,manuscript/data/benchmark/pooled.csv
+Within-panel prediction,C7AIR,C7AIR,height,Rice,,189,manuscript/data/benchmark/pooled.csv
+Within-panel prediction,DGRP,DGRP,CCR_LongDay_7027_NA,Drosophila,,146,manuscript/data/benchmark/pooled.csv
+Within-panel prediction,DGRP,DGRP,Climb50Day_DR_4232_F,Drosophila,,139,manuscript/data/benchmark/pooled.csv
+Within-panel prediction,DGRP,DGRP,Courtship_First,Drosophila,,172,manuscript/data/benchmark/pooled.csv
+Within-panel prediction,DGRP,DGRP,Courtship_Second,Drosophila,,172,manuscript/data/benchmark/pooled.csv
+Within-panel prediction,DGRP,DGRP,Courtship_Third,Drosophila,,172,manuscript/data/benchmark/pooled.csv
+Within-panel prediction,DGRP,DGRP,HeartPeriod_1w_8287_F,Drosophila,,152,manuscript/data/benchmark/pooled.csv
+Within-panel prediction,DGRP,DGRP,HeartPeriod_4478_F,Drosophila,,140,manuscript/data/benchmark/pooled.csv
+Within-panel prediction,DGRP,DGRP,HeartRate_Ctrl_6638_F,Drosophila,,123,manuscript/data/benchmark/pooled.csv
+Within-panel prediction,DGRP,DGRP,HeartRate_Ctrl_6638_M,Drosophila,,123,manuscript/data/benchmark/pooled.csv
+Within-panel prediction,DGRP,DGRP,TotalGroomTime_3022_F,Drosophila,,165,manuscript/data/benchmark/pooled.csv
+Within-panel prediction,DGRP,DGRP,TotalGroomTime_3022_M,Drosophila,,165,manuscript/data/benchmark/pooled.csv
+Within-panel prediction,DGRP,DGRP,WalkingSpeed_6978_M,Drosophila,,142,manuscript/data/benchmark/pooled.csv
+Within-panel prediction,DGRP,DGRP,WingCS_Dwo_3270_F,Drosophila,,148,manuscript/data/benchmark/pooled.csv
+Within-panel prediction,DGRP,DGRP,WingCS_Dwo_3270_M,Drosophila,,149,manuscript/data/benchmark/pooled.csv
+Within-panel prediction,DGRP,DGRP,lnLegSize_NutGrad_8399_F,Drosophila,,161,manuscript/data/benchmark/pooled.csv
+Within-panel prediction,DGRP,DGRP,lnLegSize_NutGrad_8399_M,Drosophila,,161,manuscript/data/benchmark/pooled.csv
+Within-panel prediction,DGRP,DGRP,lnWingArea_NutGrad_8398_F,Drosophila,,161,manuscript/data/benchmark/pooled.csv
+Within-panel prediction,DGRP,DGRP,lnWingArea_NutGrad_8398_M,Drosophila,,161,manuscript/data/benchmark/pooled.csv
+Within-panel prediction,DGRP,DGRP,mn_BaselineActivity_2508_M,Drosophila,,163,manuscript/data/benchmark/pooled.csv
+Within-panel prediction,DGRP,DGRP,mn_BoutNumber_Day_1486_F,Drosophila,,168,manuscript/data/benchmark/pooled.csv
+Within-panel prediction,DGRP,DGRP,mn_BoutNumber_Day_1486_M,Drosophila,,168,manuscript/data/benchmark/pooled.csv
+Within-panel prediction,DGRP,DGRP,mn_ChillComaRec_1549_F,Drosophila,,160,manuscript/data/benchmark/pooled.csv
+Within-panel prediction,DGRP,DGRP,mn_ChillComaRec_1549_M,Drosophila,,160,manuscript/data/benchmark/pooled.csv
+Within-panel prediction,DGRP,DGRP,mn_DesiccSurvival_2306_F,Drosophila,,157,manuscript/data/benchmark/pooled.csv
+Within-panel prediction,DGRP,DGRP,mn_DesiccSurvival_2306_M,Drosophila,,157,manuscript/data/benchmark/pooled.csv
+Within-panel prediction,DGRP,DGRP,mn_DevTime_Ctrl_2957_NA,Drosophila,,164,manuscript/data/benchmark/pooled.csv
+Within-panel prediction,DGRP,DGRP,mn_Dev_Time_2841_F,Drosophila,,160,manuscript/data/benchmark/pooled.csv
+Within-panel prediction,DGRP,DGRP,mn_Dev_Time_2841_M,Drosophila,,160,manuscript/data/benchmark/pooled.csv
+Within-panel prediction,DGRP,DGRP,mn_LandingHeight_2536_F,Drosophila,,160,manuscript/data/benchmark/pooled.csv
+Within-panel prediction,DGRP,DGRP,mn_LandingHeight_2536_M,Drosophila,,160,manuscript/data/benchmark/pooled.csv
+Within-panel prediction,DGRP,DGRP,mn_Lifespan_1416_F,Drosophila,,163,manuscript/data/benchmark/pooled.csv
+Within-panel prediction,DGRP,DGRP,mn_Lifespan_1537_F,Drosophila,,164,manuscript/data/benchmark/pooled.csv
+Within-panel prediction,DGRP,DGRP,mn_Lifespan_AL_3946_F,Drosophila,,145,manuscript/data/benchmark/pooled.csv
+Within-panel prediction,DGRP,DGRP,mn_Lifespan_DR_3947_F,Drosophila,,145,manuscript/data/benchmark/pooled.csv
+Within-panel prediction,DGRP,DGRP,mn_LocomActivity_2511_M,Drosophila,,166,manuscript/data/benchmark/pooled.csv
+Within-panel prediction,DGRP,DGRP,mn_PupalCaseLength_3019_NA,Drosophila,,161,manuscript/data/benchmark/pooled.csv
+Within-panel prediction,DGRP,DGRP,mn_SleepLength_Day_1484_F,Drosophila,,168,manuscript/data/benchmark/pooled.csv
+Within-panel prediction,DGRP,DGRP,mn_SleepLength_Day_1484_M,Drosophila,,168,manuscript/data/benchmark/pooled.csv
+Within-panel prediction,DGRP,DGRP,mn_SleepLength_Night_1483_F,Drosophila,,168,manuscript/data/benchmark/pooled.csv
+Within-panel prediction,DGRP,DGRP,mn_SleepLength_Night_1483_M,Drosophila,,168,manuscript/data/benchmark/pooled.csv
+Within-panel prediction,DGRP,DGRP,mn_StartleResp_CTRL_1541_F,Drosophila,,171,manuscript/data/benchmark/pooled.csv
+Within-panel prediction,DGRP,DGRP,mn_StartleResp_CTRL_1541_M,Drosophila,,171,manuscript/data/benchmark/pooled.csv
+Within-panel prediction,DGRP,DGRP,mn_StarvationRes_1547_F,Drosophila,,166,manuscript/data/benchmark/pooled.csv
+Within-panel prediction,DGRP,DGRP,mn_StarvationRes_1547_M,Drosophila,,166,manuscript/data/benchmark/pooled.csv
+Within-panel prediction,DGRP,DGRP,mn_Tot_Activity_2845_F,Drosophila,,133,manuscript/data/benchmark/pooled.csv
+Within-panel prediction,DGRP,DGRP,mn_Tot_Activity_2845_M,Drosophila,,133,manuscript/data/benchmark/pooled.csv
+Within-panel prediction,EZ_barley,EZ_barley,BaMMV,Barley,,1438,manuscript/data/benchmark/pooled.csv
+Within-panel prediction,EZ_barley,EZ_barley,BaYMV,Barley,,1438,manuscript/data/benchmark/pooled.csv
+Within-panel prediction,EZ_bean,EZ_bean,DF,Bean,,444,manuscript/data/benchmark/pooled.csv
+Within-panel prediction,EZ_bean,EZ_bean,DPM,Bean,,444,manuscript/data/benchmark/pooled.csv
+Within-panel prediction,EZ_bean,EZ_bean,PHI,Bean,,444,manuscript/data/benchmark/pooled.csv
+Within-panel prediction,EZ_bean,EZ_bean,X100SdW,Bean,,444,manuscript/data/benchmark/pooled.csv
+Within-panel prediction,EZ_bean,EZ_bean,Yd,Bean,,444,manuscript/data/benchmark/pooled.csv
+Within-panel prediction,EZ_lentil,EZ_lentil,DTF,Lentil,,324,manuscript/data/benchmark/pooled.csv
+Within-panel prediction,EZ_lentil,EZ_lentil,DTM,Lentil,,324,manuscript/data/benchmark/pooled.csv
+Within-panel prediction,EZ_lentil,EZ_lentil,DTS,Lentil,,324,manuscript/data/benchmark/pooled.csv
+Within-panel prediction,EZ_lentil,EZ_lentil,REP,Lentil,,324,manuscript/data/benchmark/pooled.csv
+Within-panel prediction,EZ_lentil,EZ_lentil,VEG,Lentil,,324,manuscript/data/benchmark/pooled.csv
+Within-panel prediction,EZ_maize,EZ_maize,Ear_Height_cm,Maize,,4420,manuscript/data/benchmark/pooled.csv
+Within-panel prediction,EZ_maize,EZ_maize,Grain_Moisture,Maize,,4421,manuscript/data/benchmark/pooled.csv
+Within-panel prediction,EZ_maize,EZ_maize,Plant_Height_cm,Maize,,4420,manuscript/data/benchmark/pooled.csv
+Within-panel prediction,EZ_maize,EZ_maize,Pollen_DAP_days,Maize,,4416,manuscript/data/benchmark/pooled.csv
+Within-panel prediction,EZ_maize,EZ_maize,Silk_DAP_days,Maize,,4413,manuscript/data/benchmark/pooled.csv
+Within-panel prediction,EZ_maize,EZ_maize,Yield_Mg_ha,Maize,,4421,manuscript/data/benchmark/pooled.csv
+Within-panel prediction,EZ_oyster,EZ_oyster,daydead,Oyster,,214,manuscript/data/benchmark/pooled.csv
+Within-panel prediction,EZ_oyster,EZ_oyster,mm,Oyster,,372,manuscript/data/benchmark/pooled.csv
+Within-panel prediction,EZ_pig,EZ_pig,PFAI,Pig,,1709,manuscript/data/benchmark/pooled.csv
+Within-panel prediction,EZ_pine,EZ_pine,BA,Loblolly pine,,861,manuscript/data/benchmark/pooled.csv
+Within-panel prediction,EZ_pine,EZ_pine,BD,Loblolly pine,,861,manuscript/data/benchmark/pooled.csv
+Within-panel prediction,EZ_pine,EZ_pine,BLC,Loblolly pine,,861,manuscript/data/benchmark/pooled.csv
+Within-panel prediction,EZ_pine,EZ_pine,CWAC,Loblolly pine,,861,manuscript/data/benchmark/pooled.csv
+Within-panel prediction,EZ_pine,EZ_pine,CWAL,Loblolly pine,,861,manuscript/data/benchmark/pooled.csv
+Within-panel prediction,EZ_pine,EZ_pine,DBH,Loblolly pine,,861,manuscript/data/benchmark/pooled.csv
+Within-panel prediction,EZ_pine,EZ_pine,HT,Loblolly pine,,861,manuscript/data/benchmark/pooled.csv
+Within-panel prediction,EZ_pine,EZ_pine,HTLC,Loblolly pine,,861,manuscript/data/benchmark/pooled.csv
+Within-panel prediction,EZ_pine,EZ_pine,c5c6,Loblolly pine,,910,manuscript/data/benchmark/pooled.csv
+Within-panel prediction,EZ_pine,EZ_pine,density,Loblolly pine,,910,manuscript/data/benchmark/pooled.csv
+Within-panel prediction,EZ_pine,EZ_pine,gall,Loblolly pine,,807,manuscript/data/benchmark/pooled.csv
+Within-panel prediction,EZ_pine,EZ_pine,lateWood_4,Loblolly pine,,910,manuscript/data/benchmark/pooled.csv
+Within-panel prediction,EZ_pine,EZ_pine,lignin,Loblolly pine,,910,manuscript/data/benchmark/pooled.csv
+Within-panel prediction,EZ_pine,EZ_pine,rootnum,Loblolly pine,,925,manuscript/data/benchmark/pooled.csv
+Within-panel prediction,EZ_pine,EZ_pine,rootnumbin,Loblolly pine,,925,manuscript/data/benchmark/pooled.csv
+Within-panel prediction,EZ_pine,EZ_pine,rustbin,Loblolly pine,,807,manuscript/data/benchmark/pooled.csv
+Within-panel prediction,EZ_pine,EZ_pine,stiffnessTree,Loblolly pine,,910,manuscript/data/benchmark/pooled.csv
+Within-panel prediction,EZ_soybean,EZ_soybean,C13,Soybean,,346,manuscript/data/benchmark/pooled.csv
+Within-panel prediction,EZ_soybean,EZ_soybean,Wilt,Soybean,,346,manuscript/data/benchmark/pooled.csv
+Within-panel prediction,EZ_wheatG,EZ_wheatG,DTR,Wheat,,371,manuscript/data/benchmark/pooled.csv
+Within-panel prediction,EZ_wheatG,EZ_wheatG,EW,Wheat,,371,manuscript/data/benchmark/pooled.csv
+Within-panel prediction,EZ_wheatG,EZ_wheatG,FHB,Wheat,,371,manuscript/data/benchmark/pooled.csv
+Within-panel prediction,EZ_wheatG,EZ_wheatG,GH,Wheat,,371,manuscript/data/benchmark/pooled.csv
+Within-panel prediction,EZ_wheatG,EZ_wheatG,GPE,Wheat,,371,manuscript/data/benchmark/pooled.csv
+Within-panel prediction,EZ_wheatG,EZ_wheatG,GY,Wheat,,371,manuscript/data/benchmark/pooled.csv
+Within-panel prediction,EZ_wheatG,EZ_wheatG,HAG,Wheat,,371,manuscript/data/benchmark/pooled.csv
+Within-panel prediction,EZ_wheatG,EZ_wheatG,HD,Wheat,,371,manuscript/data/benchmark/pooled.csv
+Within-panel prediction,EZ_wheatG,EZ_wheatG,PC,Wheat,,371,manuscript/data/benchmark/pooled.csv
+Within-panel prediction,EZ_wheatG,EZ_wheatG,PH,Wheat,,371,manuscript/data/benchmark/pooled.csv
+Within-panel prediction,EZ_wheatG,EZ_wheatG,SDS,Wheat,,371,manuscript/data/benchmark/pooled.csv
+Within-panel prediction,EZ_wheatG,EZ_wheatG,SEP,Wheat,,371,manuscript/data/benchmark/pooled.csv
+Within-panel prediction,EZ_wheatG,EZ_wheatG,STC,Wheat,,371,manuscript/data/benchmark/pooled.csv
+Within-panel prediction,EZ_wheatG,EZ_wheatG,SW,Wheat,,371,manuscript/data/benchmark/pooled.csv
+Within-panel prediction,EZ_wheatG,EZ_wheatG,TKW,Wheat,,371,manuscript/data/benchmark/pooled.csv
+Within-panel prediction,EZ_wheatG,EZ_wheatG,ZEL,Wheat,,371,manuscript/data/benchmark/pooled.csv
+Within-panel prediction,Goodman,Goodman,DTA,Maize,,206,manuscript/data/benchmark/pooled.csv
+Within-panel prediction,Goodman,Goodman,Fe,Maize,,168,manuscript/data/benchmark/pooled.csv
+Within-panel prediction,Goodman,Goodman,Mg,Maize,,168,manuscript/data/benchmark/pooled.csv
+Within-panel prediction,Goodman,Goodman,Mn,Maize,,168,manuscript/data/benchmark/pooled.csv
+Within-panel prediction,Goodman,Goodman,P,Maize,,168,manuscript/data/benchmark/pooled.csv
+Within-panel prediction,Goodman,Goodman,PH,Maize,,207,manuscript/data/benchmark/pooled.csv
+Within-panel prediction,Goodman,Goodman,Zn,Maize,,168,manuscript/data/benchmark/pooled.csv
+Within-panel prediction,NAM,NAM,ASI,Maize,,3847,manuscript/data/benchmark/pooled.csv
+Within-panel prediction,NAM,NAM,DTA,Maize,,3847,manuscript/data/benchmark/pooled.csv
+Within-panel prediction,NAM,NAM,DTS,Maize,,3847,manuscript/data/benchmark/pooled.csv
+Within-panel prediction,NAM,NAM,EH,Maize,,3847,manuscript/data/benchmark/pooled.csv
+Within-panel prediction,NAM,NAM,PH,Maize,,3847,manuscript/data/benchmark/pooled.csv
+Within-panel prediction,RDP1,RDP1,Alkali_spreading_value,Rice,,403,manuscript/data/benchmark/pooled.csv
+Within-panel prediction,RDP1,RDP1,Amylose_content,Rice,,401,manuscript/data/benchmark/pooled.csv
+Within-panel prediction,RDP1,RDP1,Brown_rice_length_width_ratio,Rice,,377,manuscript/data/benchmark/pooled.csv
+Within-panel prediction,RDP1,RDP1,Brown_rice_seed_length,Rice,,377,manuscript/data/benchmark/pooled.csv
+Within-panel prediction,RDP1,RDP1,Brown_rice_seed_width,Rice,,377,manuscript/data/benchmark/pooled.csv
+Within-panel prediction,RDP1,RDP1,Brown_rice_surface_area,Rice,,377,manuscript/data/benchmark/pooled.csv
+Within-panel prediction,RDP1,RDP1,Brown_rice_volume,Rice,,377,manuscript/data/benchmark/pooled.csv
+Within-panel prediction,RDP1,RDP1,Culm_habit,Rice,,384,manuscript/data/benchmark/pooled.csv
+Within-panel prediction,RDP1,RDP1,FT_ratio_of_Arkansas_Aberdeen,Rice,,349,manuscript/data/benchmark/pooled.csv
+Within-panel prediction,RDP1,RDP1,FT_ratio_of_Faridpur_Aberdeen,Rice,,304,manuscript/data/benchmark/pooled.csv
+Within-panel prediction,RDP1,RDP1,Flag_leaf_length,Rice,,377,manuscript/data/benchmark/pooled.csv
+Within-panel prediction,RDP1,RDP1,Flag_leaf_width,Rice,,377,manuscript/data/benchmark/pooled.csv
+Within-panel prediction,RDP1,RDP1,Florets_per_panicle,Rice,,377,manuscript/data/benchmark/pooled.csv
+Within-panel prediction,RDP1,RDP1,Flowering_time_at_Aberdeen,Rice,,359,manuscript/data/benchmark/pooled.csv
+Within-panel prediction,RDP1,RDP1,Flowering_time_at_Arkansas,Rice,,374,manuscript/data/benchmark/pooled.csv
+Within-panel prediction,RDP1,RDP1,Flowering_time_at_Faridpur,Rice,,305,manuscript/data/benchmark/pooled.csv
+Within-panel prediction,RDP1,RDP1,Panicle_fertility,Rice,,376,manuscript/data/benchmark/pooled.csv
+Within-panel prediction,RDP1,RDP1,Panicle_length,Rice,,375,manuscript/data/benchmark/pooled.csv
+Within-panel prediction,RDP1,RDP1,Panicle_number_per_plant,Rice,,372,manuscript/data/benchmark/pooled.csv
+Within-panel prediction,RDP1,RDP1,Plant_height,Rice,,383,manuscript/data/benchmark/pooled.csv
+Within-panel prediction,RDP1,RDP1,Primary_panicle_branch_number,Rice,,375,manuscript/data/benchmark/pooled.csv
+Within-panel prediction,RDP1,RDP1,Protein_content,Rice,,393,manuscript/data/benchmark/pooled.csv
+Within-panel prediction,RDP1,RDP1,Seed_length,Rice,,377,manuscript/data/benchmark/pooled.csv
+Within-panel prediction,RDP1,RDP1,Seed_length_width_ratio,Rice,,377,manuscript/data/benchmark/pooled.csv
+Within-panel prediction,RDP1,RDP1,Seed_number_per_panicle,Rice,,376,manuscript/data/benchmark/pooled.csv
+Within-panel prediction,RDP1,RDP1,Seed_surface_area,Rice,,377,manuscript/data/benchmark/pooled.csv
+Within-panel prediction,RDP1,RDP1,Seed_volume,Rice,,377,manuscript/data/benchmark/pooled.csv
+Within-panel prediction,RDP1,RDP1,Seed_width,Rice,,377,manuscript/data/benchmark/pooled.csv
+Within-panel prediction,RDP1,RDP1,Straighthead_suseptability,Rice,,340,manuscript/data/benchmark/pooled.csv
+Within-panel prediction,RDP1,RDP1,Year06Flowering_time_at_Arkansas,Rice,,337,manuscript/data/benchmark/pooled.csv
+Within-panel prediction,RDP1,RDP1,Year07Flowering_time_at_Arkansas,Rice,,367,manuscript/data/benchmark/pooled.csv
+Within-panel prediction,SAP_CTL,SAP_CTL,Sum_AEG,Sorghum,,389,manuscript/data/benchmark/pooled.csv
+Within-panel prediction,SAP_CTL,SAP_CTL,Sum_Cer,Sorghum,,389,manuscript/data/benchmark/pooled.csv
+Within-panel prediction,SAP_CTL,SAP_CTL,Sum_DG,Sorghum,,389,manuscript/data/benchmark/pooled.csv
+Within-panel prediction,SAP_CTL,SAP_CTL,Sum_DGDG,Sorghum,,389,manuscript/data/benchmark/pooled.csv
+Within-panel prediction,SAP_CTL,SAP_CTL,Sum_FA,Sorghum,,389,manuscript/data/benchmark/pooled.csv
+Within-panel prediction,SAP_CTL,SAP_CTL,Sum_GalCer,Sorghum,,389,manuscript/data/benchmark/pooled.csv
+Within-panel prediction,SAP_CTL,SAP_CTL,Sum_LPC,Sorghum,,389,manuscript/data/benchmark/pooled.csv
+Within-panel prediction,SAP_CTL,SAP_CTL,Sum_LPE,Sorghum,,389,manuscript/data/benchmark/pooled.csv
+Within-panel prediction,SAP_CTL,SAP_CTL,Sum_MG,Sorghum,,389,manuscript/data/benchmark/pooled.csv
+Within-panel prediction,SAP_CTL,SAP_CTL,Sum_MGDG,Sorghum,,389,manuscript/data/benchmark/pooled.csv
+Within-panel prediction,SAP_CTL,SAP_CTL,Sum_PA,Sorghum,,389,manuscript/data/benchmark/pooled.csv
+Within-panel prediction,SAP_CTL,SAP_CTL,Sum_PC,Sorghum,,389,manuscript/data/benchmark/pooled.csv
+Within-panel prediction,SAP_CTL,SAP_CTL,Sum_PE,Sorghum,,389,manuscript/data/benchmark/pooled.csv
+Within-panel prediction,SAP_CTL,SAP_CTL,Sum_PG,Sorghum,,389,manuscript/data/benchmark/pooled.csv
+Within-panel prediction,SAP_CTL,SAP_CTL,Sum_PS,Sorghum,,389,manuscript/data/benchmark/pooled.csv
+Within-panel prediction,SAP_CTL,SAP_CTL,Sum_SQDG,Sorghum,,389,manuscript/data/benchmark/pooled.csv
+Within-panel prediction,SAP_CTL,SAP_CTL,Sum_TG,Sorghum,,389,manuscript/data/benchmark/pooled.csv
+Within-panel prediction,SAP_FT,SAP_FT,FT_mean,Sorghum,,301,manuscript/data/benchmark/pooled.csv
+Within-panel prediction,SAP_FT,SAP_FT,IA10,Sorghum,,237,manuscript/data/benchmark/pooled.csv
+Within-panel prediction,SAP_FT,SAP_FT,IA10_C,Sorghum,,237,manuscript/data/benchmark/pooled.csv
+Within-panel prediction,SAP_FT,SAP_FT,IA10_L,Sorghum,,230,manuscript/data/benchmark/pooled.csv
+Within-panel prediction,SAP_FT,SAP_FT,NE18,Sorghum,,225,manuscript/data/benchmark/pooled.csv
+Within-panel prediction,SAP_FT,SAP_FT,NE19,Sorghum,,275,manuscript/data/benchmark/pooled.csv
+Within-panel prediction,SAP_FT,SAP_FT,SC13,Sorghum,,284,manuscript/data/benchmark/pooled.csv
+Within-panel prediction,SAP_FT,SAP_FT,SC14,Sorghum,,291,manuscript/data/benchmark/pooled.csv
+Within-panel prediction,SAP_FT,SAP_FT,TX11,Sorghum,,271,manuscript/data/benchmark/pooled.csv
+Within-panel prediction,SAP_FT,SAP_FT,TX12,Sorghum,,275,manuscript/data/benchmark/pooled.csv
+Within-panel prediction,SAP_FT,SAP_FT,TX13,Sorghum,,285,manuscript/data/benchmark/pooled.csv
+Within-panel prediction,SAP_FT,SAP_FT,TX14,Sorghum,,281,manuscript/data/benchmark/pooled.csv
+Within-panel prediction,SAP_FT,SAP_FT,TX16,Sorghum,,281,manuscript/data/benchmark/pooled.csv
+Within-panel prediction,SAP_LIN,SAP_LIN,Sum_AEG,Sorghum,,357,manuscript/data/benchmark/pooled.csv
+Within-panel prediction,SAP_LIN,SAP_LIN,Sum_Cer,Sorghum,,357,manuscript/data/benchmark/pooled.csv
+Within-panel prediction,SAP_LIN,SAP_LIN,Sum_DG,Sorghum,,357,manuscript/data/benchmark/pooled.csv
+Within-panel prediction,SAP_LIN,SAP_LIN,Sum_DGDG,Sorghum,,357,manuscript/data/benchmark/pooled.csv
+Within-panel prediction,SAP_LIN,SAP_LIN,Sum_FA,Sorghum,,357,manuscript/data/benchmark/pooled.csv
+Within-panel prediction,SAP_LIN,SAP_LIN,Sum_GalCer,Sorghum,,357,manuscript/data/benchmark/pooled.csv
+Within-panel prediction,SAP_LIN,SAP_LIN,Sum_LPC,Sorghum,,357,manuscript/data/benchmark/pooled.csv
+Within-panel prediction,SAP_LIN,SAP_LIN,Sum_LPE,Sorghum,,357,manuscript/data/benchmark/pooled.csv
+Within-panel prediction,SAP_LIN,SAP_LIN,Sum_MG,Sorghum,,357,manuscript/data/benchmark/pooled.csv
+Within-panel prediction,SAP_LIN,SAP_LIN,Sum_MGDG,Sorghum,,357,manuscript/data/benchmark/pooled.csv
+Within-panel prediction,SAP_LIN,SAP_LIN,Sum_PA,Sorghum,,357,manuscript/data/benchmark/pooled.csv
+Within-panel prediction,SAP_LIN,SAP_LIN,Sum_PC,Sorghum,,357,manuscript/data/benchmark/pooled.csv
+Within-panel prediction,SAP_LIN,SAP_LIN,Sum_PE,Sorghum,,357,manuscript/data/benchmark/pooled.csv
+Within-panel prediction,SAP_LIN,SAP_LIN,Sum_PG,Sorghum,,357,manuscript/data/benchmark/pooled.csv
+Within-panel prediction,SAP_LIN,SAP_LIN,Sum_PS,Sorghum,,357,manuscript/data/benchmark/pooled.csv
+Within-panel prediction,SAP_LIN,SAP_LIN,Sum_SQDG,Sorghum,,357,manuscript/data/benchmark/pooled.csv
+Within-panel prediction,SAP_LIN,SAP_LIN,Sum_TG,Sorghum,,357,manuscript/data/benchmark/pooled.csv
+Within-panel prediction,TASSEL,TASSEL,DPOLL,Maize,,276,manuscript/data/benchmark/pooled.csv
+Within-panel prediction,TASSEL_more,TASSEL_more,EarDia,Maize,,249,manuscript/data/benchmark/pooled.csv
+Within-panel prediction,TASSEL_more,TASSEL_more,EarHT,Maize,,279,manuscript/data/benchmark/pooled.csv
+Within-panel prediction,wheat,wheat,yield_env1,Wheat,,599,manuscript/data/benchmark/pooled.csv
+Within-panel prediction,wheat,wheat,yield_env2,Wheat,,599,manuscript/data/benchmark/pooled.csv
+Within-panel prediction,wheat,wheat,yield_env4,Wheat,,599,manuscript/data/benchmark/pooled.csv
+Within-panel prediction,wheat,wheat,yield_env5,Wheat,,599,manuscript/data/benchmark/pooled.csv

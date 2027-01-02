@@ -1,7 +1,7 @@
 # Post-build audit, run from manuscript/.
 library(pdftools)
 doc <- pdf_text("predictotype.pdf")
-tex <- readLines("predictotype.tex")
+tex <- c(readLines("predictotype.tex"), readLines("predictotype-supplement.tex"))
 panels <- grep("^\\\\panelplot",tex,value=TRUE)
 ids <- sub("^\\\\panelplot\\{[^}]*\\}\\{([^}]*)\\}.*","\\1",panels)
 fig <- paste0(ifelse(grepl("/",ids), ids, file.path("results/benchmark",ids)),".pdf")
