@@ -72,6 +72,17 @@ We fitted BayesA, BayesB, BayesC$\pi$ and Bayesian LASSO using BGLR\cite{perez20
 
 Three kernel regressions captured additional patterns of relatedness. Let $Z$ contain standardized genotypes for $m$ variable markers and let $K=ZZ^\mathsf{T}/m$. The epistatic kernel used the elementwise square of $K$. The mixed kernel averaged separately centered and scaled additive and epistatic kernels. The Gaussian kernel used $\exp(-d_{ij}/d_0)$, where $d_{ij}=K_{ii}+K_{jj}-2K_{ij}$ and $d_0$ was the median positive distance among training pairs. We centered kernels with training means, scaled them to unit mean diagonal and used a unit ridge penalty.
 
+
+
+
+
+
+
+
+
+
+
+
 \subsubsection{Sixteen features per marker}
 For marker $j$, let $z_j$ denote its centered dosage vector scaled to unit root mean square, $y$ the standardized source trait and $u_k$ the cross-fitted predictions from algorithm $k$ expressed on the same scale. We computed marginal slopes
 \[
